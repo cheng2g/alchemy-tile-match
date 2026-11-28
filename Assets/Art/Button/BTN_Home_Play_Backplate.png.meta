@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 0c43f576bb4274448b5ca2ac8e3ab408
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3497589854895475607
+    second: BTN_Home_Play_Backplate_0
+  - first:
+      213: -3152718427592278370
+    second: BTN_Home_Play_Backplate_1
+  - first:
+      213: -6307073060064902780
+    second: BTN_Home_Play_Backplate_2
+  - first:
+      213: -123224755483016619
+    second: BTN_Home_Play_Backplate_3
+  - first:
+      213: 1397237481965072811
+    second: BTN_Home_Play_Backplate_4
+  - first:
+      213: 3687399715213815877
+    second: BTN_Home_Play_Backplate_5
+  - first:
+      213: -8010127304708728020
+    second: BTN_Home_Play_Backplate_6
+  - first:
+      213: -2746975130401195022
+    second: BTN_Home_Play_Backplate_7
+  - first:
+      213: -8504833317130828219
+    second: BTN_Home_Play_Backplate_8
+  - first:
+      213: -709422795912042702
+    second: BTN_Home_Play_Backplate_9
+  - first:
+      213: -9054173356803086150
+    second: BTN_Home_Play_Backplate_10
+  - first:
+      213: -1934175227576641610
+    second: BTN_Home_Play_Backplate_11
+  - first:
+      213: -3177920503082884984
+    second: BTN_Home_Play_Backplate_12
+  - first:
+      213: -717661658620184382
+    second: BTN_Home_Play_Backplate_13
+  - first:
+      213: -1450667542452251419
+    second: BTN_Home_Play_Backplate_14
+  - first:
+      213: -9113084879481171567
+    second: BTN_Home_Play_Backplate_15
+  - first:
+      213: 188153453332425328
+    second: BTN_Home_Play_Backplate_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 1968
+        height: 767
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b0e07217fe98030800000000000000
+      internalID: 3497589854895475607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_1
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 776
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9eb88e3b4b4f34d0800000000000000
+      internalID: -3152718427592278370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_2
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 783
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481456ad776c878a0800000000000000
+      internalID: -6307073060064902780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_3
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 776
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55286eddcb73a4ef0800000000000000
+      internalID: -123224755483016619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_4
+      rect:
+        serializedVersion: 2
+        x: 1798
+        y: 632
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1b363461cf36310800000000000000
+      internalID: 1397237481965072811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_5
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 627
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540323a11864c2330800000000000000
+      internalID: 3687399715213815877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_6
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 606
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bdd25e7af46d090800000000000000
+      internalID: -8010127304708728020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_7
+      rect:
+        serializedVersion: 2
+        x: 1813
+        y: 564
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbba994ca8c0e9d0800000000000000
+      internalID: -2746975130401195022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_8
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 535
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546828a9823c8f980800000000000000
+      internalID: -8504833317130828219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_9
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 541
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237291ec9bf9726f0800000000000000
+      internalID: -709422795912042702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_10
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 508
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab822f49d4d195280800000000000000
+      internalID: -9054173356803086150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_11
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 523
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b71fe2d0ed6825e0800000000000000
+      internalID: -1934175227576641610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 194
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8806059c322c5e3d0800000000000000
+      internalID: -3177920503082884984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_13
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 188
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8b609168a5a06f0800000000000000
+      internalID: -717661658620184382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_14
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 40
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4d1fc5e813edbe0800000000000000
+      internalID: -1450667542452251419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_15
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 68
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1919a86d591d78180800000000000000
+      internalID: -9113084879481171567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Home_Play_Backplate_16
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 72
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a6425a1947c9200800000000000000
+      internalID: 188153453332425328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BTN_Home_Play_Backplate_0: 3497589854895475607
+      BTN_Home_Play_Backplate_1: -3152718427592278370
+      BTN_Home_Play_Backplate_10: -9054173356803086150
+      BTN_Home_Play_Backplate_11: -1934175227576641610
+      BTN_Home_Play_Backplate_12: -3177920503082884984
+      BTN_Home_Play_Backplate_13: -717661658620184382
+      BTN_Home_Play_Backplate_14: -1450667542452251419
+      BTN_Home_Play_Backplate_15: -9113084879481171567
+      BTN_Home_Play_Backplate_16: 188153453332425328
+      BTN_Home_Play_Backplate_2: -6307073060064902780
+      BTN_Home_Play_Backplate_3: -123224755483016619
+      BTN_Home_Play_Backplate_4: 1397237481965072811
+      BTN_Home_Play_Backplate_5: 3687399715213815877
+      BTN_Home_Play_Backplate_6: -8010127304708728020
+      BTN_Home_Play_Backplate_7: -2746975130401195022
+      BTN_Home_Play_Backplate_8: -8504833317130828219
+      BTN_Home_Play_Backplate_9: -709422795912042702
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

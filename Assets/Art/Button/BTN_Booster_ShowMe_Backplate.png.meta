@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 236d77b22fdde2141a3205552c7683d4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3451473043485248716
+    second: BTN_Booster_ShowMe_Backplate_0
+  - first:
+      213: 6922030447098382412
+    second: BTN_Booster_ShowMe_Backplate_1
+  - first:
+      213: -1753767022603162454
+    second: BTN_Booster_ShowMe_Backplate_2
+  - first:
+      213: -7358761951093789222
+    second: BTN_Booster_ShowMe_Backplate_3
+  - first:
+      213: -7342329636064537435
+    second: BTN_Booster_ShowMe_Backplate_4
+  - first:
+      213: 4142869135732011194
+    second: BTN_Booster_ShowMe_Backplate_5
+  - first:
+      213: -1426943185072292502
+    second: BTN_Booster_ShowMe_Backplate_6
+  - first:
+      213: -2673090656325653308
+    second: BTN_Booster_ShowMe_Backplate_7
+  - first:
+      213: -4795375653524244559
+    second: BTN_Booster_ShowMe_Backplate_8
+  - first:
+      213: 2712812436790507112
+    second: BTN_Booster_ShowMe_Backplate_9
+  - first:
+      213: -7717228003012268689
+    second: BTN_Booster_ShowMe_Backplate_10
+  - first:
+      213: -1504874327069634648
+    second: BTN_Booster_ShowMe_Backplate_11
+  - first:
+      213: 8045109599596576737
+    second: BTN_Booster_ShowMe_Backplate_12
+  - first:
+      213: -2744345046734671926
+    second: BTN_Booster_ShowMe_Backplate_13
+  - first:
+      213: -5620092170793567937
+    second: BTN_Booster_ShowMe_Backplate_14
+  - first:
+      213: -4048227305622113860
+    second: BTN_Booster_ShowMe_Backplate_15
+  - first:
+      213: -1650844378522513449
+    second: BTN_Booster_ShowMe_Backplate_16
+  - first:
+      213: -3768723380155073099
+    second: BTN_Booster_ShowMe_Backplate_17
+  - first:
+      213: 2104506539859756767
+    second: BTN_Booster_ShowMe_Backplate_18
+  - first:
+      213: 1908353283546969275
+    second: BTN_Booster_ShowMe_Backplate_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 2034
+        height: 743
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433b93bbd87e910d0800000000000000
+      internalID: -3451473043485248716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_1
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 739
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48ccb3640eff0060800000000000000
+      internalID: 6922030447098382412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_2
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 753
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaca1fe4f2e59a7e0800000000000000
+      internalID: -1753767022603162454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_3
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 722
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adde46e6efc60e990800000000000000
+      internalID: -7358761951093789222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_4
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 732
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4dc8ae81eca1a90800000000000000
+      internalID: -7342329636064537435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_5
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 714
+        width: 53
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab07c32778d6e7930800000000000000
+      internalID: 4142869135732011194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_6
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 729
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6df913cbba723ce0800000000000000
+      internalID: -1426943185072292502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_7
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 729
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc2b41f53647ead0800000000000000
+      internalID: -2673090656325653308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_8
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 730
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b771270047637db0800000000000000
+      internalID: -4795375653524244559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_9
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 739
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866f825c988d5a520800000000000000
+      internalID: 2712812436790507112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_10
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 710
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6da1c5d406e6e490800000000000000
+      internalID: -7717228003012268689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_11
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 714
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afc86fc5cc9d1be0800000000000000
+      internalID: -1504874327069634648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_12
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 714
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eff9075e88f5af60800000000000000
+      internalID: 8045109599596576737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_13
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 733
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acfe64c58b02ae9d0800000000000000
+      internalID: -2744345046734671926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_14
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 732
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3935ea72fb6102b0800000000000000
+      internalID: -5620092170793567937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_15
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb17b56c6bec1d7c0800000000000000
+      internalID: -4048227305622113860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_16
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 720
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df07b6c8c50719e0800000000000000
+      internalID: -1650844378522513449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_17
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 714
+        width: 34
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdb525ad0ec2bbc0800000000000000
+      internalID: -3768723380155073099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_18
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 732
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6c3df3c85b43d10800000000000000
+      internalID: 2104506539859756767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Booster_ShowMe_Backplate_19
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 70
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb474c35335db7a10800000000000000
+      internalID: 1908353283546969275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BTN_Booster_ShowMe_Backplate_0: -3451473043485248716
+      BTN_Booster_ShowMe_Backplate_1: 6922030447098382412
+      BTN_Booster_ShowMe_Backplate_10: -7717228003012268689
+      BTN_Booster_ShowMe_Backplate_11: -1504874327069634648
+      BTN_Booster_ShowMe_Backplate_12: 8045109599596576737
+      BTN_Booster_ShowMe_Backplate_13: -2744345046734671926
+      BTN_Booster_ShowMe_Backplate_14: -5620092170793567937
+      BTN_Booster_ShowMe_Backplate_15: -4048227305622113860
+      BTN_Booster_ShowMe_Backplate_16: -1650844378522513449
+      BTN_Booster_ShowMe_Backplate_17: -3768723380155073099
+      BTN_Booster_ShowMe_Backplate_18: 2104506539859756767
+      BTN_Booster_ShowMe_Backplate_19: 1908353283546969275
+      BTN_Booster_ShowMe_Backplate_2: -1753767022603162454
+      BTN_Booster_ShowMe_Backplate_3: -7358761951093789222
+      BTN_Booster_ShowMe_Backplate_4: -7342329636064537435
+      BTN_Booster_ShowMe_Backplate_5: 4142869135732011194
+      BTN_Booster_ShowMe_Backplate_6: -1426943185072292502
+      BTN_Booster_ShowMe_Backplate_7: -2673090656325653308
+      BTN_Booster_ShowMe_Backplate_8: -4795375653524244559
+      BTN_Booster_ShowMe_Backplate_9: 2712812436790507112
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

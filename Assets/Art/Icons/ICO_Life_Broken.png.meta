@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 19d09487fe5a09148a6935c46ab0c1b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5408531499256719879
+    second: ICO_Life_Broken_0
+  - first:
+      213: -6842873270383940899
+    second: ICO_Life_Broken_1
+  - first:
+      213: 220864915252523019
+    second: ICO_Life_Broken_2
+  - first:
+      213: 8415426148859538478
+    second: ICO_Life_Broken_3
+  - first:
+      213: 4714320106360022944
+    second: ICO_Life_Broken_4
+  - first:
+      213: -3028445757432467587
+    second: ICO_Life_Broken_5
+  - first:
+      213: -2563799356235673462
+    second: ICO_Life_Broken_6
+  - first:
+      213: 5467548083052313555
+    second: ICO_Life_Broken_7
+  - first:
+      213: 4952631823803740676
+    second: ICO_Life_Broken_8
+  - first:
+      213: 6734913496986189165
+    second: ICO_Life_Broken_9
+  - first:
+      213: 6581788978581972579
+    second: ICO_Life_Broken_10
+  - first:
+      213: -183715488827129252
+    second: ICO_Life_Broken_11
+  - first:
+      213: 8698745432295139206
+    second: ICO_Life_Broken_12
+  - first:
+      213: 1701930909699276478
+    second: ICO_Life_Broken_13
+  - first:
+      213: 6376497634173054474
+    second: ICO_Life_Broken_14
+  - first:
+      213: 722113690929217708
+    second: ICO_Life_Broken_15
+  - first:
+      213: 1311064063520500371
+    second: ICO_Life_Broken_16
+  - first:
+      213: -1522280649683085650
+    second: ICO_Life_Broken_17
+  - first:
+      213: -7607371709643556039
+    second: ICO_Life_Broken_18
+  - first:
+      213: -6176242772193305600
+    second: ICO_Life_Broken_19
+  - first:
+      213: 488993412142482539
+    second: ICO_Life_Broken_20
+  - first:
+      213: 3453587645026653165
+    second: ICO_Life_Broken_21
+  - first:
+      213: -3975457058988623257
+    second: ICO_Life_Broken_22
+  - first:
+      213: -843076778041124079
+    second: ICO_Life_Broken_23
+  - first:
+      213: 9148051927424316465
+    second: ICO_Life_Broken_24
+  - first:
+      213: -9159812538374169003
+    second: ICO_Life_Broken_25
+  - first:
+      213: -933239379241322750
+    second: ICO_Life_Broken_26
+  - first:
+      213: 976115840863206960
+    second: ICO_Life_Broken_27
+  - first:
+      213: 2329322249969713325
+    second: ICO_Life_Broken_28
+  - first:
+      213: -6187874289947431814
+    second: ICO_Life_Broken_29
+  - first:
+      213: -4801043087754230216
+    second: ICO_Life_Broken_30
+  - first:
+      213: -3650909535523480110
+    second: ICO_Life_Broken_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_Life_Broken_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1511
+        height: 1002
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a25b13eb6fe0b40800000000000000
+      internalID: 5408531499256719879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_1
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 956
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddaefb3040b3901a0800000000000000
+      internalID: -6842873270383940899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 955
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0039f0687ba01300800000000000000
+      internalID: 220864915252523019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_3
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 959
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c6e4cde7999c470800000000000000
+      internalID: 8415426148859538478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_4
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 901
+        width: 63
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a72211c821ac6140800000000000000
+      internalID: 4714320106360022944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 933
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fe2b601acc8f5d0800000000000000
+      internalID: -3028445757432467587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_6
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 913
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a809230b11e8b6cd0800000000000000
+      internalID: -2563799356235673462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_7
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 913
+        width: 31
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db73b26302a0eb40800000000000000
+      internalID: 5467548083052313555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_8
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 559
+        width: 192
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402fd1157684bb440800000000000000
+      internalID: 4952631823803740676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_9
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 671
+        width: 173
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d78d47428377d50800000000000000
+      internalID: 6734913496986189165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_10
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 669
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366a5f64436375b50800000000000000
+      internalID: 6581788978581972579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_11
+      rect:
+        serializedVersion: 2
+        x: 1243
+        y: 557
+        width: 198
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52c8bc7cbf437df0800000000000000
+      internalID: -183715488827129252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_12
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 351
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687e08bf1e628b870800000000000000
+      internalID: 8698745432295139206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_13
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 359
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebef1e825297e9710800000000000000
+      internalID: 1701930909699276478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_14
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 323
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ee00c60dedd7850800000000000000
+      internalID: 6376497634173054474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_15
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 279
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca048437396750a00800000000000000
+      internalID: 722113690929217708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_16
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 255
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a6be7c1d5d13210800000000000000
+      internalID: 1311064063520500371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_17
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 135
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6503380d5cfdae0800000000000000
+      internalID: -1522280649683085650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_18
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 121
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93bf6545cbf2d6690800000000000000
+      internalID: -7607371709643556039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_19
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 109
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c18dcfbe3994aa0800000000000000
+      internalID: -6176242772193305600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_20
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 103
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b644244eae049c600800000000000000
+      internalID: 488993412142482539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_21
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 87
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3dd7e4aab9def20800000000000000
+      internalID: 3453587645026653165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_22
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 81
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76af9232ed654d8c0800000000000000
+      internalID: -3975457058988623257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_23
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 77
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b5a7e132acc44f0800000000000000
+      internalID: -843076778041124079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_24
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 79
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13434f072c864fe70800000000000000
+      internalID: 9148051927424316465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_25
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 77
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ed901f60fc1e080800000000000000
+      internalID: -9159812538374169003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_26
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 53
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2073ae5aab77c03f0800000000000000
+      internalID: -933239379241322750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_27
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e78428f2cdb8d00800000000000000
+      internalID: 976115840863206960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_28
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 65
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0cbdcbe3a635020800000000000000
+      internalID: 2329322249969713325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_29
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 45
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c29e83e11402aa0800000000000000
+      internalID: -6187874289947431814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_30
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 38
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836801bafb44f5db0800000000000000
+      internalID: -4801043087754230216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Life_Broken_31
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd590cee1d555dc0800000000000000
+      internalID: -3650909535523480110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_Life_Broken_0: 5408531499256719879
+      ICO_Life_Broken_1: -6842873270383940899
+      ICO_Life_Broken_10: 6581788978581972579
+      ICO_Life_Broken_11: -183715488827129252
+      ICO_Life_Broken_12: 8698745432295139206
+      ICO_Life_Broken_13: 1701930909699276478
+      ICO_Life_Broken_14: 6376497634173054474
+      ICO_Life_Broken_15: 722113690929217708
+      ICO_Life_Broken_16: 1311064063520500371
+      ICO_Life_Broken_17: -1522280649683085650
+      ICO_Life_Broken_18: -7607371709643556039
+      ICO_Life_Broken_19: -6176242772193305600
+      ICO_Life_Broken_2: 220864915252523019
+      ICO_Life_Broken_20: 488993412142482539
+      ICO_Life_Broken_21: 3453587645026653165
+      ICO_Life_Broken_22: -3975457058988623257
+      ICO_Life_Broken_23: -843076778041124079
+      ICO_Life_Broken_24: 9148051927424316465
+      ICO_Life_Broken_25: -9159812538374169003
+      ICO_Life_Broken_26: -933239379241322750
+      ICO_Life_Broken_27: 976115840863206960
+      ICO_Life_Broken_28: 2329322249969713325
+      ICO_Life_Broken_29: -6187874289947431814
+      ICO_Life_Broken_3: 8415426148859538478
+      ICO_Life_Broken_30: -4801043087754230216
+      ICO_Life_Broken_31: -3650909535523480110
+      ICO_Life_Broken_4: 4714320106360022944
+      ICO_Life_Broken_5: -3028445757432467587
+      ICO_Life_Broken_6: -2563799356235673462
+      ICO_Life_Broken_7: 5467548083052313555
+      ICO_Life_Broken_8: 4952631823803740676
+      ICO_Life_Broken_9: 6734913496986189165
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

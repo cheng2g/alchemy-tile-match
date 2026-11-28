@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/GameplayPrototypeData.cs" Link="GameplayPrototypeData.cs" />
+    <Compile Include="../../Assets/Scripts/GameplayPrototypeModel.cs" Link="GameplayPrototypeModel.cs" />
+    <Compile Include="../../Assets/Scripts/GameStateManager.cs" Link="GameStateManager.cs" />
+    <Compile Include="../../Assets/Scripts/PrototypeProgress.cs" Link="PrototypeProgress.cs" />
+    <Compile Include="../../Assets/Scripts/PrototypePotionCatalog.cs" Link="PrototypePotionCatalog.cs" />
+    <Compile Include="../../Assets/Scripts/PrototypeHerbCatalog.cs" Link="PrototypeHerbCatalog.cs" />
+    <Compile Include="../../Assets/Scripts/PrototypeBoosterCatalog.cs" Link="PrototypeBoosterCatalog.cs" />
+  </ItemGroup>
+</Project>

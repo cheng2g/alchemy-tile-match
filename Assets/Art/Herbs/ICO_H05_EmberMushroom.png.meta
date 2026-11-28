@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 85242317145251d4fa47466aaae892e8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -602820946621178840
+    second: ICO_H05_EmberMushroom_0
+  - first:
+      213: -556631972110741734
+    second: ICO_H05_EmberMushroom_1
+  - first:
+      213: -4755475611564048142
+    second: ICO_H05_EmberMushroom_2
+  - first:
+      213: 7905004755956524394
+    second: ICO_H05_EmberMushroom_3
+  - first:
+      213: 2096029174047300657
+    second: ICO_H05_EmberMushroom_4
+  - first:
+      213: 379288443222301759
+    second: ICO_H05_EmberMushroom_5
+  - first:
+      213: 2200265360125576130
+    second: ICO_H05_EmberMushroom_6
+  - first:
+      213: -4622873140159996490
+    second: ICO_H05_EmberMushroom_7
+  - first:
+      213: -4222521568644471562
+    second: ICO_H05_EmberMushroom_8
+  - first:
+      213: 8648272823395428077
+    second: ICO_H05_EmberMushroom_9
+  - first:
+      213: 292181151896729250
+    second: ICO_H05_EmberMushroom_10
+  - first:
+      213: 8589842657477851517
+    second: ICO_H05_EmberMushroom_11
+  - first:
+      213: 5308745136113233271
+    second: ICO_H05_EmberMushroom_12
+  - first:
+      213: -3992470115755332881
+    second: ICO_H05_EmberMushroom_13
+  - first:
+      213: 4264745699576909153
+    second: ICO_H05_EmberMushroom_14
+  - first:
+      213: 4922069646301802540
+    second: ICO_H05_EmberMushroom_15
+  - first:
+      213: 8693383018841906971
+    second: ICO_H05_EmberMushroom_16
+  - first:
+      213: 801021466261851751
+    second: ICO_H05_EmberMushroom_17
+  - first:
+      213: -7258945148871384319
+    second: ICO_H05_EmberMushroom_18
+  - first:
+      213: -1533904536003136754
+    second: ICO_H05_EmberMushroom_19
+  - first:
+      213: -2136082071667209930
+    second: ICO_H05_EmberMushroom_20
+  - first:
+      213: 8978432611841045725
+    second: ICO_H05_EmberMushroom_21
+  - first:
+      213: 3455208828099282747
+    second: ICO_H05_EmberMushroom_22
+  - first:
+      213: -5689876221161715512
+    second: ICO_H05_EmberMushroom_23
+  - first:
+      213: -4597334018095304180
+    second: ICO_H05_EmberMushroom_24
+  - first:
+      213: -8395319720888265682
+    second: ICO_H05_EmberMushroom_25
+  - first:
+      213: -6552045258443510765
+    second: ICO_H05_EmberMushroom_26
+  - first:
+      213: 7502780305063125123
+    second: ICO_H05_EmberMushroom_27
+  - first:
+      213: 3893084976684063773
+    second: ICO_H05_EmberMushroom_28
+  - first:
+      213: 3889861765717269143
+    second: ICO_H05_EmberMushroom_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1227
+        height: 1191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82cda7dfa8952a7f0800000000000000
+      internalID: -602820946621178840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_1
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1162
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fc6b7ab227648f0800000000000000
+      internalID: -556631972110741734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_2
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1174
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f001ba7028210eb0800000000000000
+      internalID: -4755475611564048142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_3
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1175
+        width: 28
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65ef8a61f734bd60800000000000000
+      internalID: 7905004755956524394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_4
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1154
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13cd1f5bd67961d10800000000000000
+      internalID: 2096029174047300657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_5
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1173
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c1dad54d0834500800000000000000
+      internalID: 379288443222301759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_6
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1126
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3c1e100b9e88e10800000000000000
+      internalID: 2200265360125576130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_7
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1156
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd911f3f5148dfb0800000000000000
+      internalID: -4622873140159996490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_8
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1128
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4658451079665c0800000000000000
+      internalID: -4222521568644471562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_9
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1142
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de62627ff46d40870800000000000000
+      internalID: 8648272823395428077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_10
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1132
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a67ed8a5390e0400800000000000000
+      internalID: 292181151896729250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_11
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 972
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d79f673d260453770800000000000000
+      internalID: 8589842657477851517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_12
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 797
+        width: 135
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77dac1903937ca940800000000000000
+      internalID: 5308745136113233271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_13
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 801
+        width: 96
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea6a0e2595e798c0800000000000000
+      internalID: -3992470115755332881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_14
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 873
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d08a04e9b6f2b30800000000000000
+      internalID: 4264745699576909153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_15
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 783
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c203d8bd344be4440800000000000000
+      internalID: 4922069646301802540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_16
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 775
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f1c7ecbc915a870800000000000000
+      internalID: 8693383018841906971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_17
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 755
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e000297cccd1b00800000000000000
+      internalID: 801021466261851751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_18
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 771
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103e97db8db034b90800000000000000
+      internalID: -7258945148871384319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_19
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 721
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e033c2493f976bae0800000000000000
+      internalID: -1533904536003136754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_20
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 516
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639023b5cac1b52e0800000000000000
+      internalID: -2136082071667209930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_21
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 519
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4719404ecc99c70800000000000000
+      internalID: 8978432611841045725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_22
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 368
+        width: 90
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37c6a76f1e53ff20800000000000000
+      internalID: 3455208828099282747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_23
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 445
+        width: 84
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8c6bd19bf7901b0800000000000000
+      internalID: -5689876221161715512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_24
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 81
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c023c99711df230c0800000000000000
+      internalID: -4597334018095304180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_25
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 95
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e249f94b135dd7b80800000000000000
+      internalID: -8395319720888265682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_26
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 61
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c213a3d857215a0800000000000000
+      internalID: -6552045258443510765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_27
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 71
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380a51f9fea3f1860800000000000000
+      internalID: 7502780305063125123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_28
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cd9abe824070630800000000000000
+      internalID: 3893084976684063773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H05_EmberMushroom_29
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 0
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a93f2aaa09bf530800000000000000
+      internalID: 3889861765717269143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H05_EmberMushroom_0: -602820946621178840
+      ICO_H05_EmberMushroom_1: -556631972110741734
+      ICO_H05_EmberMushroom_10: 292181151896729250
+      ICO_H05_EmberMushroom_11: 8589842657477851517
+      ICO_H05_EmberMushroom_12: 5308745136113233271
+      ICO_H05_EmberMushroom_13: -3992470115755332881
+      ICO_H05_EmberMushroom_14: 4264745699576909153
+      ICO_H05_EmberMushroom_15: 4922069646301802540
+      ICO_H05_EmberMushroom_16: 8693383018841906971
+      ICO_H05_EmberMushroom_17: 801021466261851751
+      ICO_H05_EmberMushroom_18: -7258945148871384319
+      ICO_H05_EmberMushroom_19: -1533904536003136754
+      ICO_H05_EmberMushroom_2: -4755475611564048142
+      ICO_H05_EmberMushroom_20: -2136082071667209930
+      ICO_H05_EmberMushroom_21: 8978432611841045725
+      ICO_H05_EmberMushroom_22: 3455208828099282747
+      ICO_H05_EmberMushroom_23: -5689876221161715512
+      ICO_H05_EmberMushroom_24: -4597334018095304180
+      ICO_H05_EmberMushroom_25: -8395319720888265682
+      ICO_H05_EmberMushroom_26: -6552045258443510765
+      ICO_H05_EmberMushroom_27: 7502780305063125123
+      ICO_H05_EmberMushroom_28: 3893084976684063773
+      ICO_H05_EmberMushroom_29: 3889861765717269143
+      ICO_H05_EmberMushroom_3: 7905004755956524394
+      ICO_H05_EmberMushroom_4: 2096029174047300657
+      ICO_H05_EmberMushroom_5: 379288443222301759
+      ICO_H05_EmberMushroom_6: 2200265360125576130
+      ICO_H05_EmberMushroom_7: -4622873140159996490
+      ICO_H05_EmberMushroom_8: -4222521568644471562
+      ICO_H05_EmberMushroom_9: 8648272823395428077
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

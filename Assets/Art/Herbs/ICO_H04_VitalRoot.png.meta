@@ -1,0 +1,1560 @@
+fileFormatVersion: 2
+guid: 75f1333433aeffd46a74b6c7ce84ba85
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8380708076747953661
+    second: ICO_H04_VitalRoot_0
+  - first:
+      213: -3364168473428468645
+    second: ICO_H04_VitalRoot_1
+  - first:
+      213: -2433288774390133134
+    second: ICO_H04_VitalRoot_2
+  - first:
+      213: 3849763216364169533
+    second: ICO_H04_VitalRoot_3
+  - first:
+      213: -4213515563182698802
+    second: ICO_H04_VitalRoot_4
+  - first:
+      213: -2776959553462290486
+    second: ICO_H04_VitalRoot_5
+  - first:
+      213: 4062014411560730889
+    second: ICO_H04_VitalRoot_6
+  - first:
+      213: -9132111406933205850
+    second: ICO_H04_VitalRoot_7
+  - first:
+      213: 1526651372513505148
+    second: ICO_H04_VitalRoot_8
+  - first:
+      213: -3718048047472643264
+    second: ICO_H04_VitalRoot_9
+  - first:
+      213: -3979626338726820280
+    second: ICO_H04_VitalRoot_10
+  - first:
+      213: -4957206864974224831
+    second: ICO_H04_VitalRoot_11
+  - first:
+      213: -7203066390862943945
+    second: ICO_H04_VitalRoot_12
+  - first:
+      213: -7561884512174286503
+    second: ICO_H04_VitalRoot_13
+  - first:
+      213: -7465097909036996632
+    second: ICO_H04_VitalRoot_14
+  - first:
+      213: 4770853264454829034
+    second: ICO_H04_VitalRoot_15
+  - first:
+      213: -7743130138820289745
+    second: ICO_H04_VitalRoot_16
+  - first:
+      213: 2856343623866384302
+    second: ICO_H04_VitalRoot_17
+  - first:
+      213: 7980903892146177449
+    second: ICO_H04_VitalRoot_18
+  - first:
+      213: -5401930481863676816
+    second: ICO_H04_VitalRoot_19
+  - first:
+      213: 3326323928187254805
+    second: ICO_H04_VitalRoot_20
+  - first:
+      213: 8956409777418548634
+    second: ICO_H04_VitalRoot_21
+  - first:
+      213: 874265295844825610
+    second: ICO_H04_VitalRoot_22
+  - first:
+      213: 9100621610576401787
+    second: ICO_H04_VitalRoot_23
+  - first:
+      213: 6639918246384091482
+    second: ICO_H04_VitalRoot_24
+  - first:
+      213: 5339826785330957198
+    second: ICO_H04_VitalRoot_25
+  - first:
+      213: 7236079861011694188
+    second: ICO_H04_VitalRoot_26
+  - first:
+      213: -2524264048046299214
+    second: ICO_H04_VitalRoot_27
+  - first:
+      213: 3982918682501637167
+    second: ICO_H04_VitalRoot_28
+  - first:
+      213: 4798007713943385163
+    second: ICO_H04_VitalRoot_29
+  - first:
+      213: 6412124068857452442
+    second: ICO_H04_VitalRoot_30
+  - first:
+      213: -8133023152002414861
+    second: ICO_H04_VitalRoot_31
+  - first:
+      213: 7654471323285878896
+    second: ICO_H04_VitalRoot_32
+  - first:
+      213: 2522908201106352057
+    second: ICO_H04_VitalRoot_33
+  - first:
+      213: 3360004570942697481
+    second: ICO_H04_VitalRoot_34
+  - first:
+      213: -3159330832396679208
+    second: ICO_H04_VitalRoot_35
+  - first:
+      213: 828331033858325476
+    second: ICO_H04_VitalRoot_36
+  - first:
+      213: 2182777198082327323
+    second: ICO_H04_VitalRoot_37
+  - first:
+      213: -3824493307827615834
+    second: ICO_H04_VitalRoot_38
+  - first:
+      213: -3320082618347316611
+    second: ICO_H04_VitalRoot_39
+  - first:
+      213: 2624909708560043582
+    second: ICO_H04_VitalRoot_40
+  - first:
+      213: 5182918127429104146
+    second: ICO_H04_VitalRoot_41
+  - first:
+      213: 1070440097413906056
+    second: ICO_H04_VitalRoot_42
+  - first:
+      213: -3869309993788712887
+    second: ICO_H04_VitalRoot_43
+  - first:
+      213: -7920860317881655568
+    second: ICO_H04_VitalRoot_44
+  - first:
+      213: 438738423176097224
+    second: ICO_H04_VitalRoot_45
+  - first:
+      213: -3536878620973780126
+    second: ICO_H04_VitalRoot_46
+  - first:
+      213: 5699572513048327600
+    second: ICO_H04_VitalRoot_47
+  - first:
+      213: 1948079270373847738
+    second: ICO_H04_VitalRoot_48
+  - first:
+      213: 1500021525430795616
+    second: ICO_H04_VitalRoot_49
+  - first:
+      213: 2358154198782985088
+    second: ICO_H04_VitalRoot_50
+  - first:
+      213: 72685995184254744
+    second: ICO_H04_VitalRoot_51
+  - first:
+      213: 3654429520873456935
+    second: ICO_H04_VitalRoot_52
+  - first:
+      213: -234889545592722500
+    second: ICO_H04_VitalRoot_53
+  - first:
+      213: 8658340065980431101
+    second: ICO_H04_VitalRoot_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1249
+        height: 1240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df51fc8c7914e4470800000000000000
+      internalID: 8380708076747953661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_1
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1213
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c5ab8f8921051d0800000000000000
+      internalID: -3364168473428468645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_2
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1223
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ec78670c83b3ed0800000000000000
+      internalID: -2433288774390133134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_3
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 1171
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3960c49f3b1d6530800000000000000
+      internalID: 3849763216364169533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_4
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1018
+        width: 63
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece4ae06be59685c0800000000000000
+      internalID: -4213515563182698802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_5
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 1046
+        width: 82
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7b044cff14679d0800000000000000
+      internalID: -2776959553462290486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_6
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1124
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9014899f59c2f5830800000000000000
+      internalID: 4062014411560730889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_7
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 1134
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac14743f09344180800000000000000
+      internalID: -9132111406933205850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_8
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1074
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fa782b551cf2510800000000000000
+      internalID: 1526651372513505148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_9
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 1069
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043fe88fff6d66cc0800000000000000
+      internalID: -3718048047472643264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_10
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1031
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846466d0ee685c8c0800000000000000
+      internalID: -3979626338726820280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_11
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 1032
+        width: 59
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1426517ee96743bb0800000000000000
+      internalID: -4957206864974224831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_12
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 1018
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7392f0fe741990c90800000000000000
+      internalID: -7203066390862943945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_13
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 976
+        width: 25
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959d25bc91ace0790800000000000000
+      internalID: -7561884512174286503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1003
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7a656e005a66890800000000000000
+      internalID: -7465097909036996632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_15
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1004
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3c75754c9753240800000000000000
+      internalID: 4770853264454829034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_16
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 970
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bdef1e920ea8490800000000000000
+      internalID: -7743130138820289745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_17
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 974
+        width: 25
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaff1017465c3a720800000000000000
+      internalID: 2856343623866384302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_18
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 935
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5c7e52ecdd1ce60800000000000000
+      internalID: 7980903892146177449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_19
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 929
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c292fe8dc7805b0800000000000000
+      internalID: -5401930481863676816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 905
+        width: 47
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518bb733df9792e20800000000000000
+      internalID: 3326323928187254805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_21
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 913
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a953edd4d3f8b4c70800000000000000
+      internalID: 8956409777418548634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_22
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 897
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a584e87a3022c00800000000000000
+      internalID: 874265295844825610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_23
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 783
+        width: 55
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7556ad3327eb4e70800000000000000
+      internalID: 9100621610576401787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_24
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 851
+        width: 14
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51cb5d177ab52c50800000000000000
+      internalID: 6639918246384091482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_25
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 879
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b84cd6b20ea1a40800000000000000
+      internalID: 5339826785330957198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 732
+        width: 49
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62c5f19b48bb6460800000000000000
+      internalID: 7236079861011694188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_27
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 730
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b729e0f83308fcd0800000000000000
+      internalID: -2524264048046299214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_28
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 590
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24e6c7707b264730800000000000000
+      internalID: 3982918682501637167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_29
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 509
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44fd2b4892f59240800000000000000
+      internalID: 4798007713943385163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_30
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 514
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a971bf32ed07cf850800000000000000
+      internalID: 6412124068857452442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_31
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 513
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f64edaa882b12f80800000000000000
+      internalID: -8133023152002414861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_32
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 501
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0787ed70d152a3a60800000000000000
+      internalID: 7654471323285878896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_33
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 499
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b72dd754ab230320800000000000000
+      internalID: 2522908201106352057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_34
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 464
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9007abeea5221ae20800000000000000
+      internalID: 3360004570942697481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_35
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 473
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d78e07c85dc724d0800000000000000
+      internalID: -3159330832396679208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_36
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 475
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebbe85cfa2de7b00800000000000000
+      internalID: 828331033858325476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_37
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 471
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13058bfb48ca4e10800000000000000
+      internalID: 2182777198082327323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_38
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 435
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7831d799baceac0800000000000000
+      internalID: -3824493307827615834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_39
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 435
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a957cf272bce1d0800000000000000
+      internalID: -3320082618347316611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_40
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 446
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e023af87d8d6420800000000000000
+      internalID: 2624909708560043582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_41
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 409
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212385d939c6de740800000000000000
+      internalID: 5182918127429104146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_42
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 401
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88eb0bfd897fade00800000000000000
+      internalID: 1070440097413906056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_43
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 395
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 948da56af037d4ac0800000000000000
+      internalID: -3869309993788712887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_44
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 377
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe1d25e183731290800000000000000
+      internalID: -7920860317881655568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_45
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 381
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cde9b67546b61600800000000000000
+      internalID: 438738423176097224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_46
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 230
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2633f2722ab7aeec0800000000000000
+      internalID: -3536878620973780126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_47
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 232
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b573d3c003f81f40800000000000000
+      internalID: 5699572513048327600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_48
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 207
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab27fe866c7f80b10800000000000000
+      internalID: 1948079270373847738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_49
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 199
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06dfdb241a521d410800000000000000
+      internalID: 1500021525430795616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_50
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 194
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0834e00ffb8d9b020800000000000000
+      internalID: 2358154198782985088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_51
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 150
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f6a1b078b320100800000000000000
+      internalID: 72685995184254744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_52
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 126
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7250d58894427b230800000000000000
+      internalID: 3654429520873456935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_53
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 119
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb2e79e3318dbcf0800000000000000
+      internalID: -234889545592722500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H04_VitalRoot_54
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 111
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfabb498a6a982870800000000000000
+      internalID: 8658340065980431101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H04_VitalRoot_0: 8380708076747953661
+      ICO_H04_VitalRoot_1: -3364168473428468645
+      ICO_H04_VitalRoot_10: -3979626338726820280
+      ICO_H04_VitalRoot_11: -4957206864974224831
+      ICO_H04_VitalRoot_12: -7203066390862943945
+      ICO_H04_VitalRoot_13: -7561884512174286503
+      ICO_H04_VitalRoot_14: -7465097909036996632
+      ICO_H04_VitalRoot_15: 4770853264454829034
+      ICO_H04_VitalRoot_16: -7743130138820289745
+      ICO_H04_VitalRoot_17: 2856343623866384302
+      ICO_H04_VitalRoot_18: 7980903892146177449
+      ICO_H04_VitalRoot_19: -5401930481863676816
+      ICO_H04_VitalRoot_2: -2433288774390133134
+      ICO_H04_VitalRoot_20: 3326323928187254805
+      ICO_H04_VitalRoot_21: 8956409777418548634
+      ICO_H04_VitalRoot_22: 874265295844825610
+      ICO_H04_VitalRoot_23: 9100621610576401787
+      ICO_H04_VitalRoot_24: 6639918246384091482
+      ICO_H04_VitalRoot_25: 5339826785330957198
+      ICO_H04_VitalRoot_26: 7236079861011694188
+      ICO_H04_VitalRoot_27: -2524264048046299214
+      ICO_H04_VitalRoot_28: 3982918682501637167
+      ICO_H04_VitalRoot_29: 4798007713943385163
+      ICO_H04_VitalRoot_3: 3849763216364169533
+      ICO_H04_VitalRoot_30: 6412124068857452442
+      ICO_H04_VitalRoot_31: -8133023152002414861
+      ICO_H04_VitalRoot_32: 7654471323285878896
+      ICO_H04_VitalRoot_33: 2522908201106352057
+      ICO_H04_VitalRoot_34: 3360004570942697481
+      ICO_H04_VitalRoot_35: -3159330832396679208
+      ICO_H04_VitalRoot_36: 828331033858325476
+      ICO_H04_VitalRoot_37: 2182777198082327323
+      ICO_H04_VitalRoot_38: -3824493307827615834
+      ICO_H04_VitalRoot_39: -3320082618347316611
+      ICO_H04_VitalRoot_4: -4213515563182698802
+      ICO_H04_VitalRoot_40: 2624909708560043582
+      ICO_H04_VitalRoot_41: 5182918127429104146
+      ICO_H04_VitalRoot_42: 1070440097413906056
+      ICO_H04_VitalRoot_43: -3869309993788712887
+      ICO_H04_VitalRoot_44: -7920860317881655568
+      ICO_H04_VitalRoot_45: 438738423176097224
+      ICO_H04_VitalRoot_46: -3536878620973780126
+      ICO_H04_VitalRoot_47: 5699572513048327600
+      ICO_H04_VitalRoot_48: 1948079270373847738
+      ICO_H04_VitalRoot_49: 1500021525430795616
+      ICO_H04_VitalRoot_5: -2776959553462290486
+      ICO_H04_VitalRoot_50: 2358154198782985088
+      ICO_H04_VitalRoot_51: 72685995184254744
+      ICO_H04_VitalRoot_52: 3654429520873456935
+      ICO_H04_VitalRoot_53: -234889545592722500
+      ICO_H04_VitalRoot_54: 8658340065980431101
+      ICO_H04_VitalRoot_6: 4062014411560730889
+      ICO_H04_VitalRoot_7: -9132111406933205850
+      ICO_H04_VitalRoot_8: 1526651372513505148
+      ICO_H04_VitalRoot_9: -3718048047472643264
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

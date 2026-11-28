@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: e523741bb2602cb4e95b4333e6a2b5fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7530418322452722079
+    second: Quest_CompleteLevels_0
+  - first:
+      213: 4986139637634635698
+    second: Quest_CompleteLevels_1
+  - first:
+      213: -5247212073900373584
+    second: Quest_CompleteLevels_2
+  - first:
+      213: 2680511403322714975
+    second: Quest_CompleteLevels_3
+  - first:
+      213: 7480969679515080685
+    second: Quest_CompleteLevels_4
+  - first:
+      213: -3427243417590630418
+    second: Quest_CompleteLevels_5
+  - first:
+      213: -1088782196291081959
+    second: Quest_CompleteLevels_6
+  - first:
+      213: -5811113439164468774
+    second: Quest_CompleteLevels_7
+  - first:
+      213: -2090035771362568752
+    second: Quest_CompleteLevels_8
+  - first:
+      213: 6867705655454706401
+    second: Quest_CompleteLevels_9
+  - first:
+      213: -1749434306903778917
+    second: Quest_CompleteLevels_10
+  - first:
+      213: 7862000670377348205
+    second: Quest_CompleteLevels_11
+  - first:
+      213: -1022863145832342260
+    second: Quest_CompleteLevels_12
+  - first:
+      213: -2509890450780814748
+    second: Quest_CompleteLevels_13
+  - first:
+      213: -535186348564984269
+    second: Quest_CompleteLevels_14
+  - first:
+      213: 6252142204161186811
+    second: Quest_CompleteLevels_15
+  - first:
+      213: -3098442148963738900
+    second: Quest_CompleteLevels_16
+  - first:
+      213: 7740065374780491494
+    second: Quest_CompleteLevels_17
+  - first:
+      213: 2138098167405596079
+    second: Quest_CompleteLevels_18
+  - first:
+      213: -5466473950467909462
+    second: Quest_CompleteLevels_19
+  - first:
+      213: 456125547349940893
+    second: Quest_CompleteLevels_20
+  - first:
+      213: -3285434762588165893
+    second: Quest_CompleteLevels_21
+  - first:
+      213: 973942405737119140
+    second: Quest_CompleteLevels_22
+  - first:
+      213: -86441397938267182
+    second: Quest_CompleteLevels_23
+  - first:
+      213: -8966309827519069212
+    second: Quest_CompleteLevels_24
+  - first:
+      213: 6064407181867813604
+    second: Quest_CompleteLevels_25
+  - first:
+      213: -7799569596522729175
+    second: Quest_CompleteLevels_26
+  - first:
+      213: -3770497305159273228
+    second: Quest_CompleteLevels_27
+  - first:
+      213: 4121141733391674927
+    second: Quest_CompleteLevels_28
+  - first:
+      213: 6145893753820736392
+    second: Quest_CompleteLevels_29
+  - first:
+      213: 7269039012101797394
+    second: Quest_CompleteLevels_30
+  - first:
+      213: -1663615158467915815
+    second: Quest_CompleteLevels_31
+  - first:
+      213: 6002554550392742454
+    second: Quest_CompleteLevels_32
+  - first:
+      213: -3755036303396939994
+    second: Quest_CompleteLevels_33
+  - first:
+      213: 1825788073436912143
+    second: Quest_CompleteLevels_34
+  - first:
+      213: 7007658123700652976
+    second: Quest_CompleteLevels_35
+  - first:
+      213: 5655344925548740256
+    second: Quest_CompleteLevels_36
+  - first:
+      213: -1121216939156616851
+    second: Quest_CompleteLevels_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_0
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1239
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ecc100f649e7790800000000000000
+      internalID: -7530418322452722079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 1104
+        height: 1210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b715bd2593523540800000000000000
+      internalID: 4986139637634635698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_2
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 497
+        width: 138
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b907027b682e27b0800000000000000
+      internalID: -5247212073900373584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 168
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b2f6b5be6133520800000000000000
+      internalID: 2680511403322714975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_4
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 35
+        width: 74
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7d6f2a94eb1d760800000000000000
+      internalID: 7480969679515080685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_5
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 117
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7f6bf154cff60d0800000000000000
+      internalID: -3427243417590630418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_6
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919ec407c5ed3e0f0800000000000000
+      internalID: -1088782196291081959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_7
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 135
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad17a1d9d17ca5fa0800000000000000
+      internalID: -5811113439164468774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_8
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 128
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d513181a83bef2e0800000000000000
+      internalID: -2090035771362568752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_9
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 120
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eaa15f28edfe4f50800000000000000
+      internalID: 6867705655454706401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_10
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 117
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b995e1b44c2c8b7e0800000000000000
+      internalID: -1749434306903778917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_11
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 106
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c89bd74ff6b1d60800000000000000
+      internalID: 7862000670377348205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_12
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 111
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d13d2636f0ec1f0800000000000000
+      internalID: -1022863145832342260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_13
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 98
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4628018dee31b2dd0800000000000000
+      internalID: -2509890450780814748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_14
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e452df9d2a298f0800000000000000
+      internalID: -535186348564984269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_15
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 95
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb514c953214c650800000000000000
+      internalID: 6252142204161186811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_16
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 95
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cea1be1284f1005d0800000000000000
+      internalID: -3098442148963738900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_17
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 95
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e68712237c3a6b60800000000000000
+      internalID: 7740065374780491494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_18
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 93
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fadcf1384fc0cad10800000000000000
+      internalID: 2138098167405596079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_19
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 95
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa81f6897ee2324b0800000000000000
+      internalID: -5466473950467909462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_20
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 95
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a16c6c4cb745600800000000000000
+      internalID: 456125547349940893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_21
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 100
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8663b8d7ac762d0800000000000000
+      internalID: -3285434762588165893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_22
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 65
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad76a53573248d00800000000000000
+      internalID: 973942405737119140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_23
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 57
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db500ea106eccef0800000000000000
+      internalID: -86441397938267182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_24
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 82
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3c1a8a7b4419380800000000000000
+      internalID: -8966309827519069212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_25
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 31
+        width: 27
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea0f88833a192450800000000000000
+      internalID: 6064407181867813604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_26
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 59
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921735e96cc52c390800000000000000
+      internalID: -7799569596522729175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_27
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 71
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4f96b8da08cabc0800000000000000
+      internalID: -3770497305159273228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_28
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 48
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e29df529c313930800000000000000
+      internalID: 4121141733391674927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_29
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 39
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88be6c78ec99a4550800000000000000
+      internalID: 6145893753820736392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_30
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 53
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216b8cee770d0e460800000000000000
+      internalID: 7269039012101797394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_31
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df809cd3d6a9e8e0800000000000000
+      internalID: -1663615158467915815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_32
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 39
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63260198f8b5d4350800000000000000
+      internalID: 6002554550392742454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_33
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 21
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6275459806e63ebc0800000000000000
+      internalID: -3755036303396939994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_34
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 18
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a1a505490865910800000000000000
+      internalID: 1825788073436912143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_35
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 45
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbce827fe3304160800000000000000
+      internalID: 7007658123700652976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_36
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 21
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aef3a91f32db7e40800000000000000
+      internalID: 5655344925548740256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_CompleteLevels_37
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 0
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d694b616223a070f0800000000000000
+      internalID: -1121216939156616851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quest_CompleteLevels_0: -7530418322452722079
+      Quest_CompleteLevels_1: 4986139637634635698
+      Quest_CompleteLevels_10: -1749434306903778917
+      Quest_CompleteLevels_11: 7862000670377348205
+      Quest_CompleteLevels_12: -1022863145832342260
+      Quest_CompleteLevels_13: -2509890450780814748
+      Quest_CompleteLevels_14: -535186348564984269
+      Quest_CompleteLevels_15: 6252142204161186811
+      Quest_CompleteLevels_16: -3098442148963738900
+      Quest_CompleteLevels_17: 7740065374780491494
+      Quest_CompleteLevels_18: 2138098167405596079
+      Quest_CompleteLevels_19: -5466473950467909462
+      Quest_CompleteLevels_2: -5247212073900373584
+      Quest_CompleteLevels_20: 456125547349940893
+      Quest_CompleteLevels_21: -3285434762588165893
+      Quest_CompleteLevels_22: 973942405737119140
+      Quest_CompleteLevels_23: -86441397938267182
+      Quest_CompleteLevels_24: -8966309827519069212
+      Quest_CompleteLevels_25: 6064407181867813604
+      Quest_CompleteLevels_26: -7799569596522729175
+      Quest_CompleteLevels_27: -3770497305159273228
+      Quest_CompleteLevels_28: 4121141733391674927
+      Quest_CompleteLevels_29: 6145893753820736392
+      Quest_CompleteLevels_3: 2680511403322714975
+      Quest_CompleteLevels_30: 7269039012101797394
+      Quest_CompleteLevels_31: -1663615158467915815
+      Quest_CompleteLevels_32: 6002554550392742454
+      Quest_CompleteLevels_33: -3755036303396939994
+      Quest_CompleteLevels_34: 1825788073436912143
+      Quest_CompleteLevels_35: 7007658123700652976
+      Quest_CompleteLevels_36: 5655344925548740256
+      Quest_CompleteLevels_37: -1121216939156616851
+      Quest_CompleteLevels_4: 7480969679515080685
+      Quest_CompleteLevels_5: -3427243417590630418
+      Quest_CompleteLevels_6: -1088782196291081959
+      Quest_CompleteLevels_7: -5811113439164468774
+      Quest_CompleteLevels_8: -2090035771362568752
+      Quest_CompleteLevels_9: 6867705655454706401
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

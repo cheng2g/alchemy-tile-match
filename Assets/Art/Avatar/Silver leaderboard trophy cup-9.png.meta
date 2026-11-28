@@ -1,0 +1,1222 @@
+fileFormatVersion: 2
+guid: 7531356f936f38b4192e4c888f0827cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3705150273245150264
+    second: Silver leaderboard trophy cup-9_0
+  - first:
+      213: -5294937950061348362
+    second: Silver leaderboard trophy cup-9_1
+  - first:
+      213: 4079554560798074520
+    second: Silver leaderboard trophy cup-9_2
+  - first:
+      213: -2505408096772265475
+    second: Silver leaderboard trophy cup-9_3
+  - first:
+      213: -2694099733408261393
+    second: Silver leaderboard trophy cup-9_4
+  - first:
+      213: -7019049586830271729
+    second: Silver leaderboard trophy cup-9_5
+  - first:
+      213: -5735168975306400613
+    second: Silver leaderboard trophy cup-9_6
+  - first:
+      213: 6585528438438554123
+    second: Silver leaderboard trophy cup-9_7
+  - first:
+      213: 295543318825820915
+    second: Silver leaderboard trophy cup-9_8
+  - first:
+      213: 4167678495559344540
+    second: Silver leaderboard trophy cup-9_9
+  - first:
+      213: -1201005099757946223
+    second: Silver leaderboard trophy cup-9_10
+  - first:
+      213: 2774680055550504710
+    second: Silver leaderboard trophy cup-9_11
+  - first:
+      213: -6983718125680663134
+    second: Silver leaderboard trophy cup-9_12
+  - first:
+      213: -3374185193464362679
+    second: Silver leaderboard trophy cup-9_13
+  - first:
+      213: -1247839254198746128
+    second: Silver leaderboard trophy cup-9_14
+  - first:
+      213: -844946901505756499
+    second: Silver leaderboard trophy cup-9_15
+  - first:
+      213: -4736853236877199443
+    second: Silver leaderboard trophy cup-9_16
+  - first:
+      213: -8269428473282460592
+    second: Silver leaderboard trophy cup-9_17
+  - first:
+      213: -3984358956567603105
+    second: Silver leaderboard trophy cup-9_18
+  - first:
+      213: -7881467066278855614
+    second: Silver leaderboard trophy cup-9_19
+  - first:
+      213: 3173702262768871503
+    second: Silver leaderboard trophy cup-9_20
+  - first:
+      213: -7596074934620419106
+    second: Silver leaderboard trophy cup-9_21
+  - first:
+      213: -9202416932760611673
+    second: Silver leaderboard trophy cup-9_22
+  - first:
+      213: 1478680544586656275
+    second: Silver leaderboard trophy cup-9_23
+  - first:
+      213: -1760026372710385320
+    second: Silver leaderboard trophy cup-9_24
+  - first:
+      213: -8228911236733612527
+    second: Silver leaderboard trophy cup-9_25
+  - first:
+      213: 3918786726915845352
+    second: Silver leaderboard trophy cup-9_26
+  - first:
+      213: 2706165848414377881
+    second: Silver leaderboard trophy cup-9_27
+  - first:
+      213: -1037320975390015194
+    second: Silver leaderboard trophy cup-9_28
+  - first:
+      213: 957776451449415118
+    second: Silver leaderboard trophy cup-9_29
+  - first:
+      213: -8397557857467414683
+    second: Silver leaderboard trophy cup-9_30
+  - first:
+      213: -4365052327566424483
+    second: Silver leaderboard trophy cup-9_31
+  - first:
+      213: -376384892188170020
+    second: Silver leaderboard trophy cup-9_32
+  - first:
+      213: 1239406886868412554
+    second: Silver leaderboard trophy cup-9_33
+  - first:
+      213: -4996509355669599261
+    second: Silver leaderboard trophy cup-9_34
+  - first:
+      213: 3150708474401745779
+    second: Silver leaderboard trophy cup-9_35
+  - first:
+      213: 1712598211089569925
+    second: Silver leaderboard trophy cup-9_36
+  - first:
+      213: 2094938114121609646
+    second: Silver leaderboard trophy cup-9_37
+  - first:
+      213: -5860498480375486678
+    second: Silver leaderboard trophy cup-9_38
+  - first:
+      213: -7427744032454068746
+    second: Silver leaderboard trophy cup-9_39
+  - first:
+      213: 8184215124165179810
+    second: Silver leaderboard trophy cup-9_40
+  - first:
+      213: -4014480733586724030
+    second: Silver leaderboard trophy cup-9_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_0
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 1153
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c308cb0579a49cc0800000000000000
+      internalID: -3705150273245150264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1128
+        width: 71
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9bbdafcf99486b0800000000000000
+      internalID: -5294937950061348362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_2
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1137
+        width: 51
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896a136324d7d9830800000000000000
+      internalID: 4079554560798074520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_3
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1190
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df960863c900b3dd0800000000000000
+      internalID: -2505408096772265475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_4
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1157
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fead9b00192ac9ad0800000000000000
+      internalID: -2694099733408261393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_5
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1153
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b112cd693579e90800000000000000
+      internalID: -7019049586830271729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_6
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 1163
+        width: 89
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c550404369860b0800000000000000
+      internalID: -5735168975306400613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_7
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 1149
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0aec5f193f746b50800000000000000
+      internalID: 6585528438438554123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_8
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1122
+        width: 81
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f26a56251bf91400800000000000000
+      internalID: 295543318825820915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_9
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 1149
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9169d9a28196d930800000000000000
+      internalID: 4167678495559344540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_10
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1165
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19abe77993c255fe0800000000000000
+      internalID: -1201005099757946223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_11
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1127
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fe2744fc4a18620800000000000000
+      internalID: 2774680055550504710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_12
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 1157
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5e853bd59d41f90800000000000000
+      internalID: -6983718125680663134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1285
+        height: 1160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9498c29917c7c21d0800000000000000
+      internalID: -3374185193464362679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_14
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 993
+        width: 169
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f302b44fc8ceaee0800000000000000
+      internalID: -1247839254198746128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_15
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 1141
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2bea115452644f0800000000000000
+      internalID: -844946901505756499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_16
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 1139
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da776c6f311534eb0800000000000000
+      internalID: -4736853236877199443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_17
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1151
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0548f7aed961d3d80800000000000000
+      internalID: -8269428473282460592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_18
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 1141
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58542893a6b4b8c0800000000000000
+      internalID: -3984358956567603105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_19
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 1143
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c328506776f9290800000000000000
+      internalID: -7881467066278855614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_20
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 1133
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48213b94614b0c20800000000000000
+      internalID: 3173702262768871503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_21
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 1136
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb83bab712559690800000000000000
+      internalID: -7596074934620419106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 999
+        width: 6
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a493cf5e827a4080800000000000000
+      internalID: -9202416932760611673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_23
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1026
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a6e54fe14558410800000000000000
+      internalID: 1478680544586656275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_24
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 1018
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859374bc6512397e0800000000000000
+      internalID: -1760026372710385320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_25
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 1003
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ec54e24d80dcd80800000000000000
+      internalID: -8228911236733612527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 925
+        width: 5
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eca558f3c3526630800000000000000
+      internalID: 3918786726915845352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_27
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 962
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9975802508b3e8520800000000000000
+      internalID: 2706165848414377881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_28
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 971
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62101df9112ba91f0800000000000000
+      internalID: -1037320975390015194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 503
+        width: 8
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec560eaab94ba4d00800000000000000
+      internalID: 957776451449415118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_30
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 496
+        width: 69
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5674ddcee91e57b80800000000000000
+      internalID: -8397557857467414683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_31
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 558
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56496df8083c63c0800000000000000
+      internalID: -4365052327566424483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_32
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 501
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd8ec4a4fefc6caf0800000000000000
+      internalID: -376384892188170020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_33
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 15
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88e6f73ff1433110800000000000000
+      internalID: 1239406886868412554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_34
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 26
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ebc562b635d8aab0800000000000000
+      internalID: -4996509355669599261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_35
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 11
+        width: 63
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b678f0aa099bb20800000000000000
+      internalID: 3150708474401745779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_36
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 17
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58896fecffe54c710800000000000000
+      internalID: 1712598211089569925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_37
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 37
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea135a68d17b21d10800000000000000
+      internalID: 2094938114121609646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_38
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 37
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27a08eaea35baea0800000000000000
+      internalID: -5860498480375486678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_39
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 31
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f53c07082a5be890800000000000000
+      internalID: -7427744032454068746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_40
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 39
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9be392b4c249170800000000000000
+      internalID: 8184215124165179810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silver leaderboard trophy cup-9_41
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 39
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24be9ecda03b948c0800000000000000
+      internalID: -4014480733586724030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Silver leaderboard trophy cup-9_0: -3705150273245150264
+      Silver leaderboard trophy cup-9_1: -5294937950061348362
+      Silver leaderboard trophy cup-9_10: -1201005099757946223
+      Silver leaderboard trophy cup-9_11: 2774680055550504710
+      Silver leaderboard trophy cup-9_12: -6983718125680663134
+      Silver leaderboard trophy cup-9_13: -3374185193464362679
+      Silver leaderboard trophy cup-9_14: -1247839254198746128
+      Silver leaderboard trophy cup-9_15: -844946901505756499
+      Silver leaderboard trophy cup-9_16: -4736853236877199443
+      Silver leaderboard trophy cup-9_17: -8269428473282460592
+      Silver leaderboard trophy cup-9_18: -3984358956567603105
+      Silver leaderboard trophy cup-9_19: -7881467066278855614
+      Silver leaderboard trophy cup-9_2: 4079554560798074520
+      Silver leaderboard trophy cup-9_20: 3173702262768871503
+      Silver leaderboard trophy cup-9_21: -7596074934620419106
+      Silver leaderboard trophy cup-9_22: -9202416932760611673
+      Silver leaderboard trophy cup-9_23: 1478680544586656275
+      Silver leaderboard trophy cup-9_24: -1760026372710385320
+      Silver leaderboard trophy cup-9_25: -8228911236733612527
+      Silver leaderboard trophy cup-9_26: 3918786726915845352
+      Silver leaderboard trophy cup-9_27: 2706165848414377881
+      Silver leaderboard trophy cup-9_28: -1037320975390015194
+      Silver leaderboard trophy cup-9_29: 957776451449415118
+      Silver leaderboard trophy cup-9_3: -2505408096772265475
+      Silver leaderboard trophy cup-9_30: -8397557857467414683
+      Silver leaderboard trophy cup-9_31: -4365052327566424483
+      Silver leaderboard trophy cup-9_32: -376384892188170020
+      Silver leaderboard trophy cup-9_33: 1239406886868412554
+      Silver leaderboard trophy cup-9_34: -4996509355669599261
+      Silver leaderboard trophy cup-9_35: 3150708474401745779
+      Silver leaderboard trophy cup-9_36: 1712598211089569925
+      Silver leaderboard trophy cup-9_37: 2094938114121609646
+      Silver leaderboard trophy cup-9_38: -5860498480375486678
+      Silver leaderboard trophy cup-9_39: -7427744032454068746
+      Silver leaderboard trophy cup-9_4: -2694099733408261393
+      Silver leaderboard trophy cup-9_40: 8184215124165179810
+      Silver leaderboard trophy cup-9_41: -4014480733586724030
+      Silver leaderboard trophy cup-9_5: -7019049586830271729
+      Silver leaderboard trophy cup-9_6: -5735168975306400613
+      Silver leaderboard trophy cup-9_7: 6585528438438554123
+      Silver leaderboard trophy cup-9_8: 295543318825820915
+      Silver leaderboard trophy cup-9_9: 4167678495559344540
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

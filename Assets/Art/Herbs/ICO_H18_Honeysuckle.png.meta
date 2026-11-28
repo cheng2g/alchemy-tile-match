@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 8877a2b9c9c2e28479bff3a6c347678c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9056189943333420708
+    second: ICO_H18_Honeysuckle_0
+  - first:
+      213: -8589498516103240042
+    second: ICO_H18_Honeysuckle_1
+  - first:
+      213: -4932759208272928900
+    second: ICO_H18_Honeysuckle_2
+  - first:
+      213: 4260434803102169122
+    second: ICO_H18_Honeysuckle_3
+  - first:
+      213: 2750380172585088639
+    second: ICO_H18_Honeysuckle_4
+  - first:
+      213: -1554036062273376312
+    second: ICO_H18_Honeysuckle_5
+  - first:
+      213: 105514861362439997
+    second: ICO_H18_Honeysuckle_6
+  - first:
+      213: -8561376459992830411
+    second: ICO_H18_Honeysuckle_7
+  - first:
+      213: 6163944582084179190
+    second: ICO_H18_Honeysuckle_8
+  - first:
+      213: 2233815440847745110
+    second: ICO_H18_Honeysuckle_9
+  - first:
+      213: 8429561445430642397
+    second: ICO_H18_Honeysuckle_10
+  - first:
+      213: -4940254814594299200
+    second: ICO_H18_Honeysuckle_11
+  - first:
+      213: 5222501197113959272
+    second: ICO_H18_Honeysuckle_12
+  - first:
+      213: 2946048544958250349
+    second: ICO_H18_Honeysuckle_13
+  - first:
+      213: 9216822579674444423
+    second: ICO_H18_Honeysuckle_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5185217a33f15280800000000000000
+      internalID: -9056189943333420708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_1
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 799
+        width: 38
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696ebe4db98fbc880800000000000000
+      internalID: -8589498516103240042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_2
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 33
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fda5c82a15b8bb0800000000000000
+      internalID: -4932759208272928900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 33
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228bd9371ea102b30800000000000000
+      internalID: 4260434803102169122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_4
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 31
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f763630e1305b2620800000000000000
+      internalID: 2750380172585088639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_5
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 31
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf6c0c5f64fe6ae0800000000000000
+      internalID: -1554036062273376312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_6
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 37
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d376806153dd67100800000000000000
+      internalID: 105514861362439997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_7
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 15
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e6cb14871ef2980800000000000000
+      internalID: -8561376459992830411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_8
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 33
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4325e70faba8550800000000000000
+      internalID: 6163944582084179190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_9
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 30
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6503385ee4b100f10800000000000000
+      internalID: 2233815440847745110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_10
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 21
+        width: 60
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6c83f0971dbf470800000000000000
+      internalID: 8429561445430642397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_11
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 19
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca8134bb60b07bb0800000000000000
+      internalID: -4940254814594299200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_12
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 23
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863a7053b2d0a7840800000000000000
+      internalID: 5222501197113959272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_13
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 8
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6dfa45fa8772e820800000000000000
+      internalID: 2946048544958250349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H18_Honeysuckle_14
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 0
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7827b4bad4bb8ef70800000000000000
+      internalID: 9216822579674444423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H18_Honeysuckle_0: -9056189943333420708
+      ICO_H18_Honeysuckle_1: -8589498516103240042
+      ICO_H18_Honeysuckle_10: 8429561445430642397
+      ICO_H18_Honeysuckle_11: -4940254814594299200
+      ICO_H18_Honeysuckle_12: 5222501197113959272
+      ICO_H18_Honeysuckle_13: 2946048544958250349
+      ICO_H18_Honeysuckle_14: 9216822579674444423
+      ICO_H18_Honeysuckle_2: -4932759208272928900
+      ICO_H18_Honeysuckle_3: 4260434803102169122
+      ICO_H18_Honeysuckle_4: 2750380172585088639
+      ICO_H18_Honeysuckle_5: -1554036062273376312
+      ICO_H18_Honeysuckle_6: 105514861362439997
+      ICO_H18_Honeysuckle_7: -8561376459992830411
+      ICO_H18_Honeysuckle_8: 6163944582084179190
+      ICO_H18_Honeysuckle_9: 2233815440847745110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

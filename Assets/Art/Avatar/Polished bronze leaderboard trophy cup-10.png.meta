@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 7bfe94de6a5087442b4386689fba1683
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7203401434419367666
+    second: Polished bronze leaderboard trophy cup-10_0
+  - first:
+      213: 2626190234577048354
+    second: Polished bronze leaderboard trophy cup-10_1
+  - first:
+      213: 2637215072613201040
+    second: Polished bronze leaderboard trophy cup-10_2
+  - first:
+      213: 2185760097906568419
+    second: Polished bronze leaderboard trophy cup-10_3
+  - first:
+      213: -8270721990288120815
+    second: Polished bronze leaderboard trophy cup-10_4
+  - first:
+      213: 7273402292036807879
+    second: Polished bronze leaderboard trophy cup-10_5
+  - first:
+      213: -8299679320121744711
+    second: Polished bronze leaderboard trophy cup-10_6
+  - first:
+      213: -8031643245771667079
+    second: Polished bronze leaderboard trophy cup-10_7
+  - first:
+      213: 7443428547126105138
+    second: Polished bronze leaderboard trophy cup-10_8
+  - first:
+      213: 704907960895930697
+    second: Polished bronze leaderboard trophy cup-10_9
+  - first:
+      213: -690222243013323886
+    second: Polished bronze leaderboard trophy cup-10_10
+  - first:
+      213: 757071525248726609
+    second: Polished bronze leaderboard trophy cup-10_11
+  - first:
+      213: -6414053879689880911
+    second: Polished bronze leaderboard trophy cup-10_12
+  - first:
+      213: 2521169865660774063
+    second: Polished bronze leaderboard trophy cup-10_13
+  - first:
+      213: -1587696316233956792
+    second: Polished bronze leaderboard trophy cup-10_14
+  - first:
+      213: -1191844944714665473
+    second: Polished bronze leaderboard trophy cup-10_15
+  - first:
+      213: -4627234544573873649
+    second: Polished bronze leaderboard trophy cup-10_16
+  - first:
+      213: -5751242868300598153
+    second: Polished bronze leaderboard trophy cup-10_17
+  - first:
+      213: -3892228264651422358
+    second: Polished bronze leaderboard trophy cup-10_18
+  - first:
+      213: 7797121455374379260
+    second: Polished bronze leaderboard trophy cup-10_19
+  - first:
+      213: 5676402408451522633
+    second: Polished bronze leaderboard trophy cup-10_20
+  - first:
+      213: -6818442840537317782
+    second: Polished bronze leaderboard trophy cup-10_21
+  - first:
+      213: -6846504849764093136
+    second: Polished bronze leaderboard trophy cup-10_22
+  - first:
+      213: -6282423045718136731
+    second: Polished bronze leaderboard trophy cup-10_23
+  - first:
+      213: 8422307656311417886
+    second: Polished bronze leaderboard trophy cup-10_24
+  - first:
+      213: -8544280457675810763
+    second: Polished bronze leaderboard trophy cup-10_25
+  - first:
+      213: -3501473340975323960
+    second: Polished bronze leaderboard trophy cup-10_26
+  - first:
+      213: 1796097398955699337
+    second: Polished bronze leaderboard trophy cup-10_27
+  - first:
+      213: 6171953839645524070
+    second: Polished bronze leaderboard trophy cup-10_28
+  - first:
+      213: 5570801861563157961
+    second: Polished bronze leaderboard trophy cup-10_29
+  - first:
+      213: -7138467715869745962
+    second: Polished bronze leaderboard trophy cup-10_30
+  - first:
+      213: 538207611443580254
+    second: Polished bronze leaderboard trophy cup-10_31
+  - first:
+      213: -8492541997735987913
+    second: Polished bronze leaderboard trophy cup-10_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 1383
+        height: 1073
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe0b19707f97f360800000000000000
+      internalID: 7203401434419367666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_1
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1049
+        width: 73
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223909caa1a127420800000000000000
+      internalID: 2626190234577048354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_2
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 1080
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0947a6fc225499420800000000000000
+      internalID: 2637215072613201040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_3
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1079
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eca1f77a31655e10800000000000000
+      internalID: 2185760097906568419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_4
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 991
+        width: 82
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1146dd48b2e783d80800000000000000
+      internalID: -8270721990288120815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_5
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 899
+        width: 243
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccad5539d050f460800000000000000
+      internalID: 7273402292036807879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_6
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 1066
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2ec76c1ad91dc80800000000000000
+      internalID: -8299679320121744711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_7
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 1057
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9794d1d750fd98090800000000000000
+      internalID: -8031643245771667079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_8
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1057
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234147e93de5c4760800000000000000
+      internalID: 7443428547126105138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_9
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1058
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9410c804e0658c900800000000000000
+      internalID: 704907960895930697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_10
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1060
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2931e15e686db66f0800000000000000
+      internalID: -690222243013323886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_11
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 1059
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15673048a88a18a00800000000000000
+      internalID: 757071525248726609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_12
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1051
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba5ed2caf3bcf6a0800000000000000
+      internalID: -6414053879689880911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_13
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 1049
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6312592aefcf220800000000000000
+      internalID: 2521169865660774063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 923
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842cda3cc9e57f9e0800000000000000
+      internalID: -1587696316233956792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_15
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 917
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1ffe26657b57fe0800000000000000
+      internalID: -1191844944714665473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_16
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 919
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f020246a2b2c8cfb0800000000000000
+      internalID: -4627234544573873649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_17
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 899
+        width: 129
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774b1f9251b7f20b0800000000000000
+      internalID: -5751242868300598153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_18
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 923
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6587b4e3070cf9c0800000000000000
+      internalID: -3892228264651422358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_19
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 855
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8aa2a17a0f43c60800000000000000
+      internalID: 7797121455374379260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_20
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 877
+        width: 50
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940cce56ae1a6ce40800000000000000
+      internalID: 5676402408451522633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_21
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 854
+        width: 73
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6eb778bc560061a0800000000000000
+      internalID: -6818442840537317782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_22
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 881
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03372dc0d145cf0a0800000000000000
+      internalID: -6846504849764093136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_23
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 872
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5682e3f868950d8a0800000000000000
+      internalID: -6282423045718136731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_24
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 808
+        width: 57
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cae7ba03c02e470800000000000000
+      internalID: 8422307656311417886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_25
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 860
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538dbea713e9c6980800000000000000
+      internalID: -8544280457675810763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_26
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 849
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c46aa84c84486fc0800000000000000
+      internalID: -3501473340975323960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_27
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 840
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ce1c671150de810800000000000000
+      internalID: 1796097398955699337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_28
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 832
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6600e26115f27a550800000000000000
+      internalID: 6171953839645524070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_29
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 828
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd8e8817c67f4d40800000000000000
+      internalID: 5570801861563157961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_30
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 558
+        width: 55
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc5df20f611fec90800000000000000
+      internalID: -7138467715869745962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_31
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 275
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d818798f8187700800000000000000
+      internalID: 538207611443580254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Polished bronze leaderboard trophy cup-10_32
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 55
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7353cd86c0e642a80800000000000000
+      internalID: -8492541997735987913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Polished bronze leaderboard trophy cup-10_0: 7203401434419367666
+      Polished bronze leaderboard trophy cup-10_1: 2626190234577048354
+      Polished bronze leaderboard trophy cup-10_10: -690222243013323886
+      Polished bronze leaderboard trophy cup-10_11: 757071525248726609
+      Polished bronze leaderboard trophy cup-10_12: -6414053879689880911
+      Polished bronze leaderboard trophy cup-10_13: 2521169865660774063
+      Polished bronze leaderboard trophy cup-10_14: -1587696316233956792
+      Polished bronze leaderboard trophy cup-10_15: -1191844944714665473
+      Polished bronze leaderboard trophy cup-10_16: -4627234544573873649
+      Polished bronze leaderboard trophy cup-10_17: -5751242868300598153
+      Polished bronze leaderboard trophy cup-10_18: -3892228264651422358
+      Polished bronze leaderboard trophy cup-10_19: 7797121455374379260
+      Polished bronze leaderboard trophy cup-10_2: 2637215072613201040
+      Polished bronze leaderboard trophy cup-10_20: 5676402408451522633
+      Polished bronze leaderboard trophy cup-10_21: -6818442840537317782
+      Polished bronze leaderboard trophy cup-10_22: -6846504849764093136
+      Polished bronze leaderboard trophy cup-10_23: -6282423045718136731
+      Polished bronze leaderboard trophy cup-10_24: 8422307656311417886
+      Polished bronze leaderboard trophy cup-10_25: -8544280457675810763
+      Polished bronze leaderboard trophy cup-10_26: -3501473340975323960
+      Polished bronze leaderboard trophy cup-10_27: 1796097398955699337
+      Polished bronze leaderboard trophy cup-10_28: 6171953839645524070
+      Polished bronze leaderboard trophy cup-10_29: 5570801861563157961
+      Polished bronze leaderboard trophy cup-10_3: 2185760097906568419
+      Polished bronze leaderboard trophy cup-10_30: -7138467715869745962
+      Polished bronze leaderboard trophy cup-10_31: 538207611443580254
+      Polished bronze leaderboard trophy cup-10_32: -8492541997735987913
+      Polished bronze leaderboard trophy cup-10_4: -8270721990288120815
+      Polished bronze leaderboard trophy cup-10_5: 7273402292036807879
+      Polished bronze leaderboard trophy cup-10_6: -8299679320121744711
+      Polished bronze leaderboard trophy cup-10_7: -8031643245771667079
+      Polished bronze leaderboard trophy cup-10_8: 7443428547126105138
+      Polished bronze leaderboard trophy cup-10_9: 704907960895930697
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

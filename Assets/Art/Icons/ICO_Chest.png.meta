@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 57a5b6772e6a6214c88d40b7484f1370
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3897460400870329560
+    second: ICO_Chest_0
+  - first:
+      213: -561363137870930223
+    second: ICO_Chest_1
+  - first:
+      213: -4017940665500022409
+    second: ICO_Chest_2
+  - first:
+      213: -6768142008928587302
+    second: ICO_Chest_3
+  - first:
+      213: 2873854139429274984
+    second: ICO_Chest_4
+  - first:
+      213: 5614135722161271631
+    second: ICO_Chest_5
+  - first:
+      213: -3703479834171498879
+    second: ICO_Chest_6
+  - first:
+      213: 8501389687424359645
+    second: ICO_Chest_7
+  - first:
+      213: -4855337290432005502
+    second: ICO_Chest_8
+  - first:
+      213: -8437903509694830420
+    second: ICO_Chest_9
+  - first:
+      213: -8274712820269641611
+    second: ICO_Chest_10
+  - first:
+      213: -4281039410646428878
+    second: ICO_Chest_11
+  - first:
+      213: 5663742835671905206
+    second: ICO_Chest_12
+  - first:
+      213: 2801533145693406058
+    second: ICO_Chest_13
+  - first:
+      213: 6913557043482283916
+    second: ICO_Chest_14
+  - first:
+      213: -7743122414478755852
+    second: ICO_Chest_15
+  - first:
+      213: 8158932695093618201
+    second: ICO_Chest_16
+  - first:
+      213: -3803920728669802179
+    second: ICO_Chest_17
+  - first:
+      213: 6630559290761198849
+    second: ICO_Chest_18
+  - first:
+      213: 4336878508752336011
+    second: ICO_Chest_19
+  - first:
+      213: 3655023884623314059
+    second: ICO_Chest_20
+  - first:
+      213: -7365476625424490608
+    second: ICO_Chest_21
+  - first:
+      213: 7735919280478914149
+    second: ICO_Chest_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_Chest_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823f8ff3a6079e9c0800000000000000
+      internalID: -3897460400870329560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_1
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1180
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de54394333a538f0800000000000000
+      internalID: -561363137870930223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_2
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 1156
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7794640b0486d38c0800000000000000
+      internalID: -4017940665500022409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_3
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1155
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1b968b3bab212a0800000000000000
+      internalID: -6768142008928587302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_4
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1164
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 865c7fc0d1bf1e720800000000000000
+      internalID: 2873854139429274984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_5
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1156
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43f040c1ba69ed40800000000000000
+      internalID: 5614135722161271631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_6
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1140
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e926376b89a9cc0800000000000000
+      internalID: -3703479834171498879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_7
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 1130
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc1910e0e00bf570800000000000000
+      internalID: 8501389687424359645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_8
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1124
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ab71385706e9cb0800000000000000
+      internalID: -4855337290432005502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_9
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1101
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca82e9fb67b86ea80800000000000000
+      internalID: -8437903509694830420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_10
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1068
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570157108805a2d80800000000000000
+      internalID: -8274712820269641611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_11
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 1028
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233d8f28651b694c0800000000000000
+      internalID: -4281039410646428878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_12
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 971
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3336be918a99e40800000000000000
+      internalID: 5663742835671905206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 944
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63c9878d8b01e620800000000000000
+      internalID: 2801533145693406058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_14
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 955
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f492f5083e1ff50800000000000000
+      internalID: 6913557043482283916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_15
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 956
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7f0a85037ea8490800000000000000
+      internalID: -7743122414478755852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_16
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 926
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916206dee0a5a3170800000000000000
+      internalID: 8158932695093618201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_17
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 917
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3134e55042c53bc0800000000000000
+      internalID: -3803920728669802179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_18
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 886
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10dbcf37b8a740c50800000000000000
+      internalID: 6630559290761198849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_19
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 744
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b847534a600bf2c30800000000000000
+      internalID: 4336878508752336011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_20
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 248
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c7a80abd049b230800000000000000
+      internalID: 3655023884623314059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_21
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 282
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f512c780298c990800000000000000
+      internalID: -7365476625424490608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Chest_22
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 250
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5668a0459918b5b60800000000000000
+      internalID: 7735919280478914149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_Chest_0: -3897460400870329560
+      ICO_Chest_1: -561363137870930223
+      ICO_Chest_10: -8274712820269641611
+      ICO_Chest_11: -4281039410646428878
+      ICO_Chest_12: 5663742835671905206
+      ICO_Chest_13: 2801533145693406058
+      ICO_Chest_14: 6913557043482283916
+      ICO_Chest_15: -7743122414478755852
+      ICO_Chest_16: 8158932695093618201
+      ICO_Chest_17: -3803920728669802179
+      ICO_Chest_18: 6630559290761198849
+      ICO_Chest_19: 4336878508752336011
+      ICO_Chest_2: -4017940665500022409
+      ICO_Chest_20: 3655023884623314059
+      ICO_Chest_21: -7365476625424490608
+      ICO_Chest_22: 7735919280478914149
+      ICO_Chest_3: -6768142008928587302
+      ICO_Chest_4: 2873854139429274984
+      ICO_Chest_5: 5614135722161271631
+      ICO_Chest_6: -3703479834171498879
+      ICO_Chest_7: 8501389687424359645
+      ICO_Chest_8: -4855337290432005502
+      ICO_Chest_9: -8437903509694830420
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

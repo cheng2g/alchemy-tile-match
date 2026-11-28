@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: 31370a9dae925e54cb7df03591dac30e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5663055532884032548
+    second: ICO_H01_MoonMint_0
+  - first:
+      213: 9168807082327058229
+    second: ICO_H01_MoonMint_1
+  - first:
+      213: -4031872341408451279
+    second: ICO_H01_MoonMint_2
+  - first:
+      213: -7406965468193559207
+    second: ICO_H01_MoonMint_3
+  - first:
+      213: 4987166471864744893
+    second: ICO_H01_MoonMint_4
+  - first:
+      213: 551438408698088539
+    second: ICO_H01_MoonMint_5
+  - first:
+      213: 6101664704279973098
+    second: ICO_H01_MoonMint_6
+  - first:
+      213: -8075663126539485329
+    second: ICO_H01_MoonMint_7
+  - first:
+      213: -5770786783904935456
+    second: ICO_H01_MoonMint_8
+  - first:
+      213: -5988008400019027790
+    second: ICO_H01_MoonMint_9
+  - first:
+      213: 4604655861595538341
+    second: ICO_H01_MoonMint_10
+  - first:
+      213: -1049418580997966985
+    second: ICO_H01_MoonMint_11
+  - first:
+      213: 1468428098007093659
+    second: ICO_H01_MoonMint_12
+  - first:
+      213: -9065332174026353005
+    second: ICO_H01_MoonMint_13
+  - first:
+      213: 2013442064510246007
+    second: ICO_H01_MoonMint_14
+  - first:
+      213: -4897467317077562983
+    second: ICO_H01_MoonMint_15
+  - first:
+      213: 647290405453977776
+    second: ICO_H01_MoonMint_16
+  - first:
+      213: 5323728942039528299
+    second: ICO_H01_MoonMint_17
+  - first:
+      213: 3979021859018997633
+    second: ICO_H01_MoonMint_18
+  - first:
+      213: 6237044459432018347
+    second: ICO_H01_MoonMint_19
+  - first:
+      213: 8782548084403569229
+    second: ICO_H01_MoonMint_20
+  - first:
+      213: 1989780610498635951
+    second: ICO_H01_MoonMint_21
+  - first:
+      213: -8564382199753246318
+    second: ICO_H01_MoonMint_22
+  - first:
+      213: -9017053564904220635
+    second: ICO_H01_MoonMint_23
+  - first:
+      213: -7621030266208544968
+    second: ICO_H01_MoonMint_24
+  - first:
+      213: 4953163643576138452
+    second: ICO_H01_MoonMint_25
+  - first:
+      213: -5816670032691483786
+    second: ICO_H01_MoonMint_26
+  - first:
+      213: -2325456572762753971
+    second: ICO_H01_MoonMint_27
+  - first:
+      213: -8133649378285703966
+    second: ICO_H01_MoonMint_28
+  - first:
+      213: 4679204506688066788
+    second: ICO_H01_MoonMint_29
+  - first:
+      213: -7725150881379804351
+    second: ICO_H01_MoonMint_30
+  - first:
+      213: 6194008052860136338
+    second: ICO_H01_MoonMint_31
+  - first:
+      213: -3266024407844871945
+    second: ICO_H01_MoonMint_32
+  - first:
+      213: -3765811180793743506
+    second: ICO_H01_MoonMint_33
+  - first:
+      213: 525960667783831882
+    second: ICO_H01_MoonMint_34
+  - first:
+      213: 574102571415620681
+    second: ICO_H01_MoonMint_35
+  - first:
+      213: 239936743589383885
+    second: ICO_H01_MoonMint_36
+  - first:
+      213: -8441802487392959758
+    second: ICO_H01_MoonMint_37
+  - first:
+      213: -3786103355310878716
+    second: ICO_H01_MoonMint_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cfcd4c007379e40800000000000000
+      internalID: 5663055532884032548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_1
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1207
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537a03486752e3f70800000000000000
+      internalID: 9168807082327058229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_2
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1171
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13570ae9779eb08c0800000000000000
+      internalID: -4031872341408451279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_3
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1138
+        width: 55
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95decb4862c253990800000000000000
+      internalID: -7406965468193559207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_4
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 1189
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb7c37ab79f53540800000000000000
+      internalID: 4987166471864744893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_5
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1152
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cc4f1af4a17a700800000000000000
+      internalID: 551438408698088539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_6
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 1148
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aec852578b77da450800000000000000
+      internalID: 6101664704279973098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fb4e05c2b7def80800000000000000
+      internalID: -8075663126539485329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_8
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 771
+        width: 22
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1d3d6befb0aefa0800000000000000
+      internalID: -5770786783904935456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_9
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 690
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b88fc4061256eca0800000000000000
+      internalID: -5988008400019027790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_10
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 650
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3825f0c1607ef30800000000000000
+      internalID: 4604655861595538341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_11
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 543
+        width: 138
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773fbe25c57bf61f0800000000000000
+      internalID: -1049418580997966985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 586
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b915ae73397e06410800000000000000
+      internalID: 1468428098007093659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_13
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 539
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3965d3cfa68713280800000000000000
+      internalID: -9065332174026353005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_14
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 509
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c56f6d3ee21fb10800000000000000
+      internalID: 2013442064510246007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_15
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 525
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999a18a4c63b80cb0800000000000000
+      internalID: -4897467317077562983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_16
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 520
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b85a9bb133abf800800000000000000
+      internalID: 647290405453977776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_17
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 519
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b637bb6344fa1e940800000000000000
+      internalID: 5323728942039528299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_18
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 523
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f775c8c43583730800000000000000
+      internalID: 3979021859018997633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_19
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 479
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba183ccf3ee6e8650800000000000000
+      internalID: 6237044459432018347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 487
+        width: 5
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4289a963f0e1e970800000000000000
+      internalID: 8782548084403569229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_21
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 489
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa82bb54cee1d9b10800000000000000
+      internalID: 1989780610498635951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_22
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 463
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299770fe3c3352980800000000000000
+      internalID: -8564382199753246318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_23
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 405
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528d63f9e8dfcd280800000000000000
+      internalID: -9017053564904220635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_24
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 358
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8379320d959ac3690800000000000000
+      internalID: -7621030266208544968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_25
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 0
+        width: 188
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da3cb1471c2db440800000000000000
+      internalID: 4953163643576138452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_26
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ba3cd5c69074fa0800000000000000
+      internalID: -5816670032691483786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_27
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 77
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44f0ef51915abfd0800000000000000
+      internalID: -2325456572762753971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_28
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 77
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec24bffbf87f1f80800000000000000
+      internalID: -8133649378285703966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_29
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 81
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e49c8415bfdfe040800000000000000
+      internalID: 4679204506688066788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_30
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 78
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b9f07f330cac490800000000000000
+      internalID: -7725150881379804351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_31
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 35
+        width: 136
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b23aeb18985f550800000000000000
+      internalID: 6194008052860136338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_32
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 54
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0a6aeea10cca2d0800000000000000
+      internalID: -3266024407844871945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_33
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 63
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e673895eea62dbbc0800000000000000
+      internalID: -3765811180793743506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_34
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 55
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a412511d0769c4700800000000000000
+      internalID: 525960667783831882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_35
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 28
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ccdd93f3f97f700800000000000000
+      internalID: 574102571415620681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_36
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 29
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce8532723d645300800000000000000
+      internalID: 239936743589383885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_37
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 31
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f20fe24d51b8da80800000000000000
+      internalID: -8441802487392959758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H01_MoonMint_38
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 15
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400d7c7de0f057bc0800000000000000
+      internalID: -3786103355310878716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H01_MoonMint_0: 5663055532884032548
+      ICO_H01_MoonMint_1: 9168807082327058229
+      ICO_H01_MoonMint_10: 4604655861595538341
+      ICO_H01_MoonMint_11: -1049418580997966985
+      ICO_H01_MoonMint_12: 1468428098007093659
+      ICO_H01_MoonMint_13: -9065332174026353005
+      ICO_H01_MoonMint_14: 2013442064510246007
+      ICO_H01_MoonMint_15: -4897467317077562983
+      ICO_H01_MoonMint_16: 647290405453977776
+      ICO_H01_MoonMint_17: 5323728942039528299
+      ICO_H01_MoonMint_18: 3979021859018997633
+      ICO_H01_MoonMint_19: 6237044459432018347
+      ICO_H01_MoonMint_2: -4031872341408451279
+      ICO_H01_MoonMint_20: 8782548084403569229
+      ICO_H01_MoonMint_21: 1989780610498635951
+      ICO_H01_MoonMint_22: -8564382199753246318
+      ICO_H01_MoonMint_23: -9017053564904220635
+      ICO_H01_MoonMint_24: -7621030266208544968
+      ICO_H01_MoonMint_25: 4953163643576138452
+      ICO_H01_MoonMint_26: -5816670032691483786
+      ICO_H01_MoonMint_27: -2325456572762753971
+      ICO_H01_MoonMint_28: -8133649378285703966
+      ICO_H01_MoonMint_29: 4679204506688066788
+      ICO_H01_MoonMint_3: -7406965468193559207
+      ICO_H01_MoonMint_30: -7725150881379804351
+      ICO_H01_MoonMint_31: 6194008052860136338
+      ICO_H01_MoonMint_32: -3266024407844871945
+      ICO_H01_MoonMint_33: -3765811180793743506
+      ICO_H01_MoonMint_34: 525960667783831882
+      ICO_H01_MoonMint_35: 574102571415620681
+      ICO_H01_MoonMint_36: 239936743589383885
+      ICO_H01_MoonMint_37: -8441802487392959758
+      ICO_H01_MoonMint_38: -3786103355310878716
+      ICO_H01_MoonMint_4: 4987166471864744893
+      ICO_H01_MoonMint_5: 551438408698088539
+      ICO_H01_MoonMint_6: 6101664704279973098
+      ICO_H01_MoonMint_7: -8075663126539485329
+      ICO_H01_MoonMint_8: -5770786783904935456
+      ICO_H01_MoonMint_9: -5988008400019027790
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2756 @@
+{
+  "screens": [
+    {
+      "id": "284:5260",
+      "name": "01 / Home",
+      "image": "FigmaScreens/proto_284_5260"
+    },
+    {
+      "id": "284:5300",
+      "name": "03 / Gameplay",
+      "image": "FigmaScreens/proto_284_5300"
+    },
+    {
+      "id": "284:5457",
+      "name": "02 / Loading",
+      "image": "FigmaScreens/proto_284_5457"
+    },
+    {
+      "id": "284:5483",
+      "name": "08 / Shop",
+      "image": "FigmaScreens/proto_284_5483"
+    },
+    {
+      "id": "284:6525",
+      "name": "13 / Out of lives",
+      "image": "FigmaScreens/proto_284_6525"
+    },
+    {
+      "id": "284:6599",
+      "name": "14 / Leave Confirmation",
+      "image": "FigmaScreens/proto_284_6599"
+    },
+    {
+      "id": "284:6780",
+      "name": "15 / Inventory — Herbs",
+      "image": "FigmaScreens/proto_284_6780"
+    },
+    {
+      "id": "284:6863",
+      "name": "16 / Inventory — Potions",
+      "image": "FigmaScreens/proto_284_6863"
+    },
+    {
+      "id": "284:6944",
+      "name": "04 / Workshop — Brew",
+      "image": "FigmaScreens/proto_284_6944"
+    },
+    {
+      "id": "284:7019",
+      "name": "17 / Potion Unlocked — Cooling Potion",
+      "image": "FigmaScreens/proto_284_7019"
+    },
+    {
+      "id": "284:7114",
+      "name": "Potion Unlocked — Healing Potion",
+      "image": "FigmaScreens/proto_284_7114"
+    },
+    {
+      "id": "284:7209",
+      "name": "Potion Unlocked — Vitality Potion",
+      "image": "FigmaScreens/proto_284_7209"
+    },
+    {
+      "id": "284:7304",
+      "name": "Potion Unlocked — Energy Potion",
+      "image": "FigmaScreens/proto_284_7304"
+    },
+    {
+      "id": "284:7399",
+      "name": "Potion Unlocked — Focus Elixir",
+      "image": "FigmaScreens/proto_284_7399"
+    },
+    {
+      "id": "284:7494",
+      "name": "Tutorial / 1 — Select and drop",
+      "image": "FigmaScreens/proto_284_7494"
+    },
+    {
+      "id": "284:7683",
+      "name": "Tutorial / 2 — Match and collect",
+      "image": "FigmaScreens/proto_284_7683"
+    },
+    {
+      "id": "284:7871",
+      "name": "Workshop / Recipes — Three ingredients",
+      "image": "FigmaScreens/proto_284_7871"
+    },
+    {
+      "id": "284:8039",
+      "name": "Win / Level Complete — Collected herbs",
+      "image": "FigmaScreens/proto_284_8039"
+    },
+    {
+      "id": "284:8235",
+      "name": "Lose / Out of Space",
+      "image": "FigmaScreens/proto_284_8235"
+    },
+    {
+      "id": "284:8429",
+      "name": "Lose / Confirm Give Up",
+      "image": "FigmaScreens/proto_284_8429"
+    },
+    {
+      "id": "284:8604",
+      "name": "Settings / Home",
+      "image": "FigmaScreens/proto_284_8604"
+    },
+    {
+      "id": "284:8700",
+      "name": "Ranking / Global leaderboard",
+      "image": "FigmaScreens/proto_284_8700"
+    },
+    {
+      "id": "284:8762",
+      "name": "Workshop / Not enough ingredients",
+      "image": "FigmaScreens/proto_284_8762"
+    },
+    {
+      "id": "284:8856",
+      "name": "Popup / Not enough coins / Home",
+      "image": "FigmaScreens/proto_284_8856"
+    },
+    {
+      "id": "284:8928",
+      "name": "Shop / Purchase complete / Undo",
+      "image": "FigmaScreens/proto_284_8928"
+    },
+    {
+      "id": "284:9088",
+      "name": "Home / Lives refilled",
+      "image": "FigmaScreens/proto_284_9088"
+    },
+    {
+      "id": "284:9154",
+      "name": "Settings / Language",
+      "image": "FigmaScreens/proto_284_9154"
+    },
+    {
+      "id": "284:9226",
+      "name": "Settings / About",
+      "image": "FigmaScreens/proto_284_9226"
+    },
+    {
+      "id": "284:9284",
+      "name": "Settings / Support",
+      "image": "FigmaScreens/proto_284_9284"
+    },
+    {
+      "id": "292:10858",
+      "name": "Shop / Lives refilled — return to Shop",
+      "image": "FigmaScreens/proto_292_10858"
+    },
+    {
+      "id": "292:11021",
+      "name": "Shop / Purchase complete / Shuffle",
+      "image": "FigmaScreens/proto_292_11021"
+    },
+    {
+      "id": "292:11185",
+      "name": "Shop / Purchase complete / Reverse",
+      "image": "FigmaScreens/proto_292_11185"
+    },
+    {
+      "id": "292:11512",
+      "name": "Workshop / Ingredient selected 1 of 3",
+      "image": "FigmaScreens/proto_292_11512"
+    },
+    {
+      "id": "292:11588",
+      "name": "Workshop / Ingredient selected 2 of 3",
+      "image": "FigmaScreens/proto_292_11588"
+    },
+    {
+      "id": "292:11665",
+      "name": "Workshop / Ingredients ready 3 of 3",
+      "image": "FigmaScreens/proto_292_11665"
+    },
+    {
+      "id": "293:10724",
+      "name": "Login Reward / Layered UI",
+      "image": "FigmaScreens/proto_293_10724"
+    },
+    {
+      "id": "293:10729",
+      "name": "Daily Tasks / Editable UI",
+      "image": "FigmaScreens/proto_293_10729"
+    }
+  ],
+  "links": [
+    {
+      "screen": "284:5260",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Shortcut / Login Reward",
+      "x": 771,
+      "y": 192,
+      "w": 158,
+      "h": 141,
+      "to": "293:10724"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Shortcut / Daily Tasks",
+      "x": 771,
+      "y": 343,
+      "w": 158,
+      "h": 141,
+      "to": "293:10729"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Home / Play",
+      "x": 201,
+      "y": 1192,
+      "w": 540,
+      "h": 216,
+      "to": "284:5457"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:5457",
+      "name": "02 / Loading",
+      "x": 0,
+      "y": 0,
+      "w": 941,
+      "h": 1672,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:5483",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:5483",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:5483",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:5483",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Button / Refill",
+      "x": 201,
+      "y": 952,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Button / Wait",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6599",
+      "name": "Button / Stay",
+      "x": 201,
+      "y": 959,
+      "w": 540,
+      "h": 125,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:6599",
+      "name": "Button / Leave",
+      "x": 201,
+      "y": 1105,
+      "w": 540,
+      "h": 125,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Tab / Potions / Default",
+      "x": 477,
+      "y": 235,
+      "w": 415,
+      "h": 100,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Tab / Herbs / Default",
+      "x": 50,
+      "y": 235,
+      "w": 415,
+      "h": 100,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Ingredient / Stock 1",
+      "x": 85,
+      "y": 1268,
+      "w": 136,
+      "h": 148,
+      "to": "292:11512"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Shortcut / Recipes",
+      "x": 764,
+      "y": 196,
+      "w": 158,
+      "h": 141,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Button / Claim",
+      "x": 201,
+      "y": 1458,
+      "w": 540,
+      "h": 125,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Button / Claim",
+      "x": 201,
+      "y": 1458,
+      "w": 540,
+      "h": 125,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Button / Claim",
+      "x": 201,
+      "y": 1458,
+      "w": 540,
+      "h": 125,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Button / Claim",
+      "x": 201,
+      "y": 1458,
+      "w": 540,
+      "h": 125,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Button / Claim",
+      "x": 201,
+      "y": 1458,
+      "w": 540,
+      "h": 125,
+      "to": "284:6863"
+    },
+    {
+      "screen": "284:7494",
+      "name": "Button / Next",
+      "x": 200,
+      "y": 1229,
+      "w": 540,
+      "h": 125,
+      "to": "284:7683"
+    },
+    {
+      "screen": "284:7683",
+      "name": "Button / Got it",
+      "x": 200,
+      "y": 1229,
+      "w": 540,
+      "h": 125,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8039",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 546,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8039",
+      "name": "Button / Continue",
+      "x": 201,
+      "y": 1236,
+      "w": 540,
+      "h": 125,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:8235",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:8235",
+      "name": "Button / Play On",
+      "x": 201,
+      "y": 906,
+      "w": 540,
+      "h": 125,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:8235",
+      "name": "Button / Give Up",
+      "x": 201,
+      "y": 1056,
+      "w": 540,
+      "h": 125,
+      "to": "284:8429"
+    },
+    {
+      "screen": "284:8429",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5300"
+    },
+    {
+      "screen": "284:8429",
+      "name": "Button / Leave",
+      "x": 201,
+      "y": 1104,
+      "w": 540,
+      "h": 125,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Button / English",
+      "x": 201,
+      "y": 886,
+      "w": 540,
+      "h": 125,
+      "to": "284:9154"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Button / Support",
+      "x": 201,
+      "y": 1076,
+      "w": 250,
+      "h": 125,
+      "to": "284:9284"
+    },
+    {
+      "screen": "284:8604",
+      "name": "Button / About",
+      "x": 491,
+      "y": 1076,
+      "w": 250,
+      "h": 125,
+      "to": "284:9226"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8762",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Button / Go to Shop",
+      "x": 201,
+      "y": 952,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8856",
+      "name": "Button / Cancel",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:8928",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9088",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:9154",
+      "name": "Button / Apply",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:9226",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:9284",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Tab / Workshop",
+      "x": 204,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6944"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Button / Close",
+      "x": 768,
+      "y": 441,
+      "w": 104,
+      "h": 104,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Button / Got it",
+      "x": 201,
+      "y": 1106,
+      "w": 540,
+      "h": 125,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Ingredient / Stock 5",
+      "x": 685,
+      "y": 1268,
+      "w": 136,
+      "h": 148,
+      "to": "292:11588"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Shortcut / Recipes",
+      "x": 764,
+      "y": 196,
+      "w": 158,
+      "h": 141,
+      "to": "284:7871"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Ingredient / Stock 3",
+      "x": 385,
+      "y": 1268,
+      "w": 136,
+      "h": 148,
+      "to": "292:11665"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Shortcut / Recipes",
+      "x": 764,
+      "y": 196,
+      "w": 158,
+      "h": 141,
+      "to": "284:7871"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Resource / Heart",
+      "x": 225,
+      "y": 70,
+      "w": 248,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Resource / Coin",
+      "x": 533,
+      "y": 70,
+      "w": 235,
+      "h": 84,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Tab / Shop",
+      "x": 23,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5483"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Tab / Home",
+      "x": 385,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:5260"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Tab / Inventory",
+      "x": 566,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:6780"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Tab / Ranking",
+      "x": 747,
+      "y": 1475,
+      "w": 171,
+      "h": 181,
+      "to": "284:8700"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Button / Brew",
+      "x": 201,
+      "y": 983,
+      "w": 540,
+      "h": 125,
+      "to": "284:7019"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Button / More recipes",
+      "x": 830,
+      "y": 1302,
+      "w": 45,
+      "h": 78,
+      "to": "284:7871"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Shortcut / Recipes",
+      "x": 764,
+      "y": 196,
+      "w": 158,
+      "h": 141,
+      "to": "284:7871"
+    },
+    {
+      "screen": "293:10729",
+      "name": "Button / Close",
+      "x": 828,
+      "y": 197,
+      "w": 104,
+      "h": 104,
+      "to": "284:5260"
+    },
+    {
+      "screen": "284:5260",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:5300",
+      "name": "Gameplay/Button/Back",
+      "x": 40,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:6599"
+    },
+    {
+      "screen": "284:5300",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:5483",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:6525",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:6780",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:6863",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:6944",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7019",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7114",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7209",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7304",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7399",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7494",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7683",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:7871",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:8039",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:8235",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:8429",
+      "name": "Gameplay/Button/Settings",
+      "x": 773,
+      "y": 68,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:8700",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:10858",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:11021",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:11185",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:11512",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:11588",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "292:11665",
+      "name": "Gameplay/Button/Settings",
+      "x": 802,
+      "y": 58,
+      "w": 104,
+      "h": 104,
+      "to": "284:8604"
+    },
+    {
+      "screen": "284:5483",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 500,
+      "y": 867,
+      "w": 225,
+      "h": 75,
+      "to": "292:10858"
+    },
+    {
+      "screen": "284:5483",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 99,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "284:5483",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 359,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "292:11021"
+    },
+    {
+      "screen": "284:5483",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 619,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "292:11185"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 99,
+      "y": 574,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 359,
+      "y": 574,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 619,
+      "y": 574,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 500,
+      "y": 867,
+      "w": 225,
+      "h": 75,
+      "to": "284:9088"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 99,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 359,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "292:10858",
+      "name": "BTN_Shop_Purchase_Backplate",
+      "x": 619,
+      "y": 1313,
+      "w": 225,
+      "h": 75,
+      "to": "284:8928"
+    },
+    {
+      "screen": "293:10724",
+      "name": "Close button red",
+      "x": 784,
+      "y": 269,
+      "w": 84,
+      "h": 84,
+      "to": "284:5260"
+    },
+    {
+      "screen": "293:10724",
+      "name": "Claim green button",
+      "x": 254,
+      "y": 1358,
+      "w": 434,
+      "h": 90,
+      "to": "284:5260"
+    }
+  ]
+}
