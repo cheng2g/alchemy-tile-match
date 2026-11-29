@@ -1,0 +1,178 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+namespace AlchemyTileMatch.EditorTools
+{
+    /// <summary>
+    /// Tạo Assets/Resources/GameDatabase.asset với số liệu từ docs/HERB_AND_POTION.md và docs/BOOSTER_SYSTEM.md
+    /// (cập nhật 29/11/2026). Đây là nơi duy nhất chứa số liệu gốc; sau khi tạo, chỉnh trực tiếp trong Inspector.
+    /// </summary>
+    public static class GameDatabaseBuilder
+    {
+        public const string AssetPath = "Assets/Resources/GameDatabase.asset";
+        private const string ArtFolder = "Assets/Art";
+
+        private const int FinalLevel = 10;
+        private const int WorkshopUnlockLevel = 5;
+        // CHƯA CHỐT (ROADMAP mục 3): tạm để 0, chỉnh trong Inspector khi có quyết định.
+        private const int StartingGold = 0;
+        private const int StartingBoosterCount = 0;
+
+        /// <summary>Menu: tạo GameDatabase, hỏi trước khi ghi đè nếu đã có.</summary>
+        [MenuItem("Tools/Alchemy Tile Match/Create Game Database", priority = 10)]
+        private static void CreateFromMenu()
+        {
+            bool exists = AssetDatabase.LoadAssetAtPath<GameDatabase>(AssetPath) != null;
+            bool overwrite = exists && EditorUtility.DisplayDialog("Game Database",
+                "GameDatabase.asset đã tồn tại.\nGhi đè toàn bộ bằng số liệu trong docs? (Mọi chỉnh sửa trong Inspector sẽ mất.)",
+                "Ghi đè", "Giữ nguyên");
+            GameDatabase database = CreateOrUpdate(overwrite);
+            Selection.activeObject = database;
+            ValidateAndLog(database);
+        }
+
+        /// <summary>Menu: kiểm tra dữ liệu GameDatabase và in kết quả ra Console.</summary>
+        [MenuItem("Tools/Alchemy Tile Match/Validate Game Database", priority = 11)]
+        private static void ValidateFromMenu()
+        {
+            var database = AssetDatabase.LoadAssetAtPath<GameDatabase>(AssetPath);
+            if (database == null)
+            {
+                Debug.LogError($"[GameDatabase] Chưa có {AssetPath}. Chạy Create Game Database trước.");
+                return;
+            }
+            ValidateAndLog(database);
+        }
+
+        /// <summary>
+        /// Tạo asset nếu chưa có. Nếu đã có: chỉ ghi đè khi overwriteExisting = true.
+        /// Trả về asset sau khi xử lý.
+        /// </summary>
+        public static GameDatabase CreateOrUpdate(bool overwriteExisting)
+        {
+            var database = AssetDatabase.LoadAssetAtPath<GameDatabase>(AssetPath);
+            if (database != null && !overwriteExisting)
+            {
+                Debug.Log($"[GameDatabase] {AssetPath} đã có, giữ nguyên.");
+                return database;
+            }
+
+            bool isNew = database == null;
+            if (isNew)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(AssetPath) ?? "Assets/Resources");
+                database = ScriptableObject.CreateInstance<GameDatabase>();
+            }
+
+            database.EditorSetData(FinalLevel, WorkshopUnlockLevel, StartingGold, StartingBoosterCount,
+                BuildHerbs(), BuildPotions(), BuildBoosters());
+
+            if (isNew) AssetDatabase.CreateAsset(database, AssetPath);
+            else EditorUtility.SetDirty(database);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[GameDatabase] Đã {(isNew ? "tạo" : "ghi đè")} {AssetPath}.");
+            return database;
+        }
+
+        /// <summary>In lỗi và cảnh báo dữ liệu ra Console. Trả về true khi không có lỗi.</summary>
+        public static bool ValidateAndLog(GameDatabase database)
+        {
+            var errors = new List<string>();
+            var warnings = new List<string>();
+            bool valid = database.Validate(errors, warnings);
+            foreach (string error in errors) Debug.LogError("[GameDatabase] " + error);
+            if (warnings.Count > 0)
+                Debug.LogWarning($"[GameDatabase] {warnings.Count} cảnh báo:\n- " + string.Join("\n- ", warnings));
+            Debug.Log($"[GameDatabase] Kiểm tra xong: {database.Herbs.Count} Herb, {database.Potions.Count} Potion, " +
+                      $"{database.Boosters.Count} Booster, {errors.Count} lỗi, {warnings.Count} cảnh báo.");
+            return valid;
+        }
+
+        /// <summary>10 Herb theo HERB_AND_POTION.md mục 2.</summary>
+        private static List<HerbDefinition> BuildHerbs()
+        {
+            return new List<HerbDefinition>
+            {
+                Herb("moon_mint", "Moon Mint", 1, "ICO_H01_MoonMint"),
+                Herb("dawn_flower", "Dawn Flower", 1, "ICO_H02_DawnFlower"),
+                Herb("crystal_dew", "Crystal Dew", 2, "ICO_H03_CrystalDew"),
+                Herb("chamomile", "Chamomile", 2, "ICO_H08_Chamomile"),
+                Herb("vital_root", "Vital Root", 3, "ICO_H04_VitalRoot"),
+                Herb("turmeric", "Turmeric", 3, "ICO_H09_Turmeric"),
+                Herb("ginger", "Ginger", 4, "ICO_H10_Ginger"),
+                Herb("ember_mushroom", "Ember Mushroom", 6, "ICO_H05_EmberMushroom"),
+                Herb("rose", "Rose", 6, "ICO_H13_Rose"),
+                Herb("night_berry", "Night Berry", 7, "ICO_H06_NightBerry")
+            };
+        }
+
+        /// <summary>10 Potion theo HERB_AND_POTION.md mục 4. Recipe mở từ Level 5. 5 Potion cuối chưa có icon.</summary>
+        private static List<PotionDefinition> BuildPotions()
+        {
+            return new List<PotionDefinition>
+            {
+                Potion("healing_potion", "Healing Potion", 50, "ICO_P01_HealingPotion", ("moon_mint", 2), ("dawn_flower", 1)),
+                Potion("cooling_potion", "Cooling Potion", 60, "ICO_P02_CoolingPotion", ("moon_mint", 1), ("crystal_dew", 2)),
+                Potion("vitality_potion", "Vitality Potion", 80, "ICO_P03_VitalityPotion", ("dawn_flower", 2), ("vital_root", 1)),
+                Potion("energy_potion", "Energy Potion", 100, "ICO_P04_EnergyPotion", ("vital_root", 2), ("ember_mushroom", 1)),
+                Potion("focus_elixir", "Focus Elixir", 130, "ICO_P05_FocusElixir", ("night_berry", 1), ("crystal_dew", 1), ("moon_mint", 1)),
+                Potion("calming_potion", "Calming Potion", 60, null, ("chamomile", 1), ("dawn_flower", 1)),
+                Potion("golden_tonic", "Golden Tonic", 90, null, ("turmeric", 2), ("vital_root", 1)),
+                Potion("warming_potion", "Warming Potion", 70, null, ("ginger", 1), ("turmeric", 1)),
+                Potion("rose_elixir", "Rose Elixir", 120, null, ("rose", 1), ("chamomile", 1), ("crystal_dew", 1)),
+                Potion("harmony_potion", "Harmony Potion", 150, null, ("night_berry", 1), ("rose", 1), ("ember_mushroom", 1))
+            };
+        }
+
+        /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Chưa có icon.</summary>
+        private static List<BoosterDefinition> BuildBoosters()
+        {
+            return new List<BoosterDefinition>
+            {
+                Booster(BoosterIds.Undo, "Undo", 6, 60),
+                Booster(BoosterIds.Shuffle, "Shuffle", 7, 120),
+                Booster(BoosterIds.Reserve, "Reserve", 8, 300),
+                Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240),
+                Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450)
+            };
+        }
+
+        private static HerbDefinition Herb(string id, string name, int unlockLevel, string iconFile) =>
+            new HerbDefinition { id = id, displayName = name, unlockLevel = unlockLevel, icon = FindSprite(iconFile) };
+
+        private static PotionDefinition Potion(string id, string name, int price, string iconFile,
+            params (string herbId, int amount)[] ingredients) =>
+            new PotionDefinition
+            {
+                id = id,
+                displayName = name,
+                sellPrice = price,
+                unlockLevel = WorkshopUnlockLevel,
+                icon = FindSprite(iconFile),
+                ingredients = ingredients.Select(i => new IngredientAmount { herbId = i.herbId, amount = i.amount }).ToList()
+            };
+
+        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price) =>
+            new BoosterDefinition { id = id, displayName = name, unlockLevel = unlockLevel, price = price, amountPerPurchase = 3 };
+
+        /// <summary>Tìm Sprite đầu tiên trong file ảnh có tên chỉ định ở Assets/Art. Trả về null và cảnh báo nếu không có.</summary>
+        public static Sprite FindSprite(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return null;
+            foreach (string guid in AssetDatabase.FindAssets(fileName + " t:Texture2D", new[] { ArtFolder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileNameWithoutExtension(path) != fileName) continue;
+                Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
+                if (sprite != null) return sprite;
+                Debug.LogWarning($"[GameDatabase] '{path}' không có Sprite (kiểm tra Texture Type = Sprite).");
+                return null;
+            }
+            Debug.LogWarning($"[GameDatabase] Không tìm thấy ảnh '{fileName}' trong {ArtFolder}.");
+            return null;
+        }
+    }
+}

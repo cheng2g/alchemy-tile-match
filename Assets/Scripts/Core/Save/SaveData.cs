@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+
+namespace AlchemyTileMatch
+{
+    /// <summary>Số lượng của một vật phẩm, lưu theo mã thay vì theo vị trí trong mảng.</summary>
+    [Serializable]
+    public sealed class ItemCount
+    {
+        public string id;
+        public int count;
+
+        public ItemCount() { }
+
+        public ItemCount(string id, int count)
+        {
+            this.id = id;
+            this.count = count;
+        }
+    }
+
+    /// <summary>Cài đặt âm thanh được lưu.</summary>
+    [Serializable]
+    public sealed class AudioSettingsData
+    {
+        public bool musicEnabled = true;
+        public bool sfxEnabled = true;
+        public float musicVolume = 0.45f;
+        public float sfxVolume = 0.75f;
+    }
+
+    /// <summary>
+    /// Dữ liệu ghi xuống file save (JSON). Chỉ chứa dữ liệu, không chứa logic.
+    /// Chưa có Life vì luật Life chưa chốt (ROADMAP mục 3).
+    /// </summary>
+    [Serializable]
+    public sealed class SaveData
+    {
+        /// <summary>Phiên bản định dạng save hiện tại. Tăng lên khi đổi cấu trúc và thêm bước nâng cấp trong SaveSerializer.</summary>
+        public const int CurrentVersion = 1;
+
+        // Mặc định 0 để nhận ra file thiếu trường saveVersion. Save mới tạo bằng CreateNew().
+        public int saveVersion;
+        public int highestCompletedLevel;
+        public int gold;
+        public List<ItemCount> herbs = new List<ItemCount>();
+        public List<ItemCount> potions = new List<ItemCount>();
+        public List<ItemCount> boosters = new List<ItemCount>();
+        public AudioSettingsData audio = new AudioSettingsData();
+
+        /// <summary>Tạo save mới cho người chơi lần đầu, dùng giá trị khởi đầu trong dữ liệu game.</summary>
+        public static SaveData CreateNew(IGameCatalog catalog)
+        {
+            var data = new SaveData { saveVersion = CurrentVersion };
+            if (catalog == null) return data;
+
+            data.gold = Math.Max(0, catalog.StartingGold);
+            if (catalog.StartingBoosterCount > 0)
+                foreach (string boosterId in catalog.GetIds(ItemKind.Booster))
+                    data.boosters.Add(new ItemCount(boosterId, catalog.StartingBoosterCount));
+            return data;
+        }
+
+        /// <summary>Lấy danh sách vật phẩm theo loại.</summary>
+        public List<ItemCount> GetList(ItemKind kind)
+        {
+            switch (kind)
+            {
+                case ItemKind.Herb: return herbs ??= new List<ItemCount>();
+                case ItemKind.Potion: return potions ??= new List<ItemCount>();
+                default: return boosters ??= new List<ItemCount>();
+            }
+        }
+    }
+}
