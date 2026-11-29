@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: b1edb04ad5a1f9d40bc6e3fd90ea1647
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3194274208056496034
+    second: PNL_Booster_Unlock_Backplate_0
+  - first:
+      213: 5829545002005946741
+    second: PNL_Booster_Unlock_Backplate_1
+  - first:
+      213: 8709490419821491685
+    second: PNL_Booster_Unlock_Backplate_2
+  - first:
+      213: -5331559421121188394
+    second: PNL_Booster_Unlock_Backplate_3
+  - first:
+      213: 4168006455203033240
+    second: PNL_Booster_Unlock_Backplate_4
+  - first:
+      213: -5479436081663700705
+    second: PNL_Booster_Unlock_Backplate_5
+  - first:
+      213: -2525669623087907752
+    second: PNL_Booster_Unlock_Backplate_6
+  - first:
+      213: 1542283505600117025
+    second: PNL_Booster_Unlock_Backplate_7
+  - first:
+      213: -2536657818795923061
+    second: PNL_Booster_Unlock_Backplate_8
+  - first:
+      213: -735126736379445117
+    second: PNL_Booster_Unlock_Backplate_9
+  - first:
+      213: 5815840475577561828
+    second: PNL_Booster_Unlock_Backplate_10
+  - first:
+      213: 5318182512685783201
+    second: PNL_Booster_Unlock_Backplate_11
+  - first:
+      213: -6974611763379542800
+    second: PNL_Booster_Unlock_Backplate_12
+  - first:
+      213: 5140701547064768049
+    second: PNL_Booster_Unlock_Backplate_13
+  - first:
+      213: -7990335641551406091
+    second: PNL_Booster_Unlock_Backplate_14
+  - first:
+      213: -6329648558657719193
+    second: PNL_Booster_Unlock_Backplate_15
+  - first:
+      213: -4270877223460052920
+    second: PNL_Booster_Unlock_Backplate_16
+  - first:
+      213: 5957547058349270663
+    second: PNL_Booster_Unlock_Backplate_17
+  - first:
+      213: 2648269086294511610
+    second: PNL_Booster_Unlock_Backplate_18
+  - first:
+      213: -850755285779533815
+    second: PNL_Booster_Unlock_Backplate_19
+  - first:
+      213: -8633088799827431289
+    second: PNL_Booster_Unlock_Backplate_20
+  - first:
+      213: 5199119674339226514
+    second: PNL_Booster_Unlock_Backplate_21
+  - first:
+      213: 2138494481559502400
+    second: PNL_Booster_Unlock_Backplate_22
+  - first:
+      213: 4264599176406419906
+    second: PNL_Booster_Unlock_Backplate_23
+  - first:
+      213: -1043883830994707054
+    second: PNL_Booster_Unlock_Backplate_24
+  - first:
+      213: 7040063535239341549
+    second: PNL_Booster_Unlock_Backplate_25
+  - first:
+      213: -3194796028914834362
+    second: PNL_Booster_Unlock_Backplate_26
+  - first:
+      213: -8007885024241328950
+    second: PNL_Booster_Unlock_Backplate_27
+  - first:
+      213: -9038855567074797453
+    second: PNL_Booster_Unlock_Backplate_28
+  - first:
+      213: 8412327825417495726
+    second: PNL_Booster_Unlock_Backplate_29
+  - first:
+      213: -357689927378442516
+    second: PNL_Booster_Unlock_Backplate_30
+  - first:
+      213: 8674425169488977181
+    second: PNL_Booster_Unlock_Backplate_31
+  - first:
+      213: 971006888452304454
+    second: PNL_Booster_Unlock_Backplate_32
+  - first:
+      213: -9067579361968101779
+    second: PNL_Booster_Unlock_Backplate_33
+  - first:
+      213: -4896276698196514111
+    second: PNL_Booster_Unlock_Backplate_34
+  - first:
+      213: -7269914072787184326
+    second: PNL_Booster_Unlock_Backplate_35
+  - first:
+      213: -2365686693696749852
+    second: PNL_Booster_Unlock_Backplate_36
+  - first:
+      213: -3757683927801644672
+    second: PNL_Booster_Unlock_Backplate_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_0
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 1229
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50b9912888aba3d0800000000000000
+      internalID: -3194274208056496034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_1
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 1227
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571e7b60b44b6e050800000000000000
+      internalID: 5829545002005946741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1272
+        height: 1212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5b02854635ed870800000000000000
+      internalID: 8709490419821491685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_3
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 1181
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd2f2d44fe7206b0800000000000000
+      internalID: -5331559421121188394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_4
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1187
+        width: 50
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89079e7b9cbb7d930800000000000000
+      internalID: 4168006455203033240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_5
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 1203
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f111afe3ae125f3b0800000000000000
+      internalID: -5479436081663700705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_6
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1199
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cb9dffbd403fcd0800000000000000
+      internalID: -2525669623087907752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_7
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 1182
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1293d3e4daa476510800000000000000
+      internalID: 1542283505600117025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_8
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1179
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89a3f1572bfbccd0800000000000000
+      internalID: -2536657818795923061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_9
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 1157
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380063dc02e4cc5f0800000000000000
+      internalID: -735126736379445117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_10
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1115
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2b321591406b050800000000000000
+      internalID: 5815840475577561828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_11
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 952
+        width: 58
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8945f71dafdc940800000000000000
+      internalID: 5318182512685783201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_12
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 1044
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f46085ed83353f90800000000000000
+      internalID: -6974611763379542800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_13
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1024
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136b81902d0775740800000000000000
+      internalID: 5140701547064768049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1020
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb7f219110ac1190800000000000000
+      internalID: -7990335641551406091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1005
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764b42cfb229828a0800000000000000
+      internalID: -6329648558657719193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 793
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8406b581bcbcab4c0800000000000000
+      internalID: -4270877223460052920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_17
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 739
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786e4913c757da250800000000000000
+      internalID: 5957547058349270663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_18
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 470
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff8b3ee3ba80c420800000000000000
+      internalID: 2648269086294511610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_19
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 440
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900335833928134f0800000000000000
+      internalID: -850755285779533815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_20
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780f1e30a7b113880800000000000000
+      internalID: -8633088799827431289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_21
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 328
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293fbb53ccbf62840800000000000000
+      internalID: 5199119674339226514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_22
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 278
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ebc7796657dad10800000000000000
+      internalID: 2138494481559502400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 244
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9c02b2b56ee2b30800000000000000
+      internalID: 4264599176406419906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_24
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 254
+        width: 36
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d59cabf216381f0800000000000000
+      internalID: -1043883830994707054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_25
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 248
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de52f164c7453b160800000000000000
+      internalID: 7040063535239341549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_26
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 235
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644e3be30fdc9a3d0800000000000000
+      internalID: -3194796028914834362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_27
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 157
+        width: 56
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accdcef7ff64ed090800000000000000
+      internalID: -8007885024241328950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_28
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 238
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378d17c60c88f8280800000000000000
+      internalID: -9038855567074797453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_29
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 228
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4e42836979eb470800000000000000
+      internalID: 8412327825417495726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_30
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 145
+        width: 72
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce66fdaf7ea390bf0800000000000000
+      internalID: -357689927378442516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_31
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 93
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d191a8bbfb16870800000000000000
+      internalID: 8674425169488977181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_32
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 61
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e28a4de95b97d00800000000000000
+      internalID: 971006888452304454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_33
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 79
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d666a35cc9c792280800000000000000
+      internalID: -9067579361968101779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_34
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 33
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca69f9d84eec0cb0800000000000000
+      internalID: -4896276698196514111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_35
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 53
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3518ef1ba31c1b90800000000000000
+      internalID: -7269914072787184326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_36
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 21
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee365c6c746b2fd0800000000000000
+      internalID: -2365686693696749852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Booster_Unlock_Backplate_37
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089303170660adbc0800000000000000
+      internalID: -3757683927801644672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PNL_Booster_Unlock_Backplate_0: -3194274208056496034
+      PNL_Booster_Unlock_Backplate_1: 5829545002005946741
+      PNL_Booster_Unlock_Backplate_10: 5815840475577561828
+      PNL_Booster_Unlock_Backplate_11: 5318182512685783201
+      PNL_Booster_Unlock_Backplate_12: -6974611763379542800
+      PNL_Booster_Unlock_Backplate_13: 5140701547064768049
+      PNL_Booster_Unlock_Backplate_14: -7990335641551406091
+      PNL_Booster_Unlock_Backplate_15: -6329648558657719193
+      PNL_Booster_Unlock_Backplate_16: -4270877223460052920
+      PNL_Booster_Unlock_Backplate_17: 5957547058349270663
+      PNL_Booster_Unlock_Backplate_18: 2648269086294511610
+      PNL_Booster_Unlock_Backplate_19: -850755285779533815
+      PNL_Booster_Unlock_Backplate_2: 8709490419821491685
+      PNL_Booster_Unlock_Backplate_20: -8633088799827431289
+      PNL_Booster_Unlock_Backplate_21: 5199119674339226514
+      PNL_Booster_Unlock_Backplate_22: 2138494481559502400
+      PNL_Booster_Unlock_Backplate_23: 4264599176406419906
+      PNL_Booster_Unlock_Backplate_24: -1043883830994707054
+      PNL_Booster_Unlock_Backplate_25: 7040063535239341549
+      PNL_Booster_Unlock_Backplate_26: -3194796028914834362
+      PNL_Booster_Unlock_Backplate_27: -8007885024241328950
+      PNL_Booster_Unlock_Backplate_28: -9038855567074797453
+      PNL_Booster_Unlock_Backplate_29: 8412327825417495726
+      PNL_Booster_Unlock_Backplate_3: -5331559421121188394
+      PNL_Booster_Unlock_Backplate_30: -357689927378442516
+      PNL_Booster_Unlock_Backplate_31: 8674425169488977181
+      PNL_Booster_Unlock_Backplate_32: 971006888452304454
+      PNL_Booster_Unlock_Backplate_33: -9067579361968101779
+      PNL_Booster_Unlock_Backplate_34: -4896276698196514111
+      PNL_Booster_Unlock_Backplate_35: -7269914072787184326
+      PNL_Booster_Unlock_Backplate_36: -2365686693696749852
+      PNL_Booster_Unlock_Backplate_37: -3757683927801644672
+      PNL_Booster_Unlock_Backplate_4: 4168006455203033240
+      PNL_Booster_Unlock_Backplate_5: -5479436081663700705
+      PNL_Booster_Unlock_Backplate_6: -2525669623087907752
+      PNL_Booster_Unlock_Backplate_7: 1542283505600117025
+      PNL_Booster_Unlock_Backplate_8: -2536657818795923061
+      PNL_Booster_Unlock_Backplate_9: -735126736379445117
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

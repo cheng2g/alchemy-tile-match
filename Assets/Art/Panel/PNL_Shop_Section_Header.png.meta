@@ -1,0 +1,1404 @@
+fileFormatVersion: 2
+guid: fd50057cf6d01454495985a606d23d2f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4277845139146361860
+    second: PNL_Shop_Section_Header_0
+  - first:
+      213: -6959130345832238787
+    second: PNL_Shop_Section_Header_1
+  - first:
+      213: -7988644894912454821
+    second: PNL_Shop_Section_Header_2
+  - first:
+      213: -260613035496370664
+    second: PNL_Shop_Section_Header_3
+  - first:
+      213: 1555409222643136699
+    second: PNL_Shop_Section_Header_4
+  - first:
+      213: 9058626486342608893
+    second: PNL_Shop_Section_Header_5
+  - first:
+      213: 5192394283699559809
+    second: PNL_Shop_Section_Header_6
+  - first:
+      213: -6884945125050332542
+    second: PNL_Shop_Section_Header_7
+  - first:
+      213: 8935370821948309707
+    second: PNL_Shop_Section_Header_8
+  - first:
+      213: -5570062080018235774
+    second: PNL_Shop_Section_Header_9
+  - first:
+      213: 6439839141437037579
+    second: PNL_Shop_Section_Header_10
+  - first:
+      213: 7801815596071963801
+    second: PNL_Shop_Section_Header_11
+  - first:
+      213: -7640094995117836240
+    second: PNL_Shop_Section_Header_12
+  - first:
+      213: 7639850607125999756
+    second: PNL_Shop_Section_Header_13
+  - first:
+      213: 4236827672484304853
+    second: PNL_Shop_Section_Header_14
+  - first:
+      213: 672866213538135067
+    second: PNL_Shop_Section_Header_15
+  - first:
+      213: 8377816332937446908
+    second: PNL_Shop_Section_Header_16
+  - first:
+      213: 4938858393115658030
+    second: PNL_Shop_Section_Header_17
+  - first:
+      213: -5512520665642927541
+    second: PNL_Shop_Section_Header_18
+  - first:
+      213: -8175296849487802362
+    second: PNL_Shop_Section_Header_19
+  - first:
+      213: -142552880111683460
+    second: PNL_Shop_Section_Header_20
+  - first:
+      213: -374319080104505161
+    second: PNL_Shop_Section_Header_21
+  - first:
+      213: 1879871079157683202
+    second: PNL_Shop_Section_Header_22
+  - first:
+      213: 5209412893404495667
+    second: PNL_Shop_Section_Header_23
+  - first:
+      213: -3602747038816221586
+    second: PNL_Shop_Section_Header_24
+  - first:
+      213: -8915455809497723838
+    second: PNL_Shop_Section_Header_25
+  - first:
+      213: 1869337011646673868
+    second: PNL_Shop_Section_Header_26
+  - first:
+      213: -7727364566897376654
+    second: PNL_Shop_Section_Header_27
+  - first:
+      213: -2681713536367956254
+    second: PNL_Shop_Section_Header_28
+  - first:
+      213: 1827495652399962279
+    second: PNL_Shop_Section_Header_29
+  - first:
+      213: 8858391783548424326
+    second: PNL_Shop_Section_Header_30
+  - first:
+      213: -542246293641348265
+    second: PNL_Shop_Section_Header_31
+  - first:
+      213: -907852309496849278
+    second: PNL_Shop_Section_Header_32
+  - first:
+      213: 4042526146864380467
+    second: PNL_Shop_Section_Header_33
+  - first:
+      213: 1979901480603069803
+    second: PNL_Shop_Section_Header_34
+  - first:
+      213: -1562980409708841969
+    second: PNL_Shop_Section_Header_35
+  - first:
+      213: 5814022176565284179
+    second: PNL_Shop_Section_Header_36
+  - first:
+      213: -8183553141957986955
+    second: PNL_Shop_Section_Header_37
+  - first:
+      213: 1359285770975755532
+    second: PNL_Shop_Section_Header_38
+  - first:
+      213: 909479642698845630
+    second: PNL_Shop_Section_Header_39
+  - first:
+      213: -3288254858003154691
+    second: PNL_Shop_Section_Header_40
+  - first:
+      213: 6498811664929795729
+    second: PNL_Shop_Section_Header_41
+  - first:
+      213: -6685545886628804315
+    second: PNL_Shop_Section_Header_42
+  - first:
+      213: -2859334668583156407
+    second: PNL_Shop_Section_Header_43
+  - first:
+      213: 2601077926346825400
+    second: PNL_Shop_Section_Header_44
+  - first:
+      213: -4622685892321976506
+    second: PNL_Shop_Section_Header_45
+  - first:
+      213: -4147624142549300087
+    second: PNL_Shop_Section_Header_46
+  - first:
+      213: -8585455185690197350
+    second: PNL_Shop_Section_Header_47
+  - first:
+      213: 6426548250148962973
+    second: PNL_Shop_Section_Header_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1933
+        height: 772
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c43f23d75fd5b30800000000000000
+      internalID: 4277845139146361860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 771
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31370f42d33c6f90800000000000000
+      internalID: -6959130345832238787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_2
+      rect:
+        serializedVersion: 2
+        x: 1870
+        y: 670
+        width: 77
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f51023bc1a22190800000000000000
+      internalID: -7988644894912454821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_3
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 731
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e076333dd126cf0800000000000000
+      internalID: -260613035496370664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_4
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 728
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8b204727ce59510800000000000000
+      internalID: 1555409222643136699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_5
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 725
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7656f6bc4b6bd70800000000000000
+      internalID: 9058626486342608893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_6
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 708
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d5ead27171f0840800000000000000
+      internalID: 5192394283699559809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_7
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 737
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a415303e2c370a0800000000000000
+      internalID: -6884945125050332542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_8
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 733
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc08e92cb60d00c70800000000000000
+      internalID: 8935370821948309707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_9
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 721
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28eb3a7bc0a23b2b0800000000000000
+      internalID: -5570062080018235774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_10
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 725
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0cd2045497ee5950800000000000000
+      internalID: 6439839141437037579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_11
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 727
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99cc8f6e2fd954c60800000000000000
+      internalID: 7801815596071963801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_12
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 723
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038f2c5b41ee8f590800000000000000
+      internalID: -7640094995117836240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_13
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 705
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c803cc646a3360a60800000000000000
+      internalID: 7639850607125999756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_14
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 704
+        width: 34
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7d8f8025c3cca30800000000000000
+      internalID: 4236827672484304853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_15
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 711
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c7d479140865900800000000000000
+      internalID: 672866213538135067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_16
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 713
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5c336319bf34470800000000000000
+      internalID: 8377816332937446908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_17
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 707
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e278d959a895a8440800000000000000
+      internalID: 4938858393115658030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_18
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 723
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a7a5349a79f73b0800000000000000
+      internalID: -5512520665642927541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_19
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 723
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600d8e874d28b8e80800000000000000
+      internalID: -8175296849487802362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_20
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 707
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78fb3b29ec850ef0800000000000000
+      internalID: -142552880111683460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_21
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 711
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b058b5a7c62ecaf0800000000000000
+      internalID: -374319080104505161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_22
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 705
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20459b859c4a61a10800000000000000
+      internalID: 1879871079157683202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_23
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 704
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ff6b70d6d8b4840800000000000000
+      internalID: 5209412893404495667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_24
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 711
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66c4c708a8700ec0800000000000000
+      internalID: -3602747038816221586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_25
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 707
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c02386d20f54480800000000000000
+      internalID: -8915455809497723838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_26
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 715
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3b0b0ab1831f910800000000000000
+      internalID: 1869337011646673868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_27
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 711
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27244242ed2e2c490800000000000000
+      internalID: -7727364566897376654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_28
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 707
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee6e6b3fb3a8cad0800000000000000
+      internalID: -2681713536367956254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_29
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 705
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8ded50d919c5910800000000000000
+      internalID: 1827495652399962279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_30
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 703
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68094a3b4645fea70800000000000000
+      internalID: 8858391783548424326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_31
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 709
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b3cbe6edd8978f0800000000000000
+      internalID: -542246293641348265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_32
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 707
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c1cef6229a663f0800000000000000
+      internalID: -907852309496849278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_33
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 707
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a7413cc10f91830800000000000000
+      internalID: 4042526146864380467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_34
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 702
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6dad9918e50a7b10800000000000000
+      internalID: 1979901480603069803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_35
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 682
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04f860399d2f4ae0800000000000000
+      internalID: -1562980409708841969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_36
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 683
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dca669d5e8fa050800000000000000
+      internalID: 5814022176565284179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_37
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 689
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575ff0596cd2e6e80800000000000000
+      internalID: -8183553141957986955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_38
+      rect:
+        serializedVersion: 2
+        x: 1934
+        y: 663
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0db047f4372dd210800000000000000
+      internalID: 1359285770975755532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 135
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd83899aee1f9c00800000000000000
+      internalID: 909479642698845630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_40
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 135
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8f4c9e0a5cd52d0800000000000000
+      internalID: -3288254858003154691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_41
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 97
+        width: 60
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e2e4ee6ca603a50800000000000000
+      internalID: 6498811664929795729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_42
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 149
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5298ae9007b2833a0800000000000000
+      internalID: -6685545886628804315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_43
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 139
+        width: 51
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9454421b44a9158d0800000000000000
+      internalID: -2859334668583156407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_44
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 111
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be1309c792e81420800000000000000
+      internalID: 2601077926346825400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_45
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 88
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f50f74cabe8dfb0800000000000000
+      internalID: -4622685892321976506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_46
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98cc38141dda076c0800000000000000
+      internalID: -4147624142549300087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_47
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9286ed0ff55ad880800000000000000
+      internalID: -8585455185690197350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PNL_Shop_Section_Header_48
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 31
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92890e859faf2950800000000000000
+      internalID: 6426548250148962973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PNL_Shop_Section_Header_0: 4277845139146361860
+      PNL_Shop_Section_Header_1: -6959130345832238787
+      PNL_Shop_Section_Header_10: 6439839141437037579
+      PNL_Shop_Section_Header_11: 7801815596071963801
+      PNL_Shop_Section_Header_12: -7640094995117836240
+      PNL_Shop_Section_Header_13: 7639850607125999756
+      PNL_Shop_Section_Header_14: 4236827672484304853
+      PNL_Shop_Section_Header_15: 672866213538135067
+      PNL_Shop_Section_Header_16: 8377816332937446908
+      PNL_Shop_Section_Header_17: 4938858393115658030
+      PNL_Shop_Section_Header_18: -5512520665642927541
+      PNL_Shop_Section_Header_19: -8175296849487802362
+      PNL_Shop_Section_Header_2: -7988644894912454821
+      PNL_Shop_Section_Header_20: -142552880111683460
+      PNL_Shop_Section_Header_21: -374319080104505161
+      PNL_Shop_Section_Header_22: 1879871079157683202
+      PNL_Shop_Section_Header_23: 5209412893404495667
+      PNL_Shop_Section_Header_24: -3602747038816221586
+      PNL_Shop_Section_Header_25: -8915455809497723838
+      PNL_Shop_Section_Header_26: 1869337011646673868
+      PNL_Shop_Section_Header_27: -7727364566897376654
+      PNL_Shop_Section_Header_28: -2681713536367956254
+      PNL_Shop_Section_Header_29: 1827495652399962279
+      PNL_Shop_Section_Header_3: -260613035496370664
+      PNL_Shop_Section_Header_30: 8858391783548424326
+      PNL_Shop_Section_Header_31: -542246293641348265
+      PNL_Shop_Section_Header_32: -907852309496849278
+      PNL_Shop_Section_Header_33: 4042526146864380467
+      PNL_Shop_Section_Header_34: 1979901480603069803
+      PNL_Shop_Section_Header_35: -1562980409708841969
+      PNL_Shop_Section_Header_36: 5814022176565284179
+      PNL_Shop_Section_Header_37: -8183553141957986955
+      PNL_Shop_Section_Header_38: 1359285770975755532
+      PNL_Shop_Section_Header_39: 909479642698845630
+      PNL_Shop_Section_Header_4: 1555409222643136699
+      PNL_Shop_Section_Header_40: -3288254858003154691
+      PNL_Shop_Section_Header_41: 6498811664929795729
+      PNL_Shop_Section_Header_42: -6685545886628804315
+      PNL_Shop_Section_Header_43: -2859334668583156407
+      PNL_Shop_Section_Header_44: 2601077926346825400
+      PNL_Shop_Section_Header_45: -4622685892321976506
+      PNL_Shop_Section_Header_46: -4147624142549300087
+      PNL_Shop_Section_Header_47: -8585455185690197350
+      PNL_Shop_Section_Header_48: 6426548250148962973
+      PNL_Shop_Section_Header_5: 9058626486342608893
+      PNL_Shop_Section_Header_6: 5192394283699559809
+      PNL_Shop_Section_Header_7: -6884945125050332542
+      PNL_Shop_Section_Header_8: 8935370821948309707
+      PNL_Shop_Section_Header_9: -5570062080018235774
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

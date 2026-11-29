@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1ca47a9a18a4ab5a07705fd81d3753f, type: 3}
+  m_Name: PrototypeArtCatalog
+  m_EditorClassIdentifier:
+  entries:
+  - key: Aria, the violet-haired witch-5
+    texture: {fileID: 2800000, guid: a369bd86c606ed0489e8c96cbcd00d3a, type: 3}
+  - key: AVT_Witch_Blonde_Framed
+    texture: {fileID: 2800000, guid: 6bb09dd4c4a50334bb6f4273cd2d8856, type: 3}
+  - key: Blank gold leaderboard trophy-11
+    texture: {fileID: 2800000, guid: 963e4057ce6f84c41abf8a5703bbbd5c, type: 3}
+  - key: Finn, the cheerful alchemist-7
+    texture: {fileID: 2800000, guid: 0b4ae34cb27984244892a61723fcb13f, type: 3}
+  - key: Flora the Forest Elf-3
+    texture: {fileID: 2800000, guid: 65c48b5c560794d49892735c43722459, type: 3}
+  - key: Hazel the cheerful herbalist-6
+    texture: {fileID: 2800000, guid: 7fcbe5a7f3923fe4784d5bc1ce709ae0, type: 3}
+  - key: Ivy the Cheerful Alchemist-1
+    texture: {fileID: 2800000, guid: fd82aa895ccf6d247ac576fba99b2eab, type: 3}
+  - key: Milo the Smiling Starry Wizard-4
+    texture: {fileID: 2800000, guid: b0bf4aed2ef410b439b4cc80bf5c42c2, type: 3}
+  - key: Nova the cheerful star witch-8
+    texture: {fileID: 2800000, guid: c5a4f2c083c1a904a81bcc176958cfaf, type: 3}
+  - key: Polished bronze leaderboard trophy cup-10
+    texture: {fileID: 2800000, guid: 7bfe94de6a5087442b4386689fba1683, type: 3}
+  - key: Silver leaderboard trophy cup-9
+    texture: {fileID: 2800000, guid: 7531356f936f38b4192e4c888f0827cf, type: 3}
+  - key: BG_Gameplay_Master
+    texture: {fileID: 2800000, guid: fe02812d94fb67b44982993ecb42e84d, type: 3}
+  - key: BG_Home_Master
+    texture: {fileID: 2800000, guid: 80a8fe5616414af4592e1488de2ae5b9, type: 3}
+  - key: BG_Loading_Master
+    texture: {fileID: 2800000, guid: db8941020873c5e49b4a857e3e6701fa, type: 3}
+  - key: BTN_Booster_ShowMe_Backplate
+    texture: {fileID: 2800000, guid: 236d77b22fdde2141a3205552c7683d4, type: 3}
+  - key: BTN_Home_Play_Backplate
+    texture: {fileID: 2800000, guid: 0c43f576bb4274448b5ca2ac8e3ab408, type: 3}
+  - key: BTN_Shop_Purchase_Backplate
+    texture: {fileID: 2800000, guid: 4c06db5ea142d9f43a6b1c3ccb0e81b3, type: 3}
+  - key: BTN_SideMenu_Backplate
+    texture: {fileID: 2800000, guid: 9ec9c227e4fbf9c4a9c28d3982b9ba63, type: 3}
+  - key: FX_Workshop_BrewAura
+    texture: {fileID: 2800000, guid: ff133141f53aef14bb68ac3b761a5ecc, type: 3}
+  - key: ICO_H01_MoonMint
+    texture: {fileID: 2800000, guid: 31370a9dae925e54cb7df03591dac30e, type: 3}
+  - key: ICO_H02_DawnFlower
+    texture: {fileID: 2800000, guid: c3d6aa33af78a2a409f1c5a001d876d0, type: 3}
+  - key: ICO_H03_CrystalDew
+    texture: {fileID: 2800000, guid: bd4f554e5cf67dd46bd6f00b57416f4d, type: 3}
+  - key: ICO_H04_VitalRoot
+    texture: {fileID: 2800000, guid: 75f1333433aeffd46a74b6c7ce84ba85, type: 3}
+  - key: ICO_H05_EmberMushroom
+    texture: {fileID: 2800000, guid: 85242317145251d4fa47466aaae892e8, type: 3}
+  - key: ICO_H06_NightBerry
+    texture: {fileID: 2800000, guid: 641998999d6276c409d0363594f49fd3, type: 3}
+  - key: ICO_H08_Chamomile
+    texture: {fileID: 2800000, guid: 4900a7db65a3b2648ab53ad8a85edd2d, type: 3}
+  - key: ICO_H09_Turmeric
+    texture: {fileID: 2800000, guid: 27d2cc8984f87bc40a9eaf3da6261112, type: 3}
+  - key: ICO_H10_Ginger
+    texture: {fileID: 2800000, guid: a54e435dd5e5df54e9b3fc050e6c49b0, type: 3}
+  - key: ICO_H11_LicoriceRoot
+    texture: {fileID: 2800000, guid: d48508618bd166140ac59be62ddb2f14, type: 3}
+  - key: ICO_H13_Rose
+    texture: {fileID: 2800000, guid: 4b0e93eef0e6d8e44a7560b526697d42, type: 3}
+  - key: ICO_H14_MingAralia
+    texture: {fileID: 2800000, guid: 09c9d3df111eba7418aa84d4a6bb08b0, type: 3}
+  - key: ICO_H15_Cinnamon
+    texture: {fileID: 2800000, guid: 1f39ed93c553f3841b73607c4cbb5f84, type: 3}
+  - key: ICO_H16_Artichoke
+    texture: {fileID: 2800000, guid: fbfe45eb3701b0a47a337ae303083488, type: 3}
+  - key: ICO_H17_GojiBerry
+    texture: {fileID: 2800000, guid: 379869153c07ca04ca5cd41d900fbc3b, type: 3}
+  - key: ICO_H18_Honeysuckle
+    texture: {fileID: 2800000, guid: 8877a2b9c9c2e28479bff3a6c347678c, type: 3}
+  - key: ICO_Chest
+    texture: {fileID: 2800000, guid: 57a5b6772e6a6214c88d40b7484f1370, type: 3}
+  - key: ICO_Coin
+    texture: {fileID: 2800000, guid: 73476ae6b855a7c4fb3afa782efca00e, type: 3}
+  - key: ICO_Coins_Pack_Large_v02
+    texture: {fileID: 2800000, guid: 9581077a1a5b4494d94f08713e1089d7, type: 3}
+  - key: ICO_Coins_Pack_Small_v02
+    texture: {fileID: 2800000, guid: d0b5f4e54374c99468f6b30b50b53167, type: 3}
+  - key: ICO_DailyTasks_Scroll
+    texture: {fileID: 2800000, guid: 78c94e14c81848f4d95b8a14ac649f6a, type: 3}
+  - key: ICO_Heart
+    texture: {fileID: 2800000, guid: 3c98bb97ace931c4ba117999d88b49ed, type: 3}
+  - key: ICO_Home_House
+    texture: {fileID: 2800000, guid: 6930fe6f91fa2c643ae93808ccd8b11c, type: 3}
+  - key: ICO_Life_Broken
+    texture: {fileID: 2800000, guid: 19d09487fe5a09148a6935c46ab0c1b4, type: 3}
+  - key: ICO_Ranking_Trophy
+    texture: {fileID: 2800000, guid: fbdae5daa49c1b348aeea2ccd0eedfb7, type: 3}
+  - key: ICO_RecipeBook
+    texture: {fileID: 2800000, guid: 601db10c7915a2d41a3bc89218023104, type: 3}
+  - key: ICO_Shop
+    texture: {fileID: 2800000, guid: 5c547ad370d888b438d04b4ae588e242, type: 3}
+  - key: ICO_Workshop_Cauldron
+    texture: {fileID: 2800000, guid: db68dda98eba40d4e8754d4fe9e51a8c, type: 3}
+  - key: ICO_Workshop_Mortar
+    texture: {fileID: 2800000, guid: 3a305624dd90c624e97a196198eaa969, type: 3}
+  - key: ICO_P01_HealingPotion
+    texture: {fileID: 2800000, guid: 5d53d7e3c9eb6e443b75e77941c3bcf4, type: 3}
+  - key: ICO_P02_CoolingPotion
+    texture: {fileID: 2800000, guid: 750019f1d0ac2eb42a70c3b99f8d9d86, type: 3}
+  - key: ICO_P03_VitalityPotion
+    texture: {fileID: 2800000, guid: 6b0f51674b2fd5b46977c0c05949e6c6, type: 3}
+  - key: ICO_P04_EnergyPotion
+    texture: {fileID: 2800000, guid: e4a1bf38a84653440a7fcd77c0bd9c1a, type: 3}
+  - key: ICO_P05_FocusElixir
+    texture: {fileID: 2800000, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
+  - key: PNL_Booster_Unlock_Backplate
+    texture: {fileID: 2800000, guid: b1edb04ad5a1f9d40bc6e3fd90ea1647, type: 3}
+  - key: PNL_ConfirmLeave
+    texture: {fileID: 2800000, guid: 1f8d87367356fb140a0699ae6c520141, type: 3}
+  - key: PNL_Shop_Section_Base
+    texture: {fileID: 2800000, guid: 6f3ece77b025f214caef051e191016e9, type: 3}
+  - key: PNL_Shop_Section_Header
+    texture: {fileID: 2800000, guid: fd50057cf6d01454495985a606d23d2f, type: 3}
+  - key: TAB_Home_Selected_Backplate
+    texture: {fileID: 2800000, guid: 299a22fb427423e4f9cc180cb9dd30c3, type: 3}
+  - key: Booster_ExtraSlot
+    texture: {fileID: 2800000, guid: f276e104cbcf76a4d92a286e65c99235, type: 3}
+  - key: Booster_Hint
+    texture: {fileID: 2800000, guid: f22c0a32a023bcf419b56384a6b6d954, type: 3}
+  - key: Booster_Reserve
+    texture: {fileID: 2800000, guid: 0e24662e5c01dd8429b581aba20728a4, type: 3}
+  - key: Booster_Shuffle
+    texture: {fileID: 2800000, guid: d1482fb134dcee94682ad91ff173ed29, type: 3}
+  - key: Booster_Undo
+    texture: {fileID: 2800000, guid: b286b3d222255724197b46566ec9d64e, type: 3}

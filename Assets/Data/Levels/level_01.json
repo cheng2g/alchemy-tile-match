@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "levelId": 1,
+  "chapter": 1,
+  "name": "L01",
+  "cols": 10,
+  "rows": 6,
+  "layerCount": 5,
+  "tiles": [
+    {
+      "id": "t_ff606577-64e8-4a61-bda7-21ba98ffdc51",
+      "herb": "dawn_flower",
+      "layer": 0,
+      "x": 2.5,
+      "y": 0.5
+    },
+    {
+      "id": "t_cc1c01f0-5c60-4266-92cf-a7edd9d24314",
+      "herb": "dawn_flower",
+      "layer": 0,
+      "x": 2.5,
+      "y": 3.5
+    },
+    {
+      "id": "t_e2641d8b-87d8-4356-9881-b76be645ea4f",
+      "herb": "moon_mint",
+      "layer": 0,
+      "x": 4,
+      "y": 0.5
+    },
+    {
+      "id": "t_ef9cd441-2847-4fca-859e-580573b0e084",
+      "herb": "moon_mint",
+      "layer": 0,
+      "x": 5.5,
+      "y": 2
+    },
+    {
+      "id": "t_8fde9863-db80-4d9b-be6c-3444ad3f980d",
+      "herb": "vital_root",
+      "layer": 0,
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "t_5a5531c7-e990-4b20-8348-b3e1377bf595",
+      "herb": "vital_root",
+      "layer": 0,
+      "x": 5.5,
+      "y": 0.5
+    },
+    {
+      "id": "t_d16477e7-7d9a-4477-bcc6-e82087f50eff",
+      "herb": "dawn_flower",
+      "layer": 0,
+      "x": 5.5,
+      "y": 3.5
+    },
+    {
+      "id": "t_9caacd1a-4bdb-4526-a849-fd3b2b6dc28a",
+      "herb": "moon_mint",
+      "layer": 0,
+      "x": 2.5,
+      "y": 2
+    },
+    {
+      "id": "t_97d59cf3-e7f2-486a-bb9e-0be6f38c8789",
+      "herb": "vital_root",
+      "layer": 0,
+      "x": 4,
+      "y": 3.5
+    }
+  ]
+}

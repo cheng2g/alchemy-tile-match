@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 641998999d6276c409d0363594f49fd3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 638921359147331388
+    second: ICO_H06_NightBerry_0
+  - first:
+      213: -6516124599301436419
+    second: ICO_H06_NightBerry_1
+  - first:
+      213: 4605265417224072138
+    second: ICO_H06_NightBerry_2
+  - first:
+      213: 3807606888477549344
+    second: ICO_H06_NightBerry_3
+  - first:
+      213: 7759332078624255949
+    second: ICO_H06_NightBerry_4
+  - first:
+      213: -4222928009528633944
+    second: ICO_H06_NightBerry_5
+  - first:
+      213: 4709198729760707676
+    second: ICO_H06_NightBerry_6
+  - first:
+      213: 889034618239938708
+    second: ICO_H06_NightBerry_7
+  - first:
+      213: 1629799833063710274
+    second: ICO_H06_NightBerry_8
+  - first:
+      213: -8399350282112396320
+    second: ICO_H06_NightBerry_9
+  - first:
+      213: 1113660483707399613
+    second: ICO_H06_NightBerry_10
+  - first:
+      213: -4268721274911429813
+    second: ICO_H06_NightBerry_11
+  - first:
+      213: -3767387605612832351
+    second: ICO_H06_NightBerry_12
+  - first:
+      213: 5745690896115701104
+    second: ICO_H06_NightBerry_13
+  - first:
+      213: -1958646031884261654
+    second: ICO_H06_NightBerry_14
+  - first:
+      213: 7478864313272348754
+    second: ICO_H06_NightBerry_15
+  - first:
+      213: -9050469177684830237
+    second: ICO_H06_NightBerry_16
+  - first:
+      213: -553362985706326027
+    second: ICO_H06_NightBerry_17
+  - first:
+      213: -425891147197086639
+    second: ICO_H06_NightBerry_18
+  - first:
+      213: -4935630026692813391
+    second: ICO_H06_NightBerry_19
+  - first:
+      213: -1516937489330611026
+    second: ICO_H06_NightBerry_20
+  - first:
+      213: -3662599825054404690
+    second: ICO_H06_NightBerry_21
+  - first:
+      213: -5649850503060753508
+    second: ICO_H06_NightBerry_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1211
+        height: 1198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fe26b4797edd800800000000000000
+      internalID: 638921359147331388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_1
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1165
+        width: 41
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb047a63331295a0800000000000000
+      internalID: -6516124599301436419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_2
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1195
+        width: 43
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb280a4f7039ef30800000000000000
+      internalID: 4605265417224072138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_3
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 1160
+        width: 60
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023e800aa4657d430800000000000000
+      internalID: 3807606888477549344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_4
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1158
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf21b03a6faeab60800000000000000
+      internalID: 7759332078624255949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_5
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1158
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a59fff69552565c0800000000000000
+      internalID: -4222928009528633944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_6
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1124
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c549b185b4f6a5140800000000000000
+      internalID: 4709198729760707676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_7
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 1118
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4907735664c765c00800000000000000
+      internalID: 889034618239938708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_8
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 1102
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ed0c820563e9610800000000000000
+      internalID: 1629799833063710274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_9
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 1108
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e31d9a8b638f6b80800000000000000
+      internalID: -8399350282112396320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_10
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1108
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbde4cb3f44847f00800000000000000
+      internalID: 1113660483707399613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_11
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1082
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b60cbfd9472c4c0800000000000000
+      internalID: -4268721274911429813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_12
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1072
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9dc34eeec87bbc0800000000000000
+      internalID: -3767387605612832351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_13
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 743
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0751c249d6bccbf40800000000000000
+      internalID: 5745690896115701104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_14
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 272
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae66fc4bfcd71d4e0800000000000000
+      internalID: -1958646031884261654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_15
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 87
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250b1fbd7734ac760800000000000000
+      internalID: 7478864313272348754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_16
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 105
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7597dfb36466280800000000000000
+      internalID: -9050469177684830237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_17
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 111
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7ff1ddb4f0258f0800000000000000
+      internalID: -553362985706326027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_18
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 101
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1548552124ee61af0800000000000000
+      internalID: -425891147197086639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_19
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 95
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd193c04ae118bb0800000000000000
+      internalID: -4935630026692813391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_20
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 95
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eacd9f9f361c2fae0800000000000000
+      internalID: -1516937489330611026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_21
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 67
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf69394dd4db2dc0800000000000000
+      internalID: -3662599825054404690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H06_NightBerry_22
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 15
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c937003d6e2b791b0800000000000000
+      internalID: -5649850503060753508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H06_NightBerry_0: 638921359147331388
+      ICO_H06_NightBerry_1: -6516124599301436419
+      ICO_H06_NightBerry_10: 1113660483707399613
+      ICO_H06_NightBerry_11: -4268721274911429813
+      ICO_H06_NightBerry_12: -3767387605612832351
+      ICO_H06_NightBerry_13: 5745690896115701104
+      ICO_H06_NightBerry_14: -1958646031884261654
+      ICO_H06_NightBerry_15: 7478864313272348754
+      ICO_H06_NightBerry_16: -9050469177684830237
+      ICO_H06_NightBerry_17: -553362985706326027
+      ICO_H06_NightBerry_18: -425891147197086639
+      ICO_H06_NightBerry_19: -4935630026692813391
+      ICO_H06_NightBerry_2: 4605265417224072138
+      ICO_H06_NightBerry_20: -1516937489330611026
+      ICO_H06_NightBerry_21: -3662599825054404690
+      ICO_H06_NightBerry_22: -5649850503060753508
+      ICO_H06_NightBerry_3: 3807606888477549344
+      ICO_H06_NightBerry_4: 7759332078624255949
+      ICO_H06_NightBerry_5: -4222928009528633944
+      ICO_H06_NightBerry_6: 4709198729760707676
+      ICO_H06_NightBerry_7: 889034618239938708
+      ICO_H06_NightBerry_8: 1629799833063710274
+      ICO_H06_NightBerry_9: -8399350282112396320
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1222 @@
+fileFormatVersion: 2
+guid: bd4f554e5cf67dd46bd6f00b57416f4d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4748120535511754518
+    second: ICO_H03_CrystalDew_0
+  - first:
+      213: 4622860918933292905
+    second: ICO_H03_CrystalDew_1
+  - first:
+      213: -4479268532194813655
+    second: ICO_H03_CrystalDew_2
+  - first:
+      213: -7080074521104709156
+    second: ICO_H03_CrystalDew_3
+  - first:
+      213: -3959474816621933044
+    second: ICO_H03_CrystalDew_4
+  - first:
+      213: 3338878133858420253
+    second: ICO_H03_CrystalDew_5
+  - first:
+      213: -7650238756725439153
+    second: ICO_H03_CrystalDew_6
+  - first:
+      213: 1246818827382904421
+    second: ICO_H03_CrystalDew_7
+  - first:
+      213: 5234288376338867378
+    second: ICO_H03_CrystalDew_8
+  - first:
+      213: -206064114379537852
+    second: ICO_H03_CrystalDew_9
+  - first:
+      213: -9016003523128489328
+    second: ICO_H03_CrystalDew_10
+  - first:
+      213: -4942856385159579294
+    second: ICO_H03_CrystalDew_11
+  - first:
+      213: -5880780627167226571
+    second: ICO_H03_CrystalDew_12
+  - first:
+      213: 622324558963887155
+    second: ICO_H03_CrystalDew_13
+  - first:
+      213: -8356411136759641914
+    second: ICO_H03_CrystalDew_14
+  - first:
+      213: 3077146029565440322
+    second: ICO_H03_CrystalDew_15
+  - first:
+      213: -6990558507350165783
+    second: ICO_H03_CrystalDew_16
+  - first:
+      213: 1356268219110528873
+    second: ICO_H03_CrystalDew_17
+  - first:
+      213: 5858638205311270403
+    second: ICO_H03_CrystalDew_18
+  - first:
+      213: -3250480973935752117
+    second: ICO_H03_CrystalDew_19
+  - first:
+      213: 2604878495050316516
+    second: ICO_H03_CrystalDew_20
+  - first:
+      213: 721589233626286497
+    second: ICO_H03_CrystalDew_21
+  - first:
+      213: 1599540509245008371
+    second: ICO_H03_CrystalDew_22
+  - first:
+      213: -873434125410690730
+    second: ICO_H03_CrystalDew_23
+  - first:
+      213: 4696842280847166773
+    second: ICO_H03_CrystalDew_24
+  - first:
+      213: 4899141470093876232
+    second: ICO_H03_CrystalDew_25
+  - first:
+      213: -19896241596927725
+    second: ICO_H03_CrystalDew_26
+  - first:
+      213: -2301557867309136247
+    second: ICO_H03_CrystalDew_27
+  - first:
+      213: -2915529665490566276
+    second: ICO_H03_CrystalDew_28
+  - first:
+      213: -1819217519697697090
+    second: ICO_H03_CrystalDew_29
+  - first:
+      213: 4313204467920614484
+    second: ICO_H03_CrystalDew_30
+  - first:
+      213: -1927573569318166251
+    second: ICO_H03_CrystalDew_31
+  - first:
+      213: -5327204453735897625
+    second: ICO_H03_CrystalDew_32
+  - first:
+      213: 3770082913347560444
+    second: ICO_H03_CrystalDew_33
+  - first:
+      213: -335185591022141119
+    second: ICO_H03_CrystalDew_34
+  - first:
+      213: 4179650144324520770
+    second: ICO_H03_CrystalDew_35
+  - first:
+      213: -5925553204850316534
+    second: ICO_H03_CrystalDew_36
+  - first:
+      213: -981169867003188580
+    second: ICO_H03_CrystalDew_37
+  - first:
+      213: 8819475099293420865
+    second: ICO_H03_CrystalDew_38
+  - first:
+      213: -1429530065435640478
+    second: ICO_H03_CrystalDew_39
+  - first:
+      213: -5873564722225252662
+    second: ICO_H03_CrystalDew_40
+  - first:
+      213: 2548775812727526391
+    second: ICO_H03_CrystalDew_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1225
+        height: 1200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8951297894b1eb0800000000000000
+      internalID: -4748120535511754518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_1
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1177
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9670e074383b72040800000000000000
+      internalID: 4622860918933292905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_2
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1160
+        width: 81
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92951fc800176d1c0800000000000000
+      internalID: -4479268532194813655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_3
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 1193
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd982422cb58ebd90800000000000000
+      internalID: -7080074521104709156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_4
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1163
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e052ae1ae1d09c0800000000000000
+      internalID: -3959474816621933044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_5
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 1156
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1643fcf8f3165e20800000000000000
+      internalID: 3338878133858420253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_6
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1126
+        width: 25
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f45447a2264e4d590800000000000000
+      internalID: -7650238756725439153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1094
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5665d691e179d4110800000000000000
+      internalID: 1246818827382904421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_8
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1130
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b462abbb8de3a840800000000000000
+      internalID: 5234288376338867378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_9
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1127
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442c37d97c9e32df0800000000000000
+      internalID: -206064114379537852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_10
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 1133
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a81468098b0e280800000000000000
+      internalID: -9016003523128489328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_11
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1130
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269baca5e42776bb0800000000000000
+      internalID: -4942856385159579294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_12
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 1120
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535d2b36d25436ea0800000000000000
+      internalID: -5880780627167226571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_13
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 793
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c4b00a3e0f2a800800000000000000
+      internalID: 622324558963887155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_14
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 682
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8c2546850180c80800000000000000
+      internalID: -8356411136759641914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 490
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241704ea20834ba20800000000000000
+      internalID: 3077146029565440322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_16
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 465
+        width: 14
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6fecb331c8cfe90800000000000000
+      internalID: -6990558507350165783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_17
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 489
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9671c3c62ce62d210800000000000000
+      internalID: 1356268219110528873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_18
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 497
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e3c1748601e4150800000000000000
+      internalID: 5858638205311270403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_19
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 475
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4cc467a6c8f3e2d0800000000000000
+      internalID: -3250480973935752117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_20
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 449
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea3784a033662420800000000000000
+      internalID: 2604878495050316516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_21
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 449
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a98a08b599930a00800000000000000
+      internalID: 721589233626286497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_22
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 383
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f965615e95b23610800000000000000
+      internalID: 1599540509245008371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_23
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 399
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65911346a40f0e3f0800000000000000
+      internalID: -873434125410690730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 385
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d4ee36b298e2140800000000000000
+      internalID: 4696842280847166773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_25
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 62
+        width: 27
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c9455d53f3df340800000000000000
+      internalID: 4899141470093876232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_26
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 83
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311ff33497059bff0800000000000000
+      internalID: -19896241596927725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_27
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 81
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986880950593f00e0800000000000000
+      internalID: -2301557867309136247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_28
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 75
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7342546735f987d0800000000000000
+      internalID: -2915529665490566276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_29
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 13
+        width: 101
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb66041fd47d0c6e0800000000000000
+      internalID: -1819217519697697090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_30
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 78
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454390a7c949bdb30800000000000000
+      internalID: 4313204467920614484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_31
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 72
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511eb5a2d02ef35e0800000000000000
+      internalID: -1927573569318166251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_32
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 71
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5613926c7f116b0800000000000000
+      internalID: -5327204453735897625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_33
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 35
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3e9d75f66025430800000000000000
+      internalID: 3770082913347560444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_34
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141cb491b7e295bf0800000000000000
+      internalID: -335185591022141119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_35
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 57
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b8fd959a9110a30800000000000000
+      internalID: 4179650144324520770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_36
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 37
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b283f41c434cda0800000000000000
+      internalID: -5925553204850316534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_37
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 33
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a25f4543f2262f0800000000000000
+      internalID: -981169867003188580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_38
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 29
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d89ce00e1156a70800000000000000
+      internalID: 8819475099293420865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_39
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 35
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26db7fdbaf9492ce0800000000000000
+      internalID: -1429530065435640478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_40
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 13
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac67f7e2108ec7ea0800000000000000
+      internalID: -5873564722225252662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H03_CrystalDew_41
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 10
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f35bb109121f5320800000000000000
+      internalID: 2548775812727526391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H03_CrystalDew_0: -4748120535511754518
+      ICO_H03_CrystalDew_1: 4622860918933292905
+      ICO_H03_CrystalDew_10: -9016003523128489328
+      ICO_H03_CrystalDew_11: -4942856385159579294
+      ICO_H03_CrystalDew_12: -5880780627167226571
+      ICO_H03_CrystalDew_13: 622324558963887155
+      ICO_H03_CrystalDew_14: -8356411136759641914
+      ICO_H03_CrystalDew_15: 3077146029565440322
+      ICO_H03_CrystalDew_16: -6990558507350165783
+      ICO_H03_CrystalDew_17: 1356268219110528873
+      ICO_H03_CrystalDew_18: 5858638205311270403
+      ICO_H03_CrystalDew_19: -3250480973935752117
+      ICO_H03_CrystalDew_2: -4479268532194813655
+      ICO_H03_CrystalDew_20: 2604878495050316516
+      ICO_H03_CrystalDew_21: 721589233626286497
+      ICO_H03_CrystalDew_22: 1599540509245008371
+      ICO_H03_CrystalDew_23: -873434125410690730
+      ICO_H03_CrystalDew_24: 4696842280847166773
+      ICO_H03_CrystalDew_25: 4899141470093876232
+      ICO_H03_CrystalDew_26: -19896241596927725
+      ICO_H03_CrystalDew_27: -2301557867309136247
+      ICO_H03_CrystalDew_28: -2915529665490566276
+      ICO_H03_CrystalDew_29: -1819217519697697090
+      ICO_H03_CrystalDew_3: -7080074521104709156
+      ICO_H03_CrystalDew_30: 4313204467920614484
+      ICO_H03_CrystalDew_31: -1927573569318166251
+      ICO_H03_CrystalDew_32: -5327204453735897625
+      ICO_H03_CrystalDew_33: 3770082913347560444
+      ICO_H03_CrystalDew_34: -335185591022141119
+      ICO_H03_CrystalDew_35: 4179650144324520770
+      ICO_H03_CrystalDew_36: -5925553204850316534
+      ICO_H03_CrystalDew_37: -981169867003188580
+      ICO_H03_CrystalDew_38: 8819475099293420865
+      ICO_H03_CrystalDew_39: -1429530065435640478
+      ICO_H03_CrystalDew_4: -3959474816621933044
+      ICO_H03_CrystalDew_40: -5873564722225252662
+      ICO_H03_CrystalDew_41: 2548775812727526391
+      ICO_H03_CrystalDew_5: 3338878133858420253
+      ICO_H03_CrystalDew_6: -7650238756725439153
+      ICO_H03_CrystalDew_7: 1246818827382904421
+      ICO_H03_CrystalDew_8: 5234288376338867378
+      ICO_H03_CrystalDew_9: -206064114379537852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: c3d6aa33af78a2a409f1c5a001d876d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1761239738877168025
+    second: ICO_H02_DawnFlower_0
+  - first:
+      213: -9173520370555156648
+    second: ICO_H02_DawnFlower_1
+  - first:
+      213: 6640339676365546435
+    second: ICO_H02_DawnFlower_2
+  - first:
+      213: 2022591949399871084
+    second: ICO_H02_DawnFlower_3
+  - first:
+      213: 619925830000413039
+    second: ICO_H02_DawnFlower_4
+  - first:
+      213: -6594476417861678114
+    second: ICO_H02_DawnFlower_5
+  - first:
+      213: 8363624149953742188
+    second: ICO_H02_DawnFlower_6
+  - first:
+      213: -6940339106578288609
+    second: ICO_H02_DawnFlower_7
+  - first:
+      213: -1583969919693771568
+    second: ICO_H02_DawnFlower_8
+  - first:
+      213: 2932106985144073544
+    second: ICO_H02_DawnFlower_9
+  - first:
+      213: -2472026115629950163
+    second: ICO_H02_DawnFlower_10
+  - first:
+      213: -8577874704194845872
+    second: ICO_H02_DawnFlower_11
+  - first:
+      213: 1312775945259662946
+    second: ICO_H02_DawnFlower_12
+  - first:
+      213: 1337959870637587878
+    second: ICO_H02_DawnFlower_13
+  - first:
+      213: -4304084939562975836
+    second: ICO_H02_DawnFlower_14
+  - first:
+      213: -8784440669155344398
+    second: ICO_H02_DawnFlower_15
+  - first:
+      213: -1158122646590654206
+    second: ICO_H02_DawnFlower_16
+  - first:
+      213: -7179865570575118069
+    second: ICO_H02_DawnFlower_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766bce7f9c1de87e0800000000000000
+      internalID: -1761239738877168025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_1
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 1197
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857004d83db11b080800000000000000
+      internalID: -9173520370555156648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 966
+        width: 133
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c363bde0c9372c50800000000000000
+      internalID: 6640339676365546435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_3
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 960
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e4b8d69a0b11c10800000000000000
+      internalID: 2022591949399871084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_4
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 964
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f698344024b6a9800800000000000000
+      internalID: 619925830000413039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 927
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb0aa113a6bb74a0800000000000000
+      internalID: -6594476417861678114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_6
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 901
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c650fdc1adf811470800000000000000
+      internalID: 8363624149953742188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_7
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 915
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1036a3aa56feaf90800000000000000
+      internalID: -6940339106578288609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 869
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dcafb110cb940ae0800000000000000
+      internalID: -1583969919693771568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_9
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 867
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d34fc94cfe0b820800000000000000
+      internalID: 2932106985144073544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_10
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 713
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b536e585991bdd0800000000000000
+      internalID: -2472026115629950163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_11
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 618
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05348a0776445f880800000000000000
+      internalID: -8577874704194845872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_12
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 597
+        width: 30
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e31ee44cae73210800000000000000
+      internalID: 1312775945259662946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_13
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 481
+        width: 150
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adb41dd963619210800000000000000
+      internalID: 1337959870637587878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_14
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 488
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad7d3e2d81d444c0800000000000000
+      internalID: -4304084939562975836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_15
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 79
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff308cd0c5671680800000000000000
+      internalID: -8784440669155344398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_16
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 79
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209f0a3c6958defe0800000000000000
+      internalID: -1158122646590654206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H02_DawnFlower_17
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 79
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0110dadd4efb5c90800000000000000
+      internalID: -7179865570575118069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H02_DawnFlower_0: -1761239738877168025
+      ICO_H02_DawnFlower_1: -9173520370555156648
+      ICO_H02_DawnFlower_10: -2472026115629950163
+      ICO_H02_DawnFlower_11: -8577874704194845872
+      ICO_H02_DawnFlower_12: 1312775945259662946
+      ICO_H02_DawnFlower_13: 1337959870637587878
+      ICO_H02_DawnFlower_14: -4304084939562975836
+      ICO_H02_DawnFlower_15: -8784440669155344398
+      ICO_H02_DawnFlower_16: -1158122646590654206
+      ICO_H02_DawnFlower_17: -7179865570575118069
+      ICO_H02_DawnFlower_2: 6640339676365546435
+      ICO_H02_DawnFlower_3: 2022591949399871084
+      ICO_H02_DawnFlower_4: 619925830000413039
+      ICO_H02_DawnFlower_5: -6594476417861678114
+      ICO_H02_DawnFlower_6: 8363624149953742188
+      ICO_H02_DawnFlower_7: -6940339106578288609
+      ICO_H02_DawnFlower_8: -1583969919693771568
+      ICO_H02_DawnFlower_9: 2932106985144073544
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

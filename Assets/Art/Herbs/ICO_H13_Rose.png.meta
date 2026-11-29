@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 4b0e93eef0e6d8e44a7560b526697d42
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8927794616267671444
+    second: ICO_H13_Rose_0
+  - first:
+      213: -8068573063907520313
+    second: ICO_H13_Rose_1
+  - first:
+      213: -6529080303954988407
+    second: ICO_H13_Rose_2
+  - first:
+      213: -7473382085446980311
+    second: ICO_H13_Rose_3
+  - first:
+      213: 5587737219362193452
+    second: ICO_H13_Rose_4
+  - first:
+      213: -1231258437420180405
+    second: ICO_H13_Rose_5
+  - first:
+      213: -5676513661937494600
+    second: ICO_H13_Rose_6
+  - first:
+      213: 3590159294242817639
+    second: ICO_H13_Rose_7
+  - first:
+      213: -3727832887467301864
+    second: ICO_H13_Rose_8
+  - first:
+      213: 8468286291788656810
+    second: ICO_H13_Rose_9
+  - first:
+      213: 8581219871561423684
+    second: ICO_H13_Rose_10
+  - first:
+      213: -8158953125232406254
+    second: ICO_H13_Rose_11
+  - first:
+      213: -1570639044054418557
+    second: ICO_H13_Rose_12
+  - first:
+      213: 1865286602812012568
+    second: ICO_H13_Rose_13
+  - first:
+      213: -2884269706895510832
+    second: ICO_H13_Rose_14
+  - first:
+      213: 7257062598017403701
+    second: ICO_H13_Rose_15
+  - first:
+      213: -8267775372906504075
+    second: ICO_H13_Rose_16
+  - first:
+      213: 2468440250070021959
+    second: ICO_H13_Rose_17
+  - first:
+      213: -5139375026848702687
+    second: ICO_H13_Rose_18
+  - first:
+      213: -2326655531201568581
+    second: ICO_H13_Rose_19
+  - first:
+      213: -265405584847981089
+    second: ICO_H13_Rose_20
+  - first:
+      213: -1594568306401621227
+    second: ICO_H13_Rose_21
+  - first:
+      213: 153222429257239900
+    second: ICO_H13_Rose_22
+  - first:
+      213: 4618661734188919936
+    second: ICO_H13_Rose_23
+  - first:
+      213: 108058985945405610
+    second: ICO_H13_Rose_24
+  - first:
+      213: 7644750528788066150
+    second: ICO_H13_Rose_25
+  - first:
+      213: 1031331016625441049
+    second: ICO_H13_Rose_26
+  - first:
+      213: -1205035230714756546
+    second: ICO_H13_Rose_27
+  - first:
+      213: -4248662342255460714
+    second: ICO_H13_Rose_28
+  - first:
+      213: -4946736346033205539
+    second: ICO_H13_Rose_29
+  - first:
+      213: -5732863425222285836
+    second: ICO_H13_Rose_30
+  - first:
+      213: 4251397253992313842
+    second: ICO_H13_Rose_31
+  - first:
+      213: -1769858733596288038
+    second: ICO_H13_Rose_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H13_Rose_0
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1243
+        width: 59
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6878b5191a1a1480800000000000000
+      internalID: -8927794616267671444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0d1892c8ba60090800000000000000
+      internalID: -8068573063907520313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_2
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1207
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98273cc5e0c0465a0800000000000000
+      internalID: -6529080303954988407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1211
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d2a26c696394890800000000000000
+      internalID: -7473382085446980311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_4
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1212
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20005a5561ab8d40800000000000000
+      internalID: 5587737219362193452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_5
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 1213
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c1ed289f0b9eee0800000000000000
+      internalID: -1231258437420180405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 507
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5509166e8f831b0800000000000000
+      internalID: -5676513661937494600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_7
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 461
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766096c4bdec2d130800000000000000
+      internalID: 3590159294242817639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_8
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 481
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8142e706db3144cc0800000000000000
+      internalID: -3727832887467301864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_9
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 469
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa07f56f385658570800000000000000
+      internalID: 8468286291788656810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_10
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 452
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b11f7020e961770800000000000000
+      internalID: 8581219871561423684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_11
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 433
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211957f4c5395ce80800000000000000
+      internalID: -8158953125232406254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_12
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 385
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38bf6cc6c18f33ae0800000000000000
+      internalID: -1570639044054418557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_13
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 136
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818b7e45844d2e910800000000000000
+      internalID: 1865286602812012568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_14
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 101
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2b21cabf309f7d0800000000000000
+      internalID: -2884269706895510832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_15
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 17
+        width: 69
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bc99bbbf346b460800000000000000
+      internalID: 7257062598017403701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_16
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5706f275a16f24d80800000000000000
+      internalID: -8267775372906504075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_17
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 81
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74733be3459a14220800000000000000
+      internalID: 2468440250070021959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_18
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 35
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f5b2584a54da8b0800000000000000
+      internalID: -5139375026848702687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_19
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 62
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0680c1f1f06bfd0800000000000000
+      internalID: -2326655531201568581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_20
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 65
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd53bb9d607115cf0800000000000000
+      internalID: -265405584847981089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_21
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 34
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bc5ded294fed9e0800000000000000
+      internalID: -1594568306401621227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_22
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 33
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d0083dcfa502200800000000000000
+      internalID: 153222429257239900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_23
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 31
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c25046068c81040800000000000000
+      internalID: 4618661734188919936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_24
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 37
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa890104317ef7100800000000000000
+      internalID: 108058985945405610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_25
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 31
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f64e03a1c971a60800000000000000
+      internalID: 7644750528788066150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_26
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 31
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9194dcb6816005e00800000000000000
+      internalID: 1031331016625441049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_27
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 17
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e328a6b97dad64fe0800000000000000
+      internalID: -1205035230714756546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_28
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 22
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69eb84f2c18b905c0800000000000000
+      internalID: -4248662342255460714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_29
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 15
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde4d219089a95bb0800000000000000
+      internalID: -4946736346033205539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_30
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 15
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5ebc9b617c070b0800000000000000
+      internalID: -5732863425222285836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_31
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 15
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f37843174ffffa30800000000000000
+      internalID: 4251397253992313842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H13_Rose_32
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 15
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbde51ebd23077e0800000000000000
+      internalID: -1769858733596288038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H13_Rose_0: -8927794616267671444
+      ICO_H13_Rose_1: -8068573063907520313
+      ICO_H13_Rose_10: 8581219871561423684
+      ICO_H13_Rose_11: -8158953125232406254
+      ICO_H13_Rose_12: -1570639044054418557
+      ICO_H13_Rose_13: 1865286602812012568
+      ICO_H13_Rose_14: -2884269706895510832
+      ICO_H13_Rose_15: 7257062598017403701
+      ICO_H13_Rose_16: -8267775372906504075
+      ICO_H13_Rose_17: 2468440250070021959
+      ICO_H13_Rose_18: -5139375026848702687
+      ICO_H13_Rose_19: -2326655531201568581
+      ICO_H13_Rose_2: -6529080303954988407
+      ICO_H13_Rose_20: -265405584847981089
+      ICO_H13_Rose_21: -1594568306401621227
+      ICO_H13_Rose_22: 153222429257239900
+      ICO_H13_Rose_23: 4618661734188919936
+      ICO_H13_Rose_24: 108058985945405610
+      ICO_H13_Rose_25: 7644750528788066150
+      ICO_H13_Rose_26: 1031331016625441049
+      ICO_H13_Rose_27: -1205035230714756546
+      ICO_H13_Rose_28: -4248662342255460714
+      ICO_H13_Rose_29: -4946736346033205539
+      ICO_H13_Rose_3: -7473382085446980311
+      ICO_H13_Rose_30: -5732863425222285836
+      ICO_H13_Rose_31: 4251397253992313842
+      ICO_H13_Rose_32: -1769858733596288038
+      ICO_H13_Rose_4: 5587737219362193452
+      ICO_H13_Rose_5: -1231258437420180405
+      ICO_H13_Rose_6: -5676513661937494600
+      ICO_H13_Rose_7: 3590159294242817639
+      ICO_H13_Rose_8: -3727832887467301864
+      ICO_H13_Rose_9: 8468286291788656810
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

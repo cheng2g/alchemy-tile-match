@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: d48508618bd166140ac59be62ddb2f14
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2185569908599059629
+    second: ICO_H11_LicoriceRoot_0
+  - first:
+      213: -5301051058218869237
+    second: ICO_H11_LicoriceRoot_1
+  - first:
+      213: 7036207545046689224
+    second: ICO_H11_LicoriceRoot_2
+  - first:
+      213: -1863477281871911776
+    second: ICO_H11_LicoriceRoot_3
+  - first:
+      213: 3121786916758669624
+    second: ICO_H11_LicoriceRoot_4
+  - first:
+      213: -1672130670638139167
+    second: ICO_H11_LicoriceRoot_5
+  - first:
+      213: -2553305354352975947
+    second: ICO_H11_LicoriceRoot_6
+  - first:
+      213: -3041506870981907575
+    second: ICO_H11_LicoriceRoot_7
+  - first:
+      213: -8369973705531592586
+    second: ICO_H11_LicoriceRoot_8
+  - first:
+      213: 8080113453357880183
+    second: ICO_H11_LicoriceRoot_9
+  - first:
+      213: -9159231235086768896
+    second: ICO_H11_LicoriceRoot_10
+  - first:
+      213: -6291811218206185178
+    second: ICO_H11_LicoriceRoot_11
+  - first:
+      213: 2516100403296772800
+    second: ICO_H11_LicoriceRoot_12
+  - first:
+      213: -7721891005283084374
+    second: ICO_H11_LicoriceRoot_13
+  - first:
+      213: -6130969013032008949
+    second: ICO_H11_LicoriceRoot_14
+  - first:
+      213: 8743770006851394076
+    second: ICO_H11_LicoriceRoot_15
+  - first:
+      213: -393361431908689991
+    second: ICO_H11_LicoriceRoot_16
+  - first:
+      213: 4783416781220139802
+    second: ICO_H11_LicoriceRoot_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1251
+        height: 1246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b8b2e6fbb4ba1e0800000000000000
+      internalID: -2185569908599059629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_1
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1220
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ed7a21622ee66b0800000000000000
+      internalID: -5301051058218869237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_2
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 1209
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c56e689b71a5a160800000000000000
+      internalID: 7036207545046689224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_3
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 1223
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4a30709499326e0800000000000000
+      internalID: -1863477281871911776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_4
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 1195
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839ccdd29a0d25b20800000000000000
+      internalID: 3121786916758669624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_5
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 1189
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8f39ea3066bc8e0800000000000000
+      internalID: -1672130670638139167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_6
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 1108
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf10b6ee46d09cd0800000000000000
+      internalID: -2553305354352975947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_7
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 1114
+        width: 40
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ba63d8d956ac5d0800000000000000
+      internalID: -3041506870981907575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_8
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1140
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670fd66c241e7db80800000000000000
+      internalID: -8369973705531592586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_9
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1138
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77350442064522070800000000000000
+      internalID: 8080113453357880183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_10
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1050
+        width: 47
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005adf828bfd3e080800000000000000
+      internalID: -9159231235086768896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_11
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 982
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629a001580ffea8a0800000000000000
+      internalID: -6291811218206185178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_12
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 980
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2a8b56cfbfae220800000000000000
+      internalID: 2516100403296772800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_13
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 921
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa751d30b0556d490800000000000000
+      internalID: -7721891005283084374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_14
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 204
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03cc497a2c6aeaa0800000000000000
+      internalID: -6130969013032008949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_15
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 198
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a9718ae7c185970800000000000000
+      internalID: 8743770006851394076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_16
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 182
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b75ebe9cdf7a8af0800000000000000
+      internalID: -393361431908689991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H11_LicoriceRoot_17
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 23
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13d449083c126240800000000000000
+      internalID: 4783416781220139802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H11_LicoriceRoot_0: -2185569908599059629
+      ICO_H11_LicoriceRoot_1: -5301051058218869237
+      ICO_H11_LicoriceRoot_10: -9159231235086768896
+      ICO_H11_LicoriceRoot_11: -6291811218206185178
+      ICO_H11_LicoriceRoot_12: 2516100403296772800
+      ICO_H11_LicoriceRoot_13: -7721891005283084374
+      ICO_H11_LicoriceRoot_14: -6130969013032008949
+      ICO_H11_LicoriceRoot_15: 8743770006851394076
+      ICO_H11_LicoriceRoot_16: -393361431908689991
+      ICO_H11_LicoriceRoot_17: 4783416781220139802
+      ICO_H11_LicoriceRoot_2: 7036207545046689224
+      ICO_H11_LicoriceRoot_3: -1863477281871911776
+      ICO_H11_LicoriceRoot_4: 3121786916758669624
+      ICO_H11_LicoriceRoot_5: -1672130670638139167
+      ICO_H11_LicoriceRoot_6: -2553305354352975947
+      ICO_H11_LicoriceRoot_7: -3041506870981907575
+      ICO_H11_LicoriceRoot_8: -8369973705531592586
+      ICO_H11_LicoriceRoot_9: 8080113453357880183
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

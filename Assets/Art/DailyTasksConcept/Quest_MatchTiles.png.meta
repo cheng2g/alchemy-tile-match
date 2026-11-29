@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 6d7089e0c6af607449dfa4c1a19360e8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6999043543137083558
+    second: Quest_MatchTiles_0
+  - first:
+      213: -7219232095909243046
+    second: Quest_MatchTiles_1
+  - first:
+      213: 1375173756657744894
+    second: Quest_MatchTiles_2
+  - first:
+      213: 5964764797017814761
+    second: Quest_MatchTiles_3
+  - first:
+      213: -2980823771465386668
+    second: Quest_MatchTiles_4
+  - first:
+      213: -3214559083707892317
+    second: Quest_MatchTiles_5
+  - first:
+      213: 2421949474867643604
+    second: Quest_MatchTiles_6
+  - first:
+      213: 8354604083078325400
+    second: Quest_MatchTiles_7
+  - first:
+      213: 2409133195751022401
+    second: Quest_MatchTiles_8
+  - first:
+      213: -7810029555562203364
+    second: Quest_MatchTiles_9
+  - first:
+      213: -3137492176240187249
+    second: Quest_MatchTiles_10
+  - first:
+      213: 5308546203209790915
+    second: Quest_MatchTiles_11
+  - first:
+      213: 177599928453409414
+    second: Quest_MatchTiles_12
+  - first:
+      213: 3430105572219469736
+    second: Quest_MatchTiles_13
+  - first:
+      213: 5816890695896403891
+    second: Quest_MatchTiles_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quest_MatchTiles_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1505
+        height: 973
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a06d2c1509912160800000000000000
+      internalID: 6999043543137083558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_1
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 961
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a571b3c68a220db90800000000000000
+      internalID: -7219232095909243046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_2
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 967
+        width: 15
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb3606ee39951310800000000000000
+      internalID: 1375173756657744894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_3
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 966
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6700feaf917c250800000000000000
+      internalID: 5964764797017814761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_4
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 947
+        width: 28
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455f3cba29cf1a6d0800000000000000
+      internalID: -2980823771465386668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_5
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 949
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3adf51a7b879363d0800000000000000
+      internalID: -3214559083707892317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_6
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 941
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d40e61273e7c9120800000000000000
+      internalID: 2421949474867643604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_7
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 941
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89469e2262481f370800000000000000
+      internalID: 8354604083078325400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_8
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 940
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f575d90e5fe6120800000000000000
+      internalID: 2409133195751022401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_9
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 912
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17b96f9f733d9390800000000000000
+      internalID: -7810029555562203364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_10
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 919
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88e2a52d736574d0800000000000000
+      internalID: -3137492176240187249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_11
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 906
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5711c55aebba940800000000000000
+      internalID: 5308546203209790915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_12
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 895
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68aa997a136f67200800000000000000
+      internalID: 177599928453409414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_13
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 780
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afba3e28de2a9f20800000000000000
+      internalID: 3430105572219469736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_MatchTiles_14
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 21
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf0e2ac44fb9b050800000000000000
+      internalID: 5816890695896403891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quest_MatchTiles_0: 6999043543137083558
+      Quest_MatchTiles_1: -7219232095909243046
+      Quest_MatchTiles_10: -3137492176240187249
+      Quest_MatchTiles_11: 5308546203209790915
+      Quest_MatchTiles_12: 177599928453409414
+      Quest_MatchTiles_13: 3430105572219469736
+      Quest_MatchTiles_14: 5816890695896403891
+      Quest_MatchTiles_2: 1375173756657744894
+      Quest_MatchTiles_3: 5964764797017814761
+      Quest_MatchTiles_4: -2980823771465386668
+      Quest_MatchTiles_5: -3214559083707892317
+      Quest_MatchTiles_6: 2421949474867643604
+      Quest_MatchTiles_7: 8354604083078325400
+      Quest_MatchTiles_8: 2409133195751022401
+      Quest_MatchTiles_9: -7810029555562203364
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

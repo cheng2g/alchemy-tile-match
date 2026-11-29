@@ -1,0 +1,1898 @@
+fileFormatVersion: 2
+guid: fbfe45eb3701b0a47a337ae303083488
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8316950149988563326
+    second: ICO_H16_Artichoke_0
+  - first:
+      213: 742543118899987464
+    second: ICO_H16_Artichoke_1
+  - first:
+      213: -2949462524595666321
+    second: ICO_H16_Artichoke_2
+  - first:
+      213: -1148624527255171778
+    second: ICO_H16_Artichoke_3
+  - first:
+      213: 8989986569779871684
+    second: ICO_H16_Artichoke_4
+  - first:
+      213: -8222861834795189893
+    second: ICO_H16_Artichoke_5
+  - first:
+      213: 1674205648025731956
+    second: ICO_H16_Artichoke_6
+  - first:
+      213: -6274096766427923905
+    second: ICO_H16_Artichoke_7
+  - first:
+      213: 1596871222862486206
+    second: ICO_H16_Artichoke_8
+  - first:
+      213: 6420289680623944004
+    second: ICO_H16_Artichoke_9
+  - first:
+      213: -3621780626077748485
+    second: ICO_H16_Artichoke_10
+  - first:
+      213: -3939010242399236000
+    second: ICO_H16_Artichoke_11
+  - first:
+      213: 4901192054078654965
+    second: ICO_H16_Artichoke_12
+  - first:
+      213: -2050797131503110767
+    second: ICO_H16_Artichoke_13
+  - first:
+      213: 3640512346818302154
+    second: ICO_H16_Artichoke_14
+  - first:
+      213: 566140776032487747
+    second: ICO_H16_Artichoke_15
+  - first:
+      213: 929149613584492622
+    second: ICO_H16_Artichoke_16
+  - first:
+      213: 3105099870695841541
+    second: ICO_H16_Artichoke_17
+  - first:
+      213: -2970730737469546373
+    second: ICO_H16_Artichoke_18
+  - first:
+      213: 4855137551162141920
+    second: ICO_H16_Artichoke_19
+  - first:
+      213: -2458332817022711461
+    second: ICO_H16_Artichoke_20
+  - first:
+      213: -7199046810490595959
+    second: ICO_H16_Artichoke_21
+  - first:
+      213: -8334461386492041446
+    second: ICO_H16_Artichoke_22
+  - first:
+      213: 6546954879035549347
+    second: ICO_H16_Artichoke_23
+  - first:
+      213: -7601713521140082313
+    second: ICO_H16_Artichoke_24
+  - first:
+      213: 5657027078047159452
+    second: ICO_H16_Artichoke_25
+  - first:
+      213: 7270745416690036553
+    second: ICO_H16_Artichoke_26
+  - first:
+      213: -4637984221782888250
+    second: ICO_H16_Artichoke_27
+  - first:
+      213: 7640791711594682025
+    second: ICO_H16_Artichoke_28
+  - first:
+      213: -8770648697489041809
+    second: ICO_H16_Artichoke_29
+  - first:
+      213: 3965472454787972015
+    second: ICO_H16_Artichoke_30
+  - first:
+      213: 9219020764743939637
+    second: ICO_H16_Artichoke_31
+  - first:
+      213: 6400288986654853786
+    second: ICO_H16_Artichoke_32
+  - first:
+      213: 4831412907956418983
+    second: ICO_H16_Artichoke_33
+  - first:
+      213: 6178577923260802026
+    second: ICO_H16_Artichoke_34
+  - first:
+      213: 4537411148524255970
+    second: ICO_H16_Artichoke_35
+  - first:
+      213: 7758419238811893731
+    second: ICO_H16_Artichoke_36
+  - first:
+      213: 1327672590759482856
+    second: ICO_H16_Artichoke_37
+  - first:
+      213: 2002858698408556204
+    second: ICO_H16_Artichoke_38
+  - first:
+      213: 4794909623028417967
+    second: ICO_H16_Artichoke_39
+  - first:
+      213: -6540029369303864775
+    second: ICO_H16_Artichoke_40
+  - first:
+      213: -5629389234938901084
+    second: ICO_H16_Artichoke_41
+  - first:
+      213: -6314244976926127683
+    second: ICO_H16_Artichoke_42
+  - first:
+      213: -2570461299267100509
+    second: ICO_H16_Artichoke_43
+  - first:
+      213: 7689626446028276703
+    second: ICO_H16_Artichoke_44
+  - first:
+      213: -384503855446754351
+    second: ICO_H16_Artichoke_45
+  - first:
+      213: 961971953788968245
+    second: ICO_H16_Artichoke_46
+  - first:
+      213: -1452448004012050091
+    second: ICO_H16_Artichoke_47
+  - first:
+      213: -2184407335866683362
+    second: ICO_H16_Artichoke_48
+  - first:
+      213: -642706574496212412
+    second: ICO_H16_Artichoke_49
+  - first:
+      213: -1121165866699528716
+    second: ICO_H16_Artichoke_50
+  - first:
+      213: -1808188338842075536
+    second: ICO_H16_Artichoke_51
+  - first:
+      213: 4883171527150577168
+    second: ICO_H16_Artichoke_52
+  - first:
+      213: -4872272711050571878
+    second: ICO_H16_Artichoke_53
+  - first:
+      213: 1549717625053174897
+    second: ICO_H16_Artichoke_54
+  - first:
+      213: -1734081713311651515
+    second: ICO_H16_Artichoke_55
+  - first:
+      213: -7930428835241420831
+    second: ICO_H16_Artichoke_56
+  - first:
+      213: 1297093834424005520
+    second: ICO_H16_Artichoke_57
+  - first:
+      213: -429043515664611958
+    second: ICO_H16_Artichoke_58
+  - first:
+      213: -2008079609677250780
+    second: ICO_H16_Artichoke_59
+  - first:
+      213: 6135042506151742927
+    second: ICO_H16_Artichoke_60
+  - first:
+      213: 8744887899800322424
+    second: ICO_H16_Artichoke_61
+  - first:
+      213: 3386719796739999228
+    second: ICO_H16_Artichoke_62
+  - first:
+      213: -5622342146420401063
+    second: ICO_H16_Artichoke_63
+  - first:
+      213: 1108485458415765623
+    second: ICO_H16_Artichoke_64
+  - first:
+      213: -3323039629720747598
+    second: ICO_H16_Artichoke_65
+  - first:
+      213: 4232840896449854644
+    second: ICO_H16_Artichoke_66
+  - first:
+      213: -872829585417830937
+    second: ICO_H16_Artichoke_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1004
+        width: 39
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286cc4757e1449c80800000000000000
+      internalID: -8316950149988563326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1215
+        height: 1249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804c170580b0e4a00800000000000000
+      internalID: 742543118899987464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_2
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 1011
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f620627f5776117d0800000000000000
+      internalID: -2949462524595666321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_3
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1016
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d87a004144f00f0800000000000000
+      internalID: -1148624527255171778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_4
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 1108
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cff24b7729d2cc70800000000000000
+      internalID: 8989986569779871684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_5
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1068
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b797ae35ab682ed80800000000000000
+      internalID: -8222861834795189893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_6
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1036
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473c683aa29fb3710800000000000000
+      internalID: 1674205648025731956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_7
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 1036
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3af2a68b3eede8a0800000000000000
+      internalID: -6274096766427923905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_8
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1072
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba13c6aae9392610800000000000000
+      internalID: 1596871222862486206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_9
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1088
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44142b8c273791950800000000000000
+      internalID: 6420289680623944004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_10
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 1034
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf27e38a5b9dcbdc0800000000000000
+      internalID: -3621780626077748485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_11
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 1067
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0601b27ed03d559c0800000000000000
+      internalID: -3939010242399236000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_12
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 1024
+        width: 136
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9435f9438840440800000000000000
+      internalID: 4901192054078654965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_13
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 1042
+        width: 40
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195fd5edfda1a83e0800000000000000
+      internalID: -2050797131503110767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_14
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 1020
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac05780f0b2b58230800000000000000
+      internalID: 3640512346818302154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_15
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 989
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349c74849065bd700800000000000000
+      internalID: 566140776032487747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_16
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 988
+        width: 42
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4825e496a005ec00800000000000000
+      internalID: 929149613584492622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_17
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 787
+        width: 94
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50fdfe081e7871b20800000000000000
+      internalID: 3105099870695841541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_18
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 986
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b702bc54228d5c6d0800000000000000
+      internalID: -2970730737469546373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 967
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eceda011e9e06340800000000000000
+      internalID: 4855137551162141920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_20
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 953
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b590da5e35f32edd0800000000000000
+      internalID: -2458332817022711461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_21
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 960
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9859c4b6119d71c90800000000000000
+      internalID: -7199046810490595959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_22
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 586
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17aeefd68b065c80800000000000000
+      internalID: -8334461386492041446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_23
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 568
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a6ac6576c47bda50800000000000000
+      internalID: 6546954879035549347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_24
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 537
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779592004d9418690800000000000000
+      internalID: -7601713521140082313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_25
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 560
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9454cfb72cc18e40800000000000000
+      internalID: 5657027078047159452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_26
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 568
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94feb163f60e6e460800000000000000
+      internalID: 7270745416690036553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 457
+        width: 13
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0b3c26ce192afb0800000000000000
+      internalID: -4637984221782888250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 540
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a6995c349b890a60800000000000000
+      internalID: 7640791711594682025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_29
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 532
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f665c608a75684680800000000000000
+      internalID: -8770648697489041809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_30
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 534
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabbb3a0030380730800000000000000
+      internalID: 3965472454787972015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_31
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 484
+        width: 36
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53633838a8a80ff70800000000000000
+      internalID: 9219020764743939637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_32
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 507
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a48655ce462d850800000000000000
+      internalID: 6400288986654853786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_33
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 505
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9bafd1170ac0340800000000000000
+      internalID: 4831412907956418983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_34
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 479
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3e70db2e7beb550800000000000000
+      internalID: 6178577923260802026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_35
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 471
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ea7fab366f18fe30800000000000000
+      internalID: 4537411148524255970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_36
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 463
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef70fb11317bab60800000000000000
+      internalID: 7758419238811893731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_37
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 459
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5dd3edf27dc6210800000000000000
+      internalID: 1327672590759482856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_38
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 467
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca671f5ef559bcb10800000000000000
+      internalID: 2002858698408556204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa506bac5e0fa8240800000000000000
+      internalID: 4794909623028417967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_40
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 430
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a650e60f52d35a0800000000000000
+      internalID: -6540029369303864775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_41
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 408
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad0f0d015460e1b0800000000000000
+      internalID: -5629389234938901084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_42
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 403
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db90685d5ab4f58a0800000000000000
+      internalID: -6314244976926127683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_43
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 393
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0ab443113e35cd0800000000000000
+      internalID: -2570461299267100509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_44
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 409
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd307f2e28a07ba60800000000000000
+      internalID: 7689626446028276703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_45
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 375
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbf359d7c7f9aaf0800000000000000
+      internalID: -384503855446754351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_46
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 302
+        width: 86
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53dda7d256c995d00800000000000000
+      internalID: 961971953788968245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_47
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 297
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559f22a5c3ed7dbe0800000000000000
+      internalID: -1452448004012050091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_48
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10b8ecf91d6fa1e0800000000000000
+      internalID: -2184407335866683362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_49
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 274
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a585496c5a417f0800000000000000
+      internalID: -642706574496212412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_50
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 248
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5e41d9591d070f0800000000000000
+      internalID: -1121165866699528716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_51
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 95
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e7058394608e6e0800000000000000
+      internalID: -1808188338842075536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_52
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 97
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016ac1db1a284c340800000000000000
+      internalID: 4883171527150577168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_53
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 29
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f4001a8c5326cb0800000000000000
+      internalID: -4872272711050571878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_54
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 85
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cd47f18f3b18510800000000000000
+      internalID: 1549717625053174897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_55
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 81
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549ee8a8edd4fe7e0800000000000000
+      internalID: -1734081713311651515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_56
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 65
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e79be6ddf471f190800000000000000
+      internalID: -7930428835241420831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_57
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093313958f3300210800000000000000
+      internalID: 1297093834424005520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_58
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 31
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8540a7123bbb0af0800000000000000
+      internalID: -429043515664611958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_59
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 31
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42f7b78fb3ed124e0800000000000000
+      internalID: -2008079609677250780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_60
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 39
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcdc81d87ac042550800000000000000
+      internalID: 6135042506151742927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_61
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 31
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871c53466351c5970800000000000000
+      internalID: 8744887899800322424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_62
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 7
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5887626bb000f20800000000000000
+      internalID: 3386719796739999228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_63
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 25
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c97e43b9d69f1b0800000000000000
+      internalID: -5622342146420401063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_64
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 23
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778ce83c6a1226f00800000000000000
+      internalID: 1108485458415765623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_65
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 17
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b103ff101132e1d0800000000000000
+      internalID: -3323039629720747598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_66
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 13
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bcb3a76e521eba30800000000000000
+      internalID: 4232840896449854644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_H16_Artichoke_67
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 23
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edf7b3dd1613e3f0800000000000000
+      internalID: -872829585417830937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_H16_Artichoke_0: -8316950149988563326
+      ICO_H16_Artichoke_1: 742543118899987464
+      ICO_H16_Artichoke_10: -3621780626077748485
+      ICO_H16_Artichoke_11: -3939010242399236000
+      ICO_H16_Artichoke_12: 4901192054078654965
+      ICO_H16_Artichoke_13: -2050797131503110767
+      ICO_H16_Artichoke_14: 3640512346818302154
+      ICO_H16_Artichoke_15: 566140776032487747
+      ICO_H16_Artichoke_16: 929149613584492622
+      ICO_H16_Artichoke_17: 3105099870695841541
+      ICO_H16_Artichoke_18: -2970730737469546373
+      ICO_H16_Artichoke_19: 4855137551162141920
+      ICO_H16_Artichoke_2: -2949462524595666321
+      ICO_H16_Artichoke_20: -2458332817022711461
+      ICO_H16_Artichoke_21: -7199046810490595959
+      ICO_H16_Artichoke_22: -8334461386492041446
+      ICO_H16_Artichoke_23: 6546954879035549347
+      ICO_H16_Artichoke_24: -7601713521140082313
+      ICO_H16_Artichoke_25: 5657027078047159452
+      ICO_H16_Artichoke_26: 7270745416690036553
+      ICO_H16_Artichoke_27: -4637984221782888250
+      ICO_H16_Artichoke_28: 7640791711594682025
+      ICO_H16_Artichoke_29: -8770648697489041809
+      ICO_H16_Artichoke_3: -1148624527255171778
+      ICO_H16_Artichoke_30: 3965472454787972015
+      ICO_H16_Artichoke_31: 9219020764743939637
+      ICO_H16_Artichoke_32: 6400288986654853786
+      ICO_H16_Artichoke_33: 4831412907956418983
+      ICO_H16_Artichoke_34: 6178577923260802026
+      ICO_H16_Artichoke_35: 4537411148524255970
+      ICO_H16_Artichoke_36: 7758419238811893731
+      ICO_H16_Artichoke_37: 1327672590759482856
+      ICO_H16_Artichoke_38: 2002858698408556204
+      ICO_H16_Artichoke_39: 4794909623028417967
+      ICO_H16_Artichoke_4: 8989986569779871684
+      ICO_H16_Artichoke_40: -6540029369303864775
+      ICO_H16_Artichoke_41: -5629389234938901084
+      ICO_H16_Artichoke_42: -6314244976926127683
+      ICO_H16_Artichoke_43: -2570461299267100509
+      ICO_H16_Artichoke_44: 7689626446028276703
+      ICO_H16_Artichoke_45: -384503855446754351
+      ICO_H16_Artichoke_46: 961971953788968245
+      ICO_H16_Artichoke_47: -1452448004012050091
+      ICO_H16_Artichoke_48: -2184407335866683362
+      ICO_H16_Artichoke_49: -642706574496212412
+      ICO_H16_Artichoke_5: -8222861834795189893
+      ICO_H16_Artichoke_50: -1121165866699528716
+      ICO_H16_Artichoke_51: -1808188338842075536
+      ICO_H16_Artichoke_52: 4883171527150577168
+      ICO_H16_Artichoke_53: -4872272711050571878
+      ICO_H16_Artichoke_54: 1549717625053174897
+      ICO_H16_Artichoke_55: -1734081713311651515
+      ICO_H16_Artichoke_56: -7930428835241420831
+      ICO_H16_Artichoke_57: 1297093834424005520
+      ICO_H16_Artichoke_58: -429043515664611958
+      ICO_H16_Artichoke_59: -2008079609677250780
+      ICO_H16_Artichoke_6: 1674205648025731956
+      ICO_H16_Artichoke_60: 6135042506151742927
+      ICO_H16_Artichoke_61: 8744887899800322424
+      ICO_H16_Artichoke_62: 3386719796739999228
+      ICO_H16_Artichoke_63: -5622342146420401063
+      ICO_H16_Artichoke_64: 1108485458415765623
+      ICO_H16_Artichoke_65: -3323039629720747598
+      ICO_H16_Artichoke_66: 4232840896449854644
+      ICO_H16_Artichoke_67: -872829585417830937
+      ICO_H16_Artichoke_7: -6274096766427923905
+      ICO_H16_Artichoke_8: 1596871222862486206
+      ICO_H16_Artichoke_9: 6420289680623944004
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
