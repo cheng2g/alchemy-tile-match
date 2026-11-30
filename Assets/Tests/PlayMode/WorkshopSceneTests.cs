@@ -39,8 +39,13 @@ namespace AlchemyTileMatch.Tests
 
             Assert.AreEqual(60, workshop.Sell("cooling_potion", 1));
             Assert.AreEqual(60, progress.Gold);
-            controller.ShowTab(WorkshopTab.Recipes);
+            Assert.IsFalse(controller.IsRecipesOpen, "Recipes là popup, mặc định đóng");
+            controller.OpenRecipes();
+            Assert.IsTrue(controller.IsRecipesOpen);
+            Assert.AreEqual(WorkshopTab.Brew, controller.CurrentTab, "Mở Recipes không đổi tab");
             yield return null;
+            controller.CloseRecipes();
+            Assert.IsFalse(controller.IsRecipesOpen);
         }
     }
 }

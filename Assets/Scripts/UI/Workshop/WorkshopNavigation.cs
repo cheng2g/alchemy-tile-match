@@ -1,11 +1,10 @@
 namespace AlchemyTileMatch
 {
-    /// <summary>Tab của scene Workshop.</summary>
+    /// <summary>Tab của scene Workshop. Recipes không phải tab mà là popup mở từ nút Recipes (theo Figma).</summary>
     public enum WorkshopTab
     {
         Brew,
-        Inventory,
-        Recipes
+        Inventory
     }
 
     /// <summary>Truyền tab cần mở khi chuyển sang scene Workshop (nút Workshop hoặc Inventory ở MainMenu).</summary>

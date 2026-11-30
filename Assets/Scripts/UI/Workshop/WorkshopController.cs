@@ -6,22 +6,25 @@ using UnityEngine.UI;
 namespace AlchemyTileMatch
 {
     /// <summary>
-    /// Scene Workshop với 3 tab (Brew, Inventory, Recipes). Chỉ hiển thị và gọi WorkshopService; không chứa luật.
+    /// Scene Workshop chứa 2 màn riêng (theo Figma, xác nhận 30/11/2026): Workshop (Brew) và Inventory (Herbs / Potions),
+    /// chuyển qua lại bằng thanh điều hướng dưới (Shop / Workshop / Home / Inventory), KHÔNG có hàng tab Brew/Inventory.
+    /// Recipes là POPUP mở từ nút Recipes trên màn Brew.
+    /// Chỉ hiển thị và gọi WorkshopService; không chứa luật.
     /// Bố cục theo các màn Figma "04 / Workshop – Brew", "15–16 / Inventory", "Workshop / Recipes" (bản tạm, chưa dùng art Figma).
     /// </summary>
     public sealed class WorkshopController : MonoBehaviour
     {
         private static readonly Color TabNormal = new Color(0.30f, 0.22f, 0.42f);
         private static readonly Color TabSelected = new Color(0.95f, 0.75f, 0.35f);
+        private static readonly Color NavNormal = new Color(0.12f, 0.45f, 0.42f);
 
-        [Header("Tab")]
-        [SerializeField] private Button brewTabButton;
-        [SerializeField] private Button inventoryTabButton;
-        [SerializeField] private Button recipesTabButton;
+        [Header("Thanh điều hướng dưới")]
+        [SerializeField] private Button shopNavButton;
+        [SerializeField] private Button workshopNavButton;
+        [SerializeField] private Button homeNavButton;
+        [SerializeField] private Button inventoryNavButton;
         [SerializeField] private GameObject brewPanel;
         [SerializeField] private GameObject inventoryPanel;
-        [SerializeField] private GameObject recipesPanel;
-        [SerializeField] private Button homeButton;
 
         [Header("Brew")]
         [SerializeField] private GameObject brewLockedOverlay;
@@ -37,7 +40,10 @@ namespace AlchemyTileMatch
         [SerializeField] private RectTransform inventoryContainer;
         [SerializeField] private Text inventoryHintText;
 
-        [Header("Recipes")]
+        [Header("Recipes (popup)")]
+        [SerializeField] private Button recipesButton;
+        [SerializeField] private GameObject recipesPopupRoot;
+        [SerializeField] private Button recipesCloseButton;
         [SerializeField] private RectTransform recipeContainer;
         [SerializeField] private Text recipesLockedText;
 
@@ -60,6 +66,7 @@ namespace AlchemyTileMatch
         /// <summary>Logic Workshop của scene (dùng cho test).</summary>
         public WorkshopService Workshop => workshop;
         public WorkshopTab CurrentTab => currentTab;
+        public bool IsRecipesOpen => recipesPopupRoot != null && recipesPopupRoot.activeSelf;
 
         private void Start()
         {
@@ -74,12 +81,14 @@ namespace AlchemyTileMatch
             workshop = new WorkshopService(database, progress);
             progress.Changed += RefreshAll;
 
-            brewTabButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Brew));
-            inventoryTabButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Inventory));
-            recipesTabButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Recipes));
+            shopNavButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.Store));
+            workshopNavButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Brew));
+            homeNavButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.MainMenu));
+            inventoryNavButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Inventory));
+            recipesButton?.onClick.AddListener(OpenRecipes);
+            recipesCloseButton?.onClick.AddListener(CloseRecipes);
             herbsSubTabButton?.onClick.AddListener(() => { showPotions = false; RefreshInventory(); });
             potionsSubTabButton?.onClick.AddListener(() => { showPotions = true; RefreshInventory(); });
-            homeButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.MainMenu));
             brewButton?.onClick.AddListener(Brew);
             for (int i = 0; i < slotCells.Length; i++)
             {
@@ -88,6 +97,7 @@ namespace AlchemyTileMatch
             }
 
             messagePopup?.Hide();
+            recipesPopupRoot?.SetActive(false);
             SetFeedback(string.Empty);
             ShowTab(WorkshopNavigation.ConsumeRequestedTab());
         }
@@ -95,25 +105,24 @@ namespace AlchemyTileMatch
         private void OnDestroy()
         {
             if (progress != null) progress.Changed -= RefreshAll;
-            foreach (Button button in new[] { brewTabButton, inventoryTabButton, recipesTabButton, herbsSubTabButton,
-                         potionsSubTabButton, homeButton, brewButton })
+            foreach (Button button in new[] { shopNavButton, workshopNavButton, homeNavButton, inventoryNavButton,
+                         recipesButton, recipesCloseButton, herbsSubTabButton, potionsSubTabButton, brewButton })
                 button?.onClick.RemoveAllListeners();
         }
 
-        /// <summary>Chuyển tab và cập nhật nội dung tab đó.</summary>
+        /// <summary>Chuyển giữa màn Workshop (Brew) và Inventory, tô sáng nút tương ứng ở thanh dưới.</summary>
         public void ShowTab(WorkshopTab tab)
         {
             currentTab = tab;
             brewPanel?.SetActive(tab == WorkshopTab.Brew);
             inventoryPanel?.SetActive(tab == WorkshopTab.Inventory);
-            recipesPanel?.SetActive(tab == WorkshopTab.Recipes);
-            SetTabColor(brewTabButton, tab == WorkshopTab.Brew);
-            SetTabColor(inventoryTabButton, tab == WorkshopTab.Inventory);
-            SetTabColor(recipesTabButton, tab == WorkshopTab.Recipes);
+            SetNavColor(workshopNavButton, tab == WorkshopTab.Brew);
+            SetNavColor(inventoryNavButton, tab == WorkshopTab.Inventory);
+            if (tab != WorkshopTab.Brew) CloseRecipes();
             RefreshAll();
         }
 
-        /// <summary>Vẽ lại tab đang mở theo dữ liệu hiện tại.</summary>
+        /// <summary>Vẽ lại tab đang mở (và popup Recipes nếu đang mở) theo dữ liệu hiện tại.</summary>
         private void RefreshAll()
         {
             if (workshop == null) return;
@@ -121,9 +130,21 @@ namespace AlchemyTileMatch
             {
                 case WorkshopTab.Brew: RefreshBrew(); break;
                 case WorkshopTab.Inventory: RefreshInventory(); break;
-                case WorkshopTab.Recipes: RefreshRecipes(); break;
             }
+            if (IsRecipesOpen) RefreshRecipes();
         }
+
+        /// <summary>Mở popup Recipes (nút Recipes trên màn Workshop).</summary>
+        public void OpenRecipes()
+        {
+            if (recipesPopupRoot == null) return;
+            RefreshRecipes();
+            recipesPopupRoot.SetActive(true);
+            recipesPopupRoot.transform.SetAsLastSibling();
+        }
+
+        /// <summary>Đóng popup Recipes, trở lại màn đang xem.</summary>
+        public void CloseRecipes() => recipesPopupRoot?.SetActive(false);
 
         // ---------- Brew ----------
 
@@ -197,7 +218,7 @@ namespace AlchemyTileMatch
                     StartCoroutine(PlayBrewFeedback(result));
                     break;
                 case BrewOutcome.NoMatchingRecipe:
-                    SetFeedback("Không có công thức phù hợp. Herb vẫn còn trong kho — xem tab Recipes.");
+                    SetFeedback("Không có công thức phù hợp. Herb vẫn còn trong kho — bấm Recipes để xem công thức.");
                     break;
                 case BrewOutcome.TooFewIngredients:
                     SetFeedback($"Cần ít nhất {WorkshopService.MinIngredients} nguyên liệu.");
@@ -281,7 +302,7 @@ namespace AlchemyTileMatch
             });
         }
 
-        // ---------- Recipes ----------
+        // ---------- Recipes (popup) ----------
 
         private void RefreshRecipes()
         {
@@ -317,6 +338,12 @@ namespace AlchemyTileMatch
         private void SetFeedback(string message)
         {
             if (brewFeedbackText != null) brewFeedbackText.text = message;
+        }
+
+        private static void SetNavColor(Button button, bool selected)
+        {
+            if (button != null && button.targetGraphic != null)
+                button.targetGraphic.color = selected ? TabSelected : NavNormal;
         }
 
         private static void SetTabColor(Button button, bool selected)

@@ -76,7 +76,7 @@ namespace AlchemyTileMatch.EditorTools
 
         // ---------------- Workshop ----------------
 
-        /// <summary>Dựng Workshop: 3 tab Brew / Inventory / Recipes, popup thông báo và popup bán Potion.</summary>
+        /// <summary>Dựng Workshop: màn Brew và màn Inventory (chuyển bằng thanh dưới), popup Recipes, popup thông báo, popup bán Potion.</summary>
         public static void BuildWorkshop(string path)
         {
             ItemCellView cellPrefab = EnsureItemCellPrefab();
@@ -92,22 +92,25 @@ namespace AlchemyTileMatch.EditorTools
             Sprite background = GameDatabaseBuilder.FindSprite("BG_Gameplay_Master");
             if (background != null) SceneBuilder.CreateBackground(canvas, background);
 
-            Button home = CreateTopBar(canvas, true);
+            CreateTopBar(canvas, false);
 
-            // Tab
-            RectTransform tabs = GameplaySceneBuilder.CreateRect(canvas, "Tabs");
-            tabs.anchorMin = tabs.anchorMax = new Vector2(0.5f, 1f);
-            tabs.anchoredPosition = new Vector2(0f, -230f);
-            tabs.sizeDelta = new Vector2(1020f, 110f);
-            AddHorizontal(tabs, 18f);
-            Button brewTab = GameplaySceneBuilder.CreateButton(tabs, "BrewTab", "Brew", new Vector2(320f, 110f));
-            Button inventoryTab = GameplaySceneBuilder.CreateButton(tabs, "InventoryTab", "Inventory", new Vector2(320f, 110f));
-            Button recipesTab = GameplaySceneBuilder.CreateButton(tabs, "RecipesTab", "Recipes", new Vector2(320f, 110f));
+            // Theo Figma: Workshop (Brew) và Inventory là 2 màn riêng, chuyển bằng thanh điều hướng dưới,
+            // không có hàng tab Brew/Inventory. Recipes là popup mở từ nút trên màn Brew (xác nhận 30/11/2026).
+            RectTransform nav = CreateNavBar(canvas);
+            Button shopNav = CreateNavButton(nav, "Shop", false);
+            Button workshopNav = CreateNavButton(nav, "Workshop", true);
+            Button homeNav = CreateNavButton(nav, "Home", false);
+            Button inventoryNav = CreateNavButton(nav, "Inventory", false);
 
             // ----- Brew -----
             RectTransform brewPanel = CreatePanel(canvas, "BrewPanel");
-            Text slotsTitle = Label(brewPanel, "SlotsTitle", "Chọn 2–3 nguyên liệu", 44, new Vector2(0f, -70f), new Vector2(900f, 80f));
+            Text slotsTitle = Label(brewPanel, "SlotsTitle", "Chọn 2–3 nguyên liệu", 44, new Vector2(-110f, -70f), new Vector2(700f, 80f));
             slotsTitle.color = DarkText;
+            Button recipesButton = GameplaySceneBuilder.CreateButton(brewPanel, "RecipesButton", "Recipes", new Vector2(230f, 95f));
+            var recipesButtonRect = (RectTransform)recipesButton.transform;
+            recipesButtonRect.anchorMin = recipesButtonRect.anchorMax = recipesButtonRect.pivot = new Vector2(1f, 1f);
+            recipesButtonRect.anchoredPosition = new Vector2(-20f, -20f);
+            recipesButton.GetComponentInChildren<Text>().fontSize = 40;
             RectTransform slotRow = GameplaySceneBuilder.CreateRect(brewPanel, "Slots");
             slotRow.anchorMin = slotRow.anchorMax = new Vector2(0.5f, 1f);
             slotRow.anchoredPosition = new Vector2(0f, -250f);
@@ -152,22 +155,39 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform inventoryGrid = CreateGrid(inventoryPanel, "Items", new Vector2(0f, -240f), new Vector2(960f, 900f),
                 new Vector2(210f, 210f), 4);
 
-            // ----- Recipes -----
-            RectTransform recipesPanel = CreatePanel(canvas, "RecipesPanel");
-            Text recipesHeader = Label(recipesPanel, "Header", "Có / Cần", 40, new Vector2(0f, -60f), new Vector2(900f, 70f));
+            // ----- Recipes (popup) -----
+            RectTransform recipesRoot = GameplaySceneBuilder.CreateRect(canvas, "RecipesPopup");
+            SceneBuilder.Stretch(recipesRoot);
+            recipesRoot.gameObject.AddComponent<Image>().color = OverlayColor; // lớp phủ tối, chặn bấm xuống dưới
+            RectTransform recipesPanel = GameplaySceneBuilder.CreateRect(recipesRoot, "Panel");
+            SceneBuilder.SetAnchored(recipesPanel, new Vector2(0.5f, 0.5f), new Vector2(1000f, 1500f));
+            Image recipesPanelImage = recipesPanel.gameObject.AddComponent<Image>();
+            recipesPanelImage.sprite = GameplaySceneBuilder.UiSprite();
+            recipesPanelImage.type = Image.Type.Sliced;
+            recipesPanelImage.color = PanelColor;
+            Text recipesTitle = Label(recipesPanel, "Title", "Recipes", 64, new Vector2(0f, -75f), new Vector2(700f, 100f));
+            recipesTitle.color = DarkText;
+            Button recipesClose = GameplaySceneBuilder.CreateButton(recipesPanel, "CloseButton", "X", new Vector2(110f, 110f));
+            var closeRect = (RectTransform)recipesClose.transform;
+            closeRect.anchorMin = closeRect.anchorMax = closeRect.pivot = new Vector2(1f, 1f);
+            closeRect.anchoredPosition = new Vector2(-20f, -20f);
+            Text recipesHeader = Label(recipesPanel, "Header", "Có / Cần", 40, new Vector2(0f, -160f), new Vector2(900f, 70f));
             recipesHeader.color = DarkText;
-            Text recipesLocked = Label(recipesPanel, "LockedText", "", 36, new Vector2(0f, -120f), new Vector2(940f, 70f));
+            Text recipesLocked = Label(recipesPanel, "LockedText", "", 34, new Vector2(0f, -220f), new Vector2(940f, 70f));
             recipesLocked.color = DarkText;
-            RectTransform recipeContent = CreateScrollList(recipesPanel, new Vector2(0f, -170f));
+            RectTransform recipeContent = CreateScrollList(recipesPanel, new Vector2(0f, -270f));
 
             // ----- Popup -----
+            recipesRoot.gameObject.SetActive(false);
             MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
             SellPotionPopup sell = CreateSellPopup(canvas);
 
             var controller = canvas.gameObject.AddComponent<WorkshopController>();
-            Assign(controller, ("brewTabButton", brewTab), ("inventoryTabButton", inventoryTab), ("recipesTabButton", recipesTab),
-                ("brewPanel", brewPanel.gameObject), ("inventoryPanel", inventoryPanel.gameObject), ("recipesPanel", recipesPanel.gameObject),
-                ("homeButton", home), ("brewLockedOverlay", locked.gameObject), ("brewLockedText", lockedText),
+            Assign(controller, ("shopNavButton", shopNav), ("workshopNavButton", workshopNav), ("homeNavButton", homeNav),
+                ("inventoryNavButton", inventoryNav),
+                ("brewPanel", brewPanel.gameObject), ("inventoryPanel", inventoryPanel.gameObject),
+                ("recipesButton", recipesButton), ("recipesPopupRoot", recipesRoot.gameObject), ("recipesCloseButton", recipesClose),
+                ("brewLockedOverlay", locked.gameObject), ("brewLockedText", lockedText),
                 ("brewButton", brew), ("brewFeedbackText", feedback), ("ingredientContainer", ingredientGrid),
                 ("herbsSubTabButton", herbsTab), ("potionsSubTabButton", potionsTab), ("inventoryContainer", inventoryGrid),
                 ("inventoryHintText", hint), ("recipeContainer", recipeContent), ("recipesLockedText", recipesLocked),
@@ -341,8 +361,8 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform panel = GameplaySceneBuilder.CreateRect(canvas, name);
             panel.anchorMin = new Vector2(0f, 0f);
             panel.anchorMax = new Vector2(1f, 1f);
-            panel.offsetMin = new Vector2(30f, 60f);
-            panel.offsetMax = new Vector2(-30f, -310f);
+            panel.offsetMin = new Vector2(30f, 230f);   // trên thanh điều hướng dưới
+            panel.offsetMax = new Vector2(-30f, -170f); // dưới thanh Gold
             Image image = panel.gameObject.AddComponent<Image>();
             image.sprite = GameplaySceneBuilder.UiSprite();
             image.type = Image.Type.Sliced;
