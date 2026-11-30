@@ -15,6 +15,9 @@ MonoBehaviour:
   finalLevel: 10
   workshopUnlockLevel: 5
   levelWinGold: 10
+  maxLives: 5
+  lifeRegenMinutes: 30
+  lifeRefillCost: 250
   startingGold: 0
   startingBoosterCount: 0
   herbs:

@@ -34,6 +34,8 @@ namespace AlchemyTileMatch
         [SerializeField] private TileView tilePrefab;
         [SerializeField] private MessagePopup popup;
         [SerializeField] private Button pauseButton;
+        [Tooltip("Nút Back góc trái trên: hỏi xác nhận rồi rời Level (mất 1 Life).")]
+        [SerializeField] private Button backButton;
 
         [Header("Booster")]
         [SerializeField] private RectTransform[] reserveSlots;
@@ -49,6 +51,8 @@ namespace AlchemyTileMatch
         private Vector2 boardCenterCells;
         private bool rewardsGranted;
         private BoosterService boosters;
+        private LifeService lives;
+        private bool lifeLostThisSession;
         private PlayerProgress subscribedProgress;
 
         /// <summary>Lượt chơi hiện tại (dùng cho test).</summary>
@@ -59,6 +63,9 @@ namespace AlchemyTileMatch
         {
             GameServices.EnsureInitialized();
             if (pauseButton != null) pauseButton.onClick.AddListener(OpenPauseMenu);
+            if (backButton != null) backButton.onClick.AddListener(ConfirmLeave);
+            if (GameServices.Database != null && GameServices.Progress != null)
+                lives = new LifeService(GameServices.Database, GameServices.Progress);
             if (popup != null) popup.Hide();
             if (GameServices.Database != null && GameServices.Progress != null)
             {
@@ -74,6 +81,7 @@ namespace AlchemyTileMatch
         private void OnDestroy()
         {
             if (pauseButton != null) pauseButton.onClick.RemoveListener(OpenPauseMenu);
+            if (backButton != null) backButton.onClick.RemoveListener(ConfirmLeave);
             if (session != null) session.StateChanged -= HandleStateChanged;
             if (subscribedProgress != null) subscribedProgress.Changed -= RefreshBoosters;
         }
@@ -95,6 +103,13 @@ namespace AlchemyTileMatch
                 return;
             }
 
+            if (lives != null && !lives.HasLife)
+            {
+                SetTexts("Hết Life", "");
+                LifePopups.ShowOutOfLives(popup, lives, LoadCurrentLevel, GoToMainMenu);
+                return;
+            }
+
             levelNumber = progress.CurrentLevel;
             var errors = new List<string>();
             if (!LevelLoader.TryLoad(levelNumber, GameServices.Database, out levelDefinition, errors))
@@ -113,6 +128,7 @@ namespace AlchemyTileMatch
             StopAllCoroutines();
             popup?.Hide();
             rewardsGranted = false;
+            lifeLostThisSession = false;
 
             session = new LevelSession(levelDefinition);
             session.StateChanged += HandleStateChanged;
@@ -350,8 +366,10 @@ namespace AlchemyTileMatch
                         popup?.Show("Hoàn thành!", BuildRewardText(true), ("Về Menu", GoToMainMenu));
                     break;
                 case LevelState.Failed:
-                    popup?.Show("Thất bại", "Tray đã đầy.\nHerb trong lượt này không được nhận.",
-                        ("Chơi lại", StartSession), ("Về Menu", GoToMainMenu));
+                    LoseLifeOnce();
+                    string lifeLine = lives != null ? $"\n-1 Life (còn {lives.Lives}/{lives.MaxLives})." : string.Empty;
+                    popup?.Show("Thất bại", "Tray đã đầy.\nHerb trong lượt này không được nhận." + lifeLine,
+                        ("Chơi lại", Retry), ("Về Menu", GoToMainMenu));
                     break;
             }
         }
@@ -382,7 +400,7 @@ namespace AlchemyTileMatch
         private void OpenPauseMenu()
         {
             if (session == null || !session.Pause()) return;
-            popup?.Show("Tạm dừng", $"Level {levelNumber}", ("Tiếp tục", ResumeFromPause), ("Về Menu", GoToMainMenu));
+            popup?.Show("Tạm dừng", $"Level {levelNumber}", ("Tiếp tục", ResumeFromPause), ("Rời Level", ConfirmLeave));
         }
 
         private void ResumeFromPause()
@@ -392,6 +410,50 @@ namespace AlchemyTileMatch
         }
 
         private void GoToMainMenu() => GameServices.Scenes?.Load(SceneNames.MainMenu);
+
+        /// <summary>Trừ 1 Life một lần cho lượt chơi này (thua hoặc rời Level).</summary>
+        private void LoseLifeOnce()
+        {
+            if (lifeLostThisSession || lives == null) return;
+            lifeLostThisSession = true;
+            lives.TryLoseLife();
+        }
+
+        /// <summary>Chơi lại sau khi thua: cần còn Life, hết thì hiện popup hết Life.</summary>
+        private void Retry()
+        {
+            if (lives != null && !lives.HasLife)
+            {
+                LifePopups.ShowOutOfLives(popup, lives, StartSession, GoToMainMenu);
+                return;
+            }
+            StartSession();
+        }
+
+        /// <summary>
+        /// Rời Level giữa chừng (Figma "14 / Leave Confirmation"): hỏi xác nhận; đồng ý thì mất 1 Life và Herb của lượt này.
+        /// Level đã thắng hoặc đã thua thì về Menu luôn (Life đã được tính).
+        /// </summary>
+        public void ConfirmLeave()
+        {
+            if (session == null || session.State == LevelState.Win || session.State == LevelState.Failed)
+            {
+                GoToMainMenu();
+                return;
+            }
+            bool paused = session.State == LevelState.Paused || session.Pause();
+            popup?.Show("Rời Level?", "Bạn sẽ mất 1 Life\nvà Herb của lượt chơi này.",
+                ("Ở lại", () =>
+                {
+                    popup.Hide();
+                    if (paused) session?.Resume();
+                }),
+                ("Rời đi", () =>
+                {
+                    LoseLifeOnce();
+                    GoToMainMenu();
+                }));
+        }
 
         /// <summary>Dòng thông tin: số Tile còn lại và Herb đã ghép trong lượt này.</summary>
         private void RefreshInfo()

@@ -68,10 +68,23 @@ namespace AlchemyTileMatch.EditorTools
             CreateNavButton(nav, "Home", true);
             Button inventory = CreateNavButton(nav, "Inventory", false);
 
+            // Life chỉ hiển thị ở MainMenu: dòng Life + đồng hồ, nút "+" hồi đầy.
+            Text lifeText = SceneBuilder.CreateText(canvas, "LifeText", "Life 5/5  FULL", 44, FontStyle.Bold);
+            lifeText.rectTransform.anchorMin = lifeText.rectTransform.anchorMax = new Vector2(0f, 1f);
+            lifeText.rectTransform.pivot = new Vector2(0f, 0.5f);
+            lifeText.rectTransform.anchoredPosition = new Vector2(40f, -95f);
+            lifeText.rectTransform.sizeDelta = new Vector2(560f, 90f);
+            lifeText.alignment = TextAnchor.MiddleLeft;
+            Button refillLife = GameplaySceneBuilder.CreateButton(canvas, "RefillLifeButton", "+", new Vector2(90f, 90f));
+            var refillRect = (RectTransform)refillLife.transform;
+            refillRect.anchorMin = refillRect.anchorMax = new Vector2(0f, 1f);
+            refillRect.anchoredPosition = new Vector2(650f, -95f);
+
+            MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
             var controller = canvas.gameObject.AddComponent<MainMenuController>();
             Assign(controller, ("levelText", level), ("messageText", message), ("playButton", play), ("playLabel", playLabel),
                 ("shopButton", shop), ("workshopButton", workshop), ("workshopLabel", workshop.GetComponentInChildren<Text>()),
-                ("inventoryButton", inventory));
+                ("inventoryButton", inventory), ("lifeText", lifeText), ("refillLifeButton", refillLife), ("popup", popup));
             Save(scene, path);
         }
 
@@ -227,6 +240,14 @@ namespace AlchemyTileMatch.EditorTools
             var cards = new StoreBoosterCard[5];
             for (int i = 0; i < cards.Length; i++) cards[i] = CreateStoreCard(grid, i);
 
+            // Mục Lives (Figma: Refill Lives 250).
+            Text livesTitle = Label(panel, "LivesTitle", "Lives", 52, new Vector2(0f, -1130f), new Vector2(800f, 80f));
+            livesTitle.color = DarkText;
+            Button refillLife = GameplaySceneBuilder.CreateButton(panel, "RefillLifeButton", "Hồi đầy Life", new Vector2(640f, 120f));
+            SetTop((RectTransform)refillLife.transform, -1240f);
+            Text refillLabel = refillLife.GetComponentInChildren<Text>();
+            refillLabel.fontSize = 42;
+
             RectTransform nav = CreateNavBar(canvas);
             CreateNavButton(nav, "Shop", true);
             Button workshop = CreateNavButton(nav, "Workshop", false);
@@ -236,7 +257,7 @@ namespace AlchemyTileMatch.EditorTools
             MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
             var controller = canvas.gameObject.AddComponent<StoreController>();
             Assign(controller, ("popup", popup), ("workshopNavButton", workshop), ("homeNavButton", home),
-                ("inventoryNavButton", inventory));
+                ("inventoryNavButton", inventory), ("refillLifeButton", refillLife), ("refillLifeLabel", refillLabel));
             var serialized = new SerializedObject(controller);
             SerializedProperty cardsProperty = serialized.FindProperty("cards");
             cardsProperty.arraySize = cards.Length;

@@ -63,6 +63,11 @@ namespace AlchemyTileMatch.EditorTools
             pauseRect.anchorMin = pauseRect.anchorMax = new Vector2(1f, 1f);
             pauseRect.pivot = new Vector2(1f, 1f);
             pauseRect.anchoredPosition = new Vector2(-30f, -50f);
+            Button back = CreateButton(canvas, "BackButton", "<", new Vector2(150f, 110f));
+            var backRect = (RectTransform)back.transform;
+            backRect.anchorMin = backRect.anchorMax = new Vector2(0f, 1f);
+            backRect.pivot = new Vector2(0f, 1f);
+            backRect.anchoredPosition = new Vector2(30f, -50f);
 
             // Board: khung từ dưới HUD tới trên Tray.
             RectTransform boardArea = CreateRect(canvas, "BoardArea");
@@ -145,6 +150,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("tilePrefab").objectReferenceValue = tilePrefab;
             serialized.FindProperty("popup").objectReferenceValue = popup;
             serialized.FindProperty("pauseButton").objectReferenceValue = pause;
+            serialized.FindProperty("backButton").objectReferenceValue = back;
             SerializedProperty reserveProperty = serialized.FindProperty("reserveSlots");
             reserveProperty.arraySize = reserveSlots.Length;
             for (int i = 0; i < reserveSlots.Length; i++)

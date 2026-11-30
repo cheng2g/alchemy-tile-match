@@ -21,7 +21,14 @@ namespace AlchemyTileMatch
         [Tooltip("Gold thưởng khi thắng một Level (tạm 10, xác nhận 29/11/2026). Nhận 1 lần vì Level đã qua không chơi lại.")]
         [SerializeField, Min(0)] private int levelWinGold = 10;
 
-        [Header("Save mới (CHƯA CHỐT, tạm để 0, xem ROADMAP mục 3)")]
+        [Header("Life (xác nhận 30/11/2026)")]
+        [SerializeField, Min(1)] private int maxLives = 5;
+        [Tooltip("Hồi 1 Life sau mỗi khoảng phút này (tính cả khi tắt game).")]
+        [SerializeField, Min(1)] private int lifeRegenMinutes = 30;
+        [Tooltip("Gold để hồi đầy Life.")]
+        [SerializeField, Min(0)] private int lifeRefillCost = 250;
+
+        [Header("Save mới (Gold và Booster ban đầu = 0, xác nhận 30/11/2026)")]
         [SerializeField, Min(0)] private int startingGold;
         [SerializeField, Min(0)] private int startingBoosterCount;
 
@@ -38,6 +45,9 @@ namespace AlchemyTileMatch
         public int FinalLevel => finalLevel;
         public int WorkshopUnlockLevel => workshopUnlockLevel;
         public int LevelWinGold => levelWinGold;
+        public int MaxLives => maxLives;
+        public int LifeRegenMinutes => lifeRegenMinutes;
+        public int LifeRefillCost => lifeRefillCost;
         public int StartingGold => startingGold;
         public int StartingBoosterCount => startingBoosterCount;
         public IReadOnlyList<HerbDefinition> Herbs => herbs;

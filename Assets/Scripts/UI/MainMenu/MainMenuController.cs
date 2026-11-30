@@ -18,6 +18,13 @@ namespace AlchemyTileMatch
         [SerializeField] private Text workshopLabel;
         [SerializeField] private Button inventoryButton;
 
+        [Header("Life (chỉ hiển thị ở MainMenu)")]
+        [SerializeField] private Text lifeText;
+        [SerializeField] private Button refillLifeButton;
+        [SerializeField] private MessagePopup popup;
+
+        private LifeService lives;
+
         private PlayerProgress subscribed;
 
         private void Start()
@@ -27,6 +34,11 @@ namespace AlchemyTileMatch
             shopButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.Store));
             workshopButton?.onClick.AddListener(OpenWorkshop);
             inventoryButton?.onClick.AddListener(() => WorkshopNavigation.Open(WorkshopTab.Inventory));
+            if (GameServices.Database != null && GameServices.Progress != null)
+                lives = new LifeService(GameServices.Database, GameServices.Progress);
+            refillLifeButton?.onClick.AddListener(() => LifePopups.ShowRefillOffer(popup, lives, RefreshLife));
+            popup?.Hide();
+            InvokeRepeating(nameof(RefreshLife), 0f, 1f);
             subscribed = GameServices.Progress;
             if (subscribed != null) subscribed.Changed += Refresh;
             Refresh();
@@ -39,6 +51,17 @@ namespace AlchemyTileMatch
             shopButton?.onClick.RemoveAllListeners();
             workshopButton?.onClick.RemoveAllListeners();
             inventoryButton?.onClick.RemoveAllListeners();
+            refillLifeButton?.onClick.RemoveAllListeners();
+        }
+
+        /// <summary>Hiện Life và đồng hồ hồi Life (gọi mỗi giây).</summary>
+        private void RefreshLife()
+        {
+            if (lifeText == null || lives == null) return;
+            int current = lives.Lives;
+            lifeText.text = current >= lives.MaxLives
+                ? $"Life {current}/{lives.MaxLives}  FULL"
+                : $"Life {current}/{lives.MaxLives}  +1 sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}";
         }
 
         /// <summary>Cập nhật Level, trạng thái nút Play và nút Workshop.</summary>
@@ -64,6 +87,11 @@ namespace AlchemyTileMatch
         {
             PlayerProgress progress = GameServices.Progress;
             if (progress == null || progress.IsFinished) return;
+            if (lives != null && !lives.HasLife)
+            {
+                LifePopups.ShowOutOfLives(popup, lives, RefreshLife, RefreshLife);
+                return;
+            }
             GameServices.Scenes.Load(SceneNames.Gameplay);
         }
 

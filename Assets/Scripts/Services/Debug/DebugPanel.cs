@@ -114,6 +114,14 @@ namespace AlchemyTileMatch
             if (GUILayout.Button("+1000", buttonStyle)) progress.AddGold(1000);
             if (GUILayout.Button("= 0", buttonStyle)) progress.SetGoldForDebug(0);
             GUILayout.EndHorizontal();
+
+            Section($"Life (đã lưu: {progress.Lives}/{progress.MaxLives})");
+            GUILayout.BeginHorizontal();
+            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (GUILayout.Button("Life = 0", buttonStyle)) progress.SetLifeState(0, now);
+            if (GUILayout.Button("Life - 1", buttonStyle)) progress.SetLifeState(progress.Lives - 1, progress.Lives >= progress.MaxLives ? now : progress.LifeRegenStartUtc);
+            if (GUILayout.Button("Life đầy", buttonStyle)) progress.SetLifeState(progress.MaxLives, 0);
+            GUILayout.EndHorizontal();
         }
 
         /// <summary>Danh sách Herb/Potion/Booster với nút +1, +10, = 0.</summary>

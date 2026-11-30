@@ -14,6 +14,9 @@ namespace AlchemyTileMatch
         /// <summary>Gold của save mới.</summary>
         int StartingGold { get; }
 
+        /// <summary>Life tối đa (save mới bắt đầu đầy).</summary>
+        int MaxLives { get; }
+
         /// <summary>Số lượt mỗi Booster của save mới.</summary>
         int StartingBoosterCount { get; }
 

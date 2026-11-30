@@ -73,6 +73,14 @@ namespace AlchemyTileMatch.EditorTools
             if (!databaseValid || !buildSettingsOk) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
         }
 
+        /// <summary>
+        /// Lối vào dòng lệnh cho Giai đoạn 6: ghi lại GameDatabase (thêm thông số Life) và dựng lại cả 4 scene có UI.
+        /// </summary>
+        public static void BatchSetupPhase6()
+        {
+            BatchSetupPhase5();
+        }
+
         /// <summary>Chạy các bước dựng; trả về true khi không có lỗi.</summary>
         private static bool RunSetup()
         {

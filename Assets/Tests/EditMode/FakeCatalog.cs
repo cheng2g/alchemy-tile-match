@@ -14,6 +14,7 @@ namespace AlchemyTileMatch.Tests
 
         public int FinalLevel { get; set; } = 10;
         public int StartingGold { get; set; }
+        public int MaxLives { get; set; } = 5;
         public int StartingBoosterCount { get; set; }
 
         public bool Contains(ItemKind kind, string id) => id != null && ids[kind].Contains(id);

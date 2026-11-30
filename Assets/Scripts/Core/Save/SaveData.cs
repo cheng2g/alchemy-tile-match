@@ -48,6 +48,10 @@ namespace AlchemyTileMatch
         public List<ItemCount> boosters = new List<ItemCount>();
         /// <summary>Potion đã từng pha thành công (popup New Potion chỉ hiện lần đầu). Thêm 30/11/2026, save cũ thiếu trường này đọc thành rỗng.</summary>
         public List<string> discoveredPotions = new List<string>();
+        /// <summary>Số Life. -1 = đầy (save mới hoặc save cũ chưa có trường này). Thêm 30/11/2026.</summary>
+        public int lives = -1;
+        /// <summary>Mốc giờ UTC (giây Unix) bắt đầu đếm hồi Life tiếp theo; 0 = Life đầy, không đếm.</summary>
+        public long lifeRegenStartUtc;
         /// <summary>Booster đã hiện popup giới thiệu và đã tặng 1 lượt (chỉ 1 lần). Thêm 30/11/2026.</summary>
         public List<string> introducedBoosters = new List<string>();
         public AudioSettingsData audio = new AudioSettingsData();

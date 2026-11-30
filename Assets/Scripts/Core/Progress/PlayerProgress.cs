@@ -17,6 +17,8 @@ namespace AlchemyTileMatch
         private readonly HashSet<string> introducedBoosters = new HashSet<string>();
         private int highestCompletedLevel;
         private int gold;
+        private int lives;
+        private long lifeRegenStartUtc;
         private AudioSettingsData audio = new AudioSettingsData();
 
         /// <summary>Phát ra sau mỗi thay đổi hợp lệ.</summary>
@@ -41,6 +43,23 @@ namespace AlchemyTileMatch
         public bool IsFinished => highestCompletedLevel >= catalog.FinalLevel;
 
         public int Gold => gold;
+
+        /// <summary>Life đã lưu (chưa tính phần hồi theo thời gian; dùng LifeService để có số đúng).</summary>
+        public int Lives => lives;
+        public int MaxLives => catalog.MaxLives;
+        /// <summary>Mốc UTC (giây Unix) bắt đầu đếm hồi Life; 0 khi đầy.</summary>
+        public long LifeRegenStartUtc => lifeRegenStartUtc;
+
+        /// <summary>Ghi trạng thái Life (chỉ LifeService và công cụ debug gọi). Giá trị được giới hạn 0..MaxLives.</summary>
+        public void SetLifeState(int newLives, long regenStartUtc)
+        {
+            int clamped = Mathf.Clamp(newLives, 0, catalog.MaxLives);
+            long start = clamped >= catalog.MaxLives ? 0 : Math.Max(0, regenStartUtc);
+            if (clamped == lives && start == lifeRegenStartUtc) return;
+            lives = clamped;
+            lifeRegenStartUtc = start;
+            NotifyChanged();
+        }
 
         public bool MusicEnabled => audio.musicEnabled;
         public bool SfxEnabled => audio.sfxEnabled;
@@ -201,6 +220,8 @@ namespace AlchemyTileMatch
                 saveVersion = SaveData.CurrentVersion,
                 highestCompletedLevel = highestCompletedLevel,
                 gold = gold,
+                lives = lives,
+                lifeRegenStartUtc = lifeRegenStartUtc,
                 audio = new AudioSettingsData
                 {
                     musicEnabled = audio.musicEnabled,
@@ -242,6 +263,8 @@ namespace AlchemyTileMatch
                 Debug.LogWarning($"[Progress] Level trong save không hợp lệ ({data.highestCompletedLevel}), đã giới hạn lại.");
             highestCompletedLevel = Mathf.Clamp(data.highestCompletedLevel, 0, catalog.FinalLevel);
             gold = Math.Max(0, data.gold);
+            lives = data.lives < 0 ? catalog.MaxLives : Math.Min(data.lives, catalog.MaxLives);
+            lifeRegenStartUtc = lives >= catalog.MaxLives ? 0 : Math.Max(0, data.lifeRegenStartUtc);
 
             AudioSettingsData savedAudio = data.audio ?? new AudioSettingsData();
             audio = new AudioSettingsData

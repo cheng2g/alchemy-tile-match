@@ -15,6 +15,11 @@ namespace AlchemyTileMatch
         [SerializeField] private Button workshopNavButton;
         [SerializeField] private Button homeNavButton;
         [SerializeField] private Button inventoryNavButton;
+        [Header("Lives (Figma: Refill Lives 250)")]
+        [SerializeField] private Button refillLifeButton;
+        [SerializeField] private Text refillLifeLabel;
+
+        private LifeService lives;
 
         private BoosterService boosters;
         private PlayerProgress progress;
@@ -35,6 +40,8 @@ namespace AlchemyTileMatch
                 return;
             }
             boosters = new BoosterService(database, progress);
+            lives = new LifeService(database, progress);
+            refillLifeButton?.onClick.AddListener(() => LifePopups.ShowRefillOffer(popup, lives, Refresh));
             progress.Changed += Refresh;
 
             workshopNavButton?.onClick.AddListener(() => WorkshopNavigation.Open(WorkshopTab.Brew));
@@ -58,11 +65,14 @@ namespace AlchemyTileMatch
             workshopNavButton?.onClick.RemoveAllListeners();
             homeNavButton?.onClick.RemoveAllListeners();
             inventoryNavButton?.onClick.RemoveAllListeners();
+            refillLifeButton?.onClick.RemoveAllListeners();
         }
 
         private void Refresh()
         {
             if (boosters == null) return;
+            if (refillLifeLabel != null && lives != null)
+                refillLifeLabel.text = lives.IsFull ? "Life đã đầy" : $"Hồi đầy Life · {lives.RefillCost} Gold";
             for (int i = 0; i < cards.Length && i < database.Boosters.Count; i++)
             {
                 if (cards[i] == null) continue;
