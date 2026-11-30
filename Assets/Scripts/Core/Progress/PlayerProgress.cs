@@ -13,6 +13,7 @@ namespace AlchemyTileMatch
     {
         private readonly IGameCatalog catalog;
         private readonly Dictionary<ItemKind, Dictionary<string, int>> counts = new Dictionary<ItemKind, Dictionary<string, int>>();
+        private readonly HashSet<string> discoveredPotions = new HashSet<string>();
         private int highestCompletedLevel;
         private int gold;
         private AudioSettingsData audio = new AudioSettingsData();
@@ -146,6 +147,20 @@ namespace AlchemyTileMatch
             return true;
         }
 
+        // ---------- Potion đã khám phá ----------
+
+        /// <summary>Potion này đã từng được pha thành công chưa.</summary>
+        public bool IsPotionDiscovered(string potionId) => potionId != null && discoveredPotions.Contains(potionId);
+
+        /// <summary>Đánh dấu Potion đã khám phá. Trả về true nếu đây là lần đầu (dùng để hiện popup New Potion).</summary>
+        public bool MarkPotionDiscovered(string potionId)
+        {
+            if (!catalog.Contains(ItemKind.Potion, potionId)) return Reject($"Potion '{potionId}' không có trong dữ liệu game.");
+            if (!discoveredPotions.Add(potionId)) return false;
+            NotifyChanged();
+            return true;
+        }
+
         // ---------- Audio ----------
 
         /// <summary>Đổi cài đặt âm thanh; âm lượng được giới hạn trong 0..1.</summary>
@@ -179,6 +194,9 @@ namespace AlchemyTileMatch
                     sfxVolume = audio.sfxVolume
                 }
             };
+
+            foreach (string id in catalog.GetIds(ItemKind.Potion))
+                if (discoveredPotions.Contains(id)) data.discoveredPotions.Add(id);
 
             foreach (ItemKind kind in AllKinds)
             {
@@ -216,6 +234,11 @@ namespace AlchemyTileMatch
                 musicVolume = Mathf.Clamp01(savedAudio.musicVolume),
                 sfxVolume = Mathf.Clamp01(savedAudio.sfxVolume)
             };
+
+            discoveredPotions.Clear();
+            if (data.discoveredPotions != null)
+                foreach (string id in data.discoveredPotions)
+                    if (catalog.Contains(ItemKind.Potion, id)) discoveredPotions.Add(id);
 
             foreach (ItemKind kind in AllKinds)
             {

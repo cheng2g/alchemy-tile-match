@@ -114,12 +114,22 @@ namespace AlchemyTileMatch.EditorTools
             return allPresent;
         }
 
-        /// <summary>Tạo một scene placeholder và lưu ra file. Scene Gameplay dùng GameplaySceneBuilder.</summary>
+        /// <summary>Tạo một scene placeholder và lưu ra file. Gameplay, MainMenu, Workshop dùng builder riêng.</summary>
         private static void BuildScene(SceneSpec spec, string path)
         {
             if (spec.Name == SceneNames.Gameplay)
             {
                 GameplaySceneBuilder.Build(path);
+                return;
+            }
+            if (spec.Name == SceneNames.MainMenu)
+            {
+                MetaSceneBuilder.BuildMainMenu(path);
+                return;
+            }
+            if (spec.Name == SceneNames.Workshop)
+            {
+                MetaSceneBuilder.BuildWorkshop(path);
                 return;
             }
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

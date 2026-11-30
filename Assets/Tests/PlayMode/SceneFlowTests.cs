@@ -34,6 +34,10 @@ namespace AlchemyTileMatch.Tests
                 Assert.AreEqual(sceneName, SceneManager.GetActiveScene().name);
                 if (sceneName == SceneNames.Gameplay)
                     Assert.IsNotNull(Object.FindFirstObjectByType<GameplayController>(), sceneName);
+                else if (sceneName == SceneNames.Workshop)
+                    Assert.IsNotNull(Object.FindFirstObjectByType<WorkshopController>(), sceneName);
+                else if (sceneName == SceneNames.MainMenu)
+                    Assert.IsNotNull(Object.FindFirstObjectByType<MainMenuController>(), sceneName);
                 else
                     Assert.IsNotNull(Object.FindFirstObjectByType<PlaceholderScreen>(), sceneName);
             }

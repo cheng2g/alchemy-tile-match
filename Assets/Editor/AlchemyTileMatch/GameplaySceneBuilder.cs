@@ -99,7 +99,7 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform tileLayer = CreateRect(canvas, "TileLayer");
             SceneBuilder.Stretch(tileLayer);
 
-            GameplayPopup popup = CreatePopup(canvas);
+            MessagePopup popup = CreatePopup(canvas);
 
             var controller = canvas.gameObject.AddComponent<GameplayController>();
             var serialized = new SerializedObject(controller);
@@ -188,11 +188,11 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Popup với lớp phủ tối, tiêu đề, nội dung và 3 nút.</summary>
-        private static GameplayPopup CreatePopup(RectTransform canvas)
+        internal static MessagePopup CreatePopup(RectTransform canvas)
         {
             RectTransform host = CreateRect(canvas, "Popup");
             SceneBuilder.Stretch(host);
-            GameplayPopup popup = host.gameObject.AddComponent<GameplayPopup>();
+            MessagePopup popup = host.gameObject.AddComponent<MessagePopup>();
 
             RectTransform root = CreateRect(host, "PopupRoot");
             SceneBuilder.Stretch(root);
@@ -200,7 +200,7 @@ namespace AlchemyTileMatch.EditorTools
             overlay.color = OverlayColor; // chặn click xuống Board khi popup mở
 
             RectTransform panel = CreateRect(root, "Panel");
-            SceneBuilder.SetAnchored(panel, new Vector2(0.5f, 0.5f), new Vector2(860f, 900f));
+            SceneBuilder.SetAnchored(panel, new Vector2(0.5f, 0.5f), new Vector2(860f, 1000f));
             Image panelImage = panel.gameObject.AddComponent<Image>();
             panelImage.sprite = UiSprite();
             panelImage.type = Image.Type.Sliced;
@@ -208,12 +208,20 @@ namespace AlchemyTileMatch.EditorTools
 
             Text title = SceneBuilder.CreateText(panel, "Title", "", 72, FontStyle.Bold);
             title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            title.rectTransform.anchoredPosition = new Vector2(0f, -110f);
-            title.rectTransform.sizeDelta = new Vector2(780f, 120f);
+            title.rectTransform.anchoredPosition = new Vector2(0f, -90f);
+            title.rectTransform.sizeDelta = new Vector2(780f, 100f);
+            RectTransform iconRect = CreateRect(panel, "Icon");
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 1f);
+            iconRect.anchoredPosition = new Vector2(0f, -225f);
+            iconRect.sizeDelta = new Vector2(150f, 150f);
+            Image icon = iconRect.gameObject.AddComponent<Image>();
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            icon.enabled = false;
             Text body = SceneBuilder.CreateText(panel, "Body", "", 40, FontStyle.Normal);
             body.rectTransform.anchorMin = body.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            body.rectTransform.anchoredPosition = new Vector2(0f, -300f);
-            body.rectTransform.sizeDelta = new Vector2(760f, 240f);
+            body.rectTransform.anchoredPosition = new Vector2(0f, -430f);
+            body.rectTransform.sizeDelta = new Vector2(760f, 180f);
 
             var buttons = new Button[3];
             var labels = new Text[3];
@@ -231,6 +239,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("root").objectReferenceValue = root.gameObject;
             serialized.FindProperty("titleText").objectReferenceValue = title;
             serialized.FindProperty("bodyText").objectReferenceValue = body;
+            serialized.FindProperty("iconImage").objectReferenceValue = icon;
             SerializedProperty buttonsProperty = serialized.FindProperty("buttons");
             SerializedProperty labelsProperty = serialized.FindProperty("buttonLabels");
             buttonsProperty.arraySize = 3;
@@ -246,7 +255,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Nút có nền bo góc và nhãn chữ.</summary>
-        private static Button CreateButton(RectTransform parent, string name, string label, Vector2 size)
+        internal static Button CreateButton(RectTransform parent, string name, string label, Vector2 size)
         {
             RectTransform rect = CreateRect(parent, name);
             rect.sizeDelta = size;
@@ -261,14 +270,14 @@ namespace AlchemyTileMatch.EditorTools
             return button;
         }
 
-        private static RectTransform CreateRect(Transform parent, string name)
+        internal static RectTransform CreateRect(Transform parent, string name)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             return (RectTransform)go.transform;
         }
 
-        private static void SetTopAnchored(RectTransform rect, Vector2 position, Vector2 size)
+        internal static void SetTopAnchored(RectTransform rect, Vector2 position, Vector2 size)
         {
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
             rect.pivot = new Vector2(0.5f, 0.5f);
@@ -276,6 +285,6 @@ namespace AlchemyTileMatch.EditorTools
             rect.sizeDelta = size;
         }
 
-        private static Sprite UiSprite() => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        internal static Sprite UiSprite() => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
     }
 }

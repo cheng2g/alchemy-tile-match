@@ -30,7 +30,7 @@ namespace AlchemyTileMatch
         [SerializeField] private RectTransform[] traySlots;
         [SerializeField] private RectTransform tileLayer;
         [SerializeField] private TileView tilePrefab;
-        [SerializeField] private GameplayPopup popup;
+        [SerializeField] private MessagePopup popup;
         [SerializeField] private Button pauseButton;
 
         private readonly Dictionary<string, TileView> views = new Dictionary<string, TileView>();
