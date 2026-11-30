@@ -186,9 +186,11 @@ namespace AlchemyTileMatch
             switch (workshop.TryAddIngredient(herb.id))
             {
                 case AddIngredientResult.Added:
+                    Sfx.Play(SoundId.ButtonClick);
                     SetFeedback(string.Empty);
                     break;
                 case AddIngredientResult.NotEnoughHerb:
+                    Sfx.Play(SoundId.Invalid);
                     messagePopup?.ShowWithIcon("Không đủ Herb", $"{herb.displayName} ×{workshop.GetFreeHerbCount(herb.id)}\n" +
                         "Bạn đã hết nguyên liệu này.\nChơi Level để thu thập thêm Herb.", herb.icon, ("Đã hiểu", () => messagePopup.Hide()));
                     break;
@@ -218,6 +220,7 @@ namespace AlchemyTileMatch
                     StartCoroutine(PlayBrewFeedback(result));
                     break;
                 case BrewOutcome.NoMatchingRecipe:
+                    Sfx.Play(SoundId.Invalid);
                     SetFeedback("Không có công thức phù hợp. Herb vẫn còn trong kho — bấm Recipes để xem công thức.");
                     break;
                 case BrewOutcome.TooFewIngredients:
@@ -237,7 +240,9 @@ namespace AlchemyTileMatch
         private IEnumerator PlayBrewFeedback(BrewResult result)
         {
             brewing = true;
+            Sfx.Play(SoundId.BrewPotion);
             SetFeedback($"Đã pha {result.Potion.displayName}!");
+            if (result.IsNewPotion) Sfx.Play(SoundId.Unlock);
             if (result.IsNewPotion)
                 messagePopup?.ShowWithIcon("New Potion", $"{result.Potion.displayName}\nPotion mới đã có trong bộ sưu tập!",
                     result.Potion.icon, ("Nhận", () => messagePopup.Hide()));
@@ -252,6 +257,7 @@ namespace AlchemyTileMatch
                 }
                 target.localScale = Vector3.one;
             }
+            Sfx.Play(SoundId.PotionComplete);
             brewing = false;
         }
 
@@ -298,6 +304,11 @@ namespace AlchemyTileMatch
             {
                 int gold = workshop.Sell(id, quantity);
                 if (gold < 0) Debug.LogWarning($"[Workshop] Không bán được {quantity} {id}.");
+                else
+                {
+                    Sfx.Play(SoundId.SellPotion);
+                    Sfx.Play(SoundId.GoldReceive);
+                }
                 return gold;
             });
         }

@@ -58,7 +58,8 @@ namespace AlchemyTileMatch.EditorTools
             SetTopAnchored(title.rectTransform, new Vector2(0f, -110f), new Vector2(600f, 110f));
             Text info = SceneBuilder.CreateText(canvas, "InfoText", "", 34, FontStyle.Normal);
             SetTopAnchored(info.rectTransform, new Vector2(0f, -215f), new Vector2(1000f, 100f));
-            Button pause = CreateButton(canvas, "PauseButton", "II", new Vector2(150f, 110f));
+            Button pause = CreateButton(canvas, "SettingsButton", "Cài đặt", new Vector2(190f, 110f));
+            pause.GetComponentInChildren<Text>().fontSize = 38;
             var pauseRect = (RectTransform)pause.transform;
             pauseRect.anchorMin = pauseRect.anchorMax = new Vector2(1f, 1f);
             pauseRect.pivot = new Vector2(1f, 1f);
@@ -149,6 +150,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("tileLayer").objectReferenceValue = tileLayer;
             serialized.FindProperty("tilePrefab").objectReferenceValue = tilePrefab;
             serialized.FindProperty("popup").objectReferenceValue = popup;
+            serialized.FindProperty("settingsPopup").objectReferenceValue = CreateSettingsPopup(canvas, popup);
             serialized.FindProperty("pauseButton").objectReferenceValue = pause;
             serialized.FindProperty("backButton").objectReferenceValue = back;
             SerializedProperty reserveProperty = serialized.FindProperty("reserveSlots");
@@ -363,6 +365,83 @@ namespace AlchemyTileMatch.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
             root.gameObject.SetActive(false);
             return popup;
+        }
+
+        /// <summary>
+        /// Popup Settings (Figma "Settings / Home"): Âm thanh, Nhạc, Rung, Ngôn ngữ, Support, About, nút đóng.
+        /// Đặt ngay dưới popup thông báo để thông báo "Sắp có" hiện đè lên.
+        /// </summary>
+        internal static SettingsPopup CreateSettingsPopup(RectTransform canvas, MessagePopup messagePopup)
+        {
+            RectTransform host = CreateRect(canvas, "SettingsPopup");
+            SceneBuilder.Stretch(host);
+            if (messagePopup != null) host.SetSiblingIndex(messagePopup.transform.GetSiblingIndex());
+            SettingsPopup settings = host.gameObject.AddComponent<SettingsPopup>();
+
+            RectTransform root = CreateRect(host, "PopupRoot");
+            SceneBuilder.Stretch(root);
+            root.gameObject.AddComponent<Image>().color = OverlayColor;
+
+            RectTransform panel = CreateRect(root, "Panel");
+            SceneBuilder.SetAnchored(panel, new Vector2(0.5f, 0.5f), new Vector2(860f, 1000f));
+            Image panelImage = panel.gameObject.AddComponent<Image>();
+            panelImage.sprite = UiSprite();
+            panelImage.type = Image.Type.Sliced;
+            panelImage.color = PanelColor;
+
+            Text title = SceneBuilder.CreateText(panel, "Title", "Settings", 72, FontStyle.Bold);
+            title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            title.rectTransform.anchoredPosition = new Vector2(0f, -90f);
+            title.rectTransform.sizeDelta = new Vector2(600f, 100f);
+
+            Button close = CreateButton(panel, "CloseButton", "X", new Vector2(110f, 110f));
+            var closeRect = (RectTransform)close.transform;
+            closeRect.anchorMin = closeRect.anchorMax = closeRect.pivot = new Vector2(1f, 1f);
+            closeRect.anchoredPosition = new Vector2(-20f, -20f);
+
+            Button sound = SettingsToggle(panel, "SoundButton", -250f, -270f);
+            Button music = SettingsToggle(panel, "MusicButton", 0f, -270f);
+            Button vibration = SettingsToggle(panel, "VibrationButton", 250f, -270f);
+
+            Button language = CreateButton(panel, "LanguageButton", "Tiếng Việt", new Vector2(600f, 120f));
+            var languageRect = (RectTransform)language.transform;
+            languageRect.anchorMin = languageRect.anchorMax = new Vector2(0.5f, 1f);
+            languageRect.anchoredPosition = new Vector2(0f, -560f);
+            Button support = CreateButton(panel, "SupportButton", "Support", new Vector2(320f, 120f));
+            var supportRect = (RectTransform)support.transform;
+            supportRect.anchorMin = supportRect.anchorMax = new Vector2(0.5f, 1f);
+            supportRect.anchoredPosition = new Vector2(-170f, -740f);
+            Button about = CreateButton(panel, "AboutButton", "About", new Vector2(320f, 120f));
+            var aboutRect = (RectTransform)about.transform;
+            aboutRect.anchorMin = aboutRect.anchorMax = new Vector2(0.5f, 1f);
+            aboutRect.anchoredPosition = new Vector2(170f, -740f);
+
+            var serialized = new SerializedObject(settings);
+            serialized.FindProperty("root").objectReferenceValue = root.gameObject;
+            serialized.FindProperty("soundButton").objectReferenceValue = sound;
+            serialized.FindProperty("soundLabel").objectReferenceValue = sound.GetComponentInChildren<Text>();
+            serialized.FindProperty("musicButton").objectReferenceValue = music;
+            serialized.FindProperty("musicLabel").objectReferenceValue = music.GetComponentInChildren<Text>();
+            serialized.FindProperty("vibrationButton").objectReferenceValue = vibration;
+            serialized.FindProperty("vibrationLabel").objectReferenceValue = vibration.GetComponentInChildren<Text>();
+            serialized.FindProperty("languageButton").objectReferenceValue = language;
+            serialized.FindProperty("supportButton").objectReferenceValue = support;
+            serialized.FindProperty("aboutButton").objectReferenceValue = about;
+            serialized.FindProperty("closeButton").objectReferenceValue = close;
+            serialized.FindProperty("messagePopup").objectReferenceValue = messagePopup;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            root.gameObject.SetActive(false);
+            return settings;
+        }
+
+        private static Button SettingsToggle(RectTransform panel, string name, float x, float y)
+        {
+            Button button = CreateButton(panel, name, "", new Vector2(210f, 190f));
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = new Vector2(x, y);
+            button.GetComponentInChildren<Text>().fontSize = 40;
+            return button;
         }
 
         /// <summary>Nút có nền bo góc và nhãn chữ.</summary>

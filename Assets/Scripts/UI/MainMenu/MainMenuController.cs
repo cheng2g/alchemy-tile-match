@@ -22,6 +22,8 @@ namespace AlchemyTileMatch
         [SerializeField] private Text lifeText;
         [SerializeField] private Button refillLifeButton;
         [SerializeField] private MessagePopup popup;
+        [SerializeField] private Button settingsButton;
+        [SerializeField] private SettingsPopup settingsPopup;
 
         private LifeService lives;
 
@@ -38,6 +40,7 @@ namespace AlchemyTileMatch
                 lives = new LifeService(GameServices.Database, GameServices.Progress);
             refillLifeButton?.onClick.AddListener(() => LifePopups.ShowRefillOffer(popup, lives, RefreshLife));
             popup?.Hide();
+            settingsButton?.onClick.AddListener(() => settingsPopup?.Show());
             InvokeRepeating(nameof(RefreshLife), 0f, 1f);
             subscribed = GameServices.Progress;
             if (subscribed != null) subscribed.Changed += Refresh;
@@ -52,6 +55,7 @@ namespace AlchemyTileMatch
             workshopButton?.onClick.RemoveAllListeners();
             inventoryButton?.onClick.RemoveAllListeners();
             refillLifeButton?.onClick.RemoveAllListeners();
+            settingsButton?.onClick.RemoveAllListeners();
         }
 
         /// <summary>Hiện Life và đồng hồ hồi Life (gọi mỗi giây).</summary>

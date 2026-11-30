@@ -27,6 +27,8 @@ namespace AlchemyTileMatch
         public bool sfxEnabled = true;
         public float musicVolume = 0.45f;
         public float sfxVolume = 0.75f;
+        /// <summary>Rung (Settings). Thêm 30/11/2026; save cũ thiếu trường này đọc thành bật.</summary>
+        public bool vibrationEnabled = true;
     }
 
     /// <summary>

@@ -80,11 +80,19 @@ namespace AlchemyTileMatch.EditorTools
             refillRect.anchorMin = refillRect.anchorMax = new Vector2(0f, 1f);
             refillRect.anchoredPosition = new Vector2(650f, -95f);
 
+            Button settingsButton = GameplaySceneBuilder.CreateButton(canvas, "SettingsButton", "Cài đặt", new Vector2(190f, 100f));
+            settingsButton.GetComponentInChildren<Text>().fontSize = 38;
+            var settingsRect = (RectTransform)settingsButton.transform;
+            settingsRect.anchorMin = settingsRect.anchorMax = settingsRect.pivot = new Vector2(1f, 1f);
+            settingsRect.anchoredPosition = new Vector2(-30f, -170f);
+
             MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+            SettingsPopup settings = GameplaySceneBuilder.CreateSettingsPopup(canvas, popup);
             var controller = canvas.gameObject.AddComponent<MainMenuController>();
             Assign(controller, ("levelText", level), ("messageText", message), ("playButton", play), ("playLabel", playLabel),
                 ("shopButton", shop), ("workshopButton", workshop), ("workshopLabel", workshop.GetComponentInChildren<Text>()),
-                ("inventoryButton", inventory), ("lifeText", lifeText), ("refillLifeButton", refillLife), ("popup", popup));
+                ("inventoryButton", inventory), ("lifeText", lifeText), ("refillLifeButton", refillLife), ("popup", popup),
+                ("settingsButton", settingsButton), ("settingsPopup", settings));
             Save(scene, path);
         }
 

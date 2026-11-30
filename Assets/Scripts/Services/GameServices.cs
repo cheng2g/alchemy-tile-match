@@ -13,6 +13,8 @@ namespace AlchemyTileMatch
         public static GameDatabase Database { get; private set; }
         public static SaveService Save { get; private set; }
         public static SceneLoader Scenes { get; private set; }
+        /// <summary>Audio Manager (null trước khi khởi tạo xong).</summary>
+        public static AudioManager Audio { get; private set; }
 
         /// <summary>Tiến trình người chơi (lối tắt tới Save.Progress).</summary>
         public static PlayerProgress Progress => Save?.Progress;
@@ -25,6 +27,7 @@ namespace AlchemyTileMatch
             Database = null;
             Save = null;
             Scenes = null;
+            Audio = null;
         }
 
         /// <summary>Unity tự gọi trước khi nạp scene đầu tiên.</summary>
@@ -46,6 +49,7 @@ namespace AlchemyTileMatch
             var host = new GameObject("[GameServices]");
             Object.DontDestroyOnLoad(host);
             host.AddComponent<GameServicesHost>();
+            Audio = host.AddComponent<AudioManager>();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             host.AddComponent<DebugPanel>();
 #endif

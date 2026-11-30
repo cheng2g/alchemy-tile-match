@@ -33,7 +33,9 @@ namespace AlchemyTileMatch
         [SerializeField] private RectTransform tileLayer;
         [SerializeField] private TileView tilePrefab;
         [SerializeField] private MessagePopup popup;
+        [Tooltip("Nút Settings góc phải trên (Figma): mở popup Settings và tạm dừng Level.")]
         [SerializeField] private Button pauseButton;
+        [SerializeField] private SettingsPopup settingsPopup;
         [Tooltip("Nút Back góc trái trên: hỏi xác nhận rồi rời Level (mất 1 Life).")]
         [SerializeField] private Button backButton;
 
@@ -256,7 +258,14 @@ namespace AlchemyTileMatch
             SelectionResult result = tile != null && tile.State == TileState.Reserved
                 ? session.TryReturnFromReserve(tileId)
                 : session.TrySelect(tileId);
-            if (!result.Accepted) return;
+            if (!result.Accepted)
+            {
+                if (result.RejectReason == SelectionRejectReason.TileNotSelectable ||
+                    result.RejectReason == SelectionRejectReason.GluePartnerNotSelectable)
+                    Sfx.Play(SoundId.Invalid);
+                return;
+            }
+            Sfx.Play(SoundId.TileSelect);
             StartCoroutine(PlaySelection(result));
         }
 
@@ -276,6 +285,7 @@ namespace AlchemyTileMatch
                             view.SetInteractable(false);
                             view.transform.SetAsLastSibling();
                         }
+                    Sfx.Play(SoundId.TileMoveToTray);
                     yield return LayoutTray(step.TraySnapshot);
                     yield return LayoutReserve();
                 }
@@ -317,6 +327,8 @@ namespace AlchemyTileMatch
                 }
                 else
                 {
+                    Sfx.Play(SoundId.Match3);
+                    if (step.RewardHerbId != null) Sfx.Play(SoundId.HerbCollect);
                     var routines = new List<Coroutine>();
                     foreach (BoardTile tile in step.Tiles)
                         if (views.TryGetValue(tile.Id, out TileView view))
@@ -327,6 +339,8 @@ namespace AlchemyTileMatch
             }
             RefreshBoardVisuals();
             RefreshInfo();
+            if (result.Outcome == LevelState.Playing && session.Tray.Count >= session.TrayCapacity - 1)
+                Sfx.Play(SoundId.TrayAlmostFull);
             session.CompleteProcessing();
             RefreshBoosters();
         }
@@ -358,6 +372,7 @@ namespace AlchemyTileMatch
             switch (state)
             {
                 case LevelState.Win:
+                    Sfx.Play(SoundId.LevelComplete);
                     GrantWinRewards();
                     if (GameServices.Progress != null && !GameServices.Progress.IsFinished)
                         popup?.Show("Hoàn thành!", BuildRewardText(true),
@@ -366,6 +381,8 @@ namespace AlchemyTileMatch
                         popup?.Show("Hoàn thành!", BuildRewardText(true), ("Về Menu", GoToMainMenu));
                     break;
                 case LevelState.Failed:
+                    Sfx.Play(SoundId.LevelFailed);
+                    Sfx.Vibrate();
                     LoseLifeOnce();
                     string lifeLine = lives != null ? $"\n-1 Life (còn {lives.Lives}/{lives.MaxLives})." : string.Empty;
                     popup?.Show("Thất bại", "Tray đã đầy.\nHerb trong lượt này không được nhận." + lifeLine,
@@ -396,10 +413,15 @@ namespace AlchemyTileMatch
             if (gold > 0) progress.AddGold(gold);
         }
 
-        /// <summary>Mở popup tạm dừng.</summary>
+        /// <summary>Nút Settings: tạm dừng Level và mở popup Settings; đóng thì chơi tiếp.</summary>
         private void OpenPauseMenu()
         {
             if (session == null || !session.Pause()) return;
+            if (settingsPopup != null)
+            {
+                settingsPopup.Show(() => session?.Resume());
+                return;
+            }
             popup?.Show("Tạm dừng", $"Level {levelNumber}", ("Tiếp tục", ResumeFromPause), ("Rời Level", ConfirmLeave));
         }
 
@@ -611,12 +633,26 @@ namespace AlchemyTileMatch
             }
             if (!result.Accepted)
             {
+                Sfx.Play(SoundId.Invalid);
                 ShowInfo(booster.displayName, BoosterUnavailableReason(boosterId), booster.icon);
                 return;
             }
             if (!boosters.TryConsume(boosterId))
                 Debug.LogError($"[Gameplay] Đã dùng {boosterId} nhưng không trừ được lượt.");
+            Sfx.Play(BoosterSound(boosterId));
             StartCoroutine(PlaySelection(result));
+        }
+
+        private static SoundId BoosterSound(string boosterId)
+        {
+            switch (boosterId)
+            {
+                case BoosterIds.Undo: return SoundId.BoosterUndo;
+                case BoosterIds.Shuffle: return SoundId.BoosterShuffle;
+                case BoosterIds.Reserve: return SoundId.BoosterReserve;
+                case BoosterIds.MagicMatch: return SoundId.BoosterMagicMatch;
+                default: return SoundId.BoosterExtraSlot;
+            }
         }
 
         private static string BoosterUnavailableReason(string boosterId)
@@ -668,6 +704,7 @@ namespace AlchemyTileMatch
             }
             BoosterDefinition booster = pending[index];
             boosters.Introduce(booster.id);
+            Sfx.Play(SoundId.Unlock);
             popup.ShowWithIcon($"Booster mới: {booster.displayName}",
                 $"{booster.description}\nBạn được tặng {BoosterService.IntroductionGift} lượt dùng thử!", booster.icon,
                 ("Dùng thử", () => ShowNextIntroduction(pending, index + 1, resumeAfter)));

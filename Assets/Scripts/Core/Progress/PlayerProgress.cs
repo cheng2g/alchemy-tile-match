@@ -65,6 +65,7 @@ namespace AlchemyTileMatch
         public bool SfxEnabled => audio.sfxEnabled;
         public float MusicVolume => audio.musicVolume;
         public float SfxVolume => audio.sfxVolume;
+        public bool VibrationEnabled => audio.vibrationEnabled;
 
         // ---------- Level ----------
 
@@ -205,8 +206,23 @@ namespace AlchemyTileMatch
                 musicEnabled = musicEnabled,
                 sfxEnabled = sfxEnabled,
                 musicVolume = Mathf.Clamp01(musicVolume),
-                sfxVolume = Mathf.Clamp01(sfxVolume)
+                sfxVolume = Mathf.Clamp01(sfxVolume),
+                vibrationEnabled = audio.vibrationEnabled
             };
+            NotifyChanged();
+        }
+
+        /// <summary>Bật/tắt âm thanh hiệu ứng (giữ nguyên âm lượng).</summary>
+        public void SetSfxEnabled(bool enabled) => SetAudioSettings(audio.musicEnabled, enabled, audio.musicVolume, audio.sfxVolume);
+
+        /// <summary>Bật/tắt nhạc nền (giữ nguyên âm lượng).</summary>
+        public void SetMusicEnabled(bool enabled) => SetAudioSettings(enabled, audio.sfxEnabled, audio.musicVolume, audio.sfxVolume);
+
+        /// <summary>Bật/tắt rung.</summary>
+        public void SetVibrationEnabled(bool enabled)
+        {
+            if (audio.vibrationEnabled == enabled) return;
+            audio.vibrationEnabled = enabled;
             NotifyChanged();
         }
 
@@ -227,7 +243,8 @@ namespace AlchemyTileMatch
                     musicEnabled = audio.musicEnabled,
                     sfxEnabled = audio.sfxEnabled,
                     musicVolume = audio.musicVolume,
-                    sfxVolume = audio.sfxVolume
+                    sfxVolume = audio.sfxVolume,
+                    vibrationEnabled = audio.vibrationEnabled
                 }
             };
 
@@ -272,7 +289,8 @@ namespace AlchemyTileMatch
                 musicEnabled = savedAudio.musicEnabled,
                 sfxEnabled = savedAudio.sfxEnabled,
                 musicVolume = Mathf.Clamp01(savedAudio.musicVolume),
-                sfxVolume = Mathf.Clamp01(savedAudio.sfxVolume)
+                sfxVolume = Mathf.Clamp01(savedAudio.sfxVolume),
+                vibrationEnabled = savedAudio.vibrationEnabled
             };
 
             introducedBoosters.Clear();

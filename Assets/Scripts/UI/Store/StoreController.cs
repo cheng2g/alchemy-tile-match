@@ -96,6 +96,7 @@ namespace AlchemyTileMatch
                         booster.icon, ("Đã hiểu", () => popup.Hide()));
                     break;
                 case BoosterPurchaseResult.NotEnoughGold:
+                    Sfx.Play(SoundId.Invalid);
                     popup?.ShowWithIcon("Không đủ Gold", $"Cần {booster.price} Gold, bạn đang có {progress.Gold} Gold.\nBán Potion ở Inventory để có thêm Gold.",
                         booster.icon, ("Đã hiểu", () => popup.Hide()));
                     break;
