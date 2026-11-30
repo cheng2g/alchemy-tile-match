@@ -14,49 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: AlchemyTileMatch::AlchemyTileMatch.GameDatabase
   finalLevel: 10
   workshopUnlockLevel: 5
+  levelWinGold: 10
   startingGold: 0
   startingBoosterCount: 0
   herbs:
   - id: moon_mint
     displayName: Moon Mint
     unlockLevel: 1
-    icon: {fileID: -9065332174026353005, guid: 31370a9dae925e54cb7df03591dac30e, type: 3}
+    icon: {fileID: 5663055532884032548, guid: 31370a9dae925e54cb7df03591dac30e, type: 3}
   - id: dawn_flower
     displayName: Dawn Flower
     unlockLevel: 1
-    icon: {fileID: -9173520370555156648, guid: c3d6aa33af78a2a409f1c5a001d876d0, type: 3}
+    icon: {fileID: -1761239738877168025, guid: c3d6aa33af78a2a409f1c5a001d876d0, type: 3}
   - id: crystal_dew
     displayName: Crystal Dew
     unlockLevel: 2
-    icon: {fileID: -9016003523128489328, guid: bd4f554e5cf67dd46bd6f00b57416f4d, type: 3}
+    icon: {fileID: -4748120535511754518, guid: bd4f554e5cf67dd46bd6f00b57416f4d, type: 3}
   - id: chamomile
     displayName: Chamomile
     unlockLevel: 2
-    icon: {fileID: -753733950829284891, guid: 4900a7db65a3b2648ab53ad8a85edd2d, type: 3}
+    icon: {fileID: 8740442173921801075, guid: 4900a7db65a3b2648ab53ad8a85edd2d, type: 3}
   - id: vital_root
     displayName: Vital Root
     unlockLevel: 3
-    icon: {fileID: -9132111406933205850, guid: 75f1333433aeffd46a74b6c7ce84ba85, type: 3}
+    icon: {fileID: 8380708076747953661, guid: 75f1333433aeffd46a74b6c7ce84ba85, type: 3}
   - id: turmeric
     displayName: Turmeric
     unlockLevel: 3
-    icon: {fileID: -7677845606734430287, guid: 27d2cc8984f87bc40a9eaf3da6261112, type: 3}
+    icon: {fileID: -382144258193867385, guid: 27d2cc8984f87bc40a9eaf3da6261112, type: 3}
   - id: ginger
     displayName: Ginger
     unlockLevel: 4
-    icon: {fileID: 363091936378689224, guid: a54e435dd5e5df54e9b3fc050e6c49b0, type: 3}
+    icon: {fileID: 5583153601245143311, guid: a54e435dd5e5df54e9b3fc050e6c49b0, type: 3}
   - id: ember_mushroom
     displayName: Ember Mushroom
     unlockLevel: 6
-    icon: {fileID: -8395319720888265682, guid: 85242317145251d4fa47466aaae892e8, type: 3}
+    icon: {fileID: -602820946621178840, guid: 85242317145251d4fa47466aaae892e8, type: 3}
   - id: rose
     displayName: Rose
     unlockLevel: 6
-    icon: {fileID: -8927794616267671444, guid: 4b0e93eef0e6d8e44a7560b526697d42, type: 3}
+    icon: {fileID: -8068573063907520313, guid: 4b0e93eef0e6d8e44a7560b526697d42, type: 3}
   - id: night_berry
     displayName: Night Berry
     unlockLevel: 7
-    icon: {fileID: -9050469177684830237, guid: 641998999d6276c409d0363594f49fd3, type: 3}
+    icon: {fileID: 638921359147331388, guid: 641998999d6276c409d0363594f49fd3, type: 3}
   potions:
   - id: healing_potion
     displayName: Healing Potion
@@ -77,7 +78,7 @@ MonoBehaviour:
       amount: 1
     - herbId: crystal_dew
       amount: 2
-    icon: {fileID: -9107601077835382036, guid: 750019f1d0ac2eb42a70c3b99f8d9d86, type: 3}
+    icon: {fileID: -6547752522378043980, guid: 750019f1d0ac2eb42a70c3b99f8d9d86, type: 3}
   - id: vitality_potion
     displayName: Vitality Potion
     sellPrice: 80
@@ -87,21 +88,21 @@ MonoBehaviour:
       amount: 2
     - herbId: vital_root
       amount: 1
-    icon: {fileID: -7467069302579356816, guid: 6b0f51674b2fd5b46977c0c05949e6c6, type: 3}
+    icon: {fileID: 4994316601521619114, guid: 6b0f51674b2fd5b46977c0c05949e6c6, type: 3}
   - id: energy_potion
     displayName: Energy Potion
     sellPrice: 100
-    unlockLevel: 5
+    unlockLevel: 6
     ingredients:
     - herbId: vital_root
       amount: 2
     - herbId: ember_mushroom
       amount: 1
-    icon: {fileID: -3823956042015042624, guid: e4a1bf38a84653440a7fcd77c0bd9c1a, type: 3}
+    icon: {fileID: 5653844770023308768, guid: e4a1bf38a84653440a7fcd77c0bd9c1a, type: 3}
   - id: focus_elixir
     displayName: Focus Elixir
     sellPrice: 130
-    unlockLevel: 5
+    unlockLevel: 7
     ingredients:
     - herbId: night_berry
       amount: 1
@@ -109,7 +110,7 @@ MonoBehaviour:
       amount: 1
     - herbId: moon_mint
       amount: 1
-    icon: {fileID: -8622783150901486861, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
+    icon: {fileID: 1970614749954333799, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
   - id: calming_potion
     displayName: Calming Potion
     sellPrice: 60
@@ -143,7 +144,7 @@ MonoBehaviour:
   - id: rose_elixir
     displayName: Rose Elixir
     sellPrice: 120
-    unlockLevel: 5
+    unlockLevel: 6
     ingredients:
     - herbId: rose
       amount: 1
@@ -155,7 +156,7 @@ MonoBehaviour:
   - id: harmony_potion
     displayName: Harmony Potion
     sellPrice: 150
-    unlockLevel: 5
+    unlockLevel: 7
     ingredients:
     - herbId: night_berry
       amount: 1
@@ -170,19 +171,19 @@ MonoBehaviour:
     unlockLevel: 6
     price: 60
     amountPerPurchase: 3
-    icon: {fileID: 0}
+    icon: {fileID: -3346104576536666411, guid: b286b3d222255724197b46566ec9d64e, type: 3}
   - id: shuffle
     displayName: Shuffle
     unlockLevel: 7
     price: 120
     amountPerPurchase: 3
-    icon: {fileID: 0}
+    icon: {fileID: 2009686755140040088, guid: d1482fb134dcee94682ad91ff173ed29, type: 3}
   - id: reserve
     displayName: Reserve
     unlockLevel: 8
     price: 300
     amountPerPurchase: 3
-    icon: {fileID: 0}
+    icon: {fileID: -7810791324655432919, guid: 0e24662e5c01dd8429b581aba20728a4, type: 3}
   - id: magic_match
     displayName: Magic Match
     unlockLevel: 9
@@ -194,4 +195,4 @@ MonoBehaviour:
     unlockLevel: 10
     price: 450
     amountPerPurchase: 3
-    icon: {fileID: 0}
+    icon: {fileID: -198387350478120104, guid: f276e104cbcf76a4d92a286e65c99235, type: 3}

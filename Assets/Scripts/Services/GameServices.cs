@@ -53,6 +53,15 @@ namespace AlchemyTileMatch
                       $"Level hiện tại: {Progress.CurrentLevel}, Gold: {Progress.Gold}.");
         }
 
+        /// <summary>
+        /// CHỈ DÙNG CHO TEST: thay Save bằng storage khác (ví dụ MemorySaveStorage) để test không ghi vào save thật.
+        /// </summary>
+        public static void UseSaveStorageForTests(ISaveStorage storage)
+        {
+            EnsureInitialized();
+            Save = new SaveService(storage, Database, true);
+        }
+
         /// <summary>Nạp GameDatabase từ Resources và kiểm tra dữ liệu. Trả về false nếu không dùng được.</summary>
         private static bool LoadDatabase()
         {

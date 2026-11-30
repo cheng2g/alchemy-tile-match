@@ -21,7 +21,7 @@ namespace AlchemyTileMatch.EditorTools
 
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
         private static readonly Color CameraColor = new Color(0.16f, 0.11f, 0.24f);
-        private static readonly Color ButtonColor = new Color(0.47f, 0.30f, 0.66f);
+        internal static readonly Color ButtonColor = new Color(0.47f, 0.30f, 0.66f);
         private static readonly Color TextColor = Color.white;
 
         /// <summary>Thông tin dựng một scene placeholder.</summary>
@@ -114,9 +114,14 @@ namespace AlchemyTileMatch.EditorTools
             return allPresent;
         }
 
-        /// <summary>Tạo một scene placeholder và lưu ra file.</summary>
+        /// <summary>Tạo một scene placeholder và lưu ra file. Scene Gameplay dùng GameplaySceneBuilder.</summary>
         private static void BuildScene(SceneSpec spec, string path)
         {
+            if (spec.Name == SceneNames.Gameplay)
+            {
+                GameplaySceneBuilder.Build(path);
+                return;
+            }
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             CreateCamera();
@@ -155,7 +160,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Camera 2D orthographic cho màn hình dọc 1080 × 1920 (100 pixel = 1 unit).</summary>
-        private static void CreateCamera()
+        internal static void CreateCamera()
         {
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
             var camera = go.AddComponent<Camera>();
@@ -168,7 +173,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>EventSystem dùng Input System (project đang bật Input System only).</summary>
-        private static void CreateEventSystem()
+        internal static void CreateEventSystem()
         {
             var go = new GameObject("EventSystem");
             go.AddComponent<EventSystem>();
@@ -176,7 +181,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Canvas Screen Space Overlay, scale theo 1080 × 1920.</summary>
-        private static RectTransform CreateCanvas(string name)
+        internal static RectTransform CreateCanvas(string name)
         {
             var go = new GameObject(name, typeof(RectTransform));
             var canvas = go.AddComponent<Canvas>();
@@ -191,7 +196,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Ảnh nền phủ kín màn hình, giữ tỉ lệ ảnh.</summary>
-        private static void CreateBackground(RectTransform parent, Sprite sprite)
+        internal static void CreateBackground(RectTransform parent, Sprite sprite)
         {
             var go = new GameObject("Background", typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -237,7 +242,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Tạo Text uGUI dùng font có sẵn của Unity (placeholder, sẽ thay bằng font theo Figma).</summary>
-        private static Text CreateText(RectTransform parent, string name, string content, int size, FontStyle style)
+        internal static Text CreateText(RectTransform parent, string name, string content, int size, FontStyle style)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -256,7 +261,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Đặt phần tử tại một điểm neo (tỉ lệ màn hình) với kích thước cố định.</summary>
-        private static void SetAnchored(RectTransform rect, Vector2 anchor, Vector2 size)
+        internal static void SetAnchored(RectTransform rect, Vector2 anchor, Vector2 size)
         {
             rect.anchorMin = anchor;
             rect.anchorMax = anchor;
@@ -266,7 +271,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Kéo phần tử phủ kín phần tử cha.</summary>
-        private static void Stretch(RectTransform rect)
+        internal static void Stretch(RectTransform rect)
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;

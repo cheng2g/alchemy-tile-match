@@ -20,6 +20,8 @@ namespace AlchemyTileMatch.EditorTools
         // CHƯA CHỐT (ROADMAP mục 3): tạm để 0, chỉnh trong Inspector khi có quyết định.
         private const int StartingGold = 0;
         private const int StartingBoosterCount = 0;
+        // Thưởng thắng Level tạm 10 Gold (xác nhận 29/11/2026).
+        private const int LevelWinGold = 10;
 
         /// <summary>Menu: tạo GameDatabase, hỏi trước khi ghi đè nếu đã có.</summary>
         [MenuItem("Tools/Alchemy Tile Match/Create Game Database", priority = 10)]
@@ -68,7 +70,7 @@ namespace AlchemyTileMatch.EditorTools
             }
 
             database.EditorSetData(FinalLevel, WorkshopUnlockLevel, StartingGold, StartingBoosterCount,
-                BuildHerbs(), BuildPotions(), BuildBoosters());
+                BuildHerbs(), BuildPotions(), BuildBoosters(), LevelWinGold);
 
             if (isNew) AssetDatabase.CreateAsset(database, AssetPath);
             else EditorUtility.SetDirty(database);
@@ -109,54 +111,58 @@ namespace AlchemyTileMatch.EditorTools
             };
         }
 
-        /// <summary>10 Potion theo HERB_AND_POTION.md mục 4. Recipe mở từ Level 5. 5 Potion cuối chưa có icon.</summary>
+        /// <summary>10 Potion theo HERB_AND_POTION.md mục 4. Recipe mở theo Level có đủ Herb (5/6/7, xác nhận 29/11/2026). 5 Potion cuối chưa có icon.</summary>
         private static List<PotionDefinition> BuildPotions()
         {
             return new List<PotionDefinition>
             {
-                Potion("healing_potion", "Healing Potion", 50, "ICO_P01_HealingPotion", ("moon_mint", 2), ("dawn_flower", 1)),
-                Potion("cooling_potion", "Cooling Potion", 60, "ICO_P02_CoolingPotion", ("moon_mint", 1), ("crystal_dew", 2)),
-                Potion("vitality_potion", "Vitality Potion", 80, "ICO_P03_VitalityPotion", ("dawn_flower", 2), ("vital_root", 1)),
-                Potion("energy_potion", "Energy Potion", 100, "ICO_P04_EnergyPotion", ("vital_root", 2), ("ember_mushroom", 1)),
-                Potion("focus_elixir", "Focus Elixir", 130, "ICO_P05_FocusElixir", ("night_berry", 1), ("crystal_dew", 1), ("moon_mint", 1)),
-                Potion("calming_potion", "Calming Potion", 60, null, ("chamomile", 1), ("dawn_flower", 1)),
-                Potion("golden_tonic", "Golden Tonic", 90, null, ("turmeric", 2), ("vital_root", 1)),
-                Potion("warming_potion", "Warming Potion", 70, null, ("ginger", 1), ("turmeric", 1)),
-                Potion("rose_elixir", "Rose Elixir", 120, null, ("rose", 1), ("chamomile", 1), ("crystal_dew", 1)),
-                Potion("harmony_potion", "Harmony Potion", 150, null, ("night_berry", 1), ("rose", 1), ("ember_mushroom", 1))
+                Potion("healing_potion", "Healing Potion", 50, 5, "ICO_P01_HealingPotion", ("moon_mint", 2), ("dawn_flower", 1)),
+                Potion("cooling_potion", "Cooling Potion", 60, 5, "ICO_P02_CoolingPotion", ("moon_mint", 1), ("crystal_dew", 2)),
+                Potion("vitality_potion", "Vitality Potion", 80, 5, "ICO_P03_VitalityPotion", ("dawn_flower", 2), ("vital_root", 1)),
+                Potion("energy_potion", "Energy Potion", 100, 6, "ICO_P04_EnergyPotion", ("vital_root", 2), ("ember_mushroom", 1)),
+                Potion("focus_elixir", "Focus Elixir", 130, 7, "ICO_P05_FocusElixir", ("night_berry", 1), ("crystal_dew", 1), ("moon_mint", 1)),
+                Potion("calming_potion", "Calming Potion", 60, 5, null, ("chamomile", 1), ("dawn_flower", 1)),
+                Potion("golden_tonic", "Golden Tonic", 90, 5, null, ("turmeric", 2), ("vital_root", 1)),
+                Potion("warming_potion", "Warming Potion", 70, 5, null, ("ginger", 1), ("turmeric", 1)),
+                Potion("rose_elixir", "Rose Elixir", 120, 6, null, ("rose", 1), ("chamomile", 1), ("crystal_dew", 1)),
+                Potion("harmony_potion", "Harmony Potion", 150, 7, null, ("night_berry", 1), ("rose", 1), ("ember_mushroom", 1))
             };
         }
 
-        /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Chưa có icon.</summary>
+        /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Icon lấy từ Art/FigmaGameplay; Magic Match chưa có icon.</summary>
         private static List<BoosterDefinition> BuildBoosters()
         {
             return new List<BoosterDefinition>
             {
-                Booster(BoosterIds.Undo, "Undo", 6, 60),
-                Booster(BoosterIds.Shuffle, "Shuffle", 7, 120),
-                Booster(BoosterIds.Reserve, "Reserve", 8, 300),
-                Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240),
-                Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450)
+                Booster(BoosterIds.Undo, "Undo", 6, 60, "Booster_Undo"),
+                Booster(BoosterIds.Shuffle, "Shuffle", 7, 120, "Booster_Shuffle"),
+                Booster(BoosterIds.Reserve, "Reserve", 8, 300, "Booster_Reserve"),
+                Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240, null),
+                Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450, "Booster_ExtraSlot")
             };
         }
 
         private static HerbDefinition Herb(string id, string name, int unlockLevel, string iconFile) =>
             new HerbDefinition { id = id, displayName = name, unlockLevel = unlockLevel, icon = FindSprite(iconFile) };
 
-        private static PotionDefinition Potion(string id, string name, int price, string iconFile,
+        private static PotionDefinition Potion(string id, string name, int price, int unlockLevel, string iconFile,
             params (string herbId, int amount)[] ingredients) =>
             new PotionDefinition
             {
                 id = id,
                 displayName = name,
                 sellPrice = price,
-                unlockLevel = WorkshopUnlockLevel,
+                unlockLevel = unlockLevel,
                 icon = FindSprite(iconFile),
                 ingredients = ingredients.Select(i => new IngredientAmount { herbId = i.herbId, amount = i.amount }).ToList()
             };
 
-        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price) =>
-            new BoosterDefinition { id = id, displayName = name, unlockLevel = unlockLevel, price = price, amountPerPurchase = 3 };
+        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price, string iconFile) =>
+            new BoosterDefinition
+            {
+                id = id, displayName = name, unlockLevel = unlockLevel, price = price, amountPerPurchase = 3,
+                icon = FindSprite(iconFile)
+            };
 
         /// <summary>Tìm Sprite đầu tiên trong file ảnh có tên chỉ định ở Assets/Art. Trả về null và cảnh báo nếu không có.</summary>
         public static Sprite FindSprite(string fileName)
@@ -166,7 +172,12 @@ namespace AlchemyTileMatch.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (Path.GetFileNameWithoutExtension(path) != fileName) continue;
-                Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
+                // Ảnh trong Art đang để Sprite Mode = Multiple và bị Unity tự cắt thành nhiều mảnh nhỏ;
+                // lấy mảnh lớn nhất (toàn bộ hình) thay vì mảnh đầu tiên.
+                Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Sprite sprite = sprites.OrderByDescending(s => s.rect.width * s.rect.height).FirstOrDefault();
+                if (sprites.Length > 1)
+                    Debug.Log($"[GameDatabase] '{fileName}' có {sprites.Length} mảnh Sprite, dùng mảnh lớn nhất '{sprite?.name}'.");
                 if (sprite != null) return sprite;
                 Debug.LogWarning($"[GameDatabase] '{path}' không có Sprite (kiểm tra Texture Type = Sprite).");
                 return null;

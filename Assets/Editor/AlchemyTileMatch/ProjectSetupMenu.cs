@@ -25,6 +25,20 @@ namespace AlchemyTileMatch.EditorTools
             if (!RunSetup()) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
         }
 
+        /// <summary>
+        /// Lối vào dòng lệnh cho Giai đoạn 2: ghi lại GameDatabase theo số liệu mới đã chốt (Recipe 5/6/7, thưởng 10 Gold,
+        /// icon Booster), dựng lại scene Gameplay và cập nhật Build Settings.
+        /// </summary>
+        public static void BatchSetupPhase2()
+        {
+            GameDatabase database = GameDatabaseBuilder.CreateOrUpdate(true);
+            bool databaseValid = GameDatabaseBuilder.ValidateAndLog(database);
+            GameplaySceneBuilder.Build(SceneBuilder.GetScenePath(SceneNames.Gameplay));
+            bool buildSettingsOk = SceneBuilder.UpdateBuildSettings();
+            AssetDatabase.SaveAssets();
+            if (!databaseValid || !buildSettingsOk) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
+        }
+
         /// <summary>Chạy các bước dựng; trả về true khi không có lỗi.</summary>
         private static bool RunSetup()
         {

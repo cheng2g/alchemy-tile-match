@@ -1,24 +1,133 @@
 {
+  "schema": "AlchemyTileMatch.Level.v1",
   "levelId": 1,
-  "levelName": "First Harvest",
+  "name": "LV01",
+  "board": {
+    "cols": 8,
+    "rows": 10,
+    "step": 0.5,
+    "tileSize": 1,
+    "yAxis": "up",
+    "origin": "top-left of tile, in cells"
+  },
+  "traySize": 7,
   "tiles": [
-    { "id": "b01", "herb": "Moon Mint", "layer": 0, "x": -255, "y": 190 },
-    { "id": "b02", "herb": "Dawn Flower", "layer": 0, "x": -85, "y": 190 },
-    { "id": "b03", "herb": "Crystal Dew", "layer": 0, "x": 85, "y": 190 },
-    { "id": "b04", "herb": "Moon Mint", "layer": 0, "x": 255, "y": 190 },
-    { "id": "b05", "herb": "Dawn Flower", "layer": 0, "x": -255, "y": 0 },
-    { "id": "b06", "herb": "Crystal Dew", "layer": 0, "x": -85, "y": 0 },
-    { "id": "b07", "herb": "Moon Mint", "layer": 0, "x": 85, "y": 0 },
-    { "id": "b08", "herb": "Dawn Flower", "layer": 0, "x": 255, "y": 0 },
-    { "id": "b09", "herb": "Crystal Dew", "layer": 0, "x": -255, "y": -190 },
-    { "id": "b10", "herb": "Moon Mint", "layer": 0, "x": -85, "y": -190 },
-    { "id": "b11", "herb": "Dawn Flower", "layer": 0, "x": 85, "y": -190 },
-    { "id": "b12", "herb": "Crystal Dew", "layer": 0, "x": 255, "y": -190 },
-    { "id": "t01", "herb": "Moon Mint", "layer": 1, "x": -255, "y": 190 },
-    { "id": "t02", "herb": "Dawn Flower", "layer": 1, "x": -85, "y": 190 },
-    { "id": "t03", "herb": "Crystal Dew", "layer": 1, "x": 85, "y": 190 },
-    { "id": "t04", "herb": "Moon Mint", "layer": 1, "x": -85, "y": 0 },
-    { "id": "t05", "herb": "Dawn Flower", "layer": 1, "x": 85, "y": 0 },
-    { "id": "t06", "herb": "Crystal Dew", "layer": 1, "x": 85, "y": -190 }
-  ]
+    {
+      "id": "L1_T01",
+      "herb": "Moon Mint",
+      "x": 1.5,
+      "y": 7,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T02",
+      "herb": "Dawn Flower",
+      "x": 2.5,
+      "y": 7,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T03",
+      "herb": "Dawn Flower",
+      "x": 4.5,
+      "y": 7,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T04",
+      "herb": "Moon Mint",
+      "x": 5.5,
+      "y": 7,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T05",
+      "herb": "Dawn Flower",
+      "x": 1,
+      "y": 6,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T06",
+      "herb": "Moon Mint",
+      "x": 3.5,
+      "y": 6,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T07",
+      "herb": "Dawn Flower",
+      "x": 6,
+      "y": 6,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T08",
+      "herb": "Moon Mint",
+      "x": 1.5,
+      "y": 5,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T09",
+      "herb": "Moon Mint",
+      "x": 5.5,
+      "y": 5,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T10",
+      "herb": "Dawn Flower",
+      "x": 2.5,
+      "y": 4,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T11",
+      "herb": "Dawn Flower",
+      "x": 4.5,
+      "y": 4,
+      "layer": 0,
+      "glueGroup": 0
+    },
+    {
+      "id": "L1_T12",
+      "herb": "Moon Mint",
+      "x": 3.5,
+      "y": 3,
+      "layer": 0,
+      "glueGroup": 0
+    }
+  ],
+  "difficulty": {
+    "score": 1.1,
+    "level": 1,
+    "label": "Dễ",
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "E": 2,
+    "F": 1,
+    "winRate": 1
+  },
+  "stats": {
+    "tiles": 12,
+    "herbTypes": 2,
+    "layers": 1,
+    "coveredAtStart": 0,
+    "coveredPct": 0,
+    "glueGroups": 0,
+    "selectableAtStart": 12
+  }
 }

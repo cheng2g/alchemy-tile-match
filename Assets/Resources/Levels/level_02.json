@@ -1,195 +1,30 @@
 {
   "levelId": 2,
-  "levelName": "Watch Your Tray",
+  "levelName": "Xếp tầng",
   "tiles": [
-    {
-      "id": "L02_1_01",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": -300,
-      "y": 285
-    },
-    {
-      "id": "L02_1_02",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": -150,
-      "y": 285
-    },
-    {
-      "id": "L02_1_03",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": 0,
-      "y": 285
-    },
-    {
-      "id": "L02_1_04",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": 150,
-      "y": 285
-    },
-    {
-      "id": "L02_1_05",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": 300,
-      "y": 285
-    },
-    {
-      "id": "L02_1_06",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": -300,
-      "y": 95
-    },
-    {
-      "id": "L02_1_07",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": -150,
-      "y": 95
-    },
-    {
-      "id": "L02_1_08",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": 0,
-      "y": 95
-    },
-    {
-      "id": "L02_1_09",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": 150,
-      "y": 95
-    },
-    {
-      "id": "L02_1_10",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": 300,
-      "y": 95
-    },
-    {
-      "id": "L02_1_11",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": -300,
-      "y": -95
-    },
-    {
-      "id": "L02_1_12",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": -150,
-      "y": -95
-    },
-    {
-      "id": "L02_0_01",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": -300,
-      "y": 285
-    },
-    {
-      "id": "L02_0_02",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": -150,
-      "y": 285
-    },
-    {
-      "id": "L02_0_03",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": 0,
-      "y": 285
-    },
-    {
-      "id": "L02_0_04",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": 150,
-      "y": 285
-    },
-    {
-      "id": "L02_0_05",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": 300,
-      "y": 285
-    },
-    {
-      "id": "L02_0_06",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": -300,
-      "y": 95
-    },
-    {
-      "id": "L02_0_07",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": -150,
-      "y": 95
-    },
-    {
-      "id": "L02_0_08",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": 0,
-      "y": 95
-    },
-    {
-      "id": "L02_0_09",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": 150,
-      "y": 95
-    },
-    {
-      "id": "L02_0_10",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": 300,
-      "y": 95
-    },
-    {
-      "id": "L02_0_11",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": -300,
-      "y": -95
-    },
-    {
-      "id": "L02_0_12",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": -150,
-      "y": -95
-    },
-    {
-      "id": "L02_0_13",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": 0,
-      "y": -95
-    },
-    {
-      "id": "L02_0_14",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": 150,
-      "y": -95
-    },
-    {
-      "id": "L02_0_15",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": 300,
-      "y": -95
-    }
+    { "id": "L02_T01", "herb": "Moon Mint", "layer": 0, "x": -150, "y": 380 },
+    { "id": "L02_T02", "herb": "Moon Mint", "layer": 0, "x": 0, "y": 380 },
+    { "id": "L02_T03", "herb": "Chamomile", "layer": 0, "x": 150, "y": 380 },
+    { "id": "L02_T04", "herb": "Dawn Flower", "layer": 1, "x": -150, "y": 285 },
+    { "id": "L02_T05", "herb": "Dawn Flower", "layer": 1, "x": 0, "y": 285 },
+    { "id": "L02_T06", "herb": "Moon Mint", "layer": 1, "x": 150, "y": 285 },
+    { "id": "L02_T07", "herb": "Chamomile", "layer": 2, "x": -150, "y": 190 },
+    { "id": "L02_T08", "herb": "Moon Mint", "layer": 2, "x": 0, "y": 190 },
+    { "id": "L02_T09", "herb": "Chamomile", "layer": 2, "x": 150, "y": 190 },
+    { "id": "L02_T10", "herb": "Dawn Flower", "layer": 2, "x": -150, "y": -380 },
+    { "id": "L02_T11", "herb": "Moon Mint", "layer": 2, "x": 0, "y": -380 },
+    { "id": "L02_T12", "herb": "Chamomile", "layer": 2, "x": 150, "y": -380 },
+    { "id": "L02_T13", "herb": "Moon Mint", "layer": 3, "x": -150, "y": 95 },
+    { "id": "L02_T14", "herb": "Chamomile", "layer": 3, "x": 0, "y": 95 },
+    { "id": "L02_T15", "herb": "Crystal Dew", "layer": 3, "x": 150, "y": 95 },
+    { "id": "L02_T16", "herb": "Crystal Dew", "layer": 3, "x": -150, "y": -380 },
+    { "id": "L02_T17", "herb": "Crystal Dew", "layer": 3, "x": 0, "y": -380 },
+    { "id": "L02_T18", "herb": "Chamomile", "layer": 3, "x": 150, "y": -380 },
+    { "id": "L02_T19", "herb": "Moon Mint", "layer": 4, "x": -150, "y": 0 },
+    { "id": "L02_T20", "herb": "Moon Mint", "layer": 4, "x": 0, "y": 0 },
+    { "id": "L02_T21", "herb": "Chamomile", "layer": 4, "x": 150, "y": 0 },
+    { "id": "L02_T22", "herb": "Chamomile", "layer": 4, "x": -150, "y": -380 },
+    { "id": "L02_T23", "herb": "Chamomile", "layer": 4, "x": 0, "y": -380 },
+    { "id": "L02_T24", "herb": "Moon Mint", "layer": 4, "x": 150, "y": -380 }
   ]
 }

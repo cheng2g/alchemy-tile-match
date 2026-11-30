@@ -18,6 +18,8 @@ namespace AlchemyTileMatch
         [SerializeField, Min(1)] private int finalLevel = 10;
         [Tooltip("Workshop và Recipe mở từ Level này (xác nhận 29/11/2026).")]
         [SerializeField, Min(1)] private int workshopUnlockLevel = 5;
+        [Tooltip("Gold thưởng khi thắng một Level (tạm 10, xác nhận 29/11/2026). Nhận 1 lần vì Level đã qua không chơi lại.")]
+        [SerializeField, Min(0)] private int levelWinGold = 10;
 
         [Header("Save mới (CHƯA CHỐT, tạm để 0, xem ROADMAP mục 3)")]
         [SerializeField, Min(0)] private int startingGold;
@@ -35,6 +37,7 @@ namespace AlchemyTileMatch
 
         public int FinalLevel => finalLevel;
         public int WorkshopUnlockLevel => workshopUnlockLevel;
+        public int LevelWinGold => levelWinGold;
         public int StartingGold => startingGold;
         public int StartingBoosterCount => startingBoosterCount;
         public IReadOnlyList<HerbDefinition> Herbs => herbs;
@@ -46,6 +49,22 @@ namespace AlchemyTileMatch
         {
             EnsureLookups();
             return id != null && herbById.TryGetValue(id, out HerbDefinition herb) ? herb : null;
+        }
+
+        /// <summary>
+        /// Đổi tên Herb trong file level (mã như "moon_mint" hoặc tên hiển thị như "Moon Mint") thành mã Herb.
+        /// Không phân biệt hoa thường. Trả về null nếu không tìm thấy.
+        /// </summary>
+        public string FindHerbId(string nameOrId)
+        {
+            if (string.IsNullOrWhiteSpace(nameOrId)) return null;
+            string key = nameOrId.Trim();
+            if (GetHerb(key) != null) return key;
+            foreach (HerbDefinition herb in herbs)
+                if (herb != null && (string.Equals(herb.displayName, key, System.StringComparison.OrdinalIgnoreCase) ||
+                                     string.Equals(herb.id, key, System.StringComparison.OrdinalIgnoreCase)))
+                    return herb.id;
+            return null;
         }
 
         /// <summary>Tìm Potion theo mã; trả về null nếu không có.</summary>
@@ -208,10 +227,12 @@ namespace AlchemyTileMatch
 #if UNITY_EDITOR
         /// <summary>Chỉ dùng cho Editor script: ghi toàn bộ dữ liệu vào asset.</summary>
         public void EditorSetData(int final, int workshopLevel, int gold, int boosterCount,
-            List<HerbDefinition> herbList, List<PotionDefinition> potionList, List<BoosterDefinition> boosterList)
+            List<HerbDefinition> herbList, List<PotionDefinition> potionList, List<BoosterDefinition> boosterList,
+            int winGold = 10)
         {
             finalLevel = final;
             workshopUnlockLevel = workshopLevel;
+            levelWinGold = winGold;
             startingGold = gold;
             startingBoosterCount = boosterCount;
             herbs = herbList ?? new List<HerbDefinition>();
