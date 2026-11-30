@@ -55,6 +55,24 @@ namespace AlchemyTileMatch.EditorTools
             if (!databaseValid || !buildSettingsOk) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
         }
 
+        /// <summary>
+        /// Lối vào dòng lệnh cho Giai đoạn 5: ghi lại GameDatabase (thêm mô tả Booster), dựng lại Gameplay (thanh Booster,
+        /// Reserve), Store (mua Booster), MainMenu, Workshop; cập nhật Build Settings.
+        /// </summary>
+        public static void BatchSetupPhase5()
+        {
+            if (!BoosterIconSlicer.Slice()) throw new Exception("[Setup] Không cắt được icon Booster.");
+            GameDatabase database = GameDatabaseBuilder.CreateOrUpdate(true);
+            bool databaseValid = GameDatabaseBuilder.ValidateAndLog(database);
+            MetaSceneBuilder.BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
+            MetaSceneBuilder.BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
+            MetaSceneBuilder.BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
+            GameplaySceneBuilder.Build(SceneBuilder.GetScenePath(SceneNames.Gameplay));
+            bool buildSettingsOk = SceneBuilder.UpdateBuildSettings();
+            AssetDatabase.SaveAssets();
+            if (!databaseValid || !buildSettingsOk) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
+        }
+
         /// <summary>Chạy các bước dựng; trả về true khi không có lỗi.</summary>
         private static bool RunSetup()
         {

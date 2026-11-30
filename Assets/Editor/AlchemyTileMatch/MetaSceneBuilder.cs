@@ -26,14 +26,15 @@ namespace AlchemyTileMatch.EditorTools
         private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.6f);
         private static readonly Color PopupColor = new Color(0.22f, 0.15f, 0.32f, 0.97f);
 
-        [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop Scenes", priority = 22)]
+        [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop + Store Scenes", priority = 22)]
         private static void RebuildFromMenu()
         {
             if (!EditorUtility.DisplayDialog("MainMenu + Workshop",
-                    "Ghi đè Assets/Scenes/MainMenu.unity và Workshop.unity bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
+                    "Ghi đè Assets/Scenes/MainMenu.unity, Workshop.unity và Store.unity bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
             BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
+            BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
         }
 
         // ---------------- MainMenu ----------------
@@ -199,6 +200,76 @@ namespace AlchemyTileMatch.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             Save(scene, path);
+        }
+
+        // ---------------- Store ----------------
+
+        /// <summary>Dựng Store: mục Boosters (5 ô, mua bằng Gold), popup thông báo, thanh điều hướng dưới (Shop được chọn).</summary>
+        public static void BuildStore(string path)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            SceneBuilder.CreateCamera();
+            SceneBuilder.CreateEventSystem();
+            RectTransform canvas = SceneBuilder.CreateCanvas("StoreCanvas");
+            Sprite background = GameDatabaseBuilder.FindSprite("BG_Gameplay_Master");
+            if (background != null) SceneBuilder.CreateBackground(canvas, background);
+            CreateTopBar(canvas, false);
+
+            RectTransform panel = CreatePanel(canvas, "BoostersPanel");
+            panel.offsetMax = new Vector2(-30f, -190f);
+            Text title = Label(panel, "Title", "Boosters", 60, new Vector2(0f, -70f), new Vector2(800f, 100f));
+            title.color = DarkText;
+            Text note = Label(panel, "Note", "Mỗi lần mua nhận 3 lượt. Booster mở khóa khi vào Level ghi trên nút.", 32,
+                new Vector2(0f, -140f), new Vector2(960f, 60f));
+            note.color = DarkText;
+            RectTransform grid = CreateGrid(panel, "Cards", new Vector2(0f, -200f), new Vector2(980f, 1000f), new Vector2(300f, 440f), 3);
+
+            var cards = new StoreBoosterCard[5];
+            for (int i = 0; i < cards.Length; i++) cards[i] = CreateStoreCard(grid, i);
+
+            RectTransform nav = CreateNavBar(canvas);
+            CreateNavButton(nav, "Shop", true);
+            Button workshop = CreateNavButton(nav, "Workshop", false);
+            Button home = CreateNavButton(nav, "Home", false);
+            Button inventory = CreateNavButton(nav, "Inventory", false);
+
+            MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+            var controller = canvas.gameObject.AddComponent<StoreController>();
+            Assign(controller, ("popup", popup), ("workshopNavButton", workshop), ("homeNavButton", home),
+                ("inventoryNavButton", inventory));
+            var serialized = new SerializedObject(controller);
+            SerializedProperty cardsProperty = serialized.FindProperty("cards");
+            cardsProperty.arraySize = cards.Length;
+            for (int i = 0; i < cards.Length; i++) cardsProperty.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Save(scene, path);
+        }
+
+        private static StoreBoosterCard CreateStoreCard(RectTransform parent, int index)
+        {
+            RectTransform rect = GameplaySceneBuilder.CreateRect(parent, "Card_" + (index + 1));
+            Image background = rect.gameObject.AddComponent<Image>();
+            background.sprite = GameplaySceneBuilder.UiSprite();
+            background.type = Image.Type.Sliced;
+            background.color = CellColor;
+
+            Image icon = RowIcon(rect, "Icon", Vector2.zero, 150f);
+            SetTop((RectTransform)icon.transform, -100f);
+            Text name = RowText(rect, "Name", Vector2.zero, new Vector2(280f, 60f), 36);
+            SetTop(name.rectTransform, -210f);
+            Text amount = RowText(rect, "Amount", Vector2.zero, new Vector2(280f, 50f), 34);
+            SetTop(amount.rectTransform, -260f);
+            Text owned = RowText(rect, "Owned", Vector2.zero, new Vector2(280f, 44f), 28);
+            SetTop(owned.rectTransform, -305f);
+            Button buy = GameplaySceneBuilder.CreateButton(rect, "BuyButton", "", new Vector2(250f, 90f));
+            SetTop((RectTransform)buy.transform, -380f);
+            Text buyLabel = buy.GetComponentInChildren<Text>();
+            buyLabel.fontSize = 36;
+
+            StoreBoosterCard card = rect.gameObject.AddComponent<StoreBoosterCard>();
+            Assign(card, ("icon", icon), ("nameText", name), ("amountText", amount), ("ownedText", owned),
+                ("buyButton", buy), ("buyLabel", buyLabel));
+            return card;
         }
 
         // ---------------- Prefab ----------------

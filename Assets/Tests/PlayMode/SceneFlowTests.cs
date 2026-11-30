@@ -38,6 +38,8 @@ namespace AlchemyTileMatch.Tests
                     Assert.IsNotNull(Object.FindFirstObjectByType<WorkshopController>(), sceneName);
                 else if (sceneName == SceneNames.MainMenu)
                     Assert.IsNotNull(Object.FindFirstObjectByType<MainMenuController>(), sceneName);
+                else if (sceneName == SceneNames.Store)
+                    Assert.IsNotNull(Object.FindFirstObjectByType<StoreController>(), sceneName);
                 else
                     Assert.IsNotNull(Object.FindFirstObjectByType<PlaceholderScreen>(), sceneName);
             }

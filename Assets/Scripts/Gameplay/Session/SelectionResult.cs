@@ -22,7 +22,9 @@ namespace AlchemyTileMatch
         TileNotFound,
         TileNotSelectable,
         GluePartnerNotSelectable,
-        TrayFull
+        TrayFull,
+        /// <summary>Booster không dùng được ở trạng thái hiện tại (ví dụ Undo khi không còn Tile để trả).</summary>
+        BoosterNotAvailable
     }
 
     /// <summary>Loại một bước trong kết quả chọn Tile.</summary>
@@ -31,7 +33,15 @@ namespace AlchemyTileMatch
         /// <summary>Một Tile vào Tray.</summary>
         MovedToTray,
         /// <summary>3 Tile cùng loại ghép và bị xóa.</summary>
-        Matched
+        Matched,
+        /// <summary>Undo: Tile rời Tray trở về vị trí cũ trên Board.</summary>
+        ReturnedToBoard,
+        /// <summary>Reserve: Tile rời Tray vào khu Reserve.</summary>
+        MovedToReserve,
+        /// <summary>Shuffle: đổi loại Herb của các Tile trên Board.</summary>
+        Shuffled,
+        /// <summary>Extra Slot: Tray tăng thêm 1 ô.</summary>
+        TrayExpanded
     }
 
     /// <summary>

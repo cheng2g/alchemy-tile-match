@@ -10,14 +10,17 @@ namespace AlchemyTileMatch
         /// <summary>Đã rời Board, đang nằm trong Tray.</summary>
         Selected,
         /// <summary>Đã bị Match 3 tiêu thụ.</summary>
-        Removed
+        Removed,
+        /// <summary>Đang nằm trong khu Reserve (Booster Reserve); không Match ở đây.</summary>
+        Reserved
     }
 
     /// <summary>Một Tile trong lượt chơi. Chỉ LevelSession được đổi trạng thái.</summary>
     public sealed class BoardTile
     {
         public string Id { get; }
-        public string HerbId { get; }
+        /// <summary>Loại Herb. Chỉ Booster Shuffle được đổi (khi Tile còn trên Board).</summary>
+        public string HerbId { get; internal set; }
         public int Layer { get; }
         public float X { get; }
         public float Y { get; }

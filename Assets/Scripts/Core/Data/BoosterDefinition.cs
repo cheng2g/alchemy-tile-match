@@ -19,6 +19,8 @@ namespace AlchemyTileMatch
     {
         public string id;
         public string displayName;
+        [Tooltip("Mô tả ngắn hiện trong popup mở khóa và Store.")]
+        [TextArea] public string description;
         [Min(1)] public int unlockLevel = 1;
         [Tooltip("Giá một lần mua, tính bằng Gold.")]
         [Min(0)] public int price;

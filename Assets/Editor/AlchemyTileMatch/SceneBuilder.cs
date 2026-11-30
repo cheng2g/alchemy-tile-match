@@ -132,6 +132,11 @@ namespace AlchemyTileMatch.EditorTools
                 MetaSceneBuilder.BuildWorkshop(path);
                 return;
             }
+            if (spec.Name == SceneNames.Store)
+            {
+                MetaSceneBuilder.BuildStore(path);
+                return;
+            }
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             CreateCamera();

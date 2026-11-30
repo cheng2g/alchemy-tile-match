@@ -53,6 +53,21 @@ namespace AlchemyTileMatch
             SetBlocked(false);
         }
 
+        /// <summary>Đổi hình Herb (Booster Shuffle đổi loại Herb của Tile).</summary>
+        public void SetHerb(Sprite herbIcon, string herbName)
+        {
+            if (icon != null)
+            {
+                icon.sprite = herbIcon;
+                icon.enabled = herbIcon != null;
+            }
+            if (fallbackLabel != null)
+            {
+                fallbackLabel.text = herbIcon == null ? herbName : string.Empty;
+                fallbackLabel.enabled = herbIcon == null;
+            }
+        }
+
         /// <summary>Đặt kích thước Tile (Board và Tray dùng chung một kích thước).</summary>
         public void SetSize(Vector2 size) => Rect.sizeDelta = size;
 

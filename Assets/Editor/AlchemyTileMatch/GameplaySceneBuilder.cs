@@ -22,6 +22,8 @@ namespace AlchemyTileMatch.EditorTools
         private static readonly Color TrayColor = new Color(0.25f, 0.16f, 0.10f, 0.85f);
         private static readonly Color SlotColor = new Color(0f, 0f, 0f, 0.3f);
         private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.6f);
+        private static readonly Color ReserveSlotColor = new Color(0.35f, 0.25f, 0.5f, 0.55f);
+        private static readonly Color BoosterColor = new Color(0.12f, 0.45f, 0.42f);
         private static readonly Color PanelColor = new Color(0.22f, 0.15f, 0.32f, 0.97f);
 
         /// <summary>Menu: dựng lại scene Gameplay (ghi đè, có hỏi xác nhận) và prefab TileView nếu thiếu.</summary>
@@ -66,7 +68,7 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform boardArea = CreateRect(canvas, "BoardArea");
             boardArea.anchorMin = new Vector2(0f, 0f);
             boardArea.anchorMax = new Vector2(1f, 1f);
-            boardArea.offsetMin = new Vector2(40f, 440f);
+            boardArea.offsetMin = new Vector2(40f, 600f); // chừa chỗ cho Reserve, Tray và thanh Booster
             boardArea.offsetMax = new Vector2(-40f, -290f);
 
             // Tray
@@ -96,6 +98,38 @@ namespace AlchemyTileMatch.EditorTools
             }
 
             // Lớp chứa Tile phủ toàn màn hình (Tile trên Board và trong Tray cùng một lớp để bay qua lại).
+            // Reserve: 3 ô phía trên Tray (Booster Reserve).
+            RectTransform reserveArea = CreateRect(canvas, "ReserveArea");
+            reserveArea.anchorMin = reserveArea.anchorMax = new Vector2(0.5f, 0f);
+            reserveArea.anchoredPosition = new Vector2(0f, 510f);
+            reserveArea.sizeDelta = new Vector2(520f, 170f);
+            var reserveSlots = new RectTransform[LevelSession.ReserveCapacity];
+            for (int i = 0; i < reserveSlots.Length; i++)
+            {
+                RectTransform slot = CreateRect(reserveArea, "ReserveSlot_" + (i + 1));
+                slot.anchorMin = slot.anchorMax = slot.pivot = new Vector2(0.5f, 0.5f);
+                slot.sizeDelta = new Vector2(120f, 120f);
+                Image slotImage = slot.gameObject.AddComponent<Image>();
+                slotImage.sprite = UiSprite();
+                slotImage.type = Image.Type.Sliced;
+                slotImage.color = ReserveSlotColor;
+                slotImage.raycastTarget = false;
+                reserveSlots[i] = slot;
+            }
+
+            // Thanh Booster dưới cùng (theo Figma "03 / Gameplay"), thứ tự theo GameDatabase.
+            RectTransform boosterBar = CreateRect(canvas, "BoosterBar");
+            boosterBar.anchorMin = boosterBar.anchorMax = new Vector2(0.5f, 0f);
+            boosterBar.anchoredPosition = new Vector2(0f, 95f);
+            boosterBar.sizeDelta = new Vector2(1040f, 150f);
+            HorizontalLayoutGroup barLayout = boosterBar.gameObject.AddComponent<HorizontalLayoutGroup>();
+            barLayout.spacing = 22f;
+            barLayout.childAlignment = TextAnchor.MiddleCenter;
+            barLayout.childControlWidth = barLayout.childControlHeight = false;
+            barLayout.childForceExpandWidth = barLayout.childForceExpandHeight = false;
+            var boosterButtons = new BoosterButtonView[5];
+            for (int i = 0; i < boosterButtons.Length; i++) boosterButtons[i] = CreateBoosterButton(boosterBar, i);
+
             RectTransform tileLayer = CreateRect(canvas, "TileLayer");
             SceneBuilder.Stretch(tileLayer);
 
@@ -111,6 +145,14 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("tilePrefab").objectReferenceValue = tilePrefab;
             serialized.FindProperty("popup").objectReferenceValue = popup;
             serialized.FindProperty("pauseButton").objectReferenceValue = pause;
+            SerializedProperty reserveProperty = serialized.FindProperty("reserveSlots");
+            reserveProperty.arraySize = reserveSlots.Length;
+            for (int i = 0; i < reserveSlots.Length; i++)
+                reserveProperty.GetArrayElementAtIndex(i).objectReferenceValue = reserveSlots[i];
+            SerializedProperty boosterProperty = serialized.FindProperty("boosterButtons");
+            boosterProperty.arraySize = boosterButtons.Length;
+            for (int i = 0; i < boosterButtons.Length; i++)
+                boosterProperty.GetArrayElementAtIndex(i).objectReferenceValue = boosterButtons[i];
             SerializedProperty slotsProperty = serialized.FindProperty("traySlots");
             slotsProperty.arraySize = slots.Length;
             for (int i = 0; i < slots.Length; i++)
@@ -121,6 +163,69 @@ namespace AlchemyTileMatch.EditorTools
                 Debug.LogError($"[GameplaySceneBuilder] Không lưu được {path}.");
             else
                 Debug.Log($"[GameplaySceneBuilder] Đã dựng {path}.");
+        }
+
+        /// <summary>Nút Booster: nền, icon (hoặc tên), số lượt ở góc, chữ "Lv N" khi khóa, lớp mờ.</summary>
+        private static BoosterButtonView CreateBoosterButton(RectTransform parent, int index)
+        {
+            RectTransform rect = CreateRect(parent, "Booster_" + (index + 1));
+            rect.sizeDelta = new Vector2(180f, 150f);
+            Image background = rect.gameObject.AddComponent<Image>();
+            background.sprite = UiSprite();
+            background.type = Image.Type.Sliced;
+            background.color = BoosterColor;
+            Button button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = background;
+
+            RectTransform iconRect = CreateRect(rect, "Icon");
+            SceneBuilder.Stretch(iconRect);
+            iconRect.offsetMin = new Vector2(22f, 14f);
+            iconRect.offsetMax = new Vector2(-22f, -14f);
+            Image icon = iconRect.gameObject.AddComponent<Image>();
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+
+            Text name = SceneBuilder.CreateText(rect, "Name", "", 28, FontStyle.Bold);
+            SceneBuilder.Stretch(name.rectTransform);
+
+            RectTransform dimRect = CreateRect(rect, "Dimmer");
+            SceneBuilder.Stretch(dimRect);
+            Image dim = dimRect.gameObject.AddComponent<Image>();
+            dim.sprite = UiSprite();
+            dim.type = Image.Type.Sliced;
+            dim.color = BlockedShadeColor;
+            dim.raycastTarget = false;
+            dim.enabled = false;
+
+            // Huy hiệu đỏ số lượt ở góc phải trên (theo Figma "Quantity badge"); số lấy từ dữ liệu, không vẽ sẵn trong ảnh.
+            RectTransform badge = CreateRect(rect, "Badge");
+            badge.anchorMin = badge.anchorMax = new Vector2(1f, 1f);
+            badge.anchoredPosition = new Vector2(-10f, -8f);
+            badge.sizeDelta = new Vector2(62f, 62f);
+            Image badgeImage = badge.gameObject.AddComponent<Image>();
+            badgeImage.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+            badgeImage.color = new Color(0.85f, 0.12f, 0.15f);
+            badgeImage.raycastTarget = false;
+            Outline badgeRim = badge.gameObject.AddComponent<Outline>();
+            badgeRim.effectColor = new Color(1f, 0.82f, 0.3f);
+            badgeRim.effectDistance = new Vector2(3f, -3f);
+            Text count = SceneBuilder.CreateText(badge, "Count", "0", 36, FontStyle.Bold);
+            SceneBuilder.Stretch(count.rectTransform);
+
+            Text lockText = SceneBuilder.CreateText(rect, "Lock", "", 34, FontStyle.Bold);
+            SceneBuilder.Stretch(lockText.rectTransform);
+
+            BoosterButtonView view = rect.gameObject.AddComponent<BoosterButtonView>();
+            var serialized = new SerializedObject(view);
+            serialized.FindProperty("icon").objectReferenceValue = icon;
+            serialized.FindProperty("nameText").objectReferenceValue = name;
+            serialized.FindProperty("countText").objectReferenceValue = count;
+            serialized.FindProperty("badge").objectReferenceValue = badge.gameObject;
+            serialized.FindProperty("lockText").objectReferenceValue = lockText;
+            serialized.FindProperty("dimmer").objectReferenceValue = dim;
+            serialized.FindProperty("button").objectReferenceValue = button;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return view;
         }
 
         /// <summary>Tạo prefab TileView nếu chưa có; đã có thì giữ nguyên.</summary>

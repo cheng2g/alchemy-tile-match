@@ -14,6 +14,7 @@ namespace AlchemyTileMatch
         private readonly IGameCatalog catalog;
         private readonly Dictionary<ItemKind, Dictionary<string, int>> counts = new Dictionary<ItemKind, Dictionary<string, int>>();
         private readonly HashSet<string> discoveredPotions = new HashSet<string>();
+        private readonly HashSet<string> introducedBoosters = new HashSet<string>();
         private int highestCompletedLevel;
         private int gold;
         private AudioSettingsData audio = new AudioSettingsData();
@@ -161,6 +162,20 @@ namespace AlchemyTileMatch
             return true;
         }
 
+        // ---------- Booster đã giới thiệu ----------
+
+        /// <summary>Booster này đã hiện popup mở khóa và tặng lượt chưa.</summary>
+        public bool IsBoosterIntroduced(string boosterId) => boosterId != null && introducedBoosters.Contains(boosterId);
+
+        /// <summary>Đánh dấu Booster đã giới thiệu. Trả về true nếu là lần đầu.</summary>
+        public bool MarkBoosterIntroduced(string boosterId)
+        {
+            if (!catalog.Contains(ItemKind.Booster, boosterId)) return Reject($"Booster '{boosterId}' không có trong dữ liệu game.");
+            if (!introducedBoosters.Add(boosterId)) return false;
+            NotifyChanged();
+            return true;
+        }
+
         // ---------- Audio ----------
 
         /// <summary>Đổi cài đặt âm thanh; âm lượng được giới hạn trong 0..1.</summary>
@@ -197,6 +212,8 @@ namespace AlchemyTileMatch
 
             foreach (string id in catalog.GetIds(ItemKind.Potion))
                 if (discoveredPotions.Contains(id)) data.discoveredPotions.Add(id);
+            foreach (string id in catalog.GetIds(ItemKind.Booster))
+                if (introducedBoosters.Contains(id)) data.introducedBoosters.Add(id);
 
             foreach (ItemKind kind in AllKinds)
             {
@@ -235,6 +252,10 @@ namespace AlchemyTileMatch
                 sfxVolume = Mathf.Clamp01(savedAudio.sfxVolume)
             };
 
+            introducedBoosters.Clear();
+            if (data.introducedBoosters != null)
+                foreach (string id in data.introducedBoosters)
+                    if (catalog.Contains(ItemKind.Booster, id)) introducedBoosters.Add(id);
             discoveredPotions.Clear();
             if (data.discoveredPotions != null)
                 foreach (string id in data.discoveredPotions)

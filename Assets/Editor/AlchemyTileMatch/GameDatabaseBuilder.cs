@@ -129,16 +129,21 @@ namespace AlchemyTileMatch.EditorTools
             };
         }
 
-        /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Icon lấy từ Art/FigmaGameplay; Magic Match chưa có icon.</summary>
+        /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Icon chỉ có ký hiệu, cắt từ sheet Figma (BoosterIconSlicer) trong Art/Icons/Boosters.</summary>
         private static List<BoosterDefinition> BuildBoosters()
         {
             return new List<BoosterDefinition>
             {
-                Booster(BoosterIds.Undo, "Undo", 6, 60, "Booster_Undo"),
-                Booster(BoosterIds.Shuffle, "Shuffle", 7, 120, "Booster_Shuffle"),
-                Booster(BoosterIds.Reserve, "Reserve", 8, 300, "Booster_Reserve"),
-                Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240, null),
-                Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450, "Booster_ExtraSlot")
+                Booster(BoosterIds.Undo, "Undo", 6, 60, "ICO_Booster_Undo",
+                    "Đưa Tile vừa chọn từ Tray về lại Board. Không hoàn tác Tile đã ghép."),
+                Booster(BoosterIds.Shuffle, "Shuffle", 7, 120, "ICO_Booster_Shuffle",
+                    "Xáo loại Herb của mọi Tile trên Board, kể cả Tile bị che. Vị trí Tile giữ nguyên."),
+                Booster(BoosterIds.Reserve, "Reserve", 8, 300, "ICO_Booster_Reserve",
+                    "Cất 3 Tile ngoài cùng bên phải của Tray sang khu Reserve. Chạm Tile trong Reserve để đưa lại Tray."),
+                Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240, "ICO_Booster_MagicMatch",
+                    "Tự động hoàn thành một bộ Match 3, lấy cả Tile bị che. Nhận Herb như ghép thường."),
+                Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450, "ICO_Booster_ExtraSlot",
+                    "Tray tăng từ 7 lên 8 ô đến hết Level. Mỗi Level dùng 1 lần.")
             };
         }
 
@@ -157,10 +162,11 @@ namespace AlchemyTileMatch.EditorTools
                 ingredients = ingredients.Select(i => new IngredientAmount { herbId = i.herbId, amount = i.amount }).ToList()
             };
 
-        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price, string iconFile) =>
+        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price, string iconFile, string description) =>
             new BoosterDefinition
             {
                 id = id, displayName = name, unlockLevel = unlockLevel, price = price, amountPerPurchase = 3,
+                description = description,
                 icon = FindSprite(iconFile)
             };
 

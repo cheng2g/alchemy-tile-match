@@ -168,31 +168,42 @@ MonoBehaviour:
   boosters:
   - id: undo
     displayName: Undo
+    description: "\u0110\u01B0a Tile v\u1EEBa ch\u1ECDn t\u1EEB Tray v\u1EC1 l\u1EA1i
+      Board. Kh\xF4ng ho\xE0n t\xE1c Tile \u0111\xE3 gh\xE9p."
     unlockLevel: 6
     price: 60
     amountPerPurchase: 3
-    icon: {fileID: -3346104576536666411, guid: b286b3d222255724197b46566ec9d64e, type: 3}
+    icon: {fileID: 21300000, guid: 1697421a515f0d44a8ff8071a94c541d, type: 3}
   - id: shuffle
     displayName: Shuffle
+    description: "X\xE1o lo\u1EA1i Herb c\u1EE7a m\u1ECDi Tile tr\xEAn Board, k\u1EC3
+      c\u1EA3 Tile b\u1ECB che. V\u1ECB tr\xED Tile gi\u1EEF nguy\xEAn."
     unlockLevel: 7
     price: 120
     amountPerPurchase: 3
-    icon: {fileID: 2009686755140040088, guid: d1482fb134dcee94682ad91ff173ed29, type: 3}
+    icon: {fileID: 21300000, guid: acde3a25ef2573842ac4f017ae105c39, type: 3}
   - id: reserve
     displayName: Reserve
+    description: "C\u1EA5t 3 Tile ngo\xE0i c\xF9ng b\xEAn ph\u1EA3i c\u1EE7a Tray
+      sang khu Reserve. Ch\u1EA1m Tile trong Reserve \u0111\u1EC3 \u0111\u01B0a l\u1EA1i
+      Tray."
     unlockLevel: 8
     price: 300
     amountPerPurchase: 3
-    icon: {fileID: -7810791324655432919, guid: 0e24662e5c01dd8429b581aba20728a4, type: 3}
+    icon: {fileID: 21300000, guid: 058d2831696c22d4282b4c5ffea07148, type: 3}
   - id: magic_match
     displayName: Magic Match
+    description: "T\u1EF1 \u0111\u1ED9ng ho\xE0n th\xE0nh m\u1ED9t b\u1ED9 Match
+      3, l\u1EA5y c\u1EA3 Tile b\u1ECB che. Nh\u1EADn Herb nh\u01B0 gh\xE9p th\u01B0\u1EDDng."
     unlockLevel: 9
     price: 240
     amountPerPurchase: 3
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 0f628aaad7b47674fa7394b34dc79b62, type: 3}
   - id: extra_slot
     displayName: Extra Slot
+    description: "Tray t\u0103ng t\u1EEB 7 l\xEAn 8 \xF4 \u0111\u1EBFn h\u1EBFt Level.
+      M\u1ED7i Level d\xF9ng 1 l\u1EA7n."
     unlockLevel: 10
     price: 450
     amountPerPurchase: 3
-    icon: {fileID: -198387350478120104, guid: f276e104cbcf76a4d92a286e65c99235, type: 3}
+    icon: {fileID: 21300000, guid: 42a58e474dd860344b3fd8dae9e7a033, type: 3}

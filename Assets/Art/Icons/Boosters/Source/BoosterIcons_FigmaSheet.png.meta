@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: efcb88be591027b40b5119731aa709d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2126182453885356621
+    second: BoosterIcons_FigmaSheet_0
+  - first:
+      213: 4744811741908949231
+    second: BoosterIcons_FigmaSheet_1
+  - first:
+      213: -9135229911038261642
+    second: BoosterIcons_FigmaSheet_2
+  - first:
+      213: 1052065735284786635
+    second: BoosterIcons_FigmaSheet_3
+  - first:
+      213: -55846421460257919
+    second: BoosterIcons_FigmaSheet_4
+  - first:
+      213: -4500231059940671745
+    second: BoosterIcons_FigmaSheet_5
+  - first:
+      213: -3031680266119850217
+    second: BoosterIcons_FigmaSheet_6
+  - first:
+      213: -7483424784478493144
+    second: BoosterIcons_FigmaSheet_7
+  - first:
+      213: -9128126933468546685
+    second: BoosterIcons_FigmaSheet_8
+  - first:
+      213: -5195554155727212605
+    second: BoosterIcons_FigmaSheet_9
+  - first:
+      213: -8939806124552207296
+    second: BoosterIcons_FigmaSheet_10
+  - first:
+      213: -9086845052007419388
+    second: BoosterIcons_FigmaSheet_11
+  - first:
+      213: 4551888052930620772
+    second: BoosterIcons_FigmaSheet_12
+  - first:
+      213: 5767486535405818199
+    second: BoosterIcons_FigmaSheet_13
+  - first:
+      213: 591162105990884618
+    second: BoosterIcons_FigmaSheet_14
+  - first:
+      213: 3667220906804925995
+    second: BoosterIcons_FigmaSheet_15
+  - first:
+      213: -2859737708949742586
+    second: BoosterIcons_FigmaSheet_16
+  - first:
+      213: -8342337287662981133
+    second: BoosterIcons_FigmaSheet_17
+  - first:
+      213: 3046569862462314908
+    second: BoosterIcons_FigmaSheet_18
+  - first:
+      213: -3306334340097564090
+    second: BoosterIcons_FigmaSheet_19
+  - first:
+      213: 5610319725169758733
+    second: BoosterIcons_FigmaSheet_20
+  - first:
+      213: -968761340825310593
+    second: BoosterIcons_FigmaSheet_21
+  - first:
+      213: -1760369793373709449
+    second: BoosterIcons_FigmaSheet_22
+  - first:
+      213: 3319405773256281099
+    second: BoosterIcons_FigmaSheet_23
+  - first:
+      213: -6202962951464171873
+    second: BoosterIcons_FigmaSheet_24
+  - first:
+      213: -2730213400373697523
+    second: BoosterIcons_FigmaSheet_25
+  - first:
+      213: -6636481061184016188
+    second: BoosterIcons_FigmaSheet_26
+  - first:
+      213: -1131968359735356549
+    second: BoosterIcons_FigmaSheet_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 413
+        height: 702
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5be7cb2584e72e0800000000000000
+      internalID: -2126182453885356621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 444
+        height: 694
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8d592e325f8d140800000000000000
+      internalID: 4744811741908949231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_2
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 108
+        width: 434
+        height: 598
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6768a03ebc4293180800000000000000
+      internalID: -9135229911038261642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_3
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 650
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc582005630b99e00800000000000000
+      internalID: 1052065735284786635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_4
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 628
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18372eeb9f7993ff0800000000000000
+      internalID: -55846421460257919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_5
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 548
+        width: 39
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe7e09b1b7fb81c0800000000000000
+      internalID: -4500231059940671745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_6
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 597
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7175d594cde4de5d0800000000000000
+      internalID: -3031680266119850217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_7
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 37
+        width: 490
+        height: 578
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8262ec1bec8852890800000000000000
+      internalID: -7483424784478493144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_8
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 562
+        width: 27
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3897ee9bae0625180800000000000000
+      internalID: -9128126933468546685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_9
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 548
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf2398c50fa5e7b0800000000000000
+      internalID: -5195554155727212605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_10
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 584
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0444431e1bd6fe380800000000000000
+      internalID: -8939806124552207296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_11
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 578
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402f412c19a05e180800000000000000
+      internalID: -9086845052007419388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_12
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 585
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d2644311e8b2f30800000000000000
+      internalID: 4551888052930620772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_13
+      rect:
+        serializedVersion: 2
+        x: 2086
+        y: 588
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75156bd427a3a0050800000000000000
+      internalID: 5767486535405818199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_14
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 530
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d2244adca343800800000000000000
+      internalID: 591162105990884618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_15
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 532
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b265ef62cf594e230800000000000000
+      internalID: 3667220906804925995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_16
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 524
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cd24b84bb2058d0800000000000000
+      internalID: -2859737708949742586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_17
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 39
+        width: 399
+        height: 510
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff2a5cbf601a3c80800000000000000
+      internalID: -8342337287662981133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_18
+      rect:
+        serializedVersion: 2
+        x: 2122
+        y: 544
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c991a730627974a20800000000000000
+      internalID: 3046569862462314908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_19
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 528
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6422fc57f6a8d12d0800000000000000
+      internalID: -3306334340097564090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_20
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 532
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d025c17b01cdbdd40800000000000000
+      internalID: 5610319725169758733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 518
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ae9f771b44e82f0800000000000000
+      internalID: -968761340825310593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_22
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 431
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77bd1a0fff8e197e0800000000000000
+      internalID: -1760369793373709449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_23
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 393
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c425cb6f5e01e20800000000000000
+      internalID: 3319405773256281099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_24
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 391
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96c1137f06aae9a0800000000000000
+      internalID: -6202962951464171873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_25
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 152
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04e6bda0655c1ad0800000000000000
+      internalID: -2730213400373697523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_26
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 17
+        width: 57
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0f48de2ab76e3a0800000000000000
+      internalID: -6636481061184016188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BoosterIcons_FigmaSheet_27
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 31
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b731ef436c07a40f0800000000000000
+      internalID: -1131968359735356549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BoosterIcons_FigmaSheet_0: -2126182453885356621
+      BoosterIcons_FigmaSheet_1: 4744811741908949231
+      BoosterIcons_FigmaSheet_10: -8939806124552207296
+      BoosterIcons_FigmaSheet_11: -9086845052007419388
+      BoosterIcons_FigmaSheet_12: 4551888052930620772
+      BoosterIcons_FigmaSheet_13: 5767486535405818199
+      BoosterIcons_FigmaSheet_14: 591162105990884618
+      BoosterIcons_FigmaSheet_15: 3667220906804925995
+      BoosterIcons_FigmaSheet_16: -2859737708949742586
+      BoosterIcons_FigmaSheet_17: -8342337287662981133
+      BoosterIcons_FigmaSheet_18: 3046569862462314908
+      BoosterIcons_FigmaSheet_19: -3306334340097564090
+      BoosterIcons_FigmaSheet_2: -9135229911038261642
+      BoosterIcons_FigmaSheet_20: 5610319725169758733
+      BoosterIcons_FigmaSheet_21: -968761340825310593
+      BoosterIcons_FigmaSheet_22: -1760369793373709449
+      BoosterIcons_FigmaSheet_23: 3319405773256281099
+      BoosterIcons_FigmaSheet_24: -6202962951464171873
+      BoosterIcons_FigmaSheet_25: -2730213400373697523
+      BoosterIcons_FigmaSheet_26: -6636481061184016188
+      BoosterIcons_FigmaSheet_27: -1131968359735356549
+      BoosterIcons_FigmaSheet_3: 1052065735284786635
+      BoosterIcons_FigmaSheet_4: -55846421460257919
+      BoosterIcons_FigmaSheet_5: -4500231059940671745
+      BoosterIcons_FigmaSheet_6: -3031680266119850217
+      BoosterIcons_FigmaSheet_7: -7483424784478493144
+      BoosterIcons_FigmaSheet_8: -9128126933468546685
+      BoosterIcons_FigmaSheet_9: -5195554155727212605
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
