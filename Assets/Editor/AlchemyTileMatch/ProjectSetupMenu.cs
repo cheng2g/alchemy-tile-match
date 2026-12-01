@@ -78,7 +78,20 @@ namespace AlchemyTileMatch.EditorTools
         /// </summary>
         public static void BatchSetupPhase6()
         {
-            BatchSetupPhase5();
+            ProceduralUiSprites.GenerateAll();
+            UiArt.Configure();
+            if (!BoosterIconSlicer.Slice()) throw new Exception("[Setup] Không cắt được icon Booster.");
+            GameDatabase database = GameDatabaseBuilder.CreateOrUpdate(true);
+            bool databaseValid = GameDatabaseBuilder.ValidateAndLog(database);
+            MetaSceneBuilder.BuildBoot(SceneBuilder.GetScenePath(SceneNames.Boot));
+            MetaSceneBuilder.BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
+            MetaSceneBuilder.BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
+            MetaSceneBuilder.BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
+            GameplaySceneBuilder.Build(SceneBuilder.GetScenePath(SceneNames.Gameplay), rebuildTilePrefab: true);
+            bool buildSettingsOk = SceneBuilder.UpdateBuildSettings();
+            ButtonFeedbackInstaller.InstallAll(); // phản hồi nhấn cho mọi Button (ANIMATION_SPEC 1.4)
+            AssetDatabase.SaveAssets();
+            if (!databaseValid || !buildSettingsOk) throw new Exception("[Setup] Có lỗi, xem log phía trên.");
         }
 
         /// <summary>Chạy các bước dựng; trả về true khi không có lỗi.</summary>

@@ -19,6 +19,7 @@ namespace AlchemyTileMatch
         private static readonly Color NavNormal = new Color(0.12f, 0.45f, 0.42f);
 
         [Header("Thanh điều hướng dưới")]
+        [SerializeField] private NavigationBarView navigationBar;
         [SerializeField] private Button shopNavButton;
         [SerializeField] private Button workshopNavButton;
         [SerializeField] private Button homeNavButton;
@@ -33,6 +34,23 @@ namespace AlchemyTileMatch
         [SerializeField] private Button brewButton;
         [SerializeField] private Text brewFeedbackText;
         [SerializeField] private RectTransform ingredientContainer;
+        [Tooltip("Vạc pha chế: nảy lên khi pha thành công.")]
+        [SerializeField] private RectTransform cauldron;
+        [Tooltip("Vầng sáng (FX_Workshop_BrewAura) hiện lên rồi tắt khi pha thành công.")]
+        [SerializeField] private Image brewAura;
+        [Tooltip("Dấu \"?\" trên vạc (Figma \"Mystery potion\"); khi tổ hợp khớp công thức thì hiện lọ Potion.")]
+        [SerializeField] private Text mysteryText;
+        [SerializeField] private Image mysteryPotion;
+        [SerializeField] private ScrollRect ingredientScroll;
+        [SerializeField] private Button moreIngredientsButton;
+        [SerializeField] private Sprite slotEmptySprite;
+        [SerializeField] private Sprite slotFilledSprite;
+        [SerializeField] private ItemCellView stockCellPrefab;
+        [SerializeField] private NewPotionPopup newPotionPopup;
+        [SerializeField] private Sprite tabSelectedSprite;
+        [SerializeField] private Sprite tabNormalSprite;
+        [Tooltip("Số ô tối thiểu của lưới Inventory (Figma hiện lưới 4 × 6 kể cả ô trống).")]
+        [SerializeField] private int inventoryMinCells = 24;
 
         [Header("Inventory")]
         [SerializeField] private Button herbsSubTabButton;
@@ -66,7 +84,7 @@ namespace AlchemyTileMatch
         /// <summary>Logic Workshop của scene (dùng cho test).</summary>
         public WorkshopService Workshop => workshop;
         public WorkshopTab CurrentTab => currentTab;
-        public bool IsRecipesOpen => recipesPopupRoot != null && recipesPopupRoot.activeSelf;
+        public bool IsRecipesOpen => UIAnim.IsOpen(recipesPopupRoot);
 
         private void Start()
         {
@@ -81,6 +99,8 @@ namespace AlchemyTileMatch
             workshop = new WorkshopService(database, progress);
             progress.Changed += RefreshAll;
 
+            if (navigationBar != null) navigationBar.WorkshopTabRequested = ShowTab;
+            moreIngredientsButton?.onClick.AddListener(ScrollIngredients);
             shopNavButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.Store));
             workshopNavButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Brew));
             homeNavButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.MainMenu));
@@ -105,8 +125,9 @@ namespace AlchemyTileMatch
         private void OnDestroy()
         {
             if (progress != null) progress.Changed -= RefreshAll;
+            if (navigationBar != null) navigationBar.WorkshopTabRequested = null;
             foreach (Button button in new[] { shopNavButton, workshopNavButton, homeNavButton, inventoryNavButton,
-                         recipesButton, recipesCloseButton, herbsSubTabButton, potionsSubTabButton, brewButton })
+                         recipesButton, recipesCloseButton, herbsSubTabButton, potionsSubTabButton, brewButton, moreIngredientsButton })
                 button?.onClick.RemoveAllListeners();
         }
 
@@ -118,6 +139,7 @@ namespace AlchemyTileMatch
             inventoryPanel?.SetActive(tab == WorkshopTab.Inventory);
             SetNavColor(workshopNavButton, tab == WorkshopTab.Brew);
             SetNavColor(inventoryNavButton, tab == WorkshopTab.Inventory);
+            navigationBar?.SetSelected(tab == WorkshopTab.Brew ? NavigationBarView.Destination.Workshop : NavigationBarView.Destination.Inventory);
             if (tab != WorkshopTab.Brew) CloseRecipes();
             RefreshAll();
         }
@@ -139,12 +161,12 @@ namespace AlchemyTileMatch
         {
             if (recipesPopupRoot == null) return;
             RefreshRecipes();
-            recipesPopupRoot.SetActive(true);
             recipesPopupRoot.transform.SetAsLastSibling();
+            UIAnim.ShowPopup(recipesPopupRoot); // animation mở (ANIMATION_SPEC 1.3)
         }
 
         /// <summary>Đóng popup Recipes, trở lại màn đang xem.</summary>
-        public void CloseRecipes() => recipesPopupRoot?.SetActive(false);
+        public void CloseRecipes() => UIAnim.HidePopup(recipesPopupRoot);
 
         // ---------- Brew ----------
 
@@ -162,16 +184,29 @@ namespace AlchemyTileMatch
                 if (i < workshop.Slots.Count)
                 {
                     HerbDefinition herb = database.GetHerb(workshop.Slots[i]);
+                    slotCells[i].SetBackground(slotFilledSprite);
                     slotCells[i].Set(herb?.icon, -1, herb?.displayName, () => RemoveSlot(index));
                 }
-                else slotCells[i].Set(null, -1, "+", null);
+                else
+                {
+                    // Ô trống dùng ảnh Figma có sẵn dấu "+".
+                    slotCells[i].SetBackground(slotEmptySprite);
+                    slotCells[i].Set(null, -1, slotEmptySprite != null ? null : "+", null);
+                }
             }
+            PotionDefinition preview = workshop.Slots.Count >= WorkshopService.MinIngredients ? workshop.FindMatchingRecipe() : null;
+            if (mysteryPotion != null)
+            {
+                mysteryPotion.sprite = preview?.icon;
+                mysteryPotion.enabled = preview != null && preview.icon != null;
+            }
+            if (mysteryText != null) mysteryText.enabled = preview == null || preview.icon == null;
             if (brewButton != null) brewButton.interactable = unlocked && workshop.Slots.Count >= WorkshopService.MinIngredients;
 
             var herbs = new List<HerbDefinition>();
             foreach (HerbDefinition herb in database.Herbs)
                 if (workshop.IsHerbAvailable(herb)) herbs.Add(herb);
-            EnsureCells(ingredientCells, ingredientContainer, herbs.Count);
+            EnsureCells(ingredientCells, ingredientContainer, herbs.Count, stockCellPrefab != null ? stockCellPrefab : itemCellPrefab);
             for (int i = 0; i < herbs.Count; i++)
             {
                 HerbDefinition herb = herbs[i];
@@ -242,21 +277,29 @@ namespace AlchemyTileMatch
             brewing = true;
             Sfx.Play(SoundId.BrewPotion);
             SetFeedback($"Đã pha {result.Potion.displayName}!");
-            if (result.IsNewPotion) Sfx.Play(SoundId.Unlock);
             if (result.IsNewPotion)
-                messagePopup?.ShowWithIcon("New Potion", $"{result.Potion.displayName}\nPotion mới đã có trong bộ sưu tập!",
-                    result.Potion.icon, ("Nhận", () => messagePopup.Hide()));
-
-            if (brewButton != null)
             {
-                Transform target = brewButton.transform;
-                for (float t = 0f; t < 0.3f; t += Time.deltaTime)
-                {
-                    target.localScale = Vector3.one * (1f + 0.12f * Mathf.Sin(t / 0.3f * Mathf.PI));
-                    yield return null;
-                }
-                target.localScale = Vector3.one;
+                if (newPotionPopup != null) newPotionPopup.Show(result.Potion);
+                else messagePopup?.ShowWithIcon("Potion mới", $"{result.Potion.displayName}\nPotion mới đã có trong bộ sưu tập!",
+                    result.Potion.icon, ("Nhận", () => messagePopup.Hide()));
             }
+
+            // Hiệu ứng phản hồi khi pha (CLAUDE.md mục 7): vạc nảy, vầng sáng phép thuật lóe lên rồi tắt.
+            const float duration = 0.6f;
+            for (float t = 0f; t < duration; t += Time.deltaTime)
+            {
+                float k = t / duration;
+                float bump = Mathf.Sin(k * Mathf.PI);
+                if (cauldron != null) cauldron.localScale = Vector3.one * (1f + 0.15f * bump);
+                if (brewAura != null)
+                {
+                    brewAura.color = new Color(1f, 1f, 1f, bump);
+                    brewAura.transform.localRotation = Quaternion.Euler(0f, 0f, -90f * k);
+                }
+                yield return null;
+            }
+            if (cauldron != null) cauldron.localScale = Vector3.one;
+            if (brewAura != null) brewAura.color = new Color(1f, 1f, 1f, 0f);
             Sfx.Play(SoundId.PotionComplete);
             brewing = false;
         }
@@ -265,8 +308,8 @@ namespace AlchemyTileMatch
 
         private void RefreshInventory()
         {
-            SetTabColor(herbsSubTabButton, !showPotions);
-            SetTabColor(potionsSubTabButton, showPotions);
+            SetSubTab(herbsSubTabButton, !showPotions);
+            SetSubTab(potionsSubTabButton, showPotions);
             var entries = new List<(Sprite icon, int count, string name, System.Action click)>();
             if (showPotions)
             {
@@ -287,9 +330,14 @@ namespace AlchemyTileMatch
                 }
             }
 
-            EnsureCells(inventoryCells, inventoryContainer, entries.Count);
-            for (int i = 0; i < entries.Count; i++)
-                inventoryCells[i].Set(entries[i].icon, entries[i].count, entries[i].name, entries[i].click);
+            // Lưới luôn có ít nhất 24 ô (4 × 6), ô thừa để trống như Figma.
+            int cellCount = Mathf.Max(inventoryMinCells, Mathf.CeilToInt(entries.Count / 4f) * 4);
+            EnsureCells(inventoryCells, inventoryContainer, cellCount, itemCellPrefab);
+            for (int i = 0; i < cellCount; i++)
+            {
+                if (i < entries.Count) inventoryCells[i].Set(entries[i].icon, entries[i].count, entries[i].name, entries[i].click);
+                else inventoryCells[i].Set(null, -1, null, null);
+            }
 
             if (inventoryHintText != null)
                 inventoryHintText.text = entries.Count == 0
@@ -325,7 +373,11 @@ namespace AlchemyTileMatch
             }
             int count = database.Potions.Count;
             while (recipeRows.Count < count && recipeRowPrefab != null && recipeContainer != null)
-                recipeRows.Add(Instantiate(recipeRowPrefab, recipeContainer));
+                {
+                RecipeRowView row = Instantiate(recipeRowPrefab, recipeContainer);
+                ButtonPressFeedback.AttachAll(row.gameObject); // prefab cũ chưa gắn thì gắn lúc chạy
+                recipeRows.Add(row);
+            }
             for (int i = 0; i < recipeRows.Count; i++)
             {
                 PotionDefinition potion = i < count ? database.Potions[i] : null;
@@ -339,10 +391,15 @@ namespace AlchemyTileMatch
         // ---------- Tiện ích ----------
 
         /// <summary>Tạo thêm ô nếu thiếu và ẩn ô thừa.</summary>
-        private void EnsureCells(List<ItemCellView> cells, RectTransform container, int count)
+        private void EnsureCells(List<ItemCellView> cells, RectTransform container, int count, ItemCellView prefab)
         {
-            if (itemCellPrefab == null || container == null) return;
-            while (cells.Count < count) cells.Add(Instantiate(itemCellPrefab, container));
+            if (prefab == null || container == null) return;
+            while (cells.Count < count)
+            {
+                ItemCellView cell = Instantiate(prefab, container);
+                ButtonPressFeedback.AttachAll(cell.gameObject);
+                cells.Add(cell);
+            }
             for (int i = 0; i < cells.Count; i++) cells[i].gameObject.SetActive(i < count);
         }
 
@@ -355,6 +412,33 @@ namespace AlchemyTileMatch
         {
             if (button != null && button.targetGraphic != null)
                 button.targetGraphic.color = selected ? TabSelected : NavNormal;
+        }
+
+        /// <summary>Tab Herbs/Potions (Figma Inventory): tab chọn nền kem chữ xanh đậm, tab thường nền xanh đậm chữ kem.</summary>
+        private void SetSubTab(Button button, bool selected)
+        {
+            if (button == null) return;
+            if (button.targetGraphic is Image image && tabSelectedSprite != null && tabNormalSprite != null)
+            {
+                image.sprite = selected ? tabSelectedSprite : tabNormalSprite;
+                image.color = Color.white;
+            }
+            else SetTabColor(button, selected);
+            Text label = button.GetComponentInChildren<Text>();
+            if (label != null)
+            {
+                label.color = selected ? new Color(0.1f, 0.32f, 0.29f) : new Color(1f, 0.95f, 0.8f);
+                Outline outline = label.GetComponent<Outline>();
+                if (outline != null) outline.enabled = !selected;
+            }
+        }
+
+        /// <summary>Mũi tên bên phải danh sách nguyên liệu: cuộn sang trang kế (về đầu khi hết).</summary>
+        private void ScrollIngredients()
+        {
+            if (ingredientScroll == null) return;
+            float next = ingredientScroll.horizontalNormalizedPosition + 0.5f;
+            ingredientScroll.horizontalNormalizedPosition = next > 1.01f ? 0f : Mathf.Clamp01(next);
         }
 
         private static void SetTabColor(Button button, bool selected)

@@ -137,7 +137,7 @@ namespace AlchemyTileMatch.EditorTools
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = false;
+            importer.mipmapEnabled = true; // thu nhỏ mịn (UiArt.ConfigureQuality)
             importer.SaveAndReimport();
         }
     }

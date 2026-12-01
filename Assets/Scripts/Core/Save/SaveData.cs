@@ -25,7 +25,8 @@ namespace AlchemyTileMatch
     {
         public bool musicEnabled = true;
         public bool sfxEnabled = true;
-        public float musicVolume = 0.45f;
+        /// <summary>Âm lượng nhạc nền. 0.2 từ 01/12/2026 (người dùng yêu cầu giảm xuống 20%); save v1 được nâng lên.</summary>
+        public float musicVolume = 0.2f;
         public float sfxVolume = 0.75f;
         /// <summary>Rung (Settings). Thêm 30/11/2026; save cũ thiếu trường này đọc thành bật.</summary>
         public bool vibrationEnabled = true;
@@ -39,7 +40,7 @@ namespace AlchemyTileMatch
     public sealed class SaveData
     {
         /// <summary>Phiên bản định dạng save hiện tại. Tăng lên khi đổi cấu trúc và thêm bước nâng cấp trong SaveSerializer.</summary>
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         // Mặc định 0 để nhận ra file thiếu trường saveVersion. Save mới tạo bằng CreateNew().
         public int saveVersion;
@@ -52,6 +53,8 @@ namespace AlchemyTileMatch
         public List<string> discoveredPotions = new List<string>();
         /// <summary>Số Life. -1 = đầy (save mới hoặc save cũ chưa có trường này). Thêm 30/11/2026.</summary>
         public int lives = -1;
+        /// <summary>Đã xem hướng dẫn chơi ở Level 1 (Figma "Tutorial / 1–2"). Thêm 30/11/2026.</summary>
+        public bool tutorialDone;
         /// <summary>Mốc giờ UTC (giây Unix) bắt đầu đếm hồi Life tiếp theo; 0 = Life đầy, không đếm.</summary>
         public long lifeRegenStartUtc;
         /// <summary>Booster đã hiện popup giới thiệu và đã tặng 1 lượt (chỉ 1 lần). Thêm 30/11/2026.</summary>

@@ -18,6 +18,8 @@ namespace AlchemyTileMatch
         [Header("Lives (Figma: Refill Lives 250)")]
         [SerializeField] private Button refillLifeButton;
         [SerializeField] private Text refillLifeLabel;
+        [Header("Coins (nạp bằng tiền thật — Sắp có)")]
+        [SerializeField] private Button[] coinPackButtons;
 
         private LifeService lives;
 
@@ -42,6 +44,9 @@ namespace AlchemyTileMatch
             boosters = new BoosterService(database, progress);
             lives = new LifeService(database, progress);
             refillLifeButton?.onClick.AddListener(() => LifePopups.ShowRefillOffer(popup, lives, Refresh));
+            if (coinPackButtons != null)
+                foreach (Button pack in coinPackButtons)
+                    pack?.onClick.AddListener(() => popup?.Show("Coins", "Mua Gold bằng tiền thật chưa có trong bản chạy thử.\n(Sắp có)", ("Đã hiểu", popup.Hide)));
             progress.Changed += Refresh;
 
             workshopNavButton?.onClick.AddListener(() => WorkshopNavigation.Open(WorkshopTab.Brew));
@@ -66,13 +71,14 @@ namespace AlchemyTileMatch
             homeNavButton?.onClick.RemoveAllListeners();
             inventoryNavButton?.onClick.RemoveAllListeners();
             refillLifeButton?.onClick.RemoveAllListeners();
+            if (coinPackButtons != null) foreach (Button pack in coinPackButtons) pack?.onClick.RemoveAllListeners();
         }
 
         private void Refresh()
         {
             if (boosters == null) return;
             if (refillLifeLabel != null && lives != null)
-                refillLifeLabel.text = lives.IsFull ? "Life đã đầy" : $"Hồi đầy Life · {lives.RefillCost} Gold";
+                refillLifeLabel.text = lives.RefillCost.ToString();
             for (int i = 0; i < cards.Length && i < database.Boosters.Count; i++)
             {
                 if (cards[i] == null) continue;

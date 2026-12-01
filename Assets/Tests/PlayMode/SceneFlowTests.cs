@@ -24,6 +24,21 @@ namespace AlchemyTileMatch.Tests
         }
 
         [UnityTest]
+        public IEnumerator LoadWithLoadingScreen_ShowsBoot_ThenOpensTarget()
+        {
+            GameServices.EnsureInitialized();
+            GameServices.Progress.MarkTutorialDone();
+            Assert.IsTrue(GameServices.Scenes.LoadWithLoadingScreen(SceneNames.Gameplay));
+            yield return WaitForScene(SceneNames.Boot);
+            Assert.IsNotNull(Object.FindFirstObjectByType<BootController>(), "Phải đi qua màn Loading");
+            yield return WaitForScene(SceneNames.Gameplay);
+            Assert.AreEqual(SceneNames.Gameplay, SceneManager.GetActiveScene().name);
+            Assert.AreEqual(1, Object.FindObjectsByType<GameServicesHost>(FindObjectsSortMode.None).Length,
+                "Qua lại màn Loading không được tạo thêm [GameServices].");
+            Assert.IsNull(GameServices.Scenes.TakeSceneAfterLoading(), "Scene đích chỉ dùng một lần");
+        }
+
+        [UnityTest]
         public IEnumerator EveryScene_LoadsThroughSceneLoader()
         {
             GameServices.EnsureInitialized();

@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: cdf671224c3a25c44a0f9028b4676440
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2369804424645818072
+    second: ICO_Inventory_Bag_0
+  - first:
+      213: -9091420752353793230
+    second: ICO_Inventory_Bag_1
+  - first:
+      213: 5915610327661944388
+    second: ICO_Inventory_Bag_2
+  - first:
+      213: -2768229207423716168
+    second: ICO_Inventory_Bag_3
+  - first:
+      213: 8388718927556822457
+    second: ICO_Inventory_Bag_4
+  - first:
+      213: 3427592307742389499
+    second: ICO_Inventory_Bag_5
+  - first:
+      213: -6653645565845286195
+    second: ICO_Inventory_Bag_6
+  - first:
+      213: 2962701939411989998
+    second: ICO_Inventory_Bag_7
+  - first:
+      213: 412999432789028027
+    second: ICO_Inventory_Bag_8
+  - first:
+      213: 3825908296085872721
+    second: ICO_Inventory_Bag_9
+  - first:
+      213: -5310459017857774049
+    second: ICO_Inventory_Bag_10
+  - first:
+      213: 2581299075355372943
+    second: ICO_Inventory_Bag_11
+  - first:
+      213: -1915360963337573237
+    second: ICO_Inventory_Bag_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 1482
+        height: 996
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82946d97e63cc1fd0800000000000000
+      internalID: -2369804424645818072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_1
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 969
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b66508ef8c4d180800000000000000
+      internalID: -9091420752353793230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_2
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 943
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e1ce13048781250800000000000000
+      internalID: 5915610327661944388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_3
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 945
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4f5aad3364599d0800000000000000
+      internalID: -2768229207423716168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_4
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 741
+        width: 103
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5ce955b67ba6470800000000000000
+      internalID: 8388718927556822457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 751
+        width: 95
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4b8d13b01419f20800000000000000
+      internalID: 3427592307742389499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_6
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 679
+        width: 29
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc250724c9089a3a0800000000000000
+      internalID: -6653645565845286195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_7
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 32
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5330287b1ad1920800000000000000
+      internalID: 2962701939411989998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_8
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 44
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbce3d3cbc44bb500800000000000000
+      internalID: 412999432789028027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_9
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 45
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1502b63235b581530800000000000000
+      internalID: 3825908296085872721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_10
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 23
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e4156c8a57d46b0800000000000000
+      internalID: -5310459017857774049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_11
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 23
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8de99d25dd92d320800000000000000
+      internalID: 2581299075355372943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Inventory_Bag_12
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 0
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c2d931a554b65e0800000000000000
+      internalID: -1915360963337573237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_Inventory_Bag_0: -2369804424645818072
+      ICO_Inventory_Bag_1: -9091420752353793230
+      ICO_Inventory_Bag_10: -5310459017857774049
+      ICO_Inventory_Bag_11: 2581299075355372943
+      ICO_Inventory_Bag_12: -1915360963337573237
+      ICO_Inventory_Bag_2: 5915610327661944388
+      ICO_Inventory_Bag_3: -2768229207423716168
+      ICO_Inventory_Bag_4: 8388718927556822457
+      ICO_Inventory_Bag_5: 3427592307742389499
+      ICO_Inventory_Bag_6: -6653645565845286195
+      ICO_Inventory_Bag_7: 2962701939411989998
+      ICO_Inventory_Bag_8: 412999432789028027
+      ICO_Inventory_Bag_9: 3825908296085872721
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

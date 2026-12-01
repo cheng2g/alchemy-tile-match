@@ -256,16 +256,30 @@ namespace AlchemyTileMatch.EditorTools
             }
         }
 
-        /// <summary>Tạo Text uGUI dùng font có sẵn của Unity (placeholder, sẽ thay bằng font theo Figma).</summary>
+        /// <summary>Font theo Figma (Google Fonts, giấy phép OFL trong Assets/Fonts). Bản Bold/ExtraBold tách từ font biến thiên.</summary>
+        internal const string FontBoldPath = "Assets/Fonts/Baloo2-Bold.ttf";
+        internal const string FontExtraBoldPath = "Assets/Fonts/Baloo2-ExtraBold.ttf";
+        internal const string FontPlayPath = "Assets/Fonts/Nunito-ExtraBold.ttf";
+
+        /// <summary>Nạp font trong project; thiếu thì dùng font có sẵn của Unity.</summary>
+        internal static Font LoadFont(string path)
+        {
+            Font font = AssetDatabase.LoadAssetAtPath<Font>(path);
+            return font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
+
+        /// <summary>Tạo Text uGUI dùng font Baloo 2 Bold (Figma); thiếu font thì dùng font có sẵn của Unity.</summary>
         internal static Text CreateText(RectTransform parent, string name, string content, int size, FontStyle style)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             var text = go.AddComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font figmaFont = AssetDatabase.LoadAssetAtPath<Font>(FontBoldPath);
+            text.font = figmaFont != null ? figmaFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.text = content;
             text.fontSize = size;
-            text.fontStyle = style;
+            // Font Figma đã là bản đậm: không để Unity làm đậm giả thêm lần nữa.
+            text.fontStyle = figmaFont != null ? FontStyle.Normal : style;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = TextColor;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;

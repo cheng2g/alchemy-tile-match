@@ -20,6 +20,8 @@ namespace AlchemyTileMatch
 
         [Header("Life (chỉ hiển thị ở MainMenu)")]
         [SerializeField] private Text lifeText;
+        [Tooltip("Số Life nằm trên icon trái tim (Figma); lifeText khi đó chỉ hiện FULL hoặc đồng hồ.")]
+        [SerializeField] private Text lifeCountText;
         [SerializeField] private Button refillLifeButton;
         [SerializeField] private MessagePopup popup;
         [SerializeField] private Button settingsButton;
@@ -63,6 +65,12 @@ namespace AlchemyTileMatch
         {
             if (lifeText == null || lives == null) return;
             int current = lives.Lives;
+            if (lifeCountText != null)
+            {
+                lifeCountText.text = current.ToString();
+                lifeText.text = current >= lives.MaxLives ? "FULL" : LifeService.FormatCountdown(lives.SecondsUntilNextLife);
+                return;
+            }
             lifeText.text = current >= lives.MaxLives
                 ? $"Life {current}/{lives.MaxLives}  FULL"
                 : $"Life {current}/{lives.MaxLives}  +1 sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}";
@@ -96,7 +104,7 @@ namespace AlchemyTileMatch
                 LifePopups.ShowOutOfLives(popup, lives, RefreshLife, RefreshLife);
                 return;
             }
-            GameServices.Scenes.Load(SceneNames.Gameplay);
+            GameServices.Scenes.LoadWithLoadingScreen(SceneNames.Gameplay);
         }
 
         /// <summary>Mở Workshop; nếu chưa mở khóa thì báo cần thắng Level nào.</summary>

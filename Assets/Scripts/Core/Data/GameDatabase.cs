@@ -37,6 +37,17 @@ namespace AlchemyTileMatch
         [SerializeField] private List<PotionDefinition> potions = new List<PotionDefinition>();
         [SerializeField] private List<BoosterDefinition> boosters = new List<BoosterDefinition>();
 
+        [Header("Icon giao diện dùng lúc chạy (trái tim, đồng xu...)")]
+        [SerializeField] private List<UiIcon> uiIcons = new List<UiIcon>();
+
+        /// <summary>Một icon giao diện theo tên file (ví dụ ICO_Heart).</summary>
+        [System.Serializable]
+        public sealed class UiIcon
+        {
+            public string key;
+            public Sprite sprite;
+        }
+
         private Dictionary<string, HerbDefinition> herbById;
         private Dictionary<string, PotionDefinition> potionById;
         private Dictionary<string, BoosterDefinition> boosterById;
@@ -74,6 +85,15 @@ namespace AlchemyTileMatch
                 if (herb != null && (string.Equals(herb.displayName, key, System.StringComparison.OrdinalIgnoreCase) ||
                                      string.Equals(herb.id, key, System.StringComparison.OrdinalIgnoreCase)))
                     return herb.id;
+            return null;
+        }
+
+        /// <summary>Icon giao diện theo tên (ví dụ "ICO_Heart"); null nếu không có.</summary>
+        public Sprite GetUiIcon(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            foreach (UiIcon icon in uiIcons)
+                if (icon != null && icon.key == key) return icon.sprite;
             return null;
         }
 
@@ -235,6 +255,9 @@ namespace AlchemyTileMatch
         private void OnEnable() => herbById = null;
 
 #if UNITY_EDITOR
+        /// <summary>Chỉ dùng cho Editor script: ghi danh sách icon giao diện.</summary>
+        public void EditorSetUiIcons(List<UiIcon> icons) => uiIcons = icons ?? new List<UiIcon>();
+
         /// <summary>Chỉ dùng cho Editor script: ghi toàn bộ dữ liệu vào asset.</summary>
         public void EditorSetData(int final, int workshopLevel, int gold, int boosterCount,
             List<HerbDefinition> herbList, List<PotionDefinition> potionList, List<BoosterDefinition> boosterList,

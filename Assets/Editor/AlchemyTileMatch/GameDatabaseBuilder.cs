@@ -71,6 +71,7 @@ namespace AlchemyTileMatch.EditorTools
 
             database.EditorSetData(FinalLevel, WorkshopUnlockLevel, StartingGold, StartingBoosterCount,
                 BuildHerbs(), BuildPotions(), BuildBoosters(), LevelWinGold);
+            database.EditorSetUiIcons(BuildUiIcons());
 
             if (isNew) AssetDatabase.CreateAsset(database, AssetPath);
             else EditorUtility.SetDirty(database);
@@ -93,6 +94,16 @@ namespace AlchemyTileMatch.EditorTools
             return valid;
         }
 
+        /// <summary>Icon giao diện dùng lúc chạy (popup Life, Gold, trang trí).</summary>
+        private static List<GameDatabase.UiIcon> BuildUiIcons()
+        {
+            var list = new List<GameDatabase.UiIcon>();
+            foreach (string key in new[] { "ICO_Heart", "ICO_Coin", "ICO_Life_Broken", "ICO_P05_FocusElixir", "ICO_Chest",
+                         "ICO_DailyTasks_Scroll", "ICO_Ranking_Trophy" })
+                list.Add(new GameDatabase.UiIcon { key = key, sprite = FindSprite(key) });
+            return list;
+        }
+
         /// <summary>10 Herb theo HERB_AND_POTION.md mục 2.</summary>
         private static List<HerbDefinition> BuildHerbs()
         {
@@ -111,7 +122,7 @@ namespace AlchemyTileMatch.EditorTools
             };
         }
 
-        /// <summary>10 Potion theo HERB_AND_POTION.md mục 4. Recipe mở theo Level có đủ Herb (5/6/7, xác nhận 29/11/2026). 5 Potion cuối chưa có icon.</summary>
+        /// <summary>10 Potion theo HERB_AND_POTION.md mục 4. Recipe mở theo Level có đủ Herb (5/6/7, xác nhận 29/11/2026). 5 Potion cuối cần người dùng tạo icon (ICO_P06..P10 trong Art/Icons/Potions).</summary>
         private static List<PotionDefinition> BuildPotions()
         {
             return new List<PotionDefinition>
@@ -121,11 +132,11 @@ namespace AlchemyTileMatch.EditorTools
                 Potion("vitality_potion", "Vitality Potion", 80, 5, "ICO_P03_VitalityPotion", ("dawn_flower", 2), ("vital_root", 1)),
                 Potion("energy_potion", "Energy Potion", 100, 6, "ICO_P04_EnergyPotion", ("vital_root", 2), ("ember_mushroom", 1)),
                 Potion("focus_elixir", "Focus Elixir", 130, 7, "ICO_P05_FocusElixir", ("night_berry", 1), ("crystal_dew", 1), ("moon_mint", 1)),
-                Potion("calming_potion", "Calming Potion", 60, 5, null, ("chamomile", 1), ("dawn_flower", 1)),
-                Potion("golden_tonic", "Golden Tonic", 90, 5, null, ("turmeric", 2), ("vital_root", 1)),
-                Potion("warming_potion", "Warming Potion", 70, 5, null, ("ginger", 1), ("turmeric", 1)),
-                Potion("rose_elixir", "Rose Elixir", 120, 6, null, ("rose", 1), ("chamomile", 1), ("crystal_dew", 1)),
-                Potion("harmony_potion", "Harmony Potion", 150, 7, null, ("night_berry", 1), ("rose", 1), ("ember_mushroom", 1))
+                Potion("calming_potion", "Calming Potion", 60, 5, "ICO_P06_CalmingPotion", ("chamomile", 1), ("dawn_flower", 1)),
+                Potion("golden_tonic", "Golden Tonic", 90, 5, "ICO_P07_GoldenTonic", ("turmeric", 2), ("vital_root", 1)),
+                Potion("warming_potion", "Warming Potion", 70, 5, "ICO_P08_WarmingPotion", ("ginger", 1), ("turmeric", 1)),
+                Potion("rose_elixir", "Rose Elixir", 120, 6, "ICO_P09_RoseElixir", ("rose", 1), ("chamomile", 1), ("crystal_dew", 1)),
+                Potion("harmony_potion", "Harmony Potion", 150, 7, "ICO_P10_HarmonyPotion", ("night_berry", 1), ("rose", 1), ("ember_mushroom", 1))
             };
         }
 
@@ -180,7 +191,8 @@ namespace AlchemyTileMatch.EditorTools
                 if (Path.GetFileNameWithoutExtension(path) != fileName) continue;
                 // Ảnh trong Art đang để Sprite Mode = Multiple và bị Unity tự cắt thành nhiều mảnh nhỏ;
                 // lấy mảnh lớn nhất (toàn bộ hình) thay vì mảnh đầu tiên.
-                Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                    .Where(s => !s.name.EndsWith(UiArt.FullFrameSuffix)).ToArray(); // mảnh toàn ảnh chỉ dùng cho UI Figma
                 Sprite sprite = sprites.OrderByDescending(s => s.rect.width * s.rect.height).FirstOrDefault();
                 if (sprites.Length > 1)
                     Debug.Log($"[GameDatabase] '{fileName}' có {sprites.Length} mảnh Sprite, dùng mảnh lớn nhất '{sprite?.name}'.");

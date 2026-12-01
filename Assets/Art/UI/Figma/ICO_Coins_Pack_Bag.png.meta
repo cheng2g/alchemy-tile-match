@@ -1,0 +1,1560 @@
+fileFormatVersion: 2
+guid: 3211b7c10ab17a04c8cf9ed706ba934e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4906674442122526945
+    second: ICO_Coins_Pack_Bag_0
+  - first:
+      213: -3074935065812419458
+    second: ICO_Coins_Pack_Bag_1
+  - first:
+      213: -4369741519904659317
+    second: ICO_Coins_Pack_Bag_2
+  - first:
+      213: -7350826036070165408
+    second: ICO_Coins_Pack_Bag_3
+  - first:
+      213: 1073628374289899873
+    second: ICO_Coins_Pack_Bag_4
+  - first:
+      213: 8531725711086183397
+    second: ICO_Coins_Pack_Bag_5
+  - first:
+      213: -8123688008330606836
+    second: ICO_Coins_Pack_Bag_6
+  - first:
+      213: -7959196384189190357
+    second: ICO_Coins_Pack_Bag_7
+  - first:
+      213: -4784960103434272125
+    second: ICO_Coins_Pack_Bag_8
+  - first:
+      213: 8747633390076189794
+    second: ICO_Coins_Pack_Bag_9
+  - first:
+      213: 7902459811056705512
+    second: ICO_Coins_Pack_Bag_10
+  - first:
+      213: 1698003950208744682
+    second: ICO_Coins_Pack_Bag_11
+  - first:
+      213: -9115081884157910813
+    second: ICO_Coins_Pack_Bag_12
+  - first:
+      213: 5416103646946599676
+    second: ICO_Coins_Pack_Bag_13
+  - first:
+      213: -2581695086926240175
+    second: ICO_Coins_Pack_Bag_14
+  - first:
+      213: 1708821035646338481
+    second: ICO_Coins_Pack_Bag_15
+  - first:
+      213: -2050546272799881609
+    second: ICO_Coins_Pack_Bag_16
+  - first:
+      213: 7606840754889129526
+    second: ICO_Coins_Pack_Bag_17
+  - first:
+      213: 2817888934852286853
+    second: ICO_Coins_Pack_Bag_18
+  - first:
+      213: -2059183202402331803
+    second: ICO_Coins_Pack_Bag_19
+  - first:
+      213: -6921673164149125204
+    second: ICO_Coins_Pack_Bag_20
+  - first:
+      213: -8685907657238240778
+    second: ICO_Coins_Pack_Bag_21
+  - first:
+      213: 4494018786349536631
+    second: ICO_Coins_Pack_Bag_22
+  - first:
+      213: 1798836502541312260
+    second: ICO_Coins_Pack_Bag_23
+  - first:
+      213: 6663489018080568510
+    second: ICO_Coins_Pack_Bag_24
+  - first:
+      213: -6109512441567286037
+    second: ICO_Coins_Pack_Bag_25
+  - first:
+      213: -2219087786648917698
+    second: ICO_Coins_Pack_Bag_26
+  - first:
+      213: 2187734876777013566
+    second: ICO_Coins_Pack_Bag_27
+  - first:
+      213: -4404285709382897089
+    second: ICO_Coins_Pack_Bag_28
+  - first:
+      213: -7758397063540750708
+    second: ICO_Coins_Pack_Bag_29
+  - first:
+      213: -3152867648659882362
+    second: ICO_Coins_Pack_Bag_30
+  - first:
+      213: -8834407899999493767
+    second: ICO_Coins_Pack_Bag_31
+  - first:
+      213: 6064872537878488115
+    second: ICO_Coins_Pack_Bag_32
+  - first:
+      213: 1307705146696835671
+    second: ICO_Coins_Pack_Bag_33
+  - first:
+      213: 7836291337554836925
+    second: ICO_Coins_Pack_Bag_34
+  - first:
+      213: -5787175512219302997
+    second: ICO_Coins_Pack_Bag_35
+  - first:
+      213: 7331158839886206070
+    second: ICO_Coins_Pack_Bag_36
+  - first:
+      213: -6917788741030258056
+    second: ICO_Coins_Pack_Bag_37
+  - first:
+      213: 7758053632048688169
+    second: ICO_Coins_Pack_Bag_38
+  - first:
+      213: 3298082023948420865
+    second: ICO_Coins_Pack_Bag_39
+  - first:
+      213: -8100591274039152801
+    second: ICO_Coins_Pack_Bag_40
+  - first:
+      213: -5916577581277177745
+    second: ICO_Coins_Pack_Bag_41
+  - first:
+      213: 161272857507355026
+    second: ICO_Coins_Pack_Bag_42
+  - first:
+      213: -1574849160233448930
+    second: ICO_Coins_Pack_Bag_43
+  - first:
+      213: -2334688913588011766
+    second: ICO_Coins_Pack_Bag_44
+  - first:
+      213: -6487112299237301582
+    second: ICO_Coins_Pack_Bag_45
+  - first:
+      213: -7274605518792781991
+    second: ICO_Coins_Pack_Bag_46
+  - first:
+      213: 119865841566443491
+    second: ICO_Coins_Pack_Bag_47
+  - first:
+      213: 1053416649726424546
+    second: ICO_Coins_Pack_Bag_48
+  - first:
+      213: -8509857751594607272
+    second: ICO_Coins_Pack_Bag_49
+  - first:
+      213: -2452184149113123571
+    second: ICO_Coins_Pack_Bag_50
+  - first:
+      213: -5969288861717665323
+    second: ICO_Coins_Pack_Bag_51
+  - first:
+      213: 973399957488079757
+    second: ICO_Coins_Pack_Bag_52
+  - first:
+      213: -3625710966765953935
+    second: ICO_Coins_Pack_Bag_53
+  - first:
+      213: -5427515233514393464
+    second: ICO_Coins_Pack_Bag_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_0
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1149
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0833f8862081440800000000000000
+      internalID: 4906674442122526945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_1
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 574
+        width: 635
+        height: 617
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cbbde69d2a355d0800000000000000
+      internalID: -3074935065812419458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_2
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1182
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b88aec15d3f8b53c0800000000000000
+      internalID: -4369741519904659317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 540
+        width: 641
+        height: 637
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0645852aaae9cf990800000000000000
+      internalID: -7350826036070165408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_4
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1164
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161645e615b46ee00800000000000000
+      internalID: 1073628374289899873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_5
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 1155
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e3eb5ac457c66670800000000000000
+      internalID: 8531725711086183397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_6
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 1163
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c078a5d2cccd24f80800000000000000
+      internalID: -8123688008330606836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_7
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1095
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f64d6ee014b8190800000000000000
+      internalID: -7959196384189190357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_8
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 1054
+        width: 70
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38242624328689db0800000000000000
+      internalID: -4784960103434272125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_9
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 1141
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c56d8a836d56970800000000000000
+      internalID: 8747633390076189794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_10
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 1003
+        width: 61
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efd5d1445d2bad60800000000000000
+      internalID: 7902459811056705512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_11
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 1101
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecf667a895809710800000000000000
+      internalID: 1698003950208744682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_12
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 1058
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e06b24f159b08180800000000000000
+      internalID: -9115081884157910813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_13
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 1036
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf223f6329dd92b40800000000000000
+      internalID: 5416103646946599676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_14
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 973
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156e3613ff9fb2cd0800000000000000
+      internalID: -2581695086926240175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 874
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b54a6e9da3f6b710800000000000000
+      internalID: 1708821035646338481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_16
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 550
+        width: 73
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7760346770ffa83e0800000000000000
+      internalID: -2050546272799881609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_17
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 574
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e71222d5de09960800000000000000
+      internalID: 7606840754889129526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_18
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 582
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589df527e072b1720800000000000000
+      internalID: 2817888934852286853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_19
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 572
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5639b5599cf4c63e0800000000000000
+      internalID: -2059183202402331803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_20
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 478
+        width: 66
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf89870ee641ff90800000000000000
+      internalID: -6921673164149125204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_21
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 550
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f128727105757780800000000000000
+      internalID: -8685907657238240778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_22
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 17
+        width: 709
+        height: 559
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775db4e9646fd5e30800000000000000
+      internalID: 4494018786349536631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_23
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 568
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4012bf6b440c6f810800000000000000
+      internalID: 1798836502541312260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_24
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 563
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4a86f05f7797c50800000000000000
+      internalID: 6663489018080568510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_25
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 548
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec6d81ddc6a63ba0800000000000000
+      internalID: -6109512441567286037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_26
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 485
+        width: 37
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39226f4a673431e0800000000000000
+      internalID: -2219087786648917698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_27
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 516
+        width: 13
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31e60187456c5e10800000000000000
+      internalID: 2187734876777013566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_28
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 546
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3237e27b75d0e2c0800000000000000
+      internalID: -4404285709382897089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 593
+        height: 539
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c864839f9f2a45490800000000000000
+      internalID: -7758397063540750708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_30
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 508
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e7ec10493ce34d0800000000000000
+      internalID: -3152867648659882362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_31
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 518
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97120a752d0e56580800000000000000
+      internalID: -8834407899999493767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_32
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 513
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334e44ca071ca2450800000000000000
+      internalID: 6064872537878488115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_33
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 505
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752a0d307e6e52210800000000000000
+      internalID: 1307705146696835671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_34
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 501
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd3d6bf37910cc60800000000000000
+      internalID: 7836291337554836925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_35
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 501
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3445d8882dfafa0800000000000000
+      internalID: -5787175512219302997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_36
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 469
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674d16b6f128db560800000000000000
+      internalID: 7331158839886206070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_37
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 445
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ad1b3cac31fff90800000000000000
+      internalID: -6917788741030258056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_38
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 451
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ce0b6aca42aab60800000000000000
+      internalID: 7758053632048688169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_39
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 412
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1070c85702425cd20800000000000000
+      internalID: 3298082023948420865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_40
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 422
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f6440b72be49f80800000000000000
+      internalID: -8100591274039152801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_41
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 313
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f681fe5890814eda0800000000000000
+      internalID: -5916577581277177745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_42
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 229
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29953a73fc4fc3200800000000000000
+      internalID: 161272857507355026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_43
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 232
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a867d5803052ae0800000000000000
+      internalID: -1574849160233448930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_44
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 215
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d3b848dc4899fd0800000000000000
+      internalID: -2334688913588011766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_45
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 195
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2a4e9ebb529f5a0800000000000000
+      internalID: -6487112299237301582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_46
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 199
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f824bb2d86b0b90800000000000000
+      internalID: -7274605518792781991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_47
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 184
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7654b0959d9a100800000000000000
+      internalID: 119865841566443491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_48
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5fc679cdc7e9e00800000000000000
+      internalID: 1053416649726424546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_49
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 84
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d591b4679e6e980800000000000000
+      internalID: -8509857751594607272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_50
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 37
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0dc444328718fdd0800000000000000
+      internalID: -2452184149113123571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_51
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 15
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d96f9b2863d82da0800000000000000
+      internalID: -5969288861717665323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_52
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 13
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d831572aa16328d00800000000000000
+      internalID: 973399957488079757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_53
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 15
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c5da7e513eeadc0800000000000000
+      internalID: -3625710966765953935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ICO_Coins_Pack_Bag_54
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 15
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8807a5db6a79da4b0800000000000000
+      internalID: -5427515233514393464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ICO_Coins_Pack_Bag_0: 4906674442122526945
+      ICO_Coins_Pack_Bag_1: -3074935065812419458
+      ICO_Coins_Pack_Bag_10: 7902459811056705512
+      ICO_Coins_Pack_Bag_11: 1698003950208744682
+      ICO_Coins_Pack_Bag_12: -9115081884157910813
+      ICO_Coins_Pack_Bag_13: 5416103646946599676
+      ICO_Coins_Pack_Bag_14: -2581695086926240175
+      ICO_Coins_Pack_Bag_15: 1708821035646338481
+      ICO_Coins_Pack_Bag_16: -2050546272799881609
+      ICO_Coins_Pack_Bag_17: 7606840754889129526
+      ICO_Coins_Pack_Bag_18: 2817888934852286853
+      ICO_Coins_Pack_Bag_19: -2059183202402331803
+      ICO_Coins_Pack_Bag_2: -4369741519904659317
+      ICO_Coins_Pack_Bag_20: -6921673164149125204
+      ICO_Coins_Pack_Bag_21: -8685907657238240778
+      ICO_Coins_Pack_Bag_22: 4494018786349536631
+      ICO_Coins_Pack_Bag_23: 1798836502541312260
+      ICO_Coins_Pack_Bag_24: 6663489018080568510
+      ICO_Coins_Pack_Bag_25: -6109512441567286037
+      ICO_Coins_Pack_Bag_26: -2219087786648917698
+      ICO_Coins_Pack_Bag_27: 2187734876777013566
+      ICO_Coins_Pack_Bag_28: -4404285709382897089
+      ICO_Coins_Pack_Bag_29: -7758397063540750708
+      ICO_Coins_Pack_Bag_3: -7350826036070165408
+      ICO_Coins_Pack_Bag_30: -3152867648659882362
+      ICO_Coins_Pack_Bag_31: -8834407899999493767
+      ICO_Coins_Pack_Bag_32: 6064872537878488115
+      ICO_Coins_Pack_Bag_33: 1307705146696835671
+      ICO_Coins_Pack_Bag_34: 7836291337554836925
+      ICO_Coins_Pack_Bag_35: -5787175512219302997
+      ICO_Coins_Pack_Bag_36: 7331158839886206070
+      ICO_Coins_Pack_Bag_37: -6917788741030258056
+      ICO_Coins_Pack_Bag_38: 7758053632048688169
+      ICO_Coins_Pack_Bag_39: 3298082023948420865
+      ICO_Coins_Pack_Bag_4: 1073628374289899873
+      ICO_Coins_Pack_Bag_40: -8100591274039152801
+      ICO_Coins_Pack_Bag_41: -5916577581277177745
+      ICO_Coins_Pack_Bag_42: 161272857507355026
+      ICO_Coins_Pack_Bag_43: -1574849160233448930
+      ICO_Coins_Pack_Bag_44: -2334688913588011766
+      ICO_Coins_Pack_Bag_45: -6487112299237301582
+      ICO_Coins_Pack_Bag_46: -7274605518792781991
+      ICO_Coins_Pack_Bag_47: 119865841566443491
+      ICO_Coins_Pack_Bag_48: 1053416649726424546
+      ICO_Coins_Pack_Bag_49: -8509857751594607272
+      ICO_Coins_Pack_Bag_5: 8531725711086183397
+      ICO_Coins_Pack_Bag_50: -2452184149113123571
+      ICO_Coins_Pack_Bag_51: -5969288861717665323
+      ICO_Coins_Pack_Bag_52: 973399957488079757
+      ICO_Coins_Pack_Bag_53: -3625710966765953935
+      ICO_Coins_Pack_Bag_54: -5427515233514393464
+      ICO_Coins_Pack_Bag_6: -8123688008330606836
+      ICO_Coins_Pack_Bag_7: -7959196384189190357
+      ICO_Coins_Pack_Bag_8: -4784960103434272125
+      ICO_Coins_Pack_Bag_9: 8747633390076189794
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

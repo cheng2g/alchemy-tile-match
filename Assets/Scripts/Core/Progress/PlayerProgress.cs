@@ -18,6 +18,7 @@ namespace AlchemyTileMatch
         private int highestCompletedLevel;
         private int gold;
         private int lives;
+        private bool tutorialDone;
         private long lifeRegenStartUtc;
         private AudioSettingsData audio = new AudioSettingsData();
 
@@ -47,6 +48,17 @@ namespace AlchemyTileMatch
         /// <summary>Life đã lưu (chưa tính phần hồi theo thời gian; dùng LifeService để có số đúng).</summary>
         public int Lives => lives;
         public int MaxLives => catalog.MaxLives;
+
+        /// <summary>Đã xem hướng dẫn chơi ở Level 1.</summary>
+        public bool TutorialDone => tutorialDone;
+
+        /// <summary>Đánh dấu đã xem hướng dẫn (không hiện lại).</summary>
+        public void MarkTutorialDone()
+        {
+            if (tutorialDone) return;
+            tutorialDone = true;
+            NotifyChanged();
+        }
         /// <summary>Mốc UTC (giây Unix) bắt đầu đếm hồi Life; 0 khi đầy.</summary>
         public long LifeRegenStartUtc => lifeRegenStartUtc;
 
@@ -237,6 +249,7 @@ namespace AlchemyTileMatch
                 highestCompletedLevel = highestCompletedLevel,
                 gold = gold,
                 lives = lives,
+                tutorialDone = tutorialDone,
                 lifeRegenStartUtc = lifeRegenStartUtc,
                 audio = new AudioSettingsData
                 {
@@ -280,6 +293,7 @@ namespace AlchemyTileMatch
                 Debug.LogWarning($"[Progress] Level trong save không hợp lệ ({data.highestCompletedLevel}), đã giới hạn lại.");
             highestCompletedLevel = Mathf.Clamp(data.highestCompletedLevel, 0, catalog.FinalLevel);
             gold = Math.Max(0, data.gold);
+            tutorialDone = data.tutorialDone;
             lives = data.lives < 0 ? catalog.MaxLives : Math.Min(data.lives, catalog.MaxLives);
             lifeRegenStartUtc = lives >= catalog.MaxLives ? 0 : Math.Max(0, data.lifeRegenStartUtc);
 

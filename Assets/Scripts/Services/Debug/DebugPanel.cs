@@ -40,7 +40,8 @@ namespace AlchemyTileMatch
 
             if (!isOpen)
             {
-                if (GUI.Button(new Rect(ReferenceWidth - 190f, 24f, 170f, 80f), "DEBUG", buttonStyle)) isOpen = true;
+                // Đặt ở cạnh phải giữa màn hình để không che thanh Gold/Settings và thanh điều hướng.
+                if (GUI.Button(new Rect(ReferenceWidth - 150f, virtualHeight * 0.55f, 140f, 72f), "DEBUG", buttonStyle)) isOpen = true;
                 GUI.matrix = previousMatrix;
                 return;
             }

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d83da1ddc6323549b71be53a9e2c6b8, type: 3}
+  m_Name: GameFeelConfig
+  m_EditorClassIdentifier: AlchemyTileMatch::AlchemyTileMatch.GameFeelConfig
+  tileFlyDuration: 0.4
+  tileShiftDuration: 0.18
+  sparkCount: 5
+  sparkPoolSize: 15
+  sparkSizeMin: 10
+  sparkSizeMax: 18
+  sparkSpread: 52
+  sparkFallMin: 70
+  sparkFallMax: 120
+  sparkDuration: 0.5
+  sparkColorA: {r: 1, g: 0.61960787, b: 0.14901961, a: 1}
+  sparkColorB: {r: 1, g: 0.85882354, b: 0.34901962, a: 1}

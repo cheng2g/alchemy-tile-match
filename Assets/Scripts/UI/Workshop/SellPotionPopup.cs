@@ -26,7 +26,7 @@ namespace AlchemyTileMatch
         private int quantity;
         private Func<string, int, int> sell;
 
-        public bool IsOpen => root != null && root.activeSelf;
+        public bool IsOpen => UIAnim.IsOpen(root);
         public int Quantity => quantity;
 
         private void Awake()
@@ -63,13 +63,13 @@ namespace AlchemyTileMatch
             }
             if (titleText != null) titleText.text = $"Bán {potion.displayName}\n(đang có {owned}, giá {potion.sellPrice} Gold/chai)";
             SetQuantity(1);
-            root.SetActive(true);
             root.transform.SetAsLastSibling();
+            UIAnim.ShowPopup(root); // animation mở (ANIMATION_SPEC 1.3)
         }
 
         public void Hide()
         {
-            if (root != null) root.SetActive(false);
+            UIAnim.HidePopup(root);
         }
 
         /// <summary>Đặt số lượng trong khoảng 1..số đang có và cập nhật tổng Gold.</summary>

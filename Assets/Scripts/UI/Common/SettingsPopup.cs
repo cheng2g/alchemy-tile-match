@@ -5,31 +5,35 @@ using UnityEngine.UI;
 namespace AlchemyTileMatch
 {
     /// <summary>
-    /// Popup Settings (Figma "Settings / Home"): bật/tắt Âm thanh, Nhạc, Rung (lưu vào save, áp dụng ngay);
-    /// Ngôn ngữ, Support, About hiện thông báo "Sắp có" (xác nhận 30/11/2026: đủ nút như Figma).
+    /// Popup Settings theo Figma "Settings / Home": 3 nút biểu tượng Âm thanh / Nhạc / Rung (bật sáng, tắt mờ; lưu và áp dụng ngay),
+    /// nút Hỗ trợ và Giới thiệu (popup nội dung theo Figma "Settings / Support", "Settings / About"),
+    /// dòng liên kết Ngôn ngữ · Điều khoản · Quyền riêng tư (Sắp có), nút đóng X.
     /// </summary>
     public sealed class SettingsPopup : MonoBehaviour
     {
-        private static readonly Color OnColor = new Color(0.12f, 0.55f, 0.5f);
-        private static readonly Color OffColor = new Color(0.45f, 0.45f, 0.45f);
+        private static readonly Color OnTint = Color.white;
+        private static readonly Color OffTint = new Color(0.55f, 0.55f, 0.55f, 1f);
 
         [SerializeField] private GameObject root;
         [SerializeField] private Button soundButton;
+        [SerializeField] private Image soundIcon;
         [SerializeField] private Text soundLabel;
         [SerializeField] private Button musicButton;
+        [SerializeField] private Image musicIcon;
         [SerializeField] private Text musicLabel;
         [SerializeField] private Button vibrationButton;
+        [SerializeField] private Image vibrationIcon;
         [SerializeField] private Text vibrationLabel;
         [SerializeField] private Button languageButton;
         [SerializeField] private Button supportButton;
         [SerializeField] private Button aboutButton;
         [SerializeField] private Button closeButton;
-        [Tooltip("Popup thông báo dùng cho \"Sắp có\".")]
+        [Tooltip("Popup thông báo dùng cho Hỗ trợ, Giới thiệu, \"Sắp có\".")]
         [SerializeField] private MessagePopup messagePopup;
 
         private Action closed;
 
-        public bool IsOpen => root != null && root.activeSelf;
+        public bool IsOpen => UIAnim.IsOpen(root);
 
         private void Awake()
         {
@@ -40,9 +44,14 @@ namespace AlchemyTileMatch
                 Toggle(p => p.SetVibrationEnabled(!p.VibrationEnabled));
                 if (GameServices.Progress != null && GameServices.Progress.VibrationEnabled) Sfx.Vibrate();
             });
-            languageButton?.onClick.AddListener(() => ComingSoon("Ngôn ngữ", "Bản chạy thử chỉ có một ngôn ngữ."));
-            supportButton?.onClick.AddListener(() => ComingSoon("Support", "Mục hỗ trợ sẽ có ở bản sau."));
-            aboutButton?.onClick.AddListener(() => ComingSoon("About", "Alchemy Tile Match\nBản chạy thử (03/12/2026)."));
+            languageButton?.onClick.AddListener(() => Info("Ngôn ngữ", "Bản chạy thử dùng Tiếng Việt.\nĐổi ngôn ngữ, điều khoản và quyền riêng tư: (Sắp có)"));
+            supportButton?.onClick.AddListener(() => Info("Hỗ trợ",
+                "Làm sao để có Herb?\nGhép 3 Tile giống nhau rồi hoàn thành Level.\n\n" +
+                "Làm sao để pha Potion?\nChọn 2–3 nguyên liệu ở Workshop rồi bấm Brew.\n\n" +
+                "Làm sao để có thêm Life?\nChờ Life tự hồi, hoặc hồi đầy bằng Gold."));
+            aboutButton?.onClick.AddListener(() => Info("Giới thiệu",
+                "Alchemy Tile Match\n\nGhép. Thu thập. Pha chế.\nMột cuộc phiêu lưu giải đố giả kim ấm áp.\n\n" +
+                "Ghép ba Tile giống nhau, thu thập thảo mộc\nvà pha những lọ thuốc phép của riêng bạn."));
             closeButton?.onClick.AddListener(Hide);
             if (root != null) root.SetActive(false);
         }
@@ -59,27 +68,26 @@ namespace AlchemyTileMatch
             if (root == null) return;
             closed = onClosed;
             Refresh();
-            root.SetActive(true);
             root.transform.SetAsLastSibling();
+            UIAnim.ShowPopup(root); // animation mở (ANIMATION_SPEC 1.3)
         }
 
         public void Hide()
         {
-            if (root == null || !root.activeSelf) return;
-            root.SetActive(false);
+            if (!UIAnim.IsOpen(root)) return;
+            UIAnim.HidePopup(root);
             Action callback = closed;
             closed = null;
             callback?.Invoke();
         }
 
-        /// <summary>Hiện trạng thái Bật/Tắt của 3 nút.</summary>
         private void Refresh()
         {
             PlayerProgress progress = GameServices.Progress;
             if (progress == null) return;
-            SetState(soundButton, soundLabel, "Âm thanh", progress.SfxEnabled);
-            SetState(musicButton, musicLabel, "Nhạc", progress.MusicEnabled);
-            SetState(vibrationButton, vibrationLabel, "Rung", progress.VibrationEnabled);
+            SetState(soundButton, soundIcon, soundLabel, "Âm thanh", progress.SfxEnabled);
+            SetState(musicButton, musicIcon, musicLabel, "Nhạc", progress.MusicEnabled);
+            SetState(vibrationButton, vibrationIcon, vibrationLabel, "Rung", progress.VibrationEnabled);
         }
 
         private void Toggle(Action<PlayerProgress> change)
@@ -90,16 +98,19 @@ namespace AlchemyTileMatch
             Refresh();
         }
 
-        private void ComingSoon(string title, string body)
+        /// <summary>Hiện popup nội dung đè lên Settings; đóng thì quay lại Settings.</summary>
+        private void Info(string title, string body)
         {
             if (messagePopup == null) return;
-            messagePopup.Show(title, body + "\n(Sắp có)", ("Đã hiểu", messagePopup.Hide));
+            messagePopup.Present(title, body, null, null, null,
+                new[] { new MessagePopup.ButtonSpec("Đã hiểu", messagePopup.Hide) }, messagePopup.Hide);
         }
 
-        private static void SetState(Button button, Text label, string name, bool on)
+        private static void SetState(Button button, Image icon, Text label, string name, bool on)
         {
-            if (label != null) label.text = $"{name}\n{(on ? "Bật" : "Tắt")}";
-            if (button != null && button.targetGraphic != null) button.targetGraphic.color = on ? OnColor : OffColor;
+            if (label != null) label.text = on ? name : name + " (tắt)";
+            if (icon != null) icon.color = on ? OnTint : new Color(1f, 1f, 1f, 0.35f);
+            if (button != null && button.targetGraphic != null) button.targetGraphic.color = on ? OnTint : OffTint;
         }
     }
 }

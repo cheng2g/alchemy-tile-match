@@ -1,0 +1,251 @@
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace AlchemyTileMatch.EditorTools
+{
+    /// <summary>
+    /// Tạo các khung UI đơn giản (bo góc, viền, gradient) đúng màu và bán kính đọc từ Figma, lưu thành PNG 9-slice
+    /// trong Assets/Art/UI/Generated. Dùng cho những khung mà ảnh xuất từ Figma dính sẵn chữ hoặc số (ô pha chế, nền nút Booster...).
+    /// File trong thư mục này do công cụ tạo, được ghi đè mỗi lần chạy.
+    /// </summary>
+    public static class ProceduralUiSprites
+    {
+        public const string Folder = "Assets/Art/UI/Generated";
+
+        public const string SlotFilled = Folder + "/UI_Gen_SlotFilled.png";
+        public const string StockCell = Folder + "/UI_Gen_StockCell.png";
+        public const string FrameGold = Folder + "/UI_Gen_FrameGoldTealCream.png";
+        public const string ResourceBody = Folder + "/UI_Gen_ResourceBody.png";
+        public const string InventoryCell = Folder + "/UI_Gen_InventoryCell.png";
+        public const string InventoryPanel = Folder + "/UI_Gen_InventoryPanel.png";
+        public const string TabSelected = Folder + "/UI_Gen_TabSelected.png";
+        public const string TabNormal = Folder + "/UI_Gen_TabNormal.png";
+        public const string NavCard = Folder + "/UI_Gen_NavCard.png";
+        /// <summary>Nền thanh điều hướng (Figma "Navigation / Gold rim" + "Teal surface"), 2x.</summary>
+        public const string NavBar = Folder + "/UI_Gen_NavBar.png";
+        public const string CreamBadge = Folder + "/UI_Gen_CreamBadge.png";
+        public const string HeaderPill = Folder + "/UI_Gen_HeaderPill.png";
+        public const string BoosterBase = Folder + "/UI_Gen_BoosterBase.png";
+        public const string RedBadge = Folder + "/UI_Gen_RedBadge.png";
+        public const string GreenPlus = Folder + "/UI_Gen_GreenPlus.png";
+        public const string CreamCircle = Folder + "/UI_Gen_CreamCircle.png";
+        public const string PlayTriangle = Folder + "/UI_Gen_PlayTriangle.png";
+        /// <summary>Túi xu cắt từ ảnh Figma ICO_Coins_Pack_Bag (ảnh gốc gồm 4 icon; Figma chỉ hiện góc trên-trái).</summary>
+        public const string CoinsBagCrop = Folder + "/UI_Gen_CoinsBag.png";
+
+        private struct Layer
+        {
+            public float Left, Top, Right, Bottom, Radius, Border;
+            public Color FillTop, FillBottom, BorderColor;
+
+            public Layer(float inset, float radius, Color top, Color bottom, float border = 0f, Color borderColor = default)
+            {
+                Left = Top = Right = Bottom = inset;
+                Radius = radius;
+                FillTop = top;
+                FillBottom = bottom;
+                Border = border;
+                BorderColor = borderColor;
+            }
+        }
+
+        private static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
+
+        [MenuItem("Tools/Alchemy Tile Match/Generate UI Frames", priority = 13)]
+        public static void GenerateAll()
+        {
+            Directory.CreateDirectory(Folder);
+            // Ô pha chế đã có Herb (Figma "Ingredient slot": viền vàng #d9a845 6px, gradient #05917a → #054d45, bo 40) — 2x.
+            Write(SlotFilled, 200, 200, 60, new Layer(0, 80, Hex("#d9a845"), Hex("#d9a845")),
+                new Layer(12, 70, Hex("#05917a"), Hex("#054d45")));
+            // Ô nguyên liệu trong kho (Figma "Ingredient / Stock": nền #267d69, viền #d9a845 4px, bo 28) — 2x.
+            Write(StockCell, 160, 160, 56, new Layer(0, 56, Hex("#d9a845"), Hex("#d9a845")),
+                new Layer(8, 48, Hex("#267d69"), Hex("#267d69")));
+            // Khung 3 lớp vàng / xanh / kem (Figma "Frame / Gold, Teal, Cream").
+            Write(FrameGold, 200, 200, 80,
+                new Layer(0, 52, Hex("#ffde73"), Hex("#ffde73")),
+                new Layer(5, 47, Hex("#d9a845"), Hex("#d9a845")),
+                new Layer(10, 43, Hex("#fff5cf"), Hex("#fff5cf")),
+                new Layer(12, 41, Hex("#0a5c4f"), Hex("#0a5c4f")),
+                new Layer(22, 34, Hex("#d9a845"), Hex("#d9a845")),
+                new Layer(25, 31, Hex("#fff5cf"), Hex("#fff5cf")));
+            // Thân ô Life / Gold (Figma "Resource / Rim + Body").
+            Write(ResourceBody, 160, 120, 50, new Layer(0, 40, Hex("#ffe7a3"), Hex("#e8b85a")),
+                new Layer(6, 34, Hex("#1d5e55"), Hex("#123f3a")));
+            // Ô Inventory (Figma "15/16 Inventory": nền xanh lá nhạt, viền nhạt).
+            Write(InventoryCell, 120, 120, 40, new Layer(0, 26, Hex("#c9dfb0"), Hex("#c9dfb0")),
+                new Layer(3, 23, Hex("#e8f2d6"), Hex("#d3e6bc")));
+            // Khung lớn Inventory: viền vàng, nền kem.
+            Write(InventoryPanel, 200, 200, 70, new Layer(0, 46, Hex("#f2c45c"), Hex("#d9a845")),
+                new Layer(8, 40, Hex("#2a6b5f"), Hex("#2a6b5f")),
+                new Layer(14, 34, Hex("#fbf3d8"), Hex("#f4e9c4")));
+            // Tab đang chọn (kem) và tab thường (xanh đậm).
+            Write(TabSelected, 160, 120, 50, new Layer(0, 40, Hex("#f2c45c"), Hex("#c98f2e")),
+                new Layer(6, 34, Hex("#fff8df"), Hex("#f3e4b8")));
+            Write(TabNormal, 160, 120, 50, new Layer(0, 40, Hex("#f2c45c"), Hex("#c98f2e")),
+                new Layer(6, 34, Hex("#1f5a52"), Hex("#123f3a")));
+            // Tab điều hướng thường (Figma "Tab / Rim + Teal": rim #8cddc5, gradient #83e8cf → #075c59, bo 27) — 2x.
+            // Thanh điều hướng: viền vàng bo 52 (gradient #fff6c9 → #de9b25), mặt xanh bo 46 lùi 8 px (#66cbb2 → #175d5b) — 2x.
+            Write(NavBar, 400, 300, 120, new Layer(0, 104, Hex("#ffe07b"), Hex("#de9b25")) { Bottom = 0 },
+                new Layer(0, 92, Hex("#66cbb2"), Hex("#175d5b")) { Top = 16 });
+            Write(NavCard, 180, 180, 64, new Layer(0, 54, Hex("#125651"), Hex("#125651")),
+                new Layer(2, 52, Hex("#b9f4dc"), Hex("#8cddc5")),
+                new Layer(10, 46, Hex("#83e8cf"), Hex("#075c59")));
+            // Nhãn kem (nhãn Level, "Đã thu thập").
+            Write(CreamBadge, 160, 100, 46, new Layer(0, 34, Hex("#e0b863"), Hex("#c99a45")),
+                new Layer(4, 30, Hex("#fff6dc"), Hex("#f6e7bd")));
+            // Dải tiêu đề xanh viền vàng (Figma "Ingredients / Header").
+            Write(HeaderPill, 180, 110, 52, new Layer(0, 50, Hex("#ffe08a"), Hex("#d9a845")),
+                new Layer(6, 44, Hex("#14776a"), Hex("#0a4f46")));
+            // Nền nút Booster KHÔNG có số (Figma "Gameplay/Booster/Base": viền vàng, mặt xanh, bo tròn).
+            Write(BoosterBase, 200, 200, 70, new Layer(0, 46, Hex("#b97a22"), Hex("#8a5512")),
+                new Layer(0, 46, Hex("#fff1c2"), Hex("#f5d58a")) { Bottom = 10 },
+                new Layer(8, 40, Hex("#f6c552"), Hex("#d99a2c")) { Bottom = 18 },
+                new Layer(18, 32, Hex("#3fc1a6"), Hex("#0d6a5c")) { Bottom = 28 });
+            Write(RedBadge, 96, 96, 0, new Layer(0, 48, Hex("#ffd36a"), Hex("#e8a93a")),
+                new Layer(6, 42, Hex("#ef4b4b"), Hex("#b8141c")));
+            Write(GreenPlus, 96, 96, 0, new Layer(0, 22, Hex("#fff3cb"), Hex("#e8cf8e")),
+                new Layer(5, 17, Hex("#6cc04a"), Hex("#3f8c2a")));
+            Write(CreamCircle, 128, 128, 0, new Layer(0, 64, Hex("#fff5cf"), Hex("#f1dfa6")));
+            WritePlayTriangle(PlayTriangle, 108, 120, Hex("#fff7d6"));
+            CropFromTop(UiArt.CoinsBag, CoinsBagCrop, 50, 0, 580, 620);
+            AssetDatabase.Refresh();
+            Configure();
+            Debug.Log($"[ProceduralUiSprites] Đã tạo khung UI trong {Folder}.");
+        }
+
+        /// <summary>Cài import Sprite Single + viền 9-slice cho các ảnh vừa tạo.</summary>
+        public static void Configure()
+        {
+            SetBorder(SlotFilled, 60);
+            SetBorder(StockCell, 56);
+            SetBorder(FrameGold, 80);
+            SetBorder(ResourceBody, 50);
+            SetBorder(InventoryCell, 40);
+            SetBorder(InventoryPanel, 70);
+            SetBorder(TabSelected, 50);
+            SetBorder(TabNormal, 50);
+            SetBorder(NavCard, 64);
+            SetBorder(NavBar, 120);
+            SetBorder(CreamBadge, 46);
+            SetBorder(HeaderPill, 52);
+            SetBorder(BoosterBase, 70);
+            SetBorder(RedBadge, 0);
+            SetBorder(GreenPlus, 0);
+            SetBorder(CreamCircle, 0);
+            SetBorder(PlayTriangle, 0);
+            SetBorder(CoinsBagCrop, 0);
+        }
+
+        /// <summary>Cắt vùng (x, y tính từ đỉnh, w, h) của ảnh nguồn ra file mới; ảnh nguồn giữ nguyên.</summary>
+        private static void CropFromTop(string source, string target, int x, int yFromTop, int w, int h)
+        {
+            if (!File.Exists(source))
+            {
+                Debug.LogWarning($"[ProceduralUiSprites] Thiếu {source}, bỏ qua cắt ảnh.");
+                return;
+            }
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            texture.LoadImage(File.ReadAllBytes(source));
+            w = Mathf.Min(w, texture.width - x);
+            h = Mathf.Min(h, texture.height - yFromTop);
+            Color[] pixels = texture.GetPixels(x, texture.height - yFromTop - h, w, h);
+            Object.DestroyImmediate(texture);
+            Save(target, w, h, pixels);
+        }
+
+        private static void SetBorder(string path, float border)
+        {
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) return;
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.alphaIsTransparency = true;
+            importer.mipmapEnabled = true;
+            importer.filterMode = FilterMode.Trilinear;
+            importer.spriteBorder = new Vector4(border, border, border, border);
+            importer.SaveAndReimport();
+        }
+
+        /// <summary>Vẽ các lớp hình chữ nhật bo góc chồng lên nhau (khử răng cưa 1px) và lưu PNG.</summary>
+        private static void Write(string path, int width, int height, float sliceBorder, params Layer[] layers)
+        {
+            var pixels = new Color[width * height];
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                Color result = Color.clear;
+                float px = x + 0.5f, py = height - (y + 0.5f); // py: từ đỉnh xuống
+                foreach (Layer layer in layers)
+                {
+                    float x0 = layer.Left, y0 = layer.Top, x1 = width - layer.Right, y1 = height - layer.Bottom;
+                    float coverage = RoundedRectCoverage(px, py, x0, y0, x1, y1, layer.Radius);
+                    if (coverage <= 0f) continue;
+                    float t = Mathf.InverseLerp(y0, y1, py);
+                    Color c = Color.Lerp(layer.FillTop, layer.FillBottom, t);
+                    if (layer.Border > 0f)
+                    {
+                        float inner = RoundedRectCoverage(px, py, x0 + layer.Border, y0 + layer.Border, x1 - layer.Border,
+                            y1 - layer.Border, Mathf.Max(0f, layer.Radius - layer.Border));
+                        c = Color.Lerp(layer.BorderColor, c, inner);
+                    }
+                    c.a *= coverage;
+                    result = Blend(result, c);
+                }
+                pixels[y * width + x] = result;
+            }
+            Save(path, width, height, pixels);
+        }
+
+        private static void WritePlayTriangle(string path, int width, int height, Color color)
+        {
+            var pixels = new Color[width * height];
+            Vector2 a = new Vector2(8, 8), b = new Vector2(8, height - 8), c = new Vector2(width - 6, height * 0.5f);
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                var p = new Vector2(x + 0.5f, y + 0.5f);
+                float d = Mathf.Min(EdgeDistance(p, a, b), Mathf.Min(EdgeDistance(p, b, c), EdgeDistance(p, c, a)));
+                Color col = color;
+                col.a = Mathf.Clamp01(d + 0.5f);
+                pixels[y * width + x] = col;
+            }
+            Save(path, width, height, pixels);
+        }
+
+        /// <summary>Khoảng cách có dấu tới cạnh (dương = phía trong tam giác theo chiều ngược kim đồng hồ).</summary>
+        private static float EdgeDistance(Vector2 p, Vector2 from, Vector2 to)
+        {
+            Vector2 edge = to - from;
+            return (edge.x * (p.y - from.y) - edge.y * (p.x - from.x)) / edge.magnitude * -1f;
+        }
+
+        private static float RoundedRectCoverage(float px, float py, float x0, float y0, float x1, float y1, float radius)
+        {
+            if (x1 <= x0 || y1 <= y0) return 0f;
+            radius = Mathf.Min(radius, (x1 - x0) * 0.5f, (y1 - y0) * 0.5f);
+            float cx = Mathf.Clamp(px, x0 + radius, x1 - radius);
+            float cy = Mathf.Clamp(py, y0 + radius, y1 - radius);
+            float dist = Mathf.Sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy)) - radius;
+            return Mathf.Clamp01(0.5f - dist);
+        }
+
+        private static Color Blend(Color dst, Color src)
+        {
+            float a = src.a + dst.a * (1f - src.a);
+            if (a <= 0f) return Color.clear;
+            Color rgb = (src * src.a + dst * dst.a * (1f - src.a)) / a;
+            rgb.a = a;
+            return rgb;
+        }
+
+        private static void Save(string path, int width, int height, Color[] pixels)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            texture.SetPixels(pixels);
+            texture.Apply();
+            File.WriteAllBytes(path, texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+        }
+    }
+}

@@ -10,6 +10,8 @@ namespace AlchemyTileMatch
     /// </summary>
     public sealed class ItemCellView : MonoBehaviour
     {
+        [Tooltip("Nền ô (đổi được, ví dụ ô pha chế trống/đã có Herb).")]
+        [SerializeField] private Image background;
         [SerializeField] private Image icon;
         [SerializeField] private Text countText;
         [SerializeField] private Text labelText;
@@ -42,10 +44,20 @@ namespace AlchemyTileMatch
             clicked = onClick;
             if (button != null)
             {
+                // Ô không bấm được (ví dụ Herb trong Inventory, lưới phần thưởng) không bị Unity làm mờ.
+                ColorBlock colors = button.colors;
+                colors.disabledColor = Color.white;
+                button.colors = colors;
                 button.onClick.RemoveListener(HandleClick);
                 button.onClick.AddListener(HandleClick);
                 button.interactable = onClick != null;
             }
+        }
+
+        /// <summary>Đổi hình nền ô (null = giữ nguyên).</summary>
+        public void SetBackground(Sprite sprite)
+        {
+            if (background != null && sprite != null) background.sprite = sprite;
         }
 
         /// <summary>Gỡ sự kiện khi bị hủy.</summary>

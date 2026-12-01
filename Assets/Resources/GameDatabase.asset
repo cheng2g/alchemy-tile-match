@@ -210,3 +210,18 @@ MonoBehaviour:
     price: 450
     amountPerPurchase: 3
     icon: {fileID: 21300000, guid: 42a58e474dd860344b3fd8dae9e7a033, type: 3}
+  uiIcons:
+  - key: ICO_Heart
+    sprite: {fileID: -80854544468582175, guid: 3c98bb97ace931c4ba117999d88b49ed, type: 3}
+  - key: ICO_Coin
+    sprite: {fileID: -4823493914004161950, guid: 73476ae6b855a7c4fb3afa782efca00e, type: 3}
+  - key: ICO_Life_Broken
+    sprite: {fileID: 5408531499256719879, guid: 19d09487fe5a09148a6935c46ab0c1b4, type: 3}
+  - key: ICO_P05_FocusElixir
+    sprite: {fileID: 1970614749954333799, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
+  - key: ICO_Chest
+    sprite: {fileID: -3897460400870329560, guid: 57a5b6772e6a6214c88d40b7484f1370, type: 3}
+  - key: ICO_DailyTasks_Scroll
+    sprite: {fileID: -8483474648652078053, guid: 78c94e14c81848f4d95b8a14ac649f6a, type: 3}
+  - key: ICO_Ranking_Trophy
+    sprite: {fileID: -8779866268406653348, guid: fbdae5daa49c1b348aeea2ccd0eedfb7, type: 3}

@@ -4,385 +4,510 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static AlchemyTileMatch.EditorTools.FigmaUi;
 
 namespace AlchemyTileMatch.EditorTools
 {
     /// <summary>
-    /// Dựng scene MainMenu và Workshop (Giai đoạn 4) cùng prefab ItemCell, RecipeRow.
-    /// Bố cục theo các màn Figma (Home, Workshop – Brew, Inventory, Recipes) ở mức tạm: khung và màu mặc định,
-    /// chưa dùng art Figma (Giai đoạn 6).
+    /// Dựng scene Boot (Loading), MainMenu (Home), Workshop (Brew + Inventory), Store (Shop) theo đúng các màn Figma
+    /// (toạ độ khung 941 × 1672 nhân K). Tính năng chưa chốt (Login Reward, Daily Tasks, Ranking, Coins tiền thật) hiện "Sắp có".
     /// </summary>
     public static class MetaSceneBuilder
     {
         public const string ItemCellPrefabPath = "Assets/Prefabs/UI/ItemCell.prefab";
+        public const string StockCellPrefabPath = "Assets/Prefabs/UI/StockCell.prefab";
         public const string RecipeRowPrefabPath = "Assets/Prefabs/UI/RecipeRow.prefab";
 
-        private static readonly Color CellColor = new Color(0.93f, 0.96f, 0.86f, 0.95f);
-        private static readonly Color PanelColor = new Color(0.98f, 0.95f, 0.86f, 0.93f);
-        private static readonly Color DarkText = new Color(0.25f, 0.18f, 0.12f);
         private static readonly Color DimColor = new Color(0.2f, 0.2f, 0.2f, 0.45f);
-        private static readonly Color NavColor = new Color(0.12f, 0.45f, 0.42f);
-        private static readonly Color NavSelectedColor = new Color(0.95f, 0.75f, 0.35f);
-        private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.6f);
-        private static readonly Color PopupColor = new Color(0.22f, 0.15f, 0.32f, 0.97f);
 
         [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop + Store Scenes", priority = 22)]
         private static void RebuildFromMenu()
         {
-            if (!EditorUtility.DisplayDialog("MainMenu + Workshop",
-                    "Ghi đè Assets/Scenes/MainMenu.unity, Workshop.unity và Store.unity bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
+            if (!EditorUtility.DisplayDialog("Dựng lại scene",
+                    "Ghi đè Assets/Scenes/Boot, MainMenu, Workshop, Store bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            BuildBoot(SceneBuilder.GetScenePath(SceneNames.Boot));
             BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
             BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
             BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
         }
 
-        // ---------------- MainMenu ----------------
+        // ================= Boot / Loading (Figma "02 / Loading") =================
 
-        /// <summary>Dựng MainMenu: Level hiện tại, nút Play, thanh điều hướng dưới (Shop, Workshop, Home, Inventory).</summary>
+        public static void BuildBoot(string path)
+        {
+            Scene scene = NewScene(out RectTransform canvas, "BootCanvas", UiArt.LoadingBackground);
+
+            // Thanh tiến trình Figma "Loading / Polished gold and aqua progress" (100,1420, 741×88), toạ độ con tính trong thanh.
+            RectTransform bar = PlaceFromBottom(Rect(canvas, "ProgressBar"), 100f, 1420f, 741f, 88f);
+            Img(bar, "Frame", UiArt.Load(UiArt.LoadingFrame), 0f, 0f, 741f, 88f, false);
+
+            // Phần chạy: ảnh fill (rãnh 445×41 tại 28,21 + quầng sáng 10 px) kéo giãn ngang; BootController đổi chiều rộng.
+            Image fill = Sliced(bar, "Fill", UiArt.Load(UiArt.LoadingFill), 18f, 11f, 61f, 61f, 2f / K);
+            RectTransform fillRect = fill.rectTransform;
+            // Vệt bóng (Figma 39,24 rộng tới 462): cách mép phần chạy 21 px mỗi bên, cao 12.
+            Image gloss = Sliced(fillRect, "Gloss", UiArt.Load(UiArt.LoadingGloss), 0f, 13f, 0f, 12f, 2f / K);
+            gloss.rectTransform.anchorMin = new Vector2(0f, 1f);
+            gloss.rectTransform.anchorMax = new Vector2(1f, 1f);
+            gloss.rectTransform.offsetMin = new Vector2(21f * K, -25f * K);
+            gloss.rectTransform.offsetMax = new Vector2(-21f * K, -13f * K);
+            // Lấp lánh (Figma 28,18, 445×48) bị cắt theo phần đã chạy.
+            RectTransform sparkleMask = Rect(fillRect, "SparkleMask");
+            SceneBuilder.Stretch(sparkleMask);
+            sparkleMask.offsetMin = new Vector2(10f * K, 6f * K);
+            sparkleMask.offsetMax = new Vector2(-10f * K, -7f * K);
+            sparkleMask.gameObject.AddComponent<RectMask2D>();
+            Img(sparkleMask, "Sparkles", UiArt.Load(UiArt.LoadingSparkles), 0f, 0f, 445f, 48f, false);
+            // Đầu sáng (Figma 451,24, 20×34): bám mép phải phần chạy.
+            Image edge = Img(fillRect, "LeadingEdge", UiArt.Load(UiArt.LoadingLeadingEdge), 0f, 0f, 20f, 34f, false);
+            edge.rectTransform.anchorMin = edge.rectTransform.anchorMax = new Vector2(1f, 1f);
+            edge.rectTransform.anchoredPosition = new Vector2(-22f * K, -30f * K);
+
+            // Chữ Figma "Loading…  65%": Baloo 2 Bold 34, #fff5d6, không viền.
+            Text text = Label(canvas, "LoadingText", "Đang tải... 0%", 34f, new Color(1f, 0.96f, 0.84f), 150f, 1505f, 641f, 60f);
+            PlaceFromBottom(text.rectTransform, 150f, 1505f, 641f, 60f);
+
+            var boot = new GameObject("Boot").AddComponent<BootController>();
+            Assign(boot, ("progressFill", fillRect), ("progressText", text));
+            Save(scene, path);
+        }
+
+        // ================= MainMenu / Home (Figma "01 / Home") =================
+
         public static void BuildMainMenu(string path)
         {
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            SceneBuilder.CreateCamera();
-            SceneBuilder.CreateEventSystem();
-            RectTransform canvas = SceneBuilder.CreateCanvas("MainMenuCanvas");
-            Sprite background = GameDatabaseBuilder.FindSprite("BG_Home_Master");
-            if (background != null) SceneBuilder.CreateBackground(canvas, background);
+            Scene scene = NewScene(out RectTransform canvas, "MainMenuCanvas", "Assets/Art/Background/BG_Home_Master.png");
+            MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+            SettingsPopup settings = GameplaySceneBuilder.CreateSettingsPopup(canvas, popup);
 
-            CreateTopBar(canvas, false);
+            // Nút tắt bên phải (Figma "Home / Shortcuts" tại 771,192): Login Reward, Daily Tasks — Sắp có.
+            RectTransform shortcuts = Place(Rect(canvas, "Shortcuts"), 771f, 192f, 158.4f, 300f);
+            Button login = Shortcut(shortcuts, "LoginReward", "Điểm danh", GameDatabaseBuilder.FindSprite("ICO_Chest"), 0f, 0f,
+                27f, 0f, 104f, 104f);
+            Button daily = Shortcut(shortcuts, "DailyTasks", "Nhiệm vụ", GameDatabaseBuilder.FindSprite("ICO_DailyTasks_Scroll"),
+                0f, 151.36f, 29f, 4f, 100f, 100f);
+            AddComingSoon(login, "Phần thưởng đăng nhập", popup);
+            AddComingSoon(daily, "Nhiệm vụ hằng ngày", popup);
 
-            Text level = SceneBuilder.CreateText(canvas, "LevelText", "Level 1", 72, FontStyle.Bold);
-            SceneBuilder.SetAnchored(level.rectTransform, new Vector2(0.5f, 0.42f), new Vector2(1000f, 120f));
+            // Nhãn Level + nút Play (Figma "Home / Play" tại 201,1192; nhãn Level ở trên 86 px).
+            Image badge = Sliced(canvas, "LevelBadge", UiArt.Load(ProceduralUiSprites.CreamBadge), 331f, 1140f, 280f, 68f);
+            Text level = Label(badge.transform, "LevelText", "Level 1", 40f, new Color(0.06f, 0.31f, 0.25f), 0f, 0f, 280f, 68f);
+            level.font = SceneBuilder.LoadFont(SceneBuilder.FontExtraBoldPath); // Figma: Baloo 2 ExtraBold 40
+            Image playImage = Img(canvas, "PlayButton", UiArt.Load(UiArt.PlayButton), 201f, 1192f, 540f, 216f, false);
+            playImage.raycastTarget = true;
+            Button play = playImage.gameObject.AddComponent<Button>();
+            play.targetGraphic = playImage;
+            Img(playImage.transform, "PlayIcon", UiArt.Load(ProceduralUiSprites.PlayTriangle), 133f, 95.68f, 54f, 60.65f);
+            Text playLabel = Label(playImage.transform, "Label", "Play", 78f, new Color(1f, 1f, 0.95f), 207f, 71f, 200f, 110f);
+            playLabel.font = SceneBuilder.LoadFont(SceneBuilder.FontPlayPath); // Figma: Nunito ExtraBold 78
 
-            Button play = GameplaySceneBuilder.CreateButton(canvas, "PlayButton", "Play", new Vector2(560f, 170f));
-            SceneBuilder.SetAnchored((RectTransform)play.transform, new Vector2(0.5f, 0.3f), new Vector2(560f, 170f));
-            Text playLabel = play.GetComponentInChildren<Text>();
-            playLabel.fontSize = 72;
+            Text message = Label(canvas, "MessageText", "", 34f, Cream, 0f, 1040f, 941f, 60f, true);
 
-            Text message = SceneBuilder.CreateText(canvas, "MessageText", "", 40, FontStyle.Bold);
-            SceneBuilder.SetAnchored(message.rectTransform, new Vector2(0.5f, 0.21f), new Vector2(1000f, 100f));
+            CreateNav(canvas, NavigationBarView.Destination.Home, popup);
+            CreateHeader(canvas, popup, settings);
+            OrderPopupsLast(settings, popup);
 
-            RectTransform nav = CreateNavBar(canvas);
-            Button shop = CreateNavButton(nav, "Shop", false);
-            Button workshop = CreateNavButton(nav, "Workshop", false);
-            CreateNavButton(nav, "Home", true);
-            Button inventory = CreateNavButton(nav, "Inventory", false);
+            var controller = canvas.gameObject.AddComponent<MainMenuController>();
+            Assign(controller, ("levelText", level), ("messageText", message), ("playButton", play), ("playLabel", playLabel), ("popup", popup));
+            Save(scene, path);
+        }
 
-            // Life chỉ hiển thị ở MainMenu: dòng Life + đồng hồ, nút "+" hồi đầy.
-            Text lifeText = SceneBuilder.CreateText(canvas, "LifeText", "Life 5/5  FULL", 44, FontStyle.Bold);
-            lifeText.rectTransform.anchorMin = lifeText.rectTransform.anchorMax = new Vector2(0f, 1f);
-            lifeText.rectTransform.pivot = new Vector2(0f, 0.5f);
-            lifeText.rectTransform.anchoredPosition = new Vector2(40f, -95f);
-            lifeText.rectTransform.sizeDelta = new Vector2(560f, 90f);
-            lifeText.alignment = TextAnchor.MiddleLeft;
-            Button refillLife = GameplaySceneBuilder.CreateButton(canvas, "RefillLifeButton", "+", new Vector2(90f, 90f));
-            var refillRect = (RectTransform)refillLife.transform;
-            refillRect.anchorMin = refillRect.anchorMax = new Vector2(0f, 1f);
-            refillRect.anchoredPosition = new Vector2(650f, -95f);
+        // ================= Workshop (Figma "04 / Workshop — Brew", "15–16 / Inventory") =================
 
-            Button settingsButton = GameplaySceneBuilder.CreateButton(canvas, "SettingsButton", "Cài đặt", new Vector2(190f, 100f));
-            settingsButton.GetComponentInChildren<Text>().fontSize = 38;
-            var settingsRect = (RectTransform)settingsButton.transform;
-            settingsRect.anchorMin = settingsRect.anchorMax = settingsRect.pivot = new Vector2(1f, 1f);
-            settingsRect.anchoredPosition = new Vector2(-30f, -170f);
+        public static void BuildWorkshop(string path)
+        {
+            EnsureItemCellPrefab(true);
+            EnsureStockCellPrefab(true);
+            EnsureRecipeRowPrefab(true);
+            Scene scene = NewScene(out RectTransform canvas, "WorkshopCanvas", "Assets/Art/Background/BG_Gameplay_Master.png");
+            Overlay(canvas, "DarkTealOverlay", 0.42f, new Color(0.02f, 0.18f, 0.17f));
+            var cellPrefab = AssetDatabase.LoadAssetAtPath<ItemCellView>(ItemCellPrefabPath);
+            var stockPrefab = AssetDatabase.LoadAssetAtPath<ItemCellView>(StockCellPrefabPath);
+            var rowPrefab = AssetDatabase.LoadAssetAtPath<RecipeRowView>(RecipeRowPrefabPath);
 
             MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
             SettingsPopup settings = GameplaySceneBuilder.CreateSettingsPopup(canvas, popup);
-            var controller = canvas.gameObject.AddComponent<MainMenuController>();
-            Assign(controller, ("levelText", level), ("messageText", message), ("playButton", play), ("playLabel", playLabel),
-                ("shopButton", shop), ("workshopButton", workshop), ("workshopLabel", workshop.GetComponentInChildren<Text>()),
-                ("inventoryButton", inventory), ("lifeText", lifeText), ("refillLifeButton", refillLife), ("popup", popup),
-                ("settingsButton", settingsButton), ("settingsPopup", settings));
-            Save(scene, path);
-        }
-
-        // ---------------- Workshop ----------------
-
-        /// <summary>Dựng Workshop: màn Brew và màn Inventory (chuyển bằng thanh dưới), popup Recipes, popup thông báo, popup bán Potion.</summary>
-        public static void BuildWorkshop(string path)
-        {
-            ItemCellView cellPrefab = EnsureItemCellPrefab();
-            RecipeRowView rowPrefab = EnsureRecipeRowPrefab();
-
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            cellPrefab = AssetDatabase.LoadAssetAtPath<ItemCellView>(ItemCellPrefabPath);
-            rowPrefab = AssetDatabase.LoadAssetAtPath<RecipeRowView>(RecipeRowPrefabPath);
-
-            SceneBuilder.CreateCamera();
-            SceneBuilder.CreateEventSystem();
-            RectTransform canvas = SceneBuilder.CreateCanvas("WorkshopCanvas");
-            Sprite background = GameDatabaseBuilder.FindSprite("BG_Gameplay_Master");
-            if (background != null) SceneBuilder.CreateBackground(canvas, background);
-
-            CreateTopBar(canvas, false);
-
-            // Theo Figma: Workshop (Brew) và Inventory là 2 màn riêng, chuyển bằng thanh điều hướng dưới,
-            // không có hàng tab Brew/Inventory. Recipes là popup mở từ nút trên màn Brew (xác nhận 30/11/2026).
-            RectTransform nav = CreateNavBar(canvas);
-            Button shopNav = CreateNavButton(nav, "Shop", false);
-            Button workshopNav = CreateNavButton(nav, "Workshop", true);
-            Button homeNav = CreateNavButton(nav, "Home", false);
-            Button inventoryNav = CreateNavButton(nav, "Inventory", false);
 
             // ----- Brew -----
-            RectTransform brewPanel = CreatePanel(canvas, "BrewPanel");
-            Text slotsTitle = Label(brewPanel, "SlotsTitle", "Chọn 2–3 nguyên liệu", 44, new Vector2(-110f, -70f), new Vector2(700f, 80f));
-            slotsTitle.color = DarkText;
-            Button recipesButton = GameplaySceneBuilder.CreateButton(brewPanel, "RecipesButton", "Recipes", new Vector2(230f, 95f));
-            var recipesButtonRect = (RectTransform)recipesButton.transform;
-            recipesButtonRect.anchorMin = recipesButtonRect.anchorMax = recipesButtonRect.pivot = new Vector2(1f, 1f);
-            recipesButtonRect.anchoredPosition = new Vector2(-20f, -20f);
-            recipesButton.GetComponentInChildren<Text>().fontSize = 40;
-            RectTransform slotRow = GameplaySceneBuilder.CreateRect(brewPanel, "Slots");
-            slotRow.anchorMin = slotRow.anchorMax = new Vector2(0.5f, 1f);
-            slotRow.anchoredPosition = new Vector2(0f, -250f);
-            slotRow.sizeDelta = new Vector2(760f, 230f);
-            AddHorizontal(slotRow, 40f);
+            RectTransform brew = Rect(canvas, "BrewPanel");
+            SceneBuilder.Stretch(brew);
+            Image aura = Img(brew, "BrewAura", GameDatabaseBuilder.FindSprite("FX_Workshop_BrewAura"), 360.5f, 229f, 220f, 330f);
+            aura.color = new Color(1f, 1f, 1f, 0f);
+            Image cauldron = Img(brew, "Cauldron", GameDatabaseBuilder.FindSprite("ICO_Workshop_Cauldron"), 160.5f, 399f, 620f, 413.3f);
+            Text mystery = Label(brew, "Mystery", "?", 120f, Cream, 384.5f, 368f, 190f, 160f, true);
+            Image mysteryPotion = Img(brew, "MysteryPotion", null, 404.5f, 330f, 150f, 150f);
+            Button recipes = Shortcut(brew, "RecipesShortcut", "Công thức", UiArt.Load(UiArt.RecipesBook), 764f, 196f, 24f, 16.9f, 110f, 73f);
+
+            // Khung chọn nguyên liệu (Figma "Workshop / Ingredient selection" tại 50,725).
+            RectTransform selection = Place(Rect(brew, "IngredientSelection"), 50f, 725f, 841f, 420f);
+            Sliced(selection, "Frame", UiArt.Load(ProceduralUiSprites.FrameGold), 0f, 0f, 841f, 420f, 1f);
+            Sprite slotEmpty = UiArt.Load(UiArt.SlotEmpty);
             var slots = new ItemCellView[WorkshopService.SlotCount];
             for (int i = 0; i < slots.Length; i++)
             {
-                slots[i] = (ItemCellView)PrefabUtility.InstantiatePrefab(cellPrefab, slotRow);
+                slots[i] = (ItemCellView)PrefabUtility.InstantiatePrefab(stockPrefab, selection);
                 slots[i].name = "Slot_" + (i + 1);
-                ((RectTransform)slots[i].transform).sizeDelta = new Vector2(220f, 220f);
+                Place((RectTransform)slots[i].transform, 100.5f + i * 223.52f, 42f, 190.08f, 190.08f);
             }
-            Button brew = GameplaySceneBuilder.CreateButton(brewPanel, "BrewButton", "Brew", new Vector2(520f, 140f));
-            var brewRect = (RectTransform)brew.transform;
-            brewRect.anchorMin = brewRect.anchorMax = new Vector2(0.5f, 1f);
-            brewRect.anchoredPosition = new Vector2(0f, -470f);
-            Text feedback = Label(brewPanel, "Feedback", "", 36, new Vector2(0f, -590f), new Vector2(940f, 100f));
-            feedback.color = DarkText;
-            Text ingredientsTitle = Label(brewPanel, "IngredientsTitle", "Nguyên liệu", 44, new Vector2(0f, -690f), new Vector2(900f, 80f));
-            ingredientsTitle.color = DarkText;
-            RectTransform ingredientGrid = CreateGrid(brewPanel, "Ingredients", new Vector2(0f, -760f), new Vector2(960f, 460f),
-                new Vector2(170f, 170f), 5);
+            Button brewButton = PillButton(selection, "BrewButton", "Brew", Pill.Teal, 150.5f, 258f);
+            Text feedback = Label(brew, "Feedback", "", 30f, Cream, 50f, 670f, 841f, 50f, true);
 
-            RectTransform locked = GameplaySceneBuilder.CreateRect(brewPanel, "LockedOverlay");
+            // Nguyên liệu (Figma "Ingredients / Header" 260.5,1168 và "Ingredient stock" 50,1220).
+            RectTransform stock = Place(Rect(brew, "IngredientStock"), 50f, 1220f, 841f, 230f);
+            Sliced(stock, "Frame", UiArt.Load(ProceduralUiSprites.FrameGold), 0f, 0f, 841f, 230f, 1f);
+            (ScrollRect scroll, RectTransform stockContent) = HorizontalScroll(stock, 35f, 48f, 736f, 148f, 14f * K);
+            Button more = IconButton(stock, "MoreButton", UiArt.Load(UiArt.ArrowMore), 780f, 82f, 45f, 78f);
+            Image header = Sliced(brew, "IngredientsHeader", UiArt.Load(ProceduralUiSprites.HeaderPill), 260.5f, 1168f, 420f, 85f);
+            Label(header.transform, "Label", "Nguyên liệu", 46f, Cream, 15f, 5f, 390f, 75f, true);
+
+            RectTransform locked = Rect(brew, "LockedOverlay");
             SceneBuilder.Stretch(locked);
-            Image lockedImage = locked.gameObject.AddComponent<Image>();
-            lockedImage.color = OverlayColor;
+            locked.offsetMin = new Vector2(0f, 230f);
+            locked.offsetMax = new Vector2(0f, -210f);
+            locked.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.7f);
             Text lockedText = SceneBuilder.CreateText(locked, "LockedText", "", 52, FontStyle.Bold);
             SceneBuilder.Stretch(lockedText.rectTransform);
 
-            // ----- Inventory -----
-            RectTransform inventoryPanel = CreatePanel(canvas, "InventoryPanel");
-            RectTransform subTabs = GameplaySceneBuilder.CreateRect(inventoryPanel, "SubTabs");
-            subTabs.anchorMin = subTabs.anchorMax = new Vector2(0.5f, 1f);
-            subTabs.anchoredPosition = new Vector2(0f, -80f);
-            subTabs.sizeDelta = new Vector2(800f, 110f);
-            AddHorizontal(subTabs, 30f);
-            Button herbsTab = GameplaySceneBuilder.CreateButton(subTabs, "HerbsTab", "Herbs", new Vector2(380f, 110f));
-            Button potionsTab = GameplaySceneBuilder.CreateButton(subTabs, "PotionsTab", "Potions", new Vector2(380f, 110f));
-            Text hint = Label(inventoryPanel, "Hint", "", 36, new Vector2(0f, -185f), new Vector2(940f, 70f));
-            hint.color = DarkText;
-            RectTransform inventoryGrid = CreateGrid(inventoryPanel, "Items", new Vector2(0f, -240f), new Vector2(960f, 900f),
-                new Vector2(210f, 210f), 4);
+            // ----- Inventory (Figma 15/16: 2 tab Herbs/Potions, khung kem, lưới 4 cột) -----
+            RectTransform inventory = Rect(canvas, "InventoryPanel");
+            SceneBuilder.Stretch(inventory);
+            Button herbsTab = SubTab(inventory, "HerbsTab", "Herbs", GameDatabaseBuilder.FindSprite("ICO_H01_MoonMint"), 54f, 236f, 408f, 98f);
+            Button potionsTab = SubTab(inventory, "PotionsTab", "Potions", GameDatabaseBuilder.FindSprite("ICO_P05_FocusElixir"), 478f, 236f, 411f, 98f);
+            Sliced(inventory, "Panel", UiArt.Load(ProceduralUiSprites.InventoryPanel), 54f, 334f, 835f, 1100f, 1f);
+            Text hint = Label(inventory, "Hint", "", 28f, DarkBrown, 70f, 1385f, 800f, 40f);
+            RectTransform invScroll = Place(Rect(inventory, "Scroll"), 90f, 360f, 761f, 1020f);
+            RectTransform invContent = VerticalGridScroll(invScroll, new Vector2(168f * K, 166f * K), new Vector2(13f * K, 15f * K), 4);
 
-            // ----- Recipes (popup) -----
-            RectTransform recipesRoot = GameplaySceneBuilder.CreateRect(canvas, "RecipesPopup");
+            // ----- Popup Recipes (Figma "Workshop / Recipes") -----
+            RectTransform recipesRoot = Rect(canvas, "RecipesPopup");
             SceneBuilder.Stretch(recipesRoot);
-            recipesRoot.gameObject.AddComponent<Image>().color = OverlayColor; // lớp phủ tối, chặn bấm xuống dưới
-            RectTransform recipesPanel = GameplaySceneBuilder.CreateRect(recipesRoot, "Panel");
-            SceneBuilder.SetAnchored(recipesPanel, new Vector2(0.5f, 0.5f), new Vector2(1000f, 1500f));
-            Image recipesPanelImage = recipesPanel.gameObject.AddComponent<Image>();
-            recipesPanelImage.sprite = GameplaySceneBuilder.UiSprite();
-            recipesPanelImage.type = Image.Type.Sliced;
-            recipesPanelImage.color = PanelColor;
-            Text recipesTitle = Label(recipesPanel, "Title", "Recipes", 64, new Vector2(0f, -75f), new Vector2(700f, 100f));
-            recipesTitle.color = DarkText;
-            Button recipesClose = GameplaySceneBuilder.CreateButton(recipesPanel, "CloseButton", "X", new Vector2(110f, 110f));
-            var closeRect = (RectTransform)recipesClose.transform;
-            closeRect.anchorMin = closeRect.anchorMax = closeRect.pivot = new Vector2(1f, 1f);
-            closeRect.anchoredPosition = new Vector2(-20f, -20f);
-            Text recipesHeader = Label(recipesPanel, "Header", "Có / Cần", 40, new Vector2(0f, -160f), new Vector2(900f, 70f));
-            recipesHeader.color = DarkText;
-            Text recipesLocked = Label(recipesPanel, "LockedText", "", 34, new Vector2(0f, -220f), new Vector2(940f, 70f));
-            recipesLocked.color = DarkText;
-            RectTransform recipeContent = CreateScrollList(recipesPanel, new Vector2(0f, -270f));
-
-            // ----- Popup -----
+            recipesRoot.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.75f);
+            RectTransform recipesPanel = Place(Rect(recipesRoot, "Panel"), 50f, 200f, 841f, 1230f);
+            GameplaySceneBuilder.AddPopupAnimator(recipesRoot, recipesPanel);
+            GameplaySceneBuilder.ApplyPanelArt(recipesPanel.gameObject.AddComponent<Image>());
+            Label(recipesPanel, "Title", "Công thức", 54f, Cream, 160f, 150f, 521f, 110f, true);
+            Button recipesClose = IconButton(recipesPanel, "CloseButton", UiArt.Load(UiArt.CloseButton), 734f, 150f, 104f, 104f);
+            Label(recipesPanel, "Header", "Có / Cần", 34f, DarkBrown, 0f, 320f, 841f, 50f);
+            Text recipesLocked = Label(recipesPanel, "LockedText", "", 28f, DarkBrown, 60f, 365f, 721f, 50f);
+            RectTransform recipesScroll = Place(Rect(recipesPanel, "Scroll"), 75f, 410f, 691f, 670f);
+            RectTransform recipeContent = VerticalListScroll(recipesScroll);
             recipesRoot.gameObject.SetActive(false);
-            MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+
+            NewPotionPopup newPotion = CreateNewPotionPopup(canvas);
             SellPotionPopup sell = CreateSellPopup(canvas);
+            NavigationBarView nav = CreateNav(canvas, NavigationBarView.Destination.Workshop, popup);
+            CreateHeader(canvas, popup, settings);
+            // Popup Recipes, Bán Potion, Potion mới phủ lên cả thanh trên và thanh điều hướng.
+            recipesRoot.SetAsLastSibling();
+            sell.transform.SetAsLastSibling();
+            newPotion.transform.SetAsLastSibling();
+            OrderPopupsLast(settings, popup);
 
             var controller = canvas.gameObject.AddComponent<WorkshopController>();
-            Assign(controller, ("shopNavButton", shopNav), ("workshopNavButton", workshopNav), ("homeNavButton", homeNav),
-                ("inventoryNavButton", inventoryNav),
-                ("brewPanel", brewPanel.gameObject), ("inventoryPanel", inventoryPanel.gameObject),
-                ("recipesButton", recipesButton), ("recipesPopupRoot", recipesRoot.gameObject), ("recipesCloseButton", recipesClose),
-                ("brewLockedOverlay", locked.gameObject), ("brewLockedText", lockedText),
-                ("brewButton", brew), ("brewFeedbackText", feedback), ("ingredientContainer", ingredientGrid),
-                ("herbsSubTabButton", herbsTab), ("potionsSubTabButton", potionsTab), ("inventoryContainer", inventoryGrid),
+            Assign(controller, ("navigationBar", nav), ("brewPanel", brew.gameObject), ("inventoryPanel", inventory.gameObject),
+                ("recipesButton", recipes), ("recipesPopupRoot", recipesRoot.gameObject), ("recipesCloseButton", recipesClose),
+                ("brewLockedOverlay", locked.gameObject), ("brewLockedText", lockedText), ("brewButton", brewButton),
+                ("brewFeedbackText", feedback), ("ingredientContainer", stockContent), ("ingredientScroll", scroll),
+                ("moreIngredientsButton", more), ("cauldron", (RectTransform)cauldron.transform), ("brewAura", aura),
+                ("mysteryText", mystery), ("mysteryPotion", mysteryPotion), ("slotEmptySprite", slotEmpty),
+                ("slotFilledSprite", UiArt.Load(ProceduralUiSprites.SlotFilled)), ("stockCellPrefab", stockPrefab),
+                ("herbsSubTabButton", herbsTab), ("potionsSubTabButton", potionsTab), ("inventoryContainer", invContent),
                 ("inventoryHintText", hint), ("recipeContainer", recipeContent), ("recipesLockedText", recipesLocked),
-                ("itemCellPrefab", cellPrefab), ("recipeRowPrefab", rowPrefab), ("messagePopup", popup), ("sellPopup", sell));
-            var serialized = new SerializedObject(controller);
-            SerializedProperty slotProperty = serialized.FindProperty("slotCells");
+                ("itemCellPrefab", cellPrefab), ("recipeRowPrefab", rowPrefab), ("messagePopup", popup), ("sellPopup", sell),
+                ("newPotionPopup", newPotion), ("tabSelectedSprite", UiArt.Load(ProceduralUiSprites.TabSelected)),
+                ("tabNormalSprite", UiArt.Load(ProceduralUiSprites.TabNormal)));
+            var so = new SerializedObject(controller);
+            SerializedProperty slotProperty = so.FindProperty("slotCells");
             slotProperty.arraySize = slots.Length;
             for (int i = 0; i < slots.Length; i++) slotProperty.GetArrayElementAtIndex(i).objectReferenceValue = slots[i];
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-
+            so.ApplyModifiedPropertiesWithoutUndo();
             Save(scene, path);
         }
 
-        // ---------------- Store ----------------
+        // ================= Store / Shop (Figma "08 / Shop") =================
 
-        /// <summary>Dựng Store: mục Boosters (5 ô, mua bằng Gold), popup thông báo, thanh điều hướng dưới (Shop được chọn).</summary>
         public static void BuildStore(string path)
         {
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            SceneBuilder.CreateCamera();
-            SceneBuilder.CreateEventSystem();
-            RectTransform canvas = SceneBuilder.CreateCanvas("StoreCanvas");
-            Sprite background = GameDatabaseBuilder.FindSprite("BG_Gameplay_Master");
-            if (background != null) SceneBuilder.CreateBackground(canvas, background);
-            CreateTopBar(canvas, false);
-
-            RectTransform panel = CreatePanel(canvas, "BoostersPanel");
-            panel.offsetMax = new Vector2(-30f, -190f);
-            Text title = Label(panel, "Title", "Boosters", 60, new Vector2(0f, -70f), new Vector2(800f, 100f));
-            title.color = DarkText;
-            Text note = Label(panel, "Note", "Mỗi lần mua nhận 3 lượt. Booster mở khóa khi vào Level ghi trên nút.", 32,
-                new Vector2(0f, -140f), new Vector2(960f, 60f));
-            note.color = DarkText;
-            RectTransform grid = CreateGrid(panel, "Cards", new Vector2(0f, -200f), new Vector2(980f, 1000f), new Vector2(300f, 440f), 3);
-
-            var cards = new StoreBoosterCard[5];
-            for (int i = 0; i < cards.Length; i++) cards[i] = CreateStoreCard(grid, i);
-
-            // Mục Lives (Figma: Refill Lives 250).
-            Text livesTitle = Label(panel, "LivesTitle", "Lives", 52, new Vector2(0f, -1130f), new Vector2(800f, 80f));
-            livesTitle.color = DarkText;
-            Button refillLife = GameplaySceneBuilder.CreateButton(panel, "RefillLifeButton", "Hồi đầy Life", new Vector2(640f, 120f));
-            SetTop((RectTransform)refillLife.transform, -1240f);
-            Text refillLabel = refillLife.GetComponentInChildren<Text>();
-            refillLabel.fontSize = 42;
-
-            RectTransform nav = CreateNavBar(canvas);
-            CreateNavButton(nav, "Shop", true);
-            Button workshop = CreateNavButton(nav, "Workshop", false);
-            Button home = CreateNavButton(nav, "Home", false);
-            Button inventory = CreateNavButton(nav, "Inventory", false);
-
+            Scene scene = NewScene(out RectTransform canvas, "StoreCanvas", "Assets/Art/Background/BG_Gameplay_Master.png");
+            Overlay(canvas, "BlackOverlay", 0.6f);
             MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+            SettingsPopup settings = GameplaySceneBuilder.CreateSettingsPopup(canvas, popup);
+
+            // Vùng cuộn (Figma "Shop / Scroll viewport" 0,200; nội dung cao 1820).
+            RectTransform viewport = Place(Rect(canvas, "ShopScroll"), 0f, 200f, 941f, 1265f);
+            ScrollRect scrollRect = viewport.gameObject.AddComponent<ScrollRect>();
+            scrollRect.horizontal = false;
+            scrollRect.movementType = ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect(viewport, "Content");
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, 1820f * K);
+            scrollRect.viewport = viewport;
+            scrollRect.content = content;
+
+            // ----- Coins (Sắp có) -----
+            RectTransform coins = Section(content, "Coins", "Coins", 90f, 430f);
+            string[] amounts = { "500", "1200", "3000" };
+            string[] prices = { "$0.99", "$1.99", "$3.99" };
+            Sprite[] packs =
+            {
+                GameDatabaseBuilder.FindSprite("ICO_Coins_Pack_Small_v02"), GameDatabaseBuilder.FindSprite("ICO_Coins_Pack_Large_v02"),
+                UiArt.Load(ProceduralUiSprites.CoinsBagCrop)
+            };
+            var coinButtons = new Button[3];
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 49f + i * 260f;
+                Img(coins, "Pack_" + (i + 1), packs[i], x + 6f, 62f, 205f, 205f);
+                Img(coins, "Ribbon_" + (i + 1), UiArt.Load(UiArt.ShopCreamRibbon), x + 23f, 277f, 180f, 36f, false);
+                Label(coins, "Amount_" + (i + 1), amounts[i], 34f, DarkBrown, x, 268f, 225f, 47f);
+                coinButtons[i] = PurchaseButton(coins, "Buy_" + (i + 1), x, 329f, prices[i], false, out _);
+            }
+            Img(coins, "Divider_1", UiArt.Load(UiArt.ShopDivider), 291f, 63f, 5f, 330f, false);
+            Img(coins, "Divider_2", UiArt.Load(UiArt.ShopDivider), 551f, 63f, 5f, 330f, false);
+
+            // ----- Lives -----
+            RectTransform livesSection = Section(content, "Lives", "Lives", 630f, 260f);
+            Img(livesSection, "Heart", GameDatabaseBuilder.FindSprite("ICO_Heart"), 90f, 40f, 180f, 180f);
+            Img(livesSection, "Divider", UiArt.Load(UiArt.ShopDivider), 335f, 53f, 5f, 166f, false);
+            Img(livesSection, "Ribbon", UiArt.Load(UiArt.ShopRefillRibbon), 378f, 52f, 368f, 55f, false);
+            Label(livesSection, "RefillTitle", "Hồi đầy Life", 37f, DarkBrown, 356f, 55f, 410f, 50f);
+            Button refill = PurchaseButton(livesSection, "RefillButton", 449.5f, 132f, "250", true, out Text refillLabel);
+
+            // ----- Boosters (5 ô: 3 trên, 2 dưới) -----
+            RectTransform boosters = Section(content, "Boosters", "Boosters", 1000f, 730f);
+            var cards = new StoreBoosterCard[5];
+            float[] cardX = { 49f, 309f, 569f, 179f, 439f };
+            float[] cardY = { 55f, 55f, 55f, 390f, 390f };
+            for (int i = 0; i < 5; i++) cards[i] = StoreCard(boosters, i, cardX[i], cardY[i]);
+            Img(boosters, "Divider_1", UiArt.Load(UiArt.ShopDivider), 289f, 75f, 5f, 260f, false);
+            Img(boosters, "Divider_2", UiArt.Load(UiArt.ShopDivider), 549f, 75f, 5f, 260f, false);
+            Img(boosters, "Divider_3", UiArt.Load(UiArt.ShopDivider), 419f, 422f, 5f, 260f, false);
+            Image row = Place(Rect(boosters, "RowDivider"), 70f, 367f, 700f, 3f).gameObject.AddComponent<Image>();
+            row.color = new Color(0.85f, 0.66f, 0.27f, 0.8f);
+            row.raycastTarget = false;
+
+            CreateNav(canvas, NavigationBarView.Destination.Shop, popup);
+            CreateHeader(canvas, popup, settings);
+            OrderPopupsLast(settings, popup);
+
             var controller = canvas.gameObject.AddComponent<StoreController>();
-            Assign(controller, ("popup", popup), ("workshopNavButton", workshop), ("homeNavButton", home),
-                ("inventoryNavButton", inventory), ("refillLifeButton", refillLife), ("refillLifeLabel", refillLabel));
-            var serialized = new SerializedObject(controller);
-            SerializedProperty cardsProperty = serialized.FindProperty("cards");
+            Assign(controller, ("popup", popup), ("refillLifeButton", refill), ("refillLifeLabel", refillLabel));
+            var so = new SerializedObject(controller);
+            SerializedProperty cardsProperty = so.FindProperty("cards");
             cardsProperty.arraySize = cards.Length;
             for (int i = 0; i < cards.Length; i++) cardsProperty.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
-            serialized.ApplyModifiedPropertiesWithoutUndo();
+            SerializedProperty packProperty = so.FindProperty("coinPackButtons");
+            packProperty.arraySize = coinButtons.Length;
+            for (int i = 0; i < coinButtons.Length; i++) packProperty.GetArrayElementAtIndex(i).objectReferenceValue = coinButtons[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
             Save(scene, path);
         }
 
-        private static StoreBoosterCard CreateStoreCard(RectTransform parent, int index)
+        /// <summary>Mục Shop: khung kem viền vàng (Figma "Panel / Editable cream and gold frame") + dải tiêu đề PNL_Shop_Section_Header.</summary>
+        private static RectTransform Section(RectTransform content, string name, string title, float y, float height)
         {
-            RectTransform rect = GameplaySceneBuilder.CreateRect(parent, "Card_" + (index + 1));
-            Image background = rect.gameObject.AddComponent<Image>();
-            background.sprite = GameplaySceneBuilder.UiSprite();
-            background.type = Image.Type.Sliced;
-            background.color = CellColor;
-
-            Image icon = RowIcon(rect, "Icon", Vector2.zero, 150f);
-            SetTop((RectTransform)icon.transform, -100f);
-            Text name = RowText(rect, "Name", Vector2.zero, new Vector2(280f, 60f), 36);
-            SetTop(name.rectTransform, -210f);
-            Text amount = RowText(rect, "Amount", Vector2.zero, new Vector2(280f, 50f), 34);
-            SetTop(amount.rectTransform, -260f);
-            Text owned = RowText(rect, "Owned", Vector2.zero, new Vector2(280f, 44f), 28);
-            SetTop(owned.rectTransform, -305f);
-            Button buy = GameplaySceneBuilder.CreateButton(rect, "BuyButton", "", new Vector2(250f, 90f));
-            SetTop((RectTransform)buy.transform, -380f);
-            Text buyLabel = buy.GetComponentInChildren<Text>();
-            buyLabel.fontSize = 36;
-
-            StoreBoosterCard card = rect.gameObject.AddComponent<StoreBoosterCard>();
-            Assign(card, ("icon", icon), ("nameText", name), ("amountText", amount), ("ownedText", owned),
-                ("buyButton", buy), ("buyLabel", buyLabel));
-            return card;
+            RectTransform section = Place(Rect(content, name + "Section"), 50f, y, 841f, height);
+            Sliced(section, "Frame", UiArt.Load(UiArt.ShopSectionFrame), 0f, 0f, 841f, height);
+            Img(section, "Header", GameDatabaseBuilder.FindSprite("PNL_Shop_Section_Header"), 208f, -58f, 425f, 130f);
+            Label(section, "Title", title, 30f, Cream, 251f, -16f, 341f, 51f, true);
+            return section;
         }
 
-        // ---------------- Prefab ----------------
-
-        /// <summary>Prefab ô vật phẩm: nền, icon, tên dự phòng, số lượng, lớp mờ, nút bấm.</summary>
-        public static ItemCellView EnsureItemCellPrefab()
+        /// <summary>Nút mua (BTN_Shop_Purchase_Backplate) có icon đồng xu tùy chọn và chữ giá.</summary>
+        private static Button PurchaseButton(RectTransform parent, string name, float x, float y, string price, bool coin, out Text label)
         {
-            var existing = AssetDatabase.LoadAssetAtPath<ItemCellView>(ItemCellPrefabPath);
-            if (existing != null) return existing;
-            Directory.CreateDirectory(Path.GetDirectoryName(ItemCellPrefabPath) ?? "Assets/Prefabs/UI");
+            Image image = Img(parent, name, GameDatabaseBuilder.FindSprite("BTN_Shop_Purchase_Backplate"), x, y, 225f, 75f, false);
+            image.raycastTarget = true;
+            Button button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            if (coin)
+            {
+                Img(image.transform, "Coin", GameDatabaseBuilder.FindSprite("ICO_Coin"), 35f, 17f, 42f, 42f);
+                label = Label(image.transform, "Price", price, 32f, new Color(1f, 1f, 0.9f), 77f, 12f, 115f, 51f, true);
+            }
+            else label = Label(image.transform, "Price", price, 30f, new Color(1f, 1f, 0.9f), 0f, 14f, 225f, 45f, true);
+            return button;
+        }
 
-            var root = new GameObject("ItemCell", typeof(RectTransform));
+        /// <summary>Ô Booster trong Shop: icon, tên, ruy băng "×3", nút giá có đồng xu.</summary>
+        private static StoreBoosterCard StoreCard(RectTransform parent, int index, float x, float top)
+        {
+            RectTransform card = Place(Rect(parent, "Card_" + (index + 1)), x, top, 225f, 300f);
+            Image icon = Img(card, "Icon", null, 50f, 0f, 125f, 125f);
+            Text name = Label(card, "Name", "", 34f, DarkBrown, 0f, 128f, 225f, 50f);
+            Img(card, "Ribbon", UiArt.Load(UiArt.ShopCreamRibbon), 22.5f, 168f, 180f, 36f, false);
+            Text amount = Label(card, "Amount", "×3", 30f, DarkBrown, 0f, 166f, 225f, 43f);
+            Button buy = PurchaseButton(card, "BuyButton", 0f, 215f, "", true, out Text price);
+            StoreBoosterCard view = card.gameObject.AddComponent<StoreBoosterCard>();
+            Assign(view, ("icon", icon), ("nameText", name), ("amountText", amount), ("buyButton", buy), ("buyLabel", price));
+            return view;
+        }
+
+        // ================= Popup đặc biệt =================
+
+        /// <summary>Màn "Potion mới" toàn màn hình (Figma "17 / Potion Unlocked").</summary>
+        private static NewPotionPopup CreateNewPotionPopup(RectTransform canvas)
+        {
+            RectTransform host = Rect(canvas, "NewPotionPopup");
+            SceneBuilder.Stretch(host);
+            NewPotionPopup popup = host.gameObject.AddComponent<NewPotionPopup>();
+            RectTransform root = Rect(host, "Root");
+            SceneBuilder.Stretch(root);
+            root.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.93f);
+            // Màn toàn màn hình không có khung: gom nội dung vào "Content" để phóng/mờ như bảng popup (ANIMATION_SPEC 1.3).
+            RectTransform content = Rect(root, "Content");
+            SceneBuilder.Stretch(content);
+            GameplaySceneBuilder.AddPopupAnimator(root, content);
+            Text title = Label(content, "Title", "POTION MỚI", 100f, Yellow, 40f, 255f, 861f, 145f, true);
+            title.GetComponent<Outline>().effectColor = new Color(0.55f, 0.3f, 0.05f);
+            Image aura = Img(content, "Aura", UiArt.Load(UiArt.UnlockAura), 140f, 450f, 660f, 650f);
+            Image icon = Img(content, "PotionIcon", null, 272f, 580f, 390f, 390f);
+            Text fallback = Label(content, "PotionFallback", "", 50f, Cream, 272f, 580f, 390f, 390f, true);
+            Text name = Label(content, "PotionName", "", 64f, MintText, 75f, 1115f, 791f, 90f, true);
+            Label(content, "Description", "Một loại Potion mới\nđã có trong bộ sưu tập của bạn!", 38f, Cream, 85f, 1230f, 771f, 120f, true);
+            Button claim = PillButton(content, "ClaimButton", "Nhận", Pill.Teal, 200.5f, 1457.5f);
+            Assign(popup, ("root", root.gameObject), ("aura", (RectTransform)aura.transform), ("potionIcon", icon),
+                ("potionFallbackText", fallback), ("potionNameText", name), ("claimButton", claim));
+            root.gameObject.SetActive(false);
+            return popup;
+        }
+
+        /// <summary>Popup bán Potion: khung PNL_Standard, icon, chọn số lượng (−, số, +, Tối đa), tổng Gold, Bán (xanh) / Hủy (kem).</summary>
+        private static SellPotionPopup CreateSellPopup(RectTransform canvas)
+        {
+            RectTransform host = Rect(canvas, "SellPopup");
+            SceneBuilder.Stretch(host);
+            SellPotionPopup popup = host.gameObject.AddComponent<SellPotionPopup>();
+            RectTransform root = Rect(host, "PopupRoot");
+            SceneBuilder.Stretch(root);
+            root.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.85f);
+            RectTransform panel = Place(Rect(root, "Panel"), 70.5f, 286f, 800f, 1100f);
+            GameplaySceneBuilder.AddPopupAnimator(root, panel);
+            GameplaySceneBuilder.ApplyPanelArt(panel.gameObject.AddComponent<Image>());
+
+            Label(panel, "Header", "Bán Potion", 54f, Cream, 140f, 131f, 520f, 100f, true);
+            Button close = IconButton(panel, "CloseButton", UiArt.Load(UiArt.CloseButton), 697f, 155f, 104f, 104f);
+            Image icon = Img(panel, "Icon", null, 320f, 262f, 160f, 160f);
+            Text title = Label(panel, "Title", "", 32f, DarkTeal, 75f, 425f, 650f, 110f);
+            Button minus = PillButton(panel, "Minus", "−", Pill.Teal, 110f, 545f, 120f, 110f, 60f);
+            Text quantity = Label(panel, "Quantity", "1", 60f, DarkTeal, 240f, 545f, 140f, 110f);
+            Button plus = PillButton(panel, "Plus", "+", Pill.Teal, 390f, 545f, 120f, 110f, 60f);
+            Button max = PillButton(panel, "Max", "Tối đa", Pill.Cream, 525f, 545f, 170f, 110f, 34f);
+            Text total = Label(panel, "Total", "", 40f, DarkTeal, 75f, 665f, 650f, 70f);
+            Button sell = PillButton(panel, "SellButton", "Bán", Pill.Teal, 130f, 745f);
+            Button cancel = PillButton(panel, "CancelButton", "Hủy", Pill.Cream, 130f, 890f);
+
+            Assign(popup, ("root", root.gameObject), ("potionIcon", icon), ("titleText", title), ("quantityText", quantity),
+                ("totalText", total), ("minusButton", minus), ("plusButton", plus), ("maxButton", max),
+                ("sellButton", sell), ("cancelButton", cancel));
+            UnityEditor.Events.UnityEventTools.AddVoidPersistentListener(close.onClick, popup.Hide);
+            root.gameObject.SetActive(false);
+            return popup;
+        }
+
+        // ================= Prefab =================
+
+        /// <summary>Ô Inventory (Figma 15/16): nền xanh lá nhạt, icon, "×N" góc phải dưới.</summary>
+        public static ItemCellView EnsureItemCellPrefab(bool rebuild = false) =>
+            EnsureCellPrefab(ItemCellPrefabPath, "ItemCell", UiArt.Load(ProceduralUiSprites.InventoryCell), DarkBrown, rebuild);
+
+        /// <summary>Ô nguyên liệu Workshop (Figma "Ingredient / Stock"): nền xanh, viền vàng, "×N" màu kem.</summary>
+        public static ItemCellView EnsureStockCellPrefab(bool rebuild = false) =>
+            EnsureCellPrefab(StockCellPrefabPath, "StockCell", UiArt.Load(ProceduralUiSprites.StockCell), Cream, rebuild);
+
+        private static ItemCellView EnsureCellPrefab(string path, string name, Sprite backgroundSprite, Color countColor, bool rebuild)
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<ItemCellView>(path);
+            if (existing != null && !rebuild) return existing;
+            Directory.CreateDirectory(Path.GetDirectoryName(path) ?? "Assets/Prefabs/UI");
+
+            var root = new GameObject(name, typeof(RectTransform));
             ((RectTransform)root.transform).sizeDelta = new Vector2(170f, 170f);
             Image background = root.AddComponent<Image>();
-            background.sprite = GameplaySceneBuilder.UiSprite();
+            background.sprite = backgroundSprite != null ? backgroundSprite : GameplaySceneBuilder.UiSprite();
             background.type = Image.Type.Sliced;
-            background.color = CellColor;
+            background.pixelsPerUnitMultiplier = 2f;
             Button button = root.AddComponent<Button>();
             button.targetGraphic = background;
+            // Kích thước ô trong danh sách cuộn ngang (Figma "Ingredient / Stock" 136 × 148).
+            LayoutElement layout = root.AddComponent<LayoutElement>();
+            layout.preferredWidth = 136f * K;
+            layout.preferredHeight = 148f * K;
 
-            RectTransform iconRect = GameplaySceneBuilder.CreateRect(root.transform, "Icon");
+            RectTransform iconRect = Rect(root.transform, "Icon");
             SceneBuilder.Stretch(iconRect);
-            iconRect.offsetMin = new Vector2(16f, 16f);
-            iconRect.offsetMax = new Vector2(-16f, -16f);
+            iconRect.offsetMin = new Vector2(14f, 18f);
+            iconRect.offsetMax = new Vector2(-14f, -8f);
             Image icon = iconRect.gameObject.AddComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
+            icon.enabled = false; // bật khi có sprite (ItemCellView.Set)
 
-            Text label = SceneBuilder.CreateText((RectTransform)root.transform, "Label", "", 30, FontStyle.Bold);
+            Text label = SceneBuilder.CreateText((RectTransform)root.transform, "Label", "", 28, FontStyle.Bold);
             SceneBuilder.Stretch(label.rectTransform);
-            label.color = DarkText;
+            label.color = countColor;
             Object.DestroyImmediate(label.GetComponent<Outline>());
 
-            Text count = SceneBuilder.CreateText((RectTransform)root.transform, "Count", "", 30, FontStyle.Bold);
+            Text count = SceneBuilder.CreateText((RectTransform)root.transform, "Count", "", 32, FontStyle.Bold);
             count.rectTransform.anchorMin = new Vector2(0f, 0f);
-            count.rectTransform.anchorMax = new Vector2(1f, 0.3f);
+            count.rectTransform.anchorMax = new Vector2(1f, 0.32f);
             count.rectTransform.offsetMin = new Vector2(0f, 4f);
             count.rectTransform.offsetMax = new Vector2(-12f, 0f);
             count.alignment = TextAnchor.LowerRight;
+            count.color = countColor;
 
-            RectTransform dimRect = GameplaySceneBuilder.CreateRect(root.transform, "Dimmer");
+            RectTransform dimRect = Rect(root.transform, "Dimmer");
             SceneBuilder.Stretch(dimRect);
             Image dim = dimRect.gameObject.AddComponent<Image>();
-            dim.sprite = GameplaySceneBuilder.UiSprite();
+            dim.sprite = background.sprite;
             dim.type = Image.Type.Sliced;
+            dim.pixelsPerUnitMultiplier = 2f;
             dim.color = DimColor;
             dim.raycastTarget = false;
             dim.enabled = false;
 
             ItemCellView view = root.AddComponent<ItemCellView>();
-            Assign(view, ("icon", icon), ("countText", count), ("labelText", label), ("dimmer", dim), ("button", button));
-            PrefabUtility.SaveAsPrefabAsset(root, ItemCellPrefabPath);
+            Assign(view, ("background", background), ("icon", icon), ("countText", count), ("labelText", label), ("dimmer", dim), ("button", button));
+            PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
-            Debug.Log($"[MetaSceneBuilder] Đã tạo {ItemCellPrefabPath}.");
-            return AssetDatabase.LoadAssetAtPath<ItemCellView>(ItemCellPrefabPath);
+            return AssetDatabase.LoadAssetAtPath<ItemCellView>(path);
         }
 
-        /// <summary>Prefab một dòng công thức: 3 nguyên liệu (icon + có/cần) → Potion (icon + tên, giá).</summary>
-        public static RecipeRowView EnsureRecipeRowPrefab()
+        /// <summary>Dòng công thức (Figma "Workshop / Recipes"): 3 nguyên liệu "có/cần" nối bằng "+", mũi tên → Potion.</summary>
+        public static RecipeRowView EnsureRecipeRowPrefab(bool rebuild = false)
         {
             var existing = AssetDatabase.LoadAssetAtPath<RecipeRowView>(RecipeRowPrefabPath);
-            if (existing != null) return existing;
+            if (existing != null && !rebuild) return existing;
             Directory.CreateDirectory(Path.GetDirectoryName(RecipeRowPrefabPath) ?? "Assets/Prefabs/UI");
 
             var root = new GameObject("RecipeRow", typeof(RectTransform));
             var rect = (RectTransform)root.transform;
-            rect.sizeDelta = new Vector2(940f, 190f);
+            rect.sizeDelta = new Vector2(790f, 170f);
             Image background = root.AddComponent<Image>();
-            background.sprite = GameplaySceneBuilder.UiSprite();
+            background.sprite = UiArt.Load(ProceduralUiSprites.CreamBadge);
             background.type = Image.Type.Sliced;
-            background.color = CellColor;
-            root.AddComponent<LayoutElement>().preferredHeight = 190f;
+            background.pixelsPerUnitMultiplier = 2f;
+            root.AddComponent<LayoutElement>().preferredHeight = 170f;
 
             var icons = new Image[3];
             var texts = new Text[3];
             for (int i = 0; i < 3; i++)
             {
-                float x = -360f + i * 150f;
-                icons[i] = RowIcon(rect, "Ingredient_" + (i + 1), new Vector2(x, 25f), 100f);
-                texts[i] = RowText(rect, "IngredientText_" + (i + 1), new Vector2(x, -60f), new Vector2(150f, 70f), 30);
+                float x = -300f + i * 145f;
+                icons[i] = RowIcon(rect, "Ingredient_" + (i + 1), new Vector2(x, 22f), 90f);
+                texts[i] = RowText(rect, "IngredientText_" + (i + 1), new Vector2(x, -52f), new Vector2(140f, 50f), 28);
+                if (i < 2) RowText(rect, "Plus_" + (i + 1), new Vector2(x + 72f, 22f), new Vector2(40f, 60f), 40).text = "+";
             }
-            RowText(rect, "Arrow", new Vector2(80f, 0f), new Vector2(60f, 80f), 48).text = "→";
-            Image potionIcon = RowIcon(rect, "PotionIcon", new Vector2(175f, 0f), 120f);
-            Text potionText = RowText(rect, "PotionText", new Vector2(345f, 0f), new Vector2(220f, 150f), 30);
+            Text arrow = RowText(rect, "Arrow", new Vector2(130f, 22f), new Vector2(60f, 60f), 46);
+            arrow.text = "→";
+            arrow.color = new Color(0.9f, 0.55f, 0.15f);
+            Image potionIcon = RowIcon(rect, "PotionIcon", new Vector2(270f, 25f), 100f);
+            Text potionText = RowText(rect, "PotionText", new Vector2(270f, -52f), new Vector2(230f, 60f), 24);
 
             RecipeRowView view = root.AddComponent<RecipeRowView>();
             var serialized = new SerializedObject(view);
@@ -398,114 +523,112 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("potionIcon").objectReferenceValue = potionIcon;
             serialized.FindProperty("potionText").objectReferenceValue = potionText;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-
             PrefabUtility.SaveAsPrefabAsset(root, RecipeRowPrefabPath);
             Object.DestroyImmediate(root);
-            Debug.Log($"[MetaSceneBuilder] Đã tạo {RecipeRowPrefabPath}.");
             return AssetDatabase.LoadAssetAtPath<RecipeRowView>(RecipeRowPrefabPath);
         }
 
-        // ---------------- Thành phần ----------------
+        // ================= Tiện ích =================
 
-        /// <summary>Thanh trên: Gold (TopBarView); nếu withHome thì có nút về MainMenu ở bên trái.</summary>
-        private static Button CreateTopBar(RectTransform canvas, bool withHome)
+        private static Scene NewScene(out RectTransform canvas, string canvasName, string backgroundPath)
         {
-            RectTransform bar = GameplaySceneBuilder.CreateRect(canvas, "TopBar");
-            bar.anchorMin = new Vector2(0f, 1f);
-            bar.anchorMax = new Vector2(1f, 1f);
-            bar.pivot = new Vector2(0.5f, 1f);
-            bar.anchoredPosition = new Vector2(0f, -40f);
-            bar.sizeDelta = new Vector2(0f, 110f);
-            Text gold = SceneBuilder.CreateText(bar, "GoldText", "Gold: 0", 48, FontStyle.Bold);
-            gold.rectTransform.anchorMin = new Vector2(0.5f, 0f);
-            gold.rectTransform.anchorMax = new Vector2(1f, 1f);
-            gold.rectTransform.offsetMin = Vector2.zero;
-            gold.rectTransform.offsetMax = new Vector2(-40f, 0f);
-            gold.alignment = TextAnchor.MiddleRight;
-            Assign(bar.gameObject.AddComponent<TopBarView>(), ("goldText", gold));
-
-            if (!withHome) return null;
-            Button home = GameplaySceneBuilder.CreateButton(bar, "HomeButton", "Home", new Vector2(220f, 110f));
-            var rect = (RectTransform)home.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
-            rect.pivot = new Vector2(0f, 0.5f);
-            rect.anchoredPosition = new Vector2(40f, 0f);
-            return home;
+            UiArt.Configure();
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            SceneBuilder.CreateCamera();
+            SceneBuilder.CreateEventSystem();
+            canvas = SceneBuilder.CreateCanvas(canvasName);
+            Sprite background = UiArt.Load(backgroundPath);
+            if (background != null) SceneBuilder.CreateBackground(canvas, background);
+            return scene;
         }
 
-        /// <summary>Thanh điều hướng dưới cùng.</summary>
-        private static RectTransform CreateNavBar(RectTransform canvas)
+        /// <summary>Đưa popup Settings và popup thông báo lên trên cùng (popup thông báo trên Settings).</summary>
+        private static void OrderPopupsLast(SettingsPopup settings, MessagePopup popup)
         {
-            RectTransform nav = GameplaySceneBuilder.CreateRect(canvas, "NavBar");
-            nav.anchorMin = new Vector2(0f, 0f);
-            nav.anchorMax = new Vector2(1f, 0f);
-            nav.pivot = new Vector2(0.5f, 0f);
-            nav.anchoredPosition = new Vector2(0f, 30f);
-            nav.sizeDelta = new Vector2(-40f, 170f);
-            AddHorizontal(nav, 16f);
-            return nav;
+            settings.transform.SetAsLastSibling();
+            popup.transform.SetAsLastSibling();
         }
 
-        private static Button CreateNavButton(RectTransform nav, string label, bool selected)
+        private static void AddComingSoon(Button button, string feature, MessagePopup popup)
         {
-            Button button = GameplaySceneBuilder.CreateButton(nav, label + "Nav", label, new Vector2(240f, 170f));
-            button.targetGraphic.color = selected ? NavSelectedColor : NavColor;
-            Text text = button.GetComponentInChildren<Text>();
-            text.fontSize = 36;
+            ComingSoonButton comingSoon = button.gameObject.AddComponent<ComingSoonButton>();
+            Assign(comingSoon, ("popup", popup));
+            var so = new SerializedObject(comingSoon);
+            so.FindProperty("featureName").stringValue = feature;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Tab Herbs / Potions của Inventory: khung tab + icon nhỏ + chữ.</summary>
+        private static Button SubTab(RectTransform parent, string name, string label, Sprite icon, float x, float y, float w, float h)
+        {
+            Image image = Sliced(parent, name, UiArt.Load(ProceduralUiSprites.TabNormal), x, y, w, h);
+            image.raycastTarget = true;
+            Button button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            Img(image.transform, "Icon", icon, 50f, 14f, 70f, 70f);
+            Label(image.transform, "Label", label, 48f, Cream, 110f, 0f, w - 130f, h, true);
             return button;
         }
 
-        /// <summary>Khung nội dung của một tab (dưới hàng tab).</summary>
-        private static RectTransform CreatePanel(RectTransform canvas, string name)
+        /// <summary>Danh sách cuộn ngang (Workshop: nguyên liệu); trả về ScrollRect và Content.</summary>
+        private static (ScrollRect, RectTransform) HorizontalScroll(RectTransform parent, float x, float y, float w, float h, float spacing)
         {
-            RectTransform panel = GameplaySceneBuilder.CreateRect(canvas, name);
-            panel.anchorMin = new Vector2(0f, 0f);
-            panel.anchorMax = new Vector2(1f, 1f);
-            panel.offsetMin = new Vector2(30f, 230f);   // trên thanh điều hướng dưới
-            panel.offsetMax = new Vector2(-30f, -170f); // dưới thanh Gold
-            Image image = panel.gameObject.AddComponent<Image>();
-            image.sprite = GameplaySceneBuilder.UiSprite();
-            image.type = Image.Type.Sliced;
-            image.color = PanelColor;
-            return panel;
-        }
-
-        private static RectTransform CreateGrid(RectTransform parent, string name, Vector2 topPosition, Vector2 size,
-            Vector2 cellSize, int columns)
-        {
-            RectTransform grid = GameplaySceneBuilder.CreateRect(parent, name);
-            grid.anchorMin = grid.anchorMax = new Vector2(0.5f, 1f);
-            grid.pivot = new Vector2(0.5f, 1f);
-            grid.anchoredPosition = topPosition;
-            grid.sizeDelta = size;
-            GridLayoutGroup layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = cellSize;
-            layout.spacing = new Vector2(16f, 16f);
-            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = columns;
-            layout.childAlignment = TextAnchor.UpperCenter;
-            return grid;
-        }
-
-        /// <summary>Danh sách cuộn dọc (ScrollRect + Mask), trả về Content để thêm dòng.</summary>
-        private static RectTransform CreateScrollList(RectTransform parent, Vector2 topOffset)
-        {
-            RectTransform scroll = GameplaySceneBuilder.CreateRect(parent, "Scroll");
-            scroll.anchorMin = new Vector2(0f, 0f);
-            scroll.anchorMax = new Vector2(1f, 1f);
-            scroll.offsetMin = new Vector2(20f, 20f);
-            scroll.offsetMax = new Vector2(-20f, topOffset.y);
-            ScrollRect scrollRect = scroll.gameObject.AddComponent<ScrollRect>();
-            scrollRect.horizontal = false;
-            scrollRect.movementType = ScrollRect.MovementType.Clamped;
-
-            RectTransform viewport = GameplaySceneBuilder.CreateRect(scroll, "Viewport");
-            SceneBuilder.Stretch(viewport);
-            Image viewportImage = viewport.gameObject.AddComponent<Image>();
-            viewportImage.color = new Color(1f, 1f, 1f, 0.01f);
+            RectTransform viewport = Place(Rect(parent, "Scroll"), x, y, w, h);
+            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.vertical = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
             viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect(viewport, "Content");
+            content.anchorMin = new Vector2(0f, 0f);
+            content.anchorMax = new Vector2(0f, 1f);
+            content.pivot = new Vector2(0f, 0.5f);
+            content.sizeDelta = Vector2.zero;
+            HorizontalLayoutGroup layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = spacing;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+            content.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewport;
+            scroll.content = content;
+            return (scroll, content);
+        }
 
-            RectTransform content = GameplaySceneBuilder.CreateRect(viewport, "Content");
+        /// <summary>Lưới cuộn dọc (Inventory); trả về Content có GridLayoutGroup.</summary>
+        private static RectTransform VerticalGridScroll(RectTransform viewport, Vector2 cell, Vector2 spacing, int columns)
+        {
+            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect(viewport, "Content");
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.sizeDelta = Vector2.zero;
+            GridLayoutGroup grid = content.gameObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = cell;
+            grid.spacing = spacing;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = columns;
+            grid.childAlignment = TextAnchor.UpperCenter;
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewport;
+            scroll.content = content;
+            return content;
+        }
+
+        /// <summary>Danh sách cuộn dọc (Recipes); trả về Content.</summary>
+        private static RectTransform VerticalListScroll(RectTransform viewport)
+        {
+            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect(viewport, "Content");
             content.anchorMin = new Vector2(0f, 1f);
             content.anchorMax = new Vector2(1f, 1f);
             content.pivot = new Vector2(0.5f, 1f);
@@ -513,70 +636,18 @@ namespace AlchemyTileMatch.EditorTools
             VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
             layout.spacing = 14f;
             layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
+            layout.childControlWidth = layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            scrollRect.viewport = viewport;
-            scrollRect.content = content;
+            scroll.viewport = viewport;
+            scroll.content = content;
             return content;
-        }
-
-        /// <summary>Popup bán Potion: icon, tiêu đề, chọn số lượng (− số + Tối đa), tổng Gold, Bán / Hủy.</summary>
-        private static SellPotionPopup CreateSellPopup(RectTransform canvas)
-        {
-            RectTransform host = GameplaySceneBuilder.CreateRect(canvas, "SellPopup");
-            SceneBuilder.Stretch(host);
-            SellPotionPopup popup = host.gameObject.AddComponent<SellPotionPopup>();
-            RectTransform root = GameplaySceneBuilder.CreateRect(host, "PopupRoot");
-            SceneBuilder.Stretch(root);
-            root.gameObject.AddComponent<Image>().color = OverlayColor;
-
-            RectTransform panel = GameplaySceneBuilder.CreateRect(root, "Panel");
-            SceneBuilder.SetAnchored(panel, new Vector2(0.5f, 0.5f), new Vector2(860f, 1000f));
-            Image panelImage = panel.gameObject.AddComponent<Image>();
-            panelImage.sprite = GameplaySceneBuilder.UiSprite();
-            panelImage.type = Image.Type.Sliced;
-            panelImage.color = PopupColor;
-
-            Image icon = RowIcon(panel, "Icon", Vector2.zero, 170f);
-            SetTop((RectTransform)icon.transform, -130f);
-            Text title = SceneBuilder.CreateText(panel, "Title", "", 40, FontStyle.Bold);
-            title.rectTransform.sizeDelta = new Vector2(780f, 130f);
-            SetTop(title.rectTransform, -300f);
-
-            Button minus = GameplaySceneBuilder.CreateButton(panel, "Minus", "−", new Vector2(130f, 120f));
-            SetTop((RectTransform)minus.transform, -450f, -230f);
-            Text quantity = SceneBuilder.CreateText(panel, "Quantity", "1", 64, FontStyle.Bold);
-            quantity.rectTransform.sizeDelta = new Vector2(160f, 120f);
-            SetTop(quantity.rectTransform, -450f, -70f);
-            Button plus = GameplaySceneBuilder.CreateButton(panel, "Plus", "+", new Vector2(130f, 120f));
-            SetTop((RectTransform)plus.transform, -450f, 90f);
-            Button max = GameplaySceneBuilder.CreateButton(panel, "Max", "Tối đa", new Vector2(190f, 120f));
-            SetTop((RectTransform)max.transform, -450f, 280f);
-            max.GetComponentInChildren<Text>().fontSize = 38;
-
-            Text total = SceneBuilder.CreateText(panel, "Total", "", 48, FontStyle.Bold);
-            total.rectTransform.sizeDelta = new Vector2(780f, 90f);
-            SetTop(total.rectTransform, -590f);
-
-            Button sell = GameplaySceneBuilder.CreateButton(panel, "SellButton", "Bán", new Vector2(560f, 120f));
-            SetTop((RectTransform)sell.transform, -740f);
-            Button cancel = GameplaySceneBuilder.CreateButton(panel, "CancelButton", "Hủy", new Vector2(560f, 120f));
-            SetTop((RectTransform)cancel.transform, -880f);
-
-            Assign(popup, ("root", root.gameObject), ("potionIcon", icon), ("titleText", title), ("quantityText", quantity),
-                ("totalText", total), ("minusButton", minus), ("plusButton", plus), ("maxButton", max),
-                ("sellButton", sell), ("cancelButton", cancel));
-            root.gameObject.SetActive(false);
-            return popup;
         }
 
         private static Image RowIcon(RectTransform parent, string name, Vector2 position, float size)
         {
-            RectTransform rect = GameplaySceneBuilder.CreateRect(parent, name);
+            RectTransform rect = Rect(parent, name);
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.anchoredPosition = position;
             rect.sizeDelta = new Vector2(size, size);
@@ -592,40 +663,13 @@ namespace AlchemyTileMatch.EditorTools
             text.rectTransform.anchorMin = text.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             text.rectTransform.anchoredPosition = position;
             text.rectTransform.sizeDelta = size;
-            text.color = DarkText;
+            text.color = DarkBrown;
             Object.DestroyImmediate(text.GetComponent<Outline>());
             return text;
-        }
-
-        private static Text Label(RectTransform parent, string name, string content, int size, Vector2 topPosition, Vector2 boxSize)
-        {
-            Text text = SceneBuilder.CreateText(parent, name, content, size, FontStyle.Bold);
-            text.rectTransform.anchorMin = text.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            text.rectTransform.anchoredPosition = topPosition;
-            text.rectTransform.sizeDelta = boxSize;
-            Object.DestroyImmediate(text.GetComponent<Outline>());
-            return text;
-        }
-
-        private static void SetTop(RectTransform rect, float y, float x = 0f)
-        {
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
-            rect.anchoredPosition = new Vector2(x, y);
-        }
-
-        private static void AddHorizontal(RectTransform rect, float spacing)
-        {
-            HorizontalLayoutGroup layout = rect.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = spacing;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
         }
 
         /// <summary>Gán nhiều trường SerializeField của một component theo tên.</summary>
-        private static void Assign(Object target, params (string field, Object value)[] values)
+        internal static void Assign(Object target, params (string field, Object value)[] values)
         {
             var serialized = new SerializedObject(target);
             foreach ((string field, Object value) in values)

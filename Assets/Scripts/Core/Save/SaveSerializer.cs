@@ -63,6 +63,12 @@ namespace AlchemyTileMatch
             // Phiên bản 0: file thiếu trường saveVersion. Các trường còn lại cùng cấu trúc với v1;
             // giá trị sai sẽ được PlayerProgress làm sạch khi nạp.
             if (data.saveVersion < 1) data.saveVersion = 1;
+            // v1 → v2: nhạc nền giảm xuống 20%. Game chưa có thanh chỉnh âm lượng nên âm lượng cũ luôn là mặc định 0.45.
+            if (data.saveVersion == 1)
+            {
+                if (data.audio != null) data.audio.musicVolume = 0.2f;
+                data.saveVersion = 2;
+            }
         }
     }
 }

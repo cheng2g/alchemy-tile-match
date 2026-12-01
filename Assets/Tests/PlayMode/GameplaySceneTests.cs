@@ -11,7 +11,197 @@ namespace AlchemyTileMatch.Tests
     public sealed class GameplaySceneTests
     {
         [SetUp]
-        public void UseMemorySave() => GameServices.UseSaveStorageForTests(new MemorySaveStorage());
+        public void UseMemorySave()
+        {
+            GameServices.UseSaveStorageForTests(new MemorySaveStorage());
+            GameServices.Progress.MarkTutorialDone(); // hướng dẫn Level 1 tạm dừng Level; test riêng bên dưới
+        }
+
+        [UnityTest]
+        public IEnumerator NewPlayer_LevelOne_ShowsTutorialAndPauses()
+        {
+            GameServices.UseSaveStorageForTests(new MemorySaveStorage());
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+            var controller = Object.FindFirstObjectByType<GameplayController>();
+            Assert.AreEqual(LevelState.Paused, controller.Session.State, "Người chơi mới thấy hướng dẫn ở Level 1");
+            Assert.IsTrue(Object.FindFirstObjectByType<TutorialPopup>().IsOpen);
+        }
+
+        /// <summary>
+        /// ANIMATION_SPEC mục 4 (cách A): chạm Tile tiếp theo khi Tile trước còn đang bay vẫn được nhận,
+        /// có tia lửa, và khi mọi animation xong thì mỗi Tile nằm đúng ô Tray theo thứ tự logic.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator RapidTaps_AcceptedWhileFlying_AndLandInCorrectSlots()
+        {
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+            var controller = Object.FindFirstObjectByType<GameplayController>();
+            LevelSession session = controller.Session;
+            Assert.AreEqual(LevelState.Playing, session.State);
+
+            BoardTile first = NextTile(session);
+            controller.HandleTileClicked(first.Id);
+            var sparks = Object.FindFirstObjectByType<SparkPool>();
+            Assert.IsNotNull(sparks, "Scene Gameplay phải có SparkPool");
+            Assert.Greater(sparks.ActiveCount, 0, "Lấy Tile khỏi Board phải có tia lửa");
+            yield return null;
+
+            Assert.IsTrue(controller.GetView(first.Id).IsMoving, "Tile đầu còn đang bay");
+            Assert.AreEqual(LevelState.Playing, session.State, "Không khóa thao tác trong lúc Tile bay");
+            BoardTile second = NextTile(session);
+            controller.HandleTileClicked(second.Id);
+            Assert.AreNotEqual(TileState.Selectable, second.State, "Lần chạm thứ hai phải được nhận ngay");
+
+            // Chạm liên tục mỗi frame thêm vài Tile (có thể có ghép 3 chồng lên nhau).
+            for (int i = 0; i < 6 && session.State == LevelState.Playing; i++)
+            {
+                BoardTile next = NextTile(session);
+                if (next == null) break;
+                controller.HandleTileClicked(next.Id);
+                yield return null;
+            }
+
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while (controller.IsAnimating && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.IsFalse(controller.IsAnimating, "Animation phải kết thúc");
+            Assert.AreEqual(session.Tray.Count, controller.TrayVisual.Count);
+            for (int i = 0; i < session.Tray.Count; i++)
+            {
+                Assert.AreSame(session.Tray[i], controller.TrayVisual[i], $"Thứ tự ô {i} khớp logic");
+                Vector2 position = controller.GetView(session.Tray[i].Id).Rect.anchoredPosition;
+                Assert.Less(Vector2.Distance(position, controller.GetTraySlotPosition(i)), 0.5f, $"Tile ô {i} nằm đúng chỗ");
+            }
+        }
+
+        /// <summary>ANIMATION_SPEC 1.3: popup mở có phóng to + nền tối hiện dần; đóng thì báo đóng ngay, tắt hẳn sau animation.</summary>
+        [UnityTest]
+        public IEnumerator Popup_AnimatesOpenAndClose()
+        {
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+            var popup = Object.FindFirstObjectByType<MessagePopup>();
+            popup.Hide();
+            yield return Wait(0.4f);
+            var animator = popup.GetComponentInChildren<PopupAnimator>(true);
+            Assert.IsNotNull(animator, "Popup phải có PopupAnimator");
+            Transform panel = animator.transform.Find("Panel");
+            var overlay = animator.GetComponent<UnityEngine.UI.Image>();
+            float overlayAlpha = overlay.color.a;
+
+            popup.Show("Test", "Nội dung", ("OK", popup.Hide));
+            Assert.IsTrue(popup.IsOpen);
+            Assert.Less(panel.localScale.x, 0.9f, "Bảng bắt đầu từ scale 0.85");
+            Assert.Less(overlay.color.a, overlayAlpha * 0.5f, "Nền tối bắt đầu từ trong suốt");
+            yield return Wait(0.6f);
+            Assert.AreEqual(1f, panel.localScale.x, 1e-3f, "Mở xong bảng về scale 1");
+            Assert.AreEqual(overlayAlpha, overlay.color.a, 1e-3f, "Nền tối về alpha gốc");
+
+            popup.Hide();
+            Assert.IsFalse(popup.IsOpen, "Đang chạy animation đóng thì coi như đã đóng");
+            Assert.IsTrue(animator.gameObject.activeSelf, "Còn hiện trong lúc chạy animation đóng");
+            yield return Wait(0.4f);
+            Assert.IsFalse(animator.gameObject.activeSelf, "Đóng xong thì tắt hẳn");
+            Assert.AreEqual(overlayAlpha, overlay.color.a, 1e-3f, "Lần mở sau bắt đầu lại từ trạng thái chuẩn");
+        }
+
+        /// <summary>P3: popup đang mở chuyển sang nội dung khác thì nền tối giữ nguyên, nội dung mới hiện dần; Tile hết bị che thì sáng dần.</summary>
+        [UnityTest]
+        public IEnumerator Popup_SwapCrossfades_AndTileRevealsGradually()
+        {
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+            var popup = Object.FindFirstObjectByType<MessagePopup>();
+            popup.Show("Một", "Nội dung 1", ("OK", popup.Hide));
+            yield return Wait(0.6f);
+            var animator = popup.GetComponentInChildren<PopupAnimator>(true);
+            var overlay = animator.GetComponent<UnityEngine.UI.Image>();
+            var panelGroup = animator.transform.Find("Panel").GetComponent<CanvasGroup>();
+            float overlayAlpha = overlay.color.a;
+
+            popup.Show("Hai", "Nội dung 2", ("OK", popup.Hide));
+            Assert.IsTrue(popup.IsOpen);
+            Assert.AreEqual(overlayAlpha, overlay.color.a, 1e-3f, "Nền tối giữ nguyên khi chuyển popup");
+            Assert.Less(panelGroup.alpha, 0.5f, "Nội dung mới bắt đầu mờ");
+            Assert.AreEqual(1f, animator.transform.Find("Panel").localScale.x, 1e-3f, "Chuyển popup không phóng lại");
+            yield return Wait(0.3f);
+            Assert.AreEqual(1f, panelGroup.alpha, 1e-3f, "Nội dung mới hiện hẳn");
+            popup.Hide();
+
+            TileView view = Object.FindObjectsByType<TileView>(FindObjectsSortMode.None).First();
+            view.SetBlocked(true);
+            view.SetBlocked(false, animate: true);
+            Assert.IsTrue(view.IsRevealing, "Hết bị che thì sáng dần");
+            view.SetBlocked(true, animate: true);
+            Assert.IsFalse(view.IsRevealing, "Bị che lại thì tối ngay");
+            view.SetBlocked(false, animate: true);
+            yield return Wait(0.4f);
+            Assert.IsFalse(view.IsRevealing, "Sáng dần xong sau ~0.25 s");
+        }
+
+        /// <summary>ANIMATION_SPEC 1.4: mọi nút (trừ Tile) có phản hồi nhấn; nhấn co lại và giữ, nhả nảy rồi về 1; nút khóa không phản hồi.</summary>
+        [UnityTest]
+        public IEnumerator Buttons_HavePressFeedback()
+        {
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+            foreach (var sceneButton in Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                bool isTile = sceneButton.GetComponentInParent<TileView>(true) != null;
+                Assert.AreEqual(!isTile, sceneButton.GetComponent<ButtonPressFeedback>() != null,
+                    $"{sceneButton.name}: nút thường phải có phản hồi nhấn, Tile thì không");
+            }
+
+            var canvas = Object.FindFirstObjectByType<Canvas>();
+            var go = new GameObject("TestButton", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
+            go.transform.SetParent(canvas.transform, false);
+            var button = go.GetComponent<UnityEngine.UI.Button>();
+            var feedback = go.AddComponent<ButtonPressFeedback>();
+            int clicks = 0;
+            button.onClick.AddListener(() => clicks++);
+            var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current)
+                { button = UnityEngine.EventSystems.PointerEventData.InputButton.Left, pointerId = 0 };
+
+            feedback.OnPointerDown(data);
+            yield return Wait(0.25f);
+            Assert.AreEqual(0.94f, go.transform.localScale.x, 1e-3f, "Nhấn giữ ở scale 0.94");
+
+            feedback.OnPointerUp(data);
+            button.OnPointerClick(data);
+            Assert.AreEqual(1, clicks, "onClick chạy ngay khi nhả, không chờ animation");
+            float peak = 0f;
+            float end = Time.realtimeSinceStartup + 0.4f;
+            while (Time.realtimeSinceStartup < end)
+            {
+                peak = Mathf.Max(peak, go.transform.localScale.x);
+                yield return null;
+            }
+            Assert.Greater(peak, 1.02f, "Nhả thì nảy lên ~1.04");
+            Assert.AreEqual(1f, go.transform.localScale.x, 1e-4f, "Xong thì về 1");
+
+            button.interactable = false;
+            feedback.OnPointerDown(data);
+            yield return Wait(0.15f);
+            Assert.AreEqual(1f, go.transform.localScale.x, 1e-4f, "Nút khóa thì không phản hồi");
+            Object.Destroy(go);
+        }
+
+        private static IEnumerator Wait(float seconds)
+        {
+            float end = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < end) yield return null;
+        }
+
+        private static BoardTile NextTile(LevelSession session) => session.Tiles
+            .Where(session.CanSelect)
+            .OrderByDescending(t => session.Tray.Count(x => x.HerbId == t.HerbId))
+            .FirstOrDefault();
 
         [UnityTest]
         public IEnumerator LevelOne_PlayToWin_GrantsHerbsAndGold()
