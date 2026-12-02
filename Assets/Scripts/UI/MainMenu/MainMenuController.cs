@@ -85,14 +85,20 @@ namespace AlchemyTileMatch
 
             bool finished = progress.IsFinished;
             if (levelText != null)
-                levelText.text = finished ? $"Đã hoàn thành cả {progress.FinalLevel} Level" : $"Level {progress.CurrentLevel}";
+                levelText.text = finished ? NoBreak($"Đã hoàn thành cả {progress.FinalLevel} Level") : $"Level {progress.CurrentLevel}";
             if (playButton != null) playButton.interactable = !finished;
-            if (playLabel != null) playLabel.text = finished ? "Hoàn thành" : "Play";
+            if (playLabel != null) playLabel.text = finished ? NoBreak("Hoàn thành") : "Play";
 
             bool workshopOpen = progress.HighestCompletedLevel >= database.WorkshopUnlockLevel;
             if (workshopLabel != null)
                 workshopLabel.text = workshopOpen ? "Workshop" : $"Workshop\n(Level {database.WorkshopUnlockLevel})";
         }
+
+        /// <summary>
+        /// Đổi dấu cách thường thành dấu cách không ngắt dòng: chữ dài ở nhãn hẹp (Hoàn thành, Đã hoàn thành cả 10 Level)
+        /// buộc phải tự thu nhỏ (best fit) thay vì bẻ thành nhiều dòng đè lên nhau.
+        /// </summary>
+        private static string NoBreak(string text) => text.Replace(' ', '\u00A0');
 
         /// <summary>Chơi Level tiếp theo.</summary>
         private void Play()

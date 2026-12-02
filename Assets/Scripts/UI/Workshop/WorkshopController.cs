@@ -277,10 +277,15 @@ namespace AlchemyTileMatch
             brewing = true;
             Sfx.Play(SoundId.BrewPotion);
             SetFeedback($"Đã pha {result.Potion.displayName}!");
-            if (result.IsNewPotion)
+            // Lần đầu pha → màn "NEW POTION"; Potion đã từng pha → màn "POTION BREWED!" (người dùng 01/12/2026).
+            if (newPotionPopup != null)
             {
-                if (newPotionPopup != null) newPotionPopup.Show(result.Potion);
-                else messagePopup?.ShowWithIcon("Potion mới", $"{result.Potion.displayName}\nPotion mới đã có trong bộ sưu tập!",
+                if (result.IsNewPotion) newPotionPopup.Show(result.Potion);
+                else newPotionPopup.ShowBrewed(result.Potion);
+            }
+            else if (result.IsNewPotion)
+            {
+                messagePopup?.ShowWithIcon("Potion mới", $"{result.Potion.displayName}\nPotion mới đã có trong bộ sưu tập!",
                     result.Potion.icon, ("Nhận", () => messagePopup.Hide()));
             }
 

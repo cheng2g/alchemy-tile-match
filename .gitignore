@@ -33,9 +33,6 @@
 *.unitypackage
 *.app
 
-# Offline check tool outputs
-Tools/CoreGameplayCheck/bin/
-Tools/CoreGameplayCheck/obj/
 
 # Local tool settings
 .claude/settings.local.json

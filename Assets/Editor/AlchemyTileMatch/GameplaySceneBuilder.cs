@@ -24,7 +24,6 @@ namespace AlchemyTileMatch.EditorTools
         private static readonly Color TrayColor = new Color(0.25f, 0.16f, 0.10f, 0.85f);
         private static readonly Color SlotColor = new Color(0f, 0f, 0f, 0.3f);
         private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.6f);
-        private static readonly Color ReserveSlotColor = new Color(0.35f, 0.25f, 0.5f, 0.55f);
         private static readonly Color BoosterColor = new Color(0.12f, 0.45f, 0.42f);
         internal static readonly Color DarkTextColor = new Color(0.3f, 0.2f, 0.12f);
         private static readonly Color PanelColor = new Color(0.22f, 0.15f, 0.32f, 0.97f);
@@ -128,7 +127,8 @@ namespace AlchemyTileMatch.EditorTools
             }
 
             // Lớp chứa Tile phủ toàn màn hình (Tile trên Board và trong Tray cùng một lớp để bay qua lại).
-            // Reserve: 3 ô phía trên Tray (Booster Reserve).
+            // Reserve: 3 vị trí phía trên Tray (Booster Reserve). Không vẽ nền ô (người dùng 01/12/2026): chỉ là mốc vị trí,
+            // Tile được cất vào Reserve mới hiện ở đó.
             RectTransform reserveArea = CreateRect(canvas, "ReserveArea");
             reserveArea.anchorMin = reserveArea.anchorMax = new Vector2(0.5f, 0f);
             reserveArea.anchoredPosition = new Vector2(0f, 510f);
@@ -139,11 +139,6 @@ namespace AlchemyTileMatch.EditorTools
                 RectTransform slot = CreateRect(reserveArea, "ReserveSlot_" + (i + 1));
                 slot.anchorMin = slot.anchorMax = slot.pivot = new Vector2(0.5f, 0.5f);
                 slot.sizeDelta = new Vector2(120f, 120f);
-                Image slotImage = slot.gameObject.AddComponent<Image>();
-                slotImage.sprite = UiSprite();
-                slotImage.type = Image.Type.Sliced;
-                slotImage.color = ReserveSlotColor;
-                slotImage.raycastTarget = false;
                 reserveSlots[i] = slot;
             }
 
@@ -151,7 +146,7 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform boosterBar = CreateRect(canvas, "BoosterBar");
             boosterBar.anchorMin = boosterBar.anchorMax = new Vector2(0.5f, 0f);
             boosterBar.anchoredPosition = new Vector2(0f, 95f);
-            boosterBar.sizeDelta = new Vector2(1040f, 150f);
+            boosterBar.sizeDelta = new Vector2(1040f, 160f);
             HorizontalLayoutGroup barLayout = boosterBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             barLayout.spacing = 22f;
             barLayout.childAlignment = TextAnchor.MiddleCenter;
@@ -175,6 +170,7 @@ namespace AlchemyTileMatch.EditorTools
 
             MessagePopup popup = CreatePopup(canvas);
             TutorialPopup tutorial = CreateTutorialPopup(canvas);
+            BoosterUnlockPopup boosterUnlock = CreateBoosterUnlockPopup(canvas);
 
             var controller = canvas.gameObject.AddComponent<GameplayController>();
             var serialized = new SerializedObject(controller);
@@ -193,6 +189,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("backButton").objectReferenceValue = back;
             serialized.FindProperty("lifeBrokenIcon").objectReferenceValue = GameDatabaseBuilder.FindSprite("ICO_Life_Broken");
             serialized.FindProperty("tutorialPopup").objectReferenceValue = tutorial;
+            serialized.FindProperty("boosterUnlockPopup").objectReferenceValue = boosterUnlock;
             SerializedProperty reserveProperty = serialized.FindProperty("reserveSlots");
             reserveProperty.arraySize = reserveSlots.Length;
             for (int i = 0; i < reserveSlots.Length; i++)
@@ -217,7 +214,7 @@ namespace AlchemyTileMatch.EditorTools
         private static BoosterButtonView CreateBoosterButton(RectTransform parent, int index)
         {
             RectTransform rect = CreateRect(parent, "Booster_" + (index + 1));
-            rect.sizeDelta = new Vector2(180f, 150f);
+            rect.sizeDelta = new Vector2(160f, 160f); // nút vuông (người dùng 01/12/2026)
             Image background = rect.gameObject.AddComponent<Image>();
             // Nền nút Booster Figma không có số (cần asset BTN_Booster_Base.png); chưa có thì dùng khung xanh.
             Sprite boosterBase = UiArt.Load(ProceduralUiSprites.BoosterBase) ?? UiArt.Load(UiArt.BoosterBase);
@@ -239,8 +236,8 @@ namespace AlchemyTileMatch.EditorTools
 
             RectTransform iconRect = CreateRect(rect, "Icon");
             SceneBuilder.Stretch(iconRect);
-            iconRect.offsetMin = new Vector2(22f, 14f);
-            iconRect.offsetMax = new Vector2(-22f, -14f);
+            iconRect.offsetMin = new Vector2(18f, 18f);
+            iconRect.offsetMax = new Vector2(-18f, -18f);
             Image icon = iconRect.gameObject.AddComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
@@ -392,19 +389,27 @@ namespace AlchemyTileMatch.EditorTools
             Image decoration = FigmaUi.Img(panel, "Decoration", null, 305f, -72f, 190f, 190f);
             Button close = FigmaUi.IconButton(panel, "CloseButton", UiArt.Load(UiArt.CloseButton), 697f, 155f, 104f, 104f);
             Text title = FigmaUi.Label(panel, "Title", "", 54f, FigmaUi.Cream, 140f, 131f, 520f, 100f, true);
-            Image icon = FigmaUi.Img(panel, "Icon", null, 320f, 262f, 160f, 160f);
+            // Icon to (người dùng 01/12/2026: tim vỡ ở "Rời Level?" quá nhỏ): khung 240 × 200, chữ nội dung bắt đầu ngay dưới (y 460).
+            Image icon = FigmaUi.Img(panel, "Icon", null, 280f, 250f, 240f, 200f);
 
             Image caption = FigmaUi.Sliced(panel, "ItemCaption", UiArt.Load(ProceduralUiSprites.CreamBadge), 240f, 289f, 320f, 75f);
             FigmaUi.Label(caption.transform, "Label", "Đã thu thập", 34f, FigmaUi.DarkBrown, 0f, 0f, 320f, 75f);
             caption.gameObject.SetActive(false);
 
-            Text body = FigmaUi.Label(panel, "Body", "", 36f, DarkTextColor, 75f, 440f, 650f, 220f);
+            Text body = FigmaUi.Label(panel, "Body", "", 36f, DarkTextColor, 75f, 460f, 650f, 200f);
+            // Chữ dài (Giới thiệu, Hỗ trợ) tự thu nhỏ vừa vùng phía trên nút, không tràn xuống đè nút (người dùng 01/12/2026).
+            body.resizeTextForBestFit = true;
+            body.resizeTextMinSize = Mathf.RoundToInt(26f * FigmaUi.K);
+            body.resizeTextMaxSize = Mathf.RoundToInt(36f * FigmaUi.K);
+            body.verticalOverflow = VerticalWrapMode.Truncate;
 
             var buttons = new Button[3];
             var labels = new Text[3];
+            // 3 ô nút xếp sát đáy vùng kem của bảng (vùng kem tới ~y 990; ô dưới cùng y 825, đáy nút 950), nút cách nhau 25
+            // (người dùng 01/12/2026: nút không dính nhau, không bị đẩy lên). Popup ít nút dùng các ô dưới (MessagePopup.SlotPosition).
             for (int i = 0; i < 3; i++)
             {
-                buttons[i] = FigmaUi.PillButton(panel, "Button_" + (i + 1), "", FigmaUi.Pill.Teal, 130f, 690f + i * 135f);
+                buttons[i] = FigmaUi.PillButton(panel, "Button_" + (i + 1), "", FigmaUi.Pill.Teal, 130f, 525f + i * 150f);
                 labels[i] = buttons[i].GetComponentInChildren<Text>();
             }
 
@@ -423,9 +428,10 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("itemGrid").objectReferenceValue = grid;
             serialized.FindProperty("itemCaption").objectReferenceValue = caption.gameObject;
             serialized.FindProperty("itemCellPrefab").objectReferenceValue = MetaSceneBuilder.EnsureItemCellPrefab();
-            // Có lưới Herb (tối đa 2 hàng, hết ở y 700): chữ Gold ngay dưới lưới (giữa ở y 735), nút dời xuống y 800.
+            // Có lưới Herb (tối đa 2 hàng, hết ở y 700): chữ Gold ngay dưới lưới (giữa ở y 735), nút ở ô dưới cùng y 825.
             serialized.FindProperty("bodyYWithItems").floatValue = -625f * FigmaUi.K;
-            serialized.FindProperty("buttonsDropWithItems").floatValue = 110f * FigmaUi.K;
+            serialized.FindProperty("buttonsDropWithItems").floatValue = 0f;
+            serialized.FindProperty("bodyGapAboveButtons").floatValue = 20f * FigmaUi.K;
             serialized.FindProperty("tealButtonSprite").objectReferenceValue = UiArt.Load(UiArt.PillTeal);
             serialized.FindProperty("creamButtonSprite").objectReferenceValue = UiArt.Load(UiArt.PillCream);
             serialized.FindProperty("dangerButtonSprite").objectReferenceValue = UiArt.Load(UiArt.PillRed);
@@ -577,6 +583,82 @@ namespace AlchemyTileMatch.EditorTools
             root.gameObject.SetActive(false);
             return tutorial;
         }
+
+        /// <summary>
+        /// Màn "Booster Unlocked!" theo Figma "Popup / Booster unlocked" (941 × 1672, màn 09–13): nền đen 85% phủ cả Gameplay,
+        /// tiêu đề vàng gradient, vầng sáng FX_Unlock_Aura, khung PNL_Booster_Unlock_Backplate + icon Booster 248,
+        /// tên Booster xanh gradient, mô tả kem có bóng, nút "Show me!" xanh.
+        /// </summary>
+        internal static BoosterUnlockPopup CreateBoosterUnlockPopup(RectTransform canvas)
+        {
+            RectTransform host = CreateRect(canvas, "BoosterUnlockPopup");
+            SceneBuilder.Stretch(host);
+            BoosterUnlockPopup unlock = host.gameObject.AddComponent<BoosterUnlockPopup>();
+            RectTransform root = CreateRect(host, "Root");
+            SceneBuilder.Stretch(root);
+            root.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, FigmaOverlayAlpha(0.85f)); // Figma "Overlay / Dim ALL gameplay 85%"
+
+            RectTransform content = FigmaUi.Place(CreateRect(root, "Content"), 0f, 0f, 941f, 1672f);
+            AddPopupAnimator(root, content);
+            Font extraBold = SceneBuilder.LoadFont(SceneBuilder.FontExtraBoldPath);
+
+            // "BOOSTER UNLOCKED!": Baloo 2 ExtraBold 108, gradient #fff6b4 → #f6a91a, bóng #b96a0b lệch xuống 7.
+            Text title = FigmaUi.Label(content, "Title", "MỞ KHÓA\nBOOSTER!", 108f, Color.white, 40f, 202f, 861f, 252f);
+            title.font = extraBold;
+            title.lineSpacing = 0.72f; // Figma line-height 1.1; Baloo 2 có khoảng trên dòng lớn nên phải thu lại
+            AddGradientAndShadow(title, Hex("#fff6b4"), Hex("#f6a91a"), Hex("#b96a0b"), 7f);
+
+            FigmaUi.Img(content, "Aura", UiArt.Load(UiArt.UnlockAura), 140f, 450f, 660f, 650f, false).raycastTarget = false;
+            FigmaUi.Img(content, "Backplate", UiArt.Load(UiArt.BoosterUnlockBackplate), 260f, 590f, 421f, 421f);
+            Image icon = FigmaUi.Img(content, "Icon", null, 346.5f, 676f, 248f, 248f);
+
+            // Tên Booster: ExtraBold 74, gradient #f0ffe3 → #13ad86, bóng #075747 lệch xuống 4.
+            Text boosterName = FigmaUi.Label(content, "BoosterName", "UNDO", 74f, Color.white, 75f, 1115f, 791f, 90f);
+            boosterName.font = extraBold;
+            AddGradientAndShadow(boosterName, Hex("#f0ffe3"), Hex("#13ad86"), Hex("#075747"), 4f);
+
+            // Mô tả: Bold 46 #fff7d6, bóng nâu 70% lệch xuống 2.
+            Text description = FigmaUi.Label(content, "Description", "", 46f, Hex("#fff7d6"), 85f, 1230f, 771f, 120f);
+            description.lineSpacing = 0.9f;
+            Shadow descriptionShadow = description.gameObject.AddComponent<Shadow>();
+            descriptionShadow.effectColor = new Color(75f / 255f, 54f / 255f, 24f / 255f, 0.7f);
+            descriptionShadow.effectDistance = new Vector2(0f, -2f * FigmaUi.K);
+
+            Button showMe = FigmaUi.PillButton(content, "ShowMeButton", "Thử ngay!", FigmaUi.Pill.Teal, 200.5f, 1457.5f);
+            Text showMeLabel = showMe.GetComponentInChildren<Text>();
+            showMeLabel.font = extraBold;
+            showMeLabel.color = Hex("#fff5cc");
+
+            var serialized = new SerializedObject(unlock);
+            serialized.FindProperty("root").objectReferenceValue = root.gameObject;
+            serialized.FindProperty("iconImage").objectReferenceValue = icon;
+            serialized.FindProperty("nameText").objectReferenceValue = boosterName;
+            serialized.FindProperty("descriptionText").objectReferenceValue = description;
+            serialized.FindProperty("showMeButton").objectReferenceValue = showMe;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            root.gameObject.SetActive(false);
+            return unlock;
+        }
+
+        /// <summary>Chữ gradient (TextGradient) + bóng cứng lệch xuống (Shadow), thay cho viền chữ mặc định.</summary>
+        internal static void AddGradientAndShadow(Text text, Color top, Color bottom, Color shadow, float shadowFigmaPx)
+        {
+            Object.DestroyImmediate(text.GetComponent<Outline>());
+            text.color = Color.white;
+            text.gameObject.AddComponent<TextGradient>().SetColors(top, bottom);
+            Shadow drop = text.gameObject.AddComponent<Shadow>();
+            drop.effectColor = shadow;
+            drop.effectDistance = new Vector2(0f, -shadowFigmaPx * FigmaUi.K);
+        }
+
+        /// <summary>
+        /// Đổi độ mờ lớp phủ đen của Figma sang Unity. Project dùng màu Linear nên đen 85% trong Unity trông chỉ ~60%;
+        /// quy đổi để độ tối trên màn hình giống Figma: 1 − (1 − a)^2.2 (ví dụ 85% → ~98.5%).
+        /// </summary>
+        internal static float FigmaOverlayAlpha(float figmaAlpha) =>
+            QualitySettings.activeColorSpace == ColorSpace.Linear ? 1f - Mathf.Pow(1f - figmaAlpha, 2.2f) : figmaAlpha;
+
+        internal static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 
         private static void TutorialTile(RectTransform parent, Sprite tileArt, Sprite herb, float x, float y)
         {

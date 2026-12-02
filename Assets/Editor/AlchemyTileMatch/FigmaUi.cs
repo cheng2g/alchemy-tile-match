@@ -178,8 +178,10 @@ namespace AlchemyTileMatch.EditorTools
             Image background = Sliced(bar, "Background", ProceduralSprite(ProceduralUiSprites.NavBar), 0f, 12f, 941f, 240f);
             background.raycastTarget = true; // chặn bấm xuyên xuống dưới thanh
 
-            string[] labels = { "Shop", "Workshop", "Home", "Inventory", "Ranking" };
-            string[] icons = { "ICO_Shop", "ICO_Workshop_Mortar", "ICO_Home_House", null, "ICO_Ranking_Trophy" };
+            // Thứ tự tab (người dùng đổi 01/12/2026): Shop, Inventory, Home, Workshop, Ranking — trùng thứ tự enum Destination.
+            string[] labels = { "Shop", "Inventory", "Home", "Workshop", "Ranking" };
+            string[] icons = { "ICO_Shop", null, "ICO_Home_House", "ICO_Workshop_Mortar", "ICO_Ranking_Trophy" };
+            Sprite lockSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ProceduralUiSprites.LockIcon);
             var buttons = new Button[5];
             Sprite card = ProceduralSprite(ProceduralUiSprites.NavCard);
             Sprite house = GameDatabaseBuilder.FindSprite("TAB_Home_Selected_Backplate");
@@ -189,9 +191,13 @@ namespace AlchemyTileMatch.EditorTools
                 Image cardImage = Sliced(tab, "Card", card, 0f, 31f, 171f, 134f);
                 Image selectedImage = Img(tab, "Selected", house, -28f, -45f, 228f, 228f);
                 Sprite iconSprite = icons[i] != null ? GameDatabaseBuilder.FindSprite(icons[i]) : UiArt.Load(UiArt.InventoryBag);
-                bool isInventory = i == 3;
+                bool isInventory = i == (int)NavigationBarView.Destination.Inventory;
                 Img(tab, "Icon", iconSprite, isInventory ? 10.5f : 25.5f, isInventory ? 24.5f : 36f, isInventory ? 150f : 120f, isInventory ? 115f : 92f);
                 Text label = Label(tab, "Label", labels[i], 26f, Cream, 2f, 122f, 167f, 39f);
+                // Ổ khóa to giữa thẻ thay cho icon, chỉ hiện khi tab chưa mở (NavigationBarView bật/tắt; người dùng 01/12/2026).
+                Image lockImage = Img(tab, "Lock", lockSprite, 52.5f, 43.5f, 66f, 77f);
+                lockImage.raycastTarget = false;
+                lockImage.gameObject.SetActive(false);
                 // Hit area phủ cả tab.
                 Image hit = tab.gameObject.AddComponent<Image>();
                 hit.color = new Color(0f, 0f, 0f, 0f);
@@ -215,9 +221,9 @@ namespace AlchemyTileMatch.EditorTools
             NavigationBarView nav = bar.gameObject.AddComponent<NavigationBarView>();
             var so = new SerializedObject(nav);
             so.FindProperty("shopButton").objectReferenceValue = buttons[0];
-            so.FindProperty("workshopButton").objectReferenceValue = buttons[1];
+            so.FindProperty("inventoryButton").objectReferenceValue = buttons[1];
             so.FindProperty("homeButton").objectReferenceValue = buttons[2];
-            so.FindProperty("inventoryButton").objectReferenceValue = buttons[3];
+            so.FindProperty("workshopButton").objectReferenceValue = buttons[3];
             so.FindProperty("rankingButton").objectReferenceValue = buttons[4];
             so.FindProperty("popup").objectReferenceValue = popup;
             so.ApplyModifiedPropertiesWithoutUndo();

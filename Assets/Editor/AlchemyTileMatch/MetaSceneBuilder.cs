@@ -20,6 +20,16 @@ namespace AlchemyTileMatch.EditorTools
 
         private static readonly Color DimColor = new Color(0.2f, 0.2f, 0.2f, 0.45f);
 
+        /// <summary>Chữ tự thu nhỏ từ maxFigmaPx xuống tối thiểu minFigmaPx để luôn vừa khung trên MỘT dòng (không bẻ dòng).</summary>
+        private static void FitOneLine(Text text, float maxFigmaPx, float minFigmaPx)
+        {
+            text.resizeTextForBestFit = true;
+            text.resizeTextMaxSize = Mathf.RoundToInt(maxFigmaPx * K);
+            text.resizeTextMinSize = Mathf.RoundToInt(minFigmaPx * K);
+            text.horizontalOverflow = HorizontalWrapMode.Wrap; // best fit chỉ co chữ khi có giới hạn chiều rộng
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+        }
+
         [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop + Store Scenes", priority = 22)]
         private static void RebuildFromMenu()
         {
@@ -58,6 +68,8 @@ namespace AlchemyTileMatch.EditorTools
             sparkleMask.offsetMax = new Vector2(-10f * K, -7f * K);
             sparkleMask.gameObject.AddComponent<RectMask2D>();
             Img(sparkleMask, "Sparkles", UiArt.Load(UiArt.LoadingSparkles), 0f, 0f, 445f, 48f, false);
+            // Rãnh đầy dài 685 nên lặp thêm một dải lấp lánh nối tiếp để phần cuối thanh không trơn.
+            Img(sparkleMask, "Sparkles2", UiArt.Load(UiArt.LoadingSparkles), 445f, 0f, 445f, 48f, false);
             // Đầu sáng (Figma 451,24, 20×34): bám mép phải phần chạy.
             Image edge = Img(fillRect, "LeadingEdge", UiArt.Load(UiArt.LoadingLeadingEdge), 0f, 0f, 20f, 34f, false);
             edge.rectTransform.anchorMin = edge.rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -93,6 +105,8 @@ namespace AlchemyTileMatch.EditorTools
             Image badge = Sliced(canvas, "LevelBadge", UiArt.Load(ProceduralUiSprites.CreamBadge), 331f, 1140f, 280f, 68f);
             Text level = Label(badge.transform, "LevelText", "Level 1", 40f, new Color(0.06f, 0.31f, 0.25f), 0f, 0f, 280f, 68f);
             level.font = SceneBuilder.LoadFont(SceneBuilder.FontExtraBoldPath); // Figma: Baloo 2 ExtraBold 40
+            // Đã qua cả 10 Level thì chữ dài hơn ("Đã hoàn thành cả 10 Level"): tự thu nhỏ cho vừa nhãn, không xuống dòng.
+            FitOneLine(level, 40f, 20f);
             Image playImage = Img(canvas, "PlayButton", UiArt.Load(UiArt.PlayButton), 201f, 1192f, 540f, 216f, false);
             playImage.raycastTarget = true;
             Button play = playImage.gameObject.AddComponent<Button>();
@@ -100,6 +114,8 @@ namespace AlchemyTileMatch.EditorTools
             Img(playImage.transform, "PlayIcon", UiArt.Load(ProceduralUiSprites.PlayTriangle), 133f, 95.68f, 54f, 60.65f);
             Text playLabel = Label(playImage.transform, "Label", "Play", 78f, new Color(1f, 1f, 0.95f), 207f, 71f, 200f, 110f);
             playLabel.font = SceneBuilder.LoadFont(SceneBuilder.FontPlayPath); // Figma: Nunito ExtraBold 78
+            // Đã qua hết Level nút đổi chữ thành "Hoàn thành" (dài hơn "Play"): tự thu nhỏ, giữ một dòng.
+            FitOneLine(playLabel, 78f, 30f);
 
             Text message = Label(canvas, "MessageText", "", 34f, Cream, 0f, 1040f, 941f, 60f, true);
 
@@ -358,21 +374,44 @@ namespace AlchemyTileMatch.EditorTools
             NewPotionPopup popup = host.gameObject.AddComponent<NewPotionPopup>();
             RectTransform root = Rect(host, "Root");
             SceneBuilder.Stretch(root);
-            root.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.93f);
+            // Figma "Overlay / Dim ALL Workshop 85%" (quy đổi cho màu Linear).
+            root.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, GameplaySceneBuilder.FigmaOverlayAlpha(0.85f));
             // Màn toàn màn hình không có khung: gom nội dung vào "Content" để phóng/mờ như bảng popup (ANIMATION_SPEC 1.3).
             RectTransform content = Rect(root, "Content");
             SceneBuilder.Stretch(content);
             GameplaySceneBuilder.AddPopupAnimator(root, content);
-            Text title = Label(content, "Title", "POTION MỚI", 100f, Yellow, 40f, 255f, 861f, 145f, true);
-            title.GetComponent<Outline>().effectColor = new Color(0.55f, 0.3f, 0.05f);
+            // Vầng sáng đứng yên chỗ cũ ở cả 2 chế độ; mọi thứ khác nằm trong "Body" (màn Brewed dời Body lên 79 px Figma).
             Image aura = Img(content, "Aura", UiArt.Load(UiArt.UnlockAura), 140f, 450f, 660f, 650f);
-            Image icon = Img(content, "PotionIcon", null, 272f, 580f, 390f, 390f);
-            Text fallback = Label(content, "PotionFallback", "", 50f, Cream, 272f, 580f, 390f, 390f, true);
-            Text name = Label(content, "PotionName", "", 64f, MintText, 75f, 1115f, 791f, 90f, true);
-            Label(content, "Description", "Một loại Potion mới\nđã có trong bộ sưu tập của bạn!", 38f, Cream, 85f, 1230f, 771f, 120f, true);
-            Button claim = PillButton(content, "ClaimButton", "Nhận", Pill.Teal, 200.5f, 1457.5f);
+            RectTransform body = Rect(content, "Body");
+            SceneBuilder.Stretch(body);
+            Font extraBold = SceneBuilder.LoadFont(SceneBuilder.FontExtraBoldPath);
+
+            // Figma "NEW POTION" / "POTION BREWED!": Baloo 2 ExtraBold 100 (Brewed 78), gradient vàng, bóng #b96a0b lệch 7.
+            Text title = Label(body, "Title", "POTION MỚI", 100f, Color.white, 40f, 255f, 861f, 145f);
+            title.font = extraBold;
+            GameplaySceneBuilder.AddGradientAndShadow(title, GameplaySceneBuilder.Hex("#fff6b4"), GameplaySceneBuilder.Hex("#f6a91a"),
+                GameplaySceneBuilder.Hex("#b96a0b"), 7f);
+            Image icon = Img(body, "PotionIcon", null, 272f, 580f, 390f, 390f);
+            Text fallback = Label(body, "PotionFallback", "", 50f, Cream, 272f, 580f, 390f, 390f, true);
+            // Tên Potion: ExtraBold 68, gradient xanh #f0ffe3 → #13ad86, bóng #075747 lệch 4.
+            Text name = Label(body, "PotionName", "", 68f, Color.white, 75f, 1115f, 791f, 90f);
+            name.font = extraBold;
+            GameplaySceneBuilder.AddGradientAndShadow(name, GameplaySceneBuilder.Hex("#f0ffe3"), GameplaySceneBuilder.Hex("#13ad86"),
+                GameplaySceneBuilder.Hex("#075747"), 4f);
+            // Mô tả: Bold 46 #fff7d6, bóng nâu 70% lệch 2.
+            Text description = Label(body, "Description", "Potion mới đã có\ntrong bộ sưu tập của bạn!", 46f,
+                GameplaySceneBuilder.Hex("#fff7d6"), 85f, 1230f, 771f, 120f);
+            description.lineSpacing = 0.9f;
+            Shadow descriptionShadow = description.gameObject.AddComponent<Shadow>();
+            descriptionShadow.effectColor = new Color(75f / 255f, 54f / 255f, 24f / 255f, 0.7f);
+            descriptionShadow.effectDistance = new Vector2(0f, -2f * K);
+            Button claim = PillButton(body, "ClaimButton", "Nhận", Pill.Teal, 200.5f, 1457.5f);
+            Text claimLabel = claim.GetComponentInChildren<Text>();
+            claimLabel.font = extraBold;
+            claimLabel.color = GameplaySceneBuilder.Hex("#fff5cc");
             Assign(popup, ("root", root.gameObject), ("aura", (RectTransform)aura.transform), ("potionIcon", icon),
-                ("potionFallbackText", fallback), ("potionNameText", name), ("claimButton", claim));
+                ("potionFallbackText", fallback), ("potionNameText", name), ("claimButton", claim),
+                ("titleText", title), ("descriptionText", description), ("body", body));
             root.gameObject.SetActive(false);
             return popup;
         }

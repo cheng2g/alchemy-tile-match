@@ -19,17 +19,48 @@ namespace AlchemyTileMatch.EditorTools
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Directory.CreateDirectory(OutputFolder);
             Capture(SceneNames.Boot);
+            Capture(SceneNames.Boot, "Full", null, null, () => SetBootProgress(1f));
             Capture(SceneNames.MainMenu);
+            // Người chơi mới: Workshop và Ranking đang khóa (không có save trong Editor = chưa thắng Level nào).
+            Capture(SceneNames.MainMenu, "NavLocked", null, null,
+                () => Object.FindFirstObjectByType<NavigationBarView>()?.RefreshLocks());
             Capture(SceneNames.Store);
             Capture(SceneNames.Workshop, "Brew", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Inventory", "WorkshopCanvas/BrewPanel", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Recipes", "WorkshopCanvas/InventoryPanel", "WorkshopCanvas/RecipesPopup");
-            Capture(SceneNames.Workshop, "NewPotion", "WorkshopCanvas/InventoryPanel", "WorkshopCanvas/NewPotionPopup/Root");
+            Capture(SceneNames.Workshop, "NewPotion", "WorkshopCanvas/InventoryPanel", null, () => ShowSamplePotion(false));
+            Capture(SceneNames.Workshop, "PotionBrewed", "WorkshopCanvas/InventoryPanel", null, () => ShowSamplePotion(true));
+            // Vầng sáng xoay 60°: vẫn phải nằm giữa lọ (kiểm tra tâm xoay).
+            Capture(SceneNames.Workshop, "NewPotionRotated", "WorkshopCanvas/InventoryPanel", null, () =>
+            {
+                ShowSamplePotion(false);
+                GameObject aura = GameObject.Find("WorkshopCanvas/NewPotionPopup/Root/Content/Aura");
+                if (aura != null) aura.transform.Rotate(0f, 0f, -60f);
+            });
             Capture(SceneNames.Gameplay);
             Capture(SceneNames.Gameplay, "Settings", null, "GameplayCanvas/SettingsPopup/PopupRoot");
             Capture(SceneNames.Gameplay, "Tutorial", null, "GameplayCanvas/TutorialPopup/Root");
             Capture(SceneNames.Gameplay, "Popup", null, "GameplayCanvas/Popup/PopupRoot");
             Capture(SceneNames.Gameplay, "Win", null, null, ShowSampleWin);
+            Capture(SceneNames.Gameplay, "About", null, null, () => ShowSampleMessage("Giới thiệu",
+                "Alchemy Tile Match\n\nGhép. Thu thập. Pha chế.\nMột cuộc phiêu lưu giải đố giả kim ấm áp.\n\n" +
+                "Ghép ba Tile giống nhau, thu thập thảo mộc\nvà pha những lọ thuốc phép của riêng bạn.", "Đã hiểu"));
+            Capture(SceneNames.Gameplay, "BoosterUnlock", null, null, () =>
+            {
+                var database = Resources.Load<GameDatabase>(GameDatabase.ResourcePath);
+                Object.FindFirstObjectByType<BoosterUnlockPopup>(FindObjectsInactive.Include)
+                    ?.Show(database != null ? database.GetBooster(BoosterIds.Undo) : null, null);
+            });
+            Capture(SceneNames.Gameplay, "LeaveLevel", null, null, () =>
+            {
+                MessagePopup popup = Object.FindFirstObjectByType<MessagePopup>(FindObjectsInactive.Include);
+                popup?.ShowConfirm("Rời Level?", "Bạn sẽ mất 1 Life\nvà Herb của lượt chơi này.",
+                    GameDatabaseBuilder.FindSprite("ICO_Life_Broken"), ("Ở lại", () => { }), ("Rời đi", () => { }));
+            });
+            Capture(SceneNames.Gameplay, "RefillLife", null, null, () => ShowSampleMessage("Hồi đầy Life",
+                "4 / 5\nLife tiếp theo sau 25:19\nHồi đầy 5 Life", "Hồi đầy · 250", "Chờ"));
+            Capture(SceneNames.Gameplay, "OutOfSpace", null, null, () => ShowSampleMessage("Hết chỗ!",
+                "Tray đã đầy.\nHerb trong lượt này sẽ không được nhận.", "Chơi tiếp · 250", "Bỏ cuộc"));
             Debug.Log($"[SceneSnapshot] Đã chụp vào {Path.GetFullPath(OutputFolder)}");
         }
 
@@ -67,6 +98,37 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>Popup Level Complete mẫu với 5 Herb ×3 (giống lúc thắng), không có lọ trang trí.</summary>
+        /// <summary>Đặt thanh Loading về mức value (0–1) để chụp; gọi hàm SetProgress riêng của BootController.</summary>
+        private static void SetBootProgress(float value)
+        {
+            var boot = Object.FindFirstObjectByType<BootController>();
+            typeof(BootController).GetMethod("SetProgress",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                ?.Invoke(boot, new object[] { value });
+        }
+
+        /// <summary>Màn nhận Potion mẫu (Cooling Potion): brewed = màn "POTION BREWED!", không thì "NEW POTION".</summary>
+        private static void ShowSamplePotion(bool brewed)
+        {
+            var database = Resources.Load<GameDatabase>(GameDatabase.ResourcePath);
+            NewPotionPopup popup = Object.FindFirstObjectByType<NewPotionPopup>(FindObjectsInactive.Include);
+            if (database == null || popup == null || database.Potions.Count == 0) return;
+            PotionDefinition potion = database.Potions[0];
+            if (brewed) popup.ShowBrewed(potion);
+            else popup.Show(potion);
+        }
+
+        /// <summary>Popup thông báo mẫu với các nút cho sẵn (kiểm tra nút nằm sát đáy bảng).</summary>
+        private static void ShowSampleMessage(string title, string body, params string[] buttons)
+        {
+            MessagePopup popup = Object.FindFirstObjectByType<MessagePopup>(FindObjectsInactive.Include);
+            if (popup == null) return;
+            var specs = new MessagePopup.ButtonSpec[buttons.Length];
+            for (int i = 0; i < buttons.Length; i++)
+                specs[i] = new MessagePopup.ButtonSpec(buttons[i], null, i == 1 ? MessagePopup.ButtonStyle.Red : MessagePopup.ButtonStyle.Teal);
+            popup.Present(title, body, null, null, null, specs, () => { });
+        }
+
         private static void ShowSampleWin()
         {
             MessagePopup popup = Object.FindFirstObjectByType<MessagePopup>(FindObjectsInactive.Include);

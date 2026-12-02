@@ -31,6 +31,8 @@ namespace AlchemyTileMatch.EditorTools
         public const string ShopDivider = Folder + "/UI_Shop_Divider.png";
         public const string CoinsBag = Folder + "/ICO_Coins_Pack_Bag.png";
         public const string UnlockAura = Folder + "/FX_Unlock_Aura.png";
+        /// <summary>Khung vàng nền xanh của màn Booster Unlocked (ảnh xuất từ Figma "PNL_Booster_Unlock_Backplate", 1 sprite).</summary>
+        public const string BoosterUnlockBackplate = Folder + "/UI_BoosterUnlock_Backplate.png";
         public const string ArrowMore = Folder + "/UI_Arrow_More.png";
         public const string SlotEmpty = Folder + "/UI_Workshop_SlotEmpty.png";
         public const string InventoryBag = Folder + "/ICO_Inventory_Bag.png";
@@ -68,7 +70,7 @@ namespace AlchemyTileMatch.EditorTools
         {
             foreach (string path in new[] { Tile, Tray, BackButton, SettingsButton, CloseButton, PillTeal, PillRed, PillCream,
                          SettingsToggleBack, SettingsIconSound, SettingsIconMusic, SettingsIconVibration, RecipesBook, ShopSectionFrame,
-                         ShopCreamRibbon, ShopRefillRibbon, ShopDivider, CoinsBag, UnlockAura, ArrowMore, SlotEmpty, InventoryBag, SideMenuBackplate,
+                         ShopCreamRibbon, ShopRefillRibbon, ShopDivider, CoinsBag, UnlockAura, BoosterUnlockBackplate, ArrowMore, SlotEmpty, InventoryBag, SideMenuBackplate,
                          LoadingFrame, LoadingFill, LoadingGloss, LoadingLeadingEdge, LoadingSparkles })
             {
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))

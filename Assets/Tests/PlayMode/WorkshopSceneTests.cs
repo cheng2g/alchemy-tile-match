@@ -47,5 +47,41 @@ namespace AlchemyTileMatch.Tests
             controller.CloseRecipes();
             Assert.IsFalse(controller.IsRecipesOpen);
         }
+
+        /// <summary>Bấm Brew: Potion pha lần đầu hiện màn "NEW POTION", pha lại Potion đó hiện màn "POTION BREWED!".</summary>
+        [UnityTest]
+        public IEnumerator Brew_FirstTimeShowsNewPotion_ThenPotionBrewed()
+        {
+            PlayerProgress progress = GameServices.Progress;
+            progress.SetCurrentLevelForDebug(6);
+            progress.AddItem(ItemKind.Herb, "moon_mint", 2);
+            progress.AddItem(ItemKind.Herb, "crystal_dew", 4);
+            WorkshopNavigation.RequestedTab = WorkshopTab.Brew;
+            SceneManager.LoadScene(SceneNames.Workshop);
+            yield return null;
+            yield return null;
+
+            var controller = Object.FindFirstObjectByType<WorkshopController>();
+            var popup = Object.FindFirstObjectByType<NewPotionPopup>();
+            Assert.IsNotNull(popup, "Workshop phải có màn NewPotionPopup");
+            var brewButton = GameObject.Find("BrewButton")?.GetComponent<UnityEngine.UI.Button>();
+            Assert.IsNotNull(brewButton, "Không tìm thấy nút Brew");
+
+            for (int round = 0; round < 2; round++)
+            {
+                controller.Workshop.TryAddIngredient("moon_mint");
+                controller.Workshop.TryAddIngredient("crystal_dew");
+                controller.Workshop.TryAddIngredient("crystal_dew");
+                brewButton.onClick.Invoke();
+                yield return null;
+                Assert.IsTrue(popup.IsOpen, $"Lần pha {round + 1} phải hiện màn nhận Potion");
+                Assert.AreEqual(round == 1, popup.IsBrewedMode, round == 0 ? "Lần đầu là NEW POTION" : "Lần sau là POTION BREWED!");
+                float end = Time.realtimeSinceStartup + 1f; // chờ hiệu ứng pha 0.6 s
+                while (Time.realtimeSinceStartup < end) yield return null;
+                popup.GetComponentInChildren<UnityEngine.UI.Button>(true).onClick.Invoke(); // Claim
+                yield return null;
+            }
+            Assert.AreEqual(2, progress.GetCount(ItemKind.Potion, "cooling_potion"));
+        }
     }
 }

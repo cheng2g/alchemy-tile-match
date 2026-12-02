@@ -146,15 +146,20 @@ namespace AlchemyTileMatch.EditorTools
             return new List<BoosterDefinition>
             {
                 Booster(BoosterIds.Undo, "Undo", 6, 60, "ICO_Booster_Undo",
-                    "Đưa Tile vừa chọn từ Tray về lại Board. Không hoàn tác Tile đã ghép."),
+                    "Đưa Tile vừa chọn từ Tray về lại Board. Không hoàn tác Tile đã ghép.",
+                    "Đưa Tile vừa chọn\ntừ Tray về lại Board!"),
                 Booster(BoosterIds.Shuffle, "Shuffle", 7, 120, "ICO_Booster_Shuffle",
-                    "Xáo loại Herb của mọi Tile trên Board, kể cả Tile bị che. Vị trí Tile giữ nguyên."),
+                    "Xáo loại Herb của mọi Tile trên Board, kể cả Tile bị che. Vị trí Tile giữ nguyên.",
+                    "Xáo trộn các Tile\ncòn lại trên Board!"),
                 Booster(BoosterIds.Reserve, "Reserve", 8, 300, "ICO_Booster_Reserve",
-                    "Cất 3 Tile ngoài cùng bên phải của Tray sang khu Reserve. Chạm Tile trong Reserve để đưa lại Tray."),
+                    "Cất 3 Tile ngoài cùng bên phải của Tray sang khu Reserve. Chạm Tile trong Reserve để đưa lại Tray.",
+                    "Cất tối đa 3 Tile\nvào khu Reserve!"),
                 Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240, "ICO_Booster_MagicMatch",
-                    "Tự động hoàn thành một bộ Match 3, lấy cả Tile bị che. Nhận Herb như ghép thường."),
+                    "Tự động hoàn thành một bộ Match 3, lấy cả Tile bị che. Nhận Herb như ghép thường.",
+                    "Tự động ghép\nmột bộ 3 Tile!"),
                 Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450, "ICO_Booster_ExtraSlot",
-                    "Tray tăng từ 7 lên 8 ô đến hết Level. Mỗi Level dùng 1 lần.")
+                    "Tray tăng từ 7 lên 8 ô đến hết Level. Mỗi Level dùng 1 lần.",
+                    "Thêm 1 ô chứa\ncho Tray!")
             };
         }
 
@@ -170,14 +175,19 @@ namespace AlchemyTileMatch.EditorTools
                 sellPrice = price,
                 unlockLevel = unlockLevel,
                 icon = FindSprite(iconFile),
+                // Ảnh Potion bị cắt nhiều mảnh; mảnh chính không cân giữa nên trên màn nhận Potion lọ lệch khỏi vầng sáng.
+                fullIcon = UiArt.FullFrame(FindSprite(iconFile)),
                 ingredients = ingredients.Select(i => new IngredientAmount { herbId = i.herbId, amount = i.amount }).ToList()
             };
 
-        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price, string iconFile, string description) =>
+        /// <summary>unlockText = dòng mô tả trên màn mở khóa Booster (dịch tiếng Việt từ Figma màn 09–13, người dùng 01/12/2026).</summary>
+        private static BoosterDefinition Booster(string id, string name, int unlockLevel, int price, string iconFile, string description,
+            string unlockText) =>
             new BoosterDefinition
             {
                 id = id, displayName = name, unlockLevel = unlockLevel, price = price, amountPerPurchase = 3,
                 description = description,
+                unlockText = unlockText,
                 icon = FindSprite(iconFile)
             };
 

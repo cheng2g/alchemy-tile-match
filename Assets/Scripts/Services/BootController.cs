@@ -17,9 +17,12 @@ namespace AlchemyTileMatch
         [SerializeField] private Text progressText;
         [SerializeField, Min(0f)] private float minDuration = 1.2f;
 
-        /// <summary>Chiều rộng phần chạy (px Figma, gồm quầng sáng 10 px mỗi bên): 0% chỉ còn hai đầu bo, 100% = 465.</summary>
+        /// <summary>
+        /// Chiều rộng phần chạy (px Figma, gồm quầng sáng 10 px mỗi bên, đặt tại x = 18 trong khung 741): 0% chỉ còn hai đầu bo.
+        /// 100% lấp kín rãnh trong của khung (x 28 → 713) = 705. Số 465 trong Figma là lúc 65%, không phải lúc đầy (sửa 01/12/2026).
+        /// </summary>
         private const float EmptyWidth = 61f;
-        private const float FullWidth = 465f;
+        private const float FullWidth = 705f;
 
         private IEnumerator Start()
         {

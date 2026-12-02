@@ -17,7 +17,6 @@ namespace AlchemyTileMatch.EditorTools
     public static class SceneBuilder
     {
         public const string SceneFolder = "Assets/Scenes";
-        public const string PrototypeScenePath = "Assets/Scenes/GameplayPrototype.unity";
 
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
         private static readonly Color CameraColor = new Color(0.16f, 0.11f, 0.24f);
@@ -84,7 +83,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>
-        /// Build Settings: 5 scene mới (Boot đầu tiên) đều bật; GameplayPrototype giữ lại nhưng tắt;
+        /// Build Settings: 5 scene (Boot đầu tiên) đều bật (scene prototype đã xóa 01/12/2026);
         /// bỏ các dòng trỏ tới file không tồn tại (ví dụ SampleScene). Trả về false nếu thiếu scene mới.
         /// </summary>
         public static bool UpdateBuildSettings()
@@ -102,8 +101,6 @@ namespace AlchemyTileMatch.EditorTools
                 }
                 scenes.Add(new EditorBuildSettingsScene(path, true));
             }
-
-            if (File.Exists(PrototypeScenePath)) scenes.Add(new EditorBuildSettingsScene(PrototypeScenePath, false));
 
             foreach (EditorBuildSettingsScene old in EditorBuildSettings.scenes)
                 if (!File.Exists(old.path))

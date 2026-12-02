@@ -39,7 +39,8 @@ namespace AlchemyTileMatch
         public void Refresh(BoosterDefinition booster, bool unlocked, int owned)
         {
             if (ownedText != null) ownedText.text = unlocked ? $"Đang có: {owned}" : string.Empty;
-            if (buyLabel != null) buyLabel.text = unlocked ? $"{booster.price} Gold" : $"Level {booster.unlockLevel}";
+            // Nút đã có icon đồng xu nên chỉ ghi số, không thêm chữ "Gold" (người dùng 01/12/2026; tránh xuống dòng).
+            if (buyLabel != null) buyLabel.text = unlocked ? booster.price.ToString() : $"Level {booster.unlockLevel}";
             if (buyButton != null) buyButton.interactable = unlocked;
         }
 

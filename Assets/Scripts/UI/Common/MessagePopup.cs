@@ -60,6 +60,8 @@ namespace AlchemyTileMatch
         [SerializeField] private float bodyYWithItems = -640f;
         /// <summary>Khi có lưới vật phẩm, dời các nút xuống thêm bấy nhiêu (đơn vị Canvas) để không đè lên lưới.</summary>
         [SerializeField] private float buttonsDropWithItems;
+        /// <summary>Khoảng hở giữa đáy vùng nội dung và nút trên cùng (đơn vị Canvas).</summary>
+        [SerializeField] private float bodyGapAboveButtons = 20f;
 
         [Header("Kiểu nút")]
         [SerializeField] private Sprite tealButtonSprite;
@@ -71,6 +73,7 @@ namespace AlchemyTileMatch
 
         private readonly List<ItemCellView> itemCells = new List<ItemCellView>();
         private Vector2 bodyDefaultPosition;
+        private Vector2 bodyDefaultSize;
         private Vector2[] buttonDefaultPositions = Array.Empty<Vector2>();
         private bool initialized;
         private Action closeAction;
@@ -116,12 +119,21 @@ namespace AlchemyTileMatch
             SetImage(decorationImage, decoration);
             if (titleText != null) titleText.text = title;
             bool hasItems = items != null && items.Count > 0 && itemGrid != null;
+            int count = buttonSpecs?.Count ?? 0;
             if (bodyText != null)
             {
                 bodyText.text = body;
                 bodyText.rectTransform.anchoredPosition = hasItems
                     ? new Vector2(bodyDefaultPosition.x, bodyYWithItems)
                     : bodyDefaultPosition;
+                bodyText.rectTransform.sizeDelta = bodyDefaultSize;
+                // Không có lưới vật phẩm: vùng chữ giãn xuống sát nút trên cùng để chữ dài không bị nút đè.
+                if (!hasItems && count > 0)
+                {
+                    float buttonTop = SlotPosition(count, 0).y;
+                    float height = bodyDefaultPosition.y - (buttonTop + bodyGapAboveButtons);
+                    if (height > bodyDefaultSize.y) bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x, height);
+                }
             }
             ShowItems(items);
             if (itemCaption != null) itemCaption.SetActive(items != null);
@@ -129,7 +141,6 @@ namespace AlchemyTileMatch
             closeAction = onClose;
             if (closeButton != null) closeButton.gameObject.SetActive(onClose != null);
 
-            int count = buttonSpecs?.Count ?? 0;
             for (int i = 0; i < buttons.Length; i++)
             {
                 Button button = buttons[i];
@@ -137,9 +148,9 @@ namespace AlchemyTileMatch
                 button.onClick.RemoveAllListeners();
                 bool used = i < count;
                 button.gameObject.SetActive(used);
-                ((RectTransform)button.transform).anchoredPosition =
-                    buttonDefaultPositions[i] + new Vector2(0f, hasItems ? -buttonsDropWithItems : 0f);
                 if (!used) continue;
+                ((RectTransform)button.transform).anchoredPosition =
+                    SlotPosition(count, i) + new Vector2(0f, hasItems ? -buttonsDropWithItems : 0f);
 
                 ButtonSpec spec = buttonSpecs[i];
                 ApplyStyle(i, spec.Style);
@@ -161,6 +172,17 @@ namespace AlchemyTileMatch
             UIAnim.HidePopup(root); // animation đóng
         }
 
+        /// <summary>
+        /// Vị trí nút thứ index khi có count nút: các nút xếp từ đáy bảng lên (người dùng 01/12/2026), nút cuối luôn ở ô dưới cùng.
+        /// Ô đặt sẵn trong scene: Button_1..3 từ trên xuống, Button_3 sát đáy bảng.
+        /// </summary>
+        private Vector2 SlotPosition(int count, int index)
+        {
+            int slots = buttonDefaultPositions.Length;
+            int slot = Mathf.Clamp(slots - Mathf.Min(count, slots) + index, 0, slots - 1);
+            return buttonDefaultPositions[slot];
+        }
+
         private static ButtonSpec[] ToSpecs((string label, Action action)[] actions, int dangerIndex)
         {
             if (actions == null) return Array.Empty<ButtonSpec>();
@@ -174,7 +196,11 @@ namespace AlchemyTileMatch
         {
             if (initialized) return;
             initialized = true;
-            if (bodyText != null) bodyDefaultPosition = bodyText.rectTransform.anchoredPosition;
+            if (bodyText != null)
+            {
+                bodyDefaultPosition = bodyText.rectTransform.anchoredPosition;
+                bodyDefaultSize = bodyText.rectTransform.sizeDelta;
+            }
             buttonDefaultPositions = new Vector2[buttons.Length];
             for (int i = 0; i < buttons.Length; i++)
                 if (buttons[i] != null) buttonDefaultPositions[i] = ((RectTransform)buttons[i].transform).anchoredPosition;

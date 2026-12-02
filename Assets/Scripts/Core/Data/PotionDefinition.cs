@@ -22,5 +22,7 @@ namespace AlchemyTileMatch
         [Min(1)] public int unlockLevel = 1;
         public List<IngredientAmount> ingredients = new List<IngredientAmount>();
         public Sprite icon;
+        [Tooltip("Ảnh nguyên khung (gồm lề trong suốt, lọ nằm giữa như Figma) cho màn nhận Potion. Trống thì dùng icon.")]
+        public Sprite fullIcon;
     }
 }

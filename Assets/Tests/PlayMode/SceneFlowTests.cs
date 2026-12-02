@@ -61,6 +61,51 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(1, Object.FindObjectsByType<GameServicesHost>(FindObjectsSortMode.None).Length);
         }
 
+        /// <summary>
+        /// Thanh điều hướng: thứ tự Shop, Inventory, Home, Workshop, Ranking; Workshop khóa đến khi thắng Level 5,
+        /// Ranking khóa đến khi thắng Level 10 (không bấm được, hiện ổ khóa).
+        /// </summary>
+        [UnityTest]
+        public IEnumerator NavigationBar_OrderAndLocks()
+        {
+            GameServices.UseSaveStorageForTests(new MemorySaveStorage());
+            SceneManager.LoadScene(SceneNames.MainMenu);
+            yield return null;
+            yield return null;
+            var nav = Object.FindFirstObjectByType<NavigationBarView>();
+            Transform bar = nav.transform;
+            string[] expected = { "ShopTab", "InventoryTab", "HomeTab", "WorkshopTab", "RankingTab" };
+            float lastX = float.MinValue;
+            foreach (string tabName in expected)
+            {
+                var tab = (RectTransform)bar.Find(tabName);
+                Assert.IsNotNull(tab, tabName);
+                Assert.Greater(tab.anchoredPosition.x, lastX, $"{tabName} nằm bên phải tab trước");
+                lastX = tab.anchoredPosition.x;
+            }
+
+            void AssertLocked(string tabName, bool locked)
+            {
+                Transform tab = bar.Find(tabName);
+                Assert.AreEqual(!locked, tab.GetComponent<UnityEngine.UI.Button>().interactable, $"{tabName} bấm được");
+                Assert.AreEqual(locked, tab.Find("Lock").gameObject.activeSelf, $"{tabName} hiện ổ khóa");
+                Assert.AreEqual(!locked, tab.Find("Icon").gameObject.activeSelf, $"{tabName}: khóa thì ẩn icon");
+            }
+
+            AssertLocked("WorkshopTab", true);
+            AssertLocked("RankingTab", true);
+            AssertLocked("InventoryTab", false);
+
+            GameServices.Progress.SetCurrentLevelForDebug(6); // đã thắng Level 5
+            nav.RefreshLocks();
+            AssertLocked("WorkshopTab", false);
+            AssertLocked("RankingTab", true);
+
+            GameServices.Progress.SetCurrentLevelForDebug(11); // đã thắng Level 10
+            nav.RefreshLocks();
+            AssertLocked("RankingTab", false);
+        }
+
         /// <summary>Chờ tới khi scene chỉ định được kích hoạt (tối đa 10 giây).</summary>
         private static IEnumerator WaitForScene(string sceneName)
         {

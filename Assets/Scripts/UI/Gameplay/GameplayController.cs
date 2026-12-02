@@ -60,6 +60,8 @@ namespace AlchemyTileMatch
         [SerializeField] private Sprite lifeBrokenIcon;
         [Tooltip("Hướng dẫn chơi 2 bước (Figma \"Tutorial / 1–2\"), hiện lần đầu vào Level 1.")]
         [SerializeField] private TutorialPopup tutorialPopup;
+        [Tooltip("Màn \"Booster Unlocked!\" (Figma màn 09–13). Thiếu thì dùng popup thông báo.")]
+        [SerializeField] private BoosterUnlockPopup boosterUnlockPopup;
 
         [Header("Booster")]
         [SerializeField] private RectTransform[] reserveSlots;
@@ -944,14 +946,20 @@ namespace AlchemyTileMatch
         {
             if (index >= pending.Count)
             {
-                popup.Hide();
+                if (boosterUnlockPopup != null) boosterUnlockPopup.Hide();
+                else popup.Hide();
                 if (resumeAfter) session?.Resume();
                 RefreshBoosters();
                 return;
             }
             BoosterDefinition booster = pending[index];
-            boosters.Introduce(booster.id);
+            boosters.Introduce(booster.id); // tặng 1 lượt dùng thử (CLAUDE.md mục 6)
             Sfx.Play(SoundId.Unlock);
+            if (boosterUnlockPopup != null)
+            {
+                boosterUnlockPopup.Show(booster, () => ShowNextIntroduction(pending, index + 1, resumeAfter));
+                return;
+            }
             popup.ShowWithIcon($"Booster mới: {booster.displayName}",
                 $"{booster.description}\nBạn được tặng {BoosterService.IntroductionGift} lượt dùng thử!", booster.icon,
                 ("Dùng thử", () => ShowNextIntroduction(pending, index + 1, resumeAfter)));

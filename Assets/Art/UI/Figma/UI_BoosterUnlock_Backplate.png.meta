@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: 9be97c671affc5249bd9a2619affcfb6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3425518551119867582
+    second: UI_BoosterUnlock_Backplate_0
+  - first:
+      213: 9020111681185414769
+    second: UI_BoosterUnlock_Backplate_1
+  - first:
+      213: 4533421055755571169
+    second: UI_BoosterUnlock_Backplate_2
+  - first:
+      213: 1530593543603607736
+    second: UI_BoosterUnlock_Backplate_3
+  - first:
+      213: -2352967955121644698
+    second: UI_BoosterUnlock_Backplate_4
+  - first:
+      213: 1677985830739012836
+    second: UI_BoosterUnlock_Backplate_5
+  - first:
+      213: -1486997320975581609
+    second: UI_BoosterUnlock_Backplate_6
+  - first:
+      213: -5607017703749975007
+    second: UI_BoosterUnlock_Backplate_7
+  - first:
+      213: -2094572976787488051
+    second: UI_BoosterUnlock_Backplate_8
+  - first:
+      213: -2689173103093357383
+    second: UI_BoosterUnlock_Backplate_9
+  - first:
+      213: 2474830671617612068
+    second: UI_BoosterUnlock_Backplate_10
+  - first:
+      213: -5664730548765816109
+    second: UI_BoosterUnlock_Backplate_11
+  - first:
+      213: 582530700079955994
+    second: UI_BoosterUnlock_Backplate_12
+  - first:
+      213: 1118531472194637363
+    second: UI_BoosterUnlock_Backplate_13
+  - first:
+      213: -5545681067856757719
+    second: UI_BoosterUnlock_Backplate_14
+  - first:
+      213: -3864321941642556380
+    second: UI_BoosterUnlock_Backplate_15
+  - first:
+      213: -7669432936076009499
+    second: UI_BoosterUnlock_Backplate_16
+  - first:
+      213: -5970514925857248002
+    second: UI_BoosterUnlock_Backplate_17
+  - first:
+      213: -6178832257402080650
+    second: UI_BoosterUnlock_Backplate_18
+  - first:
+      213: 7289149408476631999
+    second: UI_BoosterUnlock_Backplate_19
+  - first:
+      213: 2070386269379460651
+    second: UI_BoosterUnlock_Backplate_20
+  - first:
+      213: -4194422950759056154
+    second: UI_BoosterUnlock_Backplate_21
+  - first:
+      213: -4038753818114026675
+    second: UI_BoosterUnlock_Backplate_22
+  - first:
+      213: 8055973168773525280
+    second: UI_BoosterUnlock_Backplate_23
+  - first:
+      213: -4666299005971236850
+    second: UI_BoosterUnlock_Backplate_24
+  - first:
+      213: -412683773754449036
+    second: UI_BoosterUnlock_Backplate_25
+  - first:
+      213: -3449107089062076413
+    second: UI_BoosterUnlock_Backplate_26
+  - first:
+      213: -3104978894285622743
+    second: UI_BoosterUnlock_Backplate_27
+  - first:
+      213: -1487316907660677509
+    second: UI_BoosterUnlock_Backplate_28
+  - first:
+      213: 8302455491536488513
+    second: UI_BoosterUnlock_Backplate_29
+  - first:
+      213: -3027414914955065705
+    second: UI_BoosterUnlock_Backplate_30
+  - first:
+      213: 4705034803480251803
+    second: UI_BoosterUnlock_Backplate_31
+  - first:
+      213: -1002356576537343608
+    second: UI_BoosterUnlock_Backplate_32
+  - first:
+      213: -8687460427222003611
+    second: UI_BoosterUnlock_Backplate_33
+  - first:
+      213: 1902624887258170547
+    second: UI_BoosterUnlock_Backplate_34
+  - first:
+      213: -3317816248054298737
+    second: UI_BoosterUnlock_Backplate_35
+  - first:
+      213: -1764202773468185769
+    second: UI_BoosterUnlock_Backplate_36
+  - first:
+      213: -5279557772061375849
+    second: UI_BoosterUnlock_Backplate_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_0
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 1229
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2415df4e60d1670d0800000000000000
+      internalID: -3425518551119867582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_1
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 1227
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e786f88cfdd2d70800000000000000
+      internalID: 9020111681185414769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1272
+        height: 1212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef469d5e62f9ee30800000000000000
+      internalID: 4533421055755571169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_3
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 1181
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8dffde7b2cd3510800000000000000
+      internalID: 1530593543603607736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_4
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1187
+        width: 50
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66bd8138c14985fd0800000000000000
+      internalID: -2352967955121644698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_5
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 1203
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec66530937694710800000000000000
+      internalID: 1677985830739012836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_6
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1199
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75efa45a0df1d5be0800000000000000
+      internalID: -1486997320975581609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_7
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 1182
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12408ae0b1fdf22b0800000000000000
+      internalID: -5607017703749975007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_8
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1179
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc20372a9f49ee2e0800000000000000
+      internalID: -2094572976787488051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_9
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 1157
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4e5928f432eaad0800000000000000
+      internalID: -2689173103093357383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_10
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1115
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4295205326d585220800000000000000
+      internalID: 2474830671617612068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_11
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 952
+        width: 58
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da82843495d261b0800000000000000
+      internalID: -5664730548765816109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_12
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 1044
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a108609d590951800800000000000000
+      internalID: 582530700079955994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_13
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1024
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e814e9272d58f00800000000000000
+      internalID: 1118531472194637363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1020
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92cf9c87378c903b0800000000000000
+      internalID: -5545681067856757719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1005
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cc5aa0bab2f5ac0800000000000000
+      internalID: -3864321941642556380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 793
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef12880163b09590800000000000000
+      internalID: -7669432936076009499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_17
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 739
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc6c1ede48742da0800000000000000
+      internalID: -5970514925857248002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_18
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 470
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672f2da7cc0604aa0800000000000000
+      internalID: -6178832257402080650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_19
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 440
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb39ff674c2482560800000000000000
+      internalID: 7289149408476631999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_20
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e7536b75d7bbc10800000000000000
+      internalID: 2070386269379460651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_21
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 328
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecb24e9c8a6ac5c0800000000000000
+      internalID: -4194422950759056154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_22
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 278
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d439f08fcc673f7c0800000000000000
+      internalID: -4038753818114026675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 244
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02fe2d42ae09ccf60800000000000000
+      internalID: 8055973168773525280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_24
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 254
+        width: 36
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e087355f6c9fd3fb0800000000000000
+      internalID: -4666299005971236850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_25
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 248
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4736cc45b4ad54af0800000000000000
+      internalID: -412683773754449036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_26
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 235
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3006c2c606f4220d0800000000000000
+      internalID: -3449107089062076413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_27
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 157
+        width: 56
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92235038526e8e4d0800000000000000
+      internalID: -3104978894285622743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_28
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 238
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ee372172dfb5be0800000000000000
+      internalID: -1487316907660677509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_29
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 228
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1480680084f383370800000000000000
+      internalID: 8302455491536488513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_30
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 145
+        width: 72
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796426ebc267cf5d0800000000000000
+      internalID: -3027414914955065705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_31
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 93
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d4a45b934ab4140800000000000000
+      internalID: 4705034803480251803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_32
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 61
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889073d110ae612f0800000000000000
+      internalID: -1002356576537343608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_33
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 79
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5605b2305c0ff6780800000000000000
+      internalID: -8687460427222003611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_34
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 33
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b447d1214b776a10800000000000000
+      internalID: 1902624887258170547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_35
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 53
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8744b073bfb4f1d0800000000000000
+      internalID: -3317816248054298737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_36
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 21
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b7ba7bcea4487e0800000000000000
+      internalID: -1764202773468185769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_BoosterUnlock_Backplate_37
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7920129bd2e3bb6b0800000000000000
+      internalID: -5279557772061375849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_BoosterUnlock_Backplate_0: -3425518551119867582
+      UI_BoosterUnlock_Backplate_1: 9020111681185414769
+      UI_BoosterUnlock_Backplate_10: 2474830671617612068
+      UI_BoosterUnlock_Backplate_11: -5664730548765816109
+      UI_BoosterUnlock_Backplate_12: 582530700079955994
+      UI_BoosterUnlock_Backplate_13: 1118531472194637363
+      UI_BoosterUnlock_Backplate_14: -5545681067856757719
+      UI_BoosterUnlock_Backplate_15: -3864321941642556380
+      UI_BoosterUnlock_Backplate_16: -7669432936076009499
+      UI_BoosterUnlock_Backplate_17: -5970514925857248002
+      UI_BoosterUnlock_Backplate_18: -6178832257402080650
+      UI_BoosterUnlock_Backplate_19: 7289149408476631999
+      UI_BoosterUnlock_Backplate_2: 4533421055755571169
+      UI_BoosterUnlock_Backplate_20: 2070386269379460651
+      UI_BoosterUnlock_Backplate_21: -4194422950759056154
+      UI_BoosterUnlock_Backplate_22: -4038753818114026675
+      UI_BoosterUnlock_Backplate_23: 8055973168773525280
+      UI_BoosterUnlock_Backplate_24: -4666299005971236850
+      UI_BoosterUnlock_Backplate_25: -412683773754449036
+      UI_BoosterUnlock_Backplate_26: -3449107089062076413
+      UI_BoosterUnlock_Backplate_27: -3104978894285622743
+      UI_BoosterUnlock_Backplate_28: -1487316907660677509
+      UI_BoosterUnlock_Backplate_29: 8302455491536488513
+      UI_BoosterUnlock_Backplate_3: 1530593543603607736
+      UI_BoosterUnlock_Backplate_30: -3027414914955065705
+      UI_BoosterUnlock_Backplate_31: 4705034803480251803
+      UI_BoosterUnlock_Backplate_32: -1002356576537343608
+      UI_BoosterUnlock_Backplate_33: -8687460427222003611
+      UI_BoosterUnlock_Backplate_34: 1902624887258170547
+      UI_BoosterUnlock_Backplate_35: -3317816248054298737
+      UI_BoosterUnlock_Backplate_36: -1764202773468185769
+      UI_BoosterUnlock_Backplate_37: -5279557772061375849
+      UI_BoosterUnlock_Backplate_4: -2352967955121644698
+      UI_BoosterUnlock_Backplate_5: 1677985830739012836
+      UI_BoosterUnlock_Backplate_6: -1486997320975581609
+      UI_BoosterUnlock_Backplate_7: -5607017703749975007
+      UI_BoosterUnlock_Backplate_8: -2094572976787488051
+      UI_BoosterUnlock_Backplate_9: -2689173103093357383
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

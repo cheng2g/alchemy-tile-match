@@ -72,6 +72,7 @@ MonoBehaviour:
     - herbId: dawn_flower
       amount: 1
     icon: {fileID: -8333543158620158772, guid: 5d53d7e3c9eb6e443b75e77941c3bcf4, type: 3}
+    fullIcon: {fileID: -127867326, guid: 5d53d7e3c9eb6e443b75e77941c3bcf4, type: 3}
   - id: cooling_potion
     displayName: Cooling Potion
     sellPrice: 60
@@ -82,6 +83,7 @@ MonoBehaviour:
     - herbId: crystal_dew
       amount: 2
     icon: {fileID: -6547752522378043980, guid: 750019f1d0ac2eb42a70c3b99f8d9d86, type: 3}
+    fullIcon: {fileID: 125669157, guid: 750019f1d0ac2eb42a70c3b99f8d9d86, type: 3}
   - id: vitality_potion
     displayName: Vitality Potion
     sellPrice: 80
@@ -92,6 +94,7 @@ MonoBehaviour:
     - herbId: vital_root
       amount: 1
     icon: {fileID: 4994316601521619114, guid: 6b0f51674b2fd5b46977c0c05949e6c6, type: 3}
+    fullIcon: {fileID: -1982240003, guid: 6b0f51674b2fd5b46977c0c05949e6c6, type: 3}
   - id: energy_potion
     displayName: Energy Potion
     sellPrice: 100
@@ -102,6 +105,7 @@ MonoBehaviour:
     - herbId: ember_mushroom
       amount: 1
     icon: {fileID: 5653844770023308768, guid: e4a1bf38a84653440a7fcd77c0bd9c1a, type: 3}
+    fullIcon: {fileID: -898444475, guid: e4a1bf38a84653440a7fcd77c0bd9c1a, type: 3}
   - id: focus_elixir
     displayName: Focus Elixir
     sellPrice: 130
@@ -114,6 +118,7 @@ MonoBehaviour:
     - herbId: moon_mint
       amount: 1
     icon: {fileID: 1970614749954333799, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
+    fullIcon: {fileID: -483295864, guid: 5004e4102a86f56408560d3dd2cc7977, type: 3}
   - id: calming_potion
     displayName: Calming Potion
     sellPrice: 60
@@ -124,6 +129,7 @@ MonoBehaviour:
     - herbId: dawn_flower
       amount: 1
     icon: {fileID: 0}
+    fullIcon: {fileID: 0}
   - id: golden_tonic
     displayName: Golden Tonic
     sellPrice: 90
@@ -134,6 +140,7 @@ MonoBehaviour:
     - herbId: vital_root
       amount: 1
     icon: {fileID: 0}
+    fullIcon: {fileID: 0}
   - id: warming_potion
     displayName: Warming Potion
     sellPrice: 70
@@ -144,6 +151,7 @@ MonoBehaviour:
     - herbId: turmeric
       amount: 1
     icon: {fileID: 0}
+    fullIcon: {fileID: 0}
   - id: rose_elixir
     displayName: Rose Elixir
     sellPrice: 120
@@ -156,6 +164,7 @@ MonoBehaviour:
     - herbId: crystal_dew
       amount: 1
     icon: {fileID: 0}
+    fullIcon: {fileID: 0}
   - id: harmony_potion
     displayName: Harmony Potion
     sellPrice: 150
@@ -168,11 +177,14 @@ MonoBehaviour:
     - herbId: ember_mushroom
       amount: 1
     icon: {fileID: 0}
+    fullIcon: {fileID: 0}
   boosters:
   - id: undo
     displayName: Undo
     description: "\u0110\u01B0a Tile v\u1EEBa ch\u1ECDn t\u1EEB Tray v\u1EC1 l\u1EA1i
       Board. Kh\xF4ng ho\xE0n t\xE1c Tile \u0111\xE3 gh\xE9p."
+    unlockText: "\u0110\u01B0a Tile v\u1EEBa ch\u1ECDn\nt\u1EEB Tray v\u1EC1 l\u1EA1i
+      Board!"
     unlockLevel: 6
     price: 60
     amountPerPurchase: 3
@@ -181,6 +193,7 @@ MonoBehaviour:
     displayName: Shuffle
     description: "X\xE1o lo\u1EA1i Herb c\u1EE7a m\u1ECDi Tile tr\xEAn Board, k\u1EC3
       c\u1EA3 Tile b\u1ECB che. V\u1ECB tr\xED Tile gi\u1EEF nguy\xEAn."
+    unlockText: "X\xE1o tr\u1ED9n c\xE1c Tile\nc\xF2n l\u1EA1i tr\xEAn Board!"
     unlockLevel: 7
     price: 120
     amountPerPurchase: 3
@@ -190,6 +203,7 @@ MonoBehaviour:
     description: "C\u1EA5t 3 Tile ngo\xE0i c\xF9ng b\xEAn ph\u1EA3i c\u1EE7a Tray
       sang khu Reserve. Ch\u1EA1m Tile trong Reserve \u0111\u1EC3 \u0111\u01B0a l\u1EA1i
       Tray."
+    unlockText: "C\u1EA5t t\u1ED1i \u0111a 3 Tile\nv\xE0o khu Reserve!"
     unlockLevel: 8
     price: 300
     amountPerPurchase: 3
@@ -198,6 +212,7 @@ MonoBehaviour:
     displayName: Magic Match
     description: "T\u1EF1 \u0111\u1ED9ng ho\xE0n th\xE0nh m\u1ED9t b\u1ED9 Match
       3, l\u1EA5y c\u1EA3 Tile b\u1ECB che. Nh\u1EADn Herb nh\u01B0 gh\xE9p th\u01B0\u1EDDng."
+    unlockText: "T\u1EF1 \u0111\u1ED9ng gh\xE9p\nm\u1ED9t b\u1ED9 3 Tile!"
     unlockLevel: 9
     price: 240
     amountPerPurchase: 3
@@ -206,6 +221,7 @@ MonoBehaviour:
     displayName: Extra Slot
     description: "Tray t\u0103ng t\u1EEB 7 l\xEAn 8 \xF4 \u0111\u1EBFn h\u1EBFt Level.
       M\u1ED7i Level d\xF9ng 1 l\u1EA7n."
+    unlockText: "Th\xEAm 1 \xF4 ch\u1EE9a\ncho Tray!"
     unlockLevel: 10
     price: 450
     amountPerPurchase: 3

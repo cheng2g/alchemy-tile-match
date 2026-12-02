@@ -33,6 +33,8 @@ namespace AlchemyTileMatch.EditorTools
         public const string PlayTriangle = Folder + "/UI_Gen_PlayTriangle.png";
         /// <summary>Túi xu cắt từ ảnh Figma ICO_Coins_Pack_Bag (ảnh gốc gồm 4 icon; Figma chỉ hiện góc trên-trái).</summary>
         public const string CoinsBagCrop = Folder + "/UI_Gen_CoinsBag.png";
+        /// <summary>Ổ khóa nhỏ cho tab điều hướng chưa mở (vàng viền nâu, theo phong cách bo tròn của game).</summary>
+        public const string LockIcon = Folder + "/UI_Gen_Lock.png";
 
         private struct Layer
         {
@@ -109,6 +111,7 @@ namespace AlchemyTileMatch.EditorTools
                 new Layer(5, 17, Hex("#6cc04a"), Hex("#3f8c2a")));
             Write(CreamCircle, 128, 128, 0, new Layer(0, 64, Hex("#fff5cf"), Hex("#f1dfa6")));
             WritePlayTriangle(PlayTriangle, 108, 120, Hex("#fff7d6"));
+            WriteLock(LockIcon, 96, 112);
             CropFromTop(UiArt.CoinsBag, CoinsBagCrop, 50, 0, 580, 620);
             AssetDatabase.Refresh();
             Configure();
@@ -136,6 +139,7 @@ namespace AlchemyTileMatch.EditorTools
             SetBorder(CreamCircle, 0);
             SetBorder(PlayTriangle, 0);
             SetBorder(CoinsBagCrop, 0);
+            SetBorder(LockIcon, 0);
         }
 
         /// <summary>Cắt vùng (x, y tính từ đỉnh, w, h) của ảnh nguồn ra file mới; ảnh nguồn giữ nguyên.</summary>
@@ -211,6 +215,48 @@ namespace AlchemyTileMatch.EditorTools
                 pixels[y * width + x] = col;
             }
             Save(path, width, height, pixels);
+        }
+
+        /// <summary>
+        /// Ổ khóa: quai (vòng cung + 2 chân) màu kem viền nâu, thân bo tròn vàng gradient viền nâu, lỗ khóa nâu đậm.
+        /// Toạ độ tính từ đỉnh ảnh xuống.
+        /// </summary>
+        private static void WriteLock(string path, int width, int height)
+        {
+            Color outline = Hex("#7a4a12"), shackle = Hex("#fff1c4"), top = Hex("#ffd86b"), bottom = Hex("#d99a2c"),
+                shine = new Color(1f, 1f, 1f, 0.55f), hole = Hex("#5a3208");
+            const float cx = 48f, cy = 44f, ring = 20.5f;
+            var pixels = new Color[width * height];
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                float px = x + 0.5f, py = height - (y + 0.5f);
+                // Quai: nửa vòng trên + hai chân thẳng xuống thân.
+                float shackleDist = py < cy
+                    ? Mathf.Abs(Vector2.Distance(new Vector2(px, py), new Vector2(cx, cy)) - ring)
+                    : Mathf.Min(Mathf.Abs(px - (cx - ring)), Mathf.Abs(px - (cx + ring)));
+                if (py > 62f) shackleDist = 99f;
+                Color col = Color.clear;
+                col = Blend(col, WithAlpha(outline, Mathf.Clamp01(0.5f - (shackleDist - 8.5f))));
+                col = Blend(col, WithAlpha(shackle, Mathf.Clamp01(0.5f - (shackleDist - 4.5f))));
+                // Thân.
+                col = Blend(col, WithAlpha(outline, RoundedRectCoverage(px, py, 10f, 50f, 86f, 108f, 18f)));
+                col = Blend(col, WithAlpha(Color.Lerp(top, bottom, Mathf.InverseLerp(55f, 103f, py)),
+                    RoundedRectCoverage(px, py, 15f, 55f, 81f, 103f, 13f)));
+                col = Blend(col, WithAlpha(shine, RoundedRectCoverage(px, py, 22f, 60f, 74f, 67f, 3.5f)));
+                // Lỗ khóa: tròn + khe.
+                float keyHead = Mathf.Clamp01(0.5f - (Vector2.Distance(new Vector2(px, py), new Vector2(cx, 79f)) - 7f));
+                float keySlot = RoundedRectCoverage(px, py, cx - 3.5f, 80f, cx + 3.5f, 95f, 3.5f);
+                col = Blend(col, WithAlpha(hole, Mathf.Max(keyHead, keySlot)));
+                pixels[y * width + x] = col;
+            }
+            Save(path, width, height, pixels);
+        }
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            color.a *= alpha;
+            return color;
         }
 
         /// <summary>Khoảng cách có dấu tới cạnh (dương = phía trong tam giác theo chiều ngược kim đồng hồ).</summary>
