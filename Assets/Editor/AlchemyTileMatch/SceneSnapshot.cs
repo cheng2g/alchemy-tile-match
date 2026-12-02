@@ -24,6 +24,14 @@ namespace AlchemyTileMatch.EditorTools
             // Người chơi mới: Workshop và Ranking đang khóa (không có save trong Editor = chưa thắng Level nào).
             Capture(SceneNames.MainMenu, "NavLocked", null, null,
                 () => Object.FindFirstObjectByType<NavigationBarView>()?.RefreshLocks());
+            // Chuyển động đổi tab (Home → Shop) ở 5 khoảnh khắc: ô xanh ↔ nhà vàng.
+            for (int step = 0; step <= 4; step++)
+            {
+                float t = step / 4f;
+                Capture(SceneNames.MainMenu, "NavMorph" + step, null, null, () =>
+                    Object.FindFirstObjectByType<NavigationBarView>()
+                        ?.PreviewTransition(NavigationBarView.Destination.Home, NavigationBarView.Destination.Shop, t));
+            }
             Capture(SceneNames.Store);
             Capture(SceneNames.Workshop, "Brew", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Inventory", "WorkshopCanvas/BrewPanel", "WorkshopCanvas/InventoryPanel");

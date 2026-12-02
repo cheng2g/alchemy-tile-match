@@ -42,6 +42,12 @@ namespace AlchemyTileMatch
         [Tooltip("Tile vừa hết bị che: lớp tối mờ dần về 0 trong thời gian này (ease-out).")]
         [Min(0f)] public float tileRevealDuration = 0.25f;
 
+        [Header("1.6 Chuyển tab thanh điều hướng")]
+        [Tooltip("Tab cũ: nhà vàng → ô xanh; tab mới: ô xanh → nhà vàng (mái nâng lên dần), icon hạ/nhô theo (ease-out).")]
+        [Min(0f)] public float navMorphDuration = 0.28f;
+        [Tooltip("Phần đầu của chuyển động (0–1) dùng để đổi màu xanh ↔ vàng; phần còn lại chỉ nâng/hạ mái.")]
+        [Range(0.05f, 1f)] public float navColorBlendEnd = 0.45f;
+
         [Header("1.3 Popup (mọi popup)")]
         [Tooltip("Nền tối: alpha 0 → alpha gốc (ease-out).")]
         [Min(0f)] public float popupOverlayInDuration = 0.40f;

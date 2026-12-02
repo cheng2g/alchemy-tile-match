@@ -99,7 +99,8 @@ namespace AlchemyTileMatch
             workshop = new WorkshopService(database, progress);
             progress.Changed += RefreshAll;
 
-            if (navigationBar != null) navigationBar.WorkshopTabRequested = ShowTab;
+            // Người chơi bấm tab Workshop/Inventory trên thanh điều hướng: đổi nội dung kèm chuyển động của thanh (02/12/2026).
+            if (navigationBar != null) navigationBar.WorkshopTabRequested = tab => ShowTab(tab, true);
             moreIngredientsButton?.onClick.AddListener(ScrollIngredients);
             shopNavButton?.onClick.AddListener(() => GameServices.Scenes.Load(SceneNames.Store));
             workshopNavButton?.onClick.AddListener(() => ShowTab(WorkshopTab.Brew));
@@ -132,14 +133,15 @@ namespace AlchemyTileMatch
         }
 
         /// <summary>Chuyển giữa màn Workshop (Brew) và Inventory, tô sáng nút tương ứng ở thanh dưới.</summary>
-        public void ShowTab(WorkshopTab tab)
+        public void ShowTab(WorkshopTab tab, bool animateNavigation = false)
         {
             currentTab = tab;
             brewPanel?.SetActive(tab == WorkshopTab.Brew);
             inventoryPanel?.SetActive(tab == WorkshopTab.Inventory);
             SetNavColor(workshopNavButton, tab == WorkshopTab.Brew);
             SetNavColor(inventoryNavButton, tab == WorkshopTab.Inventory);
-            navigationBar?.SetSelected(tab == WorkshopTab.Brew ? NavigationBarView.Destination.Workshop : NavigationBarView.Destination.Inventory);
+            navigationBar?.SetSelected(tab == WorkshopTab.Brew ? NavigationBarView.Destination.Workshop : NavigationBarView.Destination.Inventory,
+                animateNavigation);
             if (tab != WorkshopTab.Brew) CloseRecipes();
             RefreshAll();
         }

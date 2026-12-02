@@ -501,6 +501,48 @@ namespace AlchemyTileMatch.Tests
             Assert.IsTrue(Object.FindFirstObjectByType<MessagePopup>().IsOpen, "G4: Ranking hiện popup Sắp có");
         }
 
+        /// <summary>Chuyển tab có chuyển động: tab cũ biến về ô xanh, tab mới biến thành nhà vàng, rồi mới nạp scene khác.</summary>
+        [UnityTest]
+        public IEnumerator N_NavigationTabs_MorphBetweenSquareAndHouse()
+        {
+            GameServices.Progress.SetCurrentLevelForDebug(6);
+            yield return Load(SceneNames.MainMenu);
+            var nav = Object.FindFirstObjectByType<NavigationBarView>();
+            Assert.AreEqual(NavigationBarView.Destination.Home, nav.SelectedDestination);
+            Assert.AreEqual(1f, nav.GetTabProgress(NavigationBarView.Destination.Home), 1e-3f, "Home đang là nhà vàng");
+            Assert.AreEqual(0f, nav.GetTabProgress(NavigationBarView.Destination.Shop), 1e-3f, "Shop đang là ô xanh");
+
+            nav.Go(NavigationBarView.Destination.Shop);
+            yield return Wait(0.1f);
+            float shop = nav.GetTabProgress(NavigationBarView.Destination.Shop);
+            float home = nav.GetTabProgress(NavigationBarView.Destination.Home);
+            Assert.That(shop > 0.05f && shop < 0.95f, $"Shop đang biến thành nhà ({shop:0.00})");
+            Assert.That(home > 0.05f && home < 0.95f, $"Home đang biến về ô xanh ({home:0.00})");
+            Assert.AreEqual(SceneNames.MainMenu, SceneManager.GetActiveScene().name, "Chưa sang scene khác khi chuyển động còn chạy");
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Store, 3f);
+            Assert.AreEqual(SceneNames.Store, SceneManager.GetActiveScene().name, "Chuyển động xong thì nạp Store");
+            yield return null;
+            yield return null;
+            var storeNav = Object.FindFirstObjectByType<NavigationBarView>();
+            Assert.AreEqual(1f, storeNav.GetTabProgress(NavigationBarView.Destination.Shop), 1e-3f, "Scene mới bắt đầu ở đúng trạng thái đích");
+
+            // Trong cùng scene Workshop: Workshop ↔ Inventory đổi nội dung kèm chuyển động.
+            WorkshopNavigation.RequestedTab = WorkshopTab.Brew;
+            yield return Load(SceneNames.Workshop);
+            var workshopNav = Object.FindFirstObjectByType<NavigationBarView>();
+            var controller = Object.FindFirstObjectByType<WorkshopController>();
+            Assert.AreEqual(1f, workshopNav.GetTabProgress(NavigationBarView.Destination.Workshop), 1e-3f);
+            workshopNav.Go(NavigationBarView.Destination.Inventory);
+            yield return Wait(0.1f);
+            float inventory = workshopNav.GetTabProgress(NavigationBarView.Destination.Inventory);
+            Assert.That(inventory > 0.05f && inventory < 0.95f, $"Inventory đang biến thành nhà ({inventory:0.00})");
+            yield return Wait(0.5f);
+            Assert.AreEqual(1f, workshopNav.GetTabProgress(NavigationBarView.Destination.Inventory), 1e-3f);
+            Assert.AreEqual(0f, workshopNav.GetTabProgress(NavigationBarView.Destination.Workshop), 1e-3f);
+            Assert.AreEqual(WorkshopTab.Inventory, controller.CurrentTab);
+            Assert.AreEqual(SceneNames.Workshop, SceneManager.GetActiveScene().name, "Vẫn ở scene Workshop");
+        }
+
         // ================= H. Cài đặt =================
 
         [UnityTest]
