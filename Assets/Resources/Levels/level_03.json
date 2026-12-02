@@ -1,216 +1,24 @@
 {
   "levelId": 3,
-  "levelName": "Vital Root",
+  "levelName": "Luyện tập mở layer",
   "tiles": [
-    {
-      "id": "L03_2_01",
-      "herb": "Moon Mint",
-      "layer": 2,
-      "x": -300,
-      "y": 285
-    },
-    {
-      "id": "L03_2_02",
-      "herb": "Dawn Flower",
-      "layer": 2,
-      "x": -150,
-      "y": 285
-    },
-    {
-      "id": "L03_2_03",
-      "herb": "Moon Mint",
-      "layer": 2,
-      "x": 0,
-      "y": 285
-    },
-    {
-      "id": "L03_2_04",
-      "herb": "Dawn Flower",
-      "layer": 2,
-      "x": 150,
-      "y": 285
-    },
-    {
-      "id": "L03_2_05",
-      "herb": "Moon Mint",
-      "layer": 2,
-      "x": 300,
-      "y": 285
-    },
-    {
-      "id": "L03_2_06",
-      "herb": "Dawn Flower",
-      "layer": 2,
-      "x": -300,
-      "y": 95
-    },
-    {
-      "id": "L03_1_01",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": -300,
-      "y": 285
-    },
-    {
-      "id": "L03_1_02",
-      "herb": "Vital Root",
-      "layer": 1,
-      "x": -150,
-      "y": 285
-    },
-    {
-      "id": "L03_1_03",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": 0,
-      "y": 285
-    },
-    {
-      "id": "L03_1_04",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": 150,
-      "y": 285
-    },
-    {
-      "id": "L03_1_05",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": 300,
-      "y": 285
-    },
-    {
-      "id": "L03_1_06",
-      "herb": "Vital Root",
-      "layer": 1,
-      "x": -300,
-      "y": 95
-    },
-    {
-      "id": "L03_1_07",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": -150,
-      "y": 95
-    },
-    {
-      "id": "L03_1_08",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": 0,
-      "y": 95
-    },
-    {
-      "id": "L03_1_09",
-      "herb": "Crystal Dew",
-      "layer": 1,
-      "x": 150,
-      "y": 95
-    },
-    {
-      "id": "L03_1_10",
-      "herb": "Vital Root",
-      "layer": 1,
-      "x": 300,
-      "y": 95
-    },
-    {
-      "id": "L03_1_11",
-      "herb": "Moon Mint",
-      "layer": 1,
-      "x": -300,
-      "y": -95
-    },
-    {
-      "id": "L03_1_12",
-      "herb": "Dawn Flower",
-      "layer": 1,
-      "x": -150,
-      "y": -95
-    },
-    {
-      "id": "L03_0_01",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": -300,
-      "y": 285
-    },
-    {
-      "id": "L03_0_02",
-      "herb": "Vital Root",
-      "layer": 0,
-      "x": -150,
-      "y": 285
-    },
-    {
-      "id": "L03_0_03",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": 0,
-      "y": 285
-    },
-    {
-      "id": "L03_0_04",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": 150,
-      "y": 285
-    },
-    {
-      "id": "L03_0_05",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": 300,
-      "y": 285
-    },
-    {
-      "id": "L03_0_06",
-      "herb": "Vital Root",
-      "layer": 0,
-      "x": -300,
-      "y": 95
-    },
-    {
-      "id": "L03_0_07",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": -150,
-      "y": 95
-    },
-    {
-      "id": "L03_0_08",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": 0,
-      "y": 95
-    },
-    {
-      "id": "L03_0_09",
-      "herb": "Crystal Dew",
-      "layer": 0,
-      "x": 150,
-      "y": 95
-    },
-    {
-      "id": "L03_0_10",
-      "herb": "Vital Root",
-      "layer": 0,
-      "x": 300,
-      "y": 95
-    },
-    {
-      "id": "L03_0_11",
-      "herb": "Moon Mint",
-      "layer": 0,
-      "x": -300,
-      "y": -95
-    },
-    {
-      "id": "L03_0_12",
-      "herb": "Dawn Flower",
-      "layer": 0,
-      "x": -150,
-      "y": -95
-    }
+    { "id": "L03_T01", "herb": "Crystal Dew", "layer": 0, "x": -375, "y": 285 },
+    { "id": "L03_T02", "herb": "Turmeric", "layer": 0, "x": -225, "y": 285 },
+    { "id": "L03_T03", "herb": "Turmeric", "layer": 0, "x": 225, "y": 285 },
+    { "id": "L03_T04", "herb": "Crystal Dew", "layer": 0, "x": 375, "y": 285 },
+    { "id": "L03_T05", "herb": "Vital Root", "layer": 0, "x": -225, "y": 95 },
+    { "id": "L03_T06", "herb": "Vital Root", "layer": 0, "x": 225, "y": 95 },
+    { "id": "L03_T07", "herb": "Turmeric", "layer": 0, "x": 0, "y": -285 },
+    { "id": "L03_T08", "herb": "Crystal Dew", "layer": 1, "x": -300, "y": 190 },
+    { "id": "L03_T09", "herb": "Turmeric", "layer": 1, "x": -150, "y": 190 },
+    { "id": "L03_T10", "herb": "Turmeric", "layer": 1, "x": 150, "y": 190 },
+    { "id": "L03_T11", "herb": "Crystal Dew", "layer": 1, "x": 300, "y": 190 },
+    { "id": "L03_T12", "herb": "Crystal Dew", "layer": 1, "x": -300, "y": 0 },
+    { "id": "L03_T13", "herb": "Vital Root", "layer": 1, "x": -150, "y": 0 },
+    { "id": "L03_T14", "herb": "Vital Root", "layer": 1, "x": 150, "y": 0 },
+    { "id": "L03_T15", "herb": "Crystal Dew", "layer": 1, "x": 300, "y": 0 },
+    { "id": "L03_T16", "herb": "Vital Root", "layer": 1, "x": -150, "y": -285 },
+    { "id": "L03_T17", "herb": "Turmeric", "layer": 1, "x": 0, "y": -285 },
+    { "id": "L03_T18", "herb": "Vital Root", "layer": 1, "x": 150, "y": -285 }
   ]
 }

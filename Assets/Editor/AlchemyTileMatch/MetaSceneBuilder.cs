@@ -98,8 +98,7 @@ namespace AlchemyTileMatch.EditorTools
                 27f, 0f, 104f, 104f);
             Button daily = Shortcut(shortcuts, "DailyTasks", "Nhiệm vụ", GameDatabaseBuilder.FindSprite("ICO_DailyTasks_Scroll"),
                 0f, 151.36f, 29f, 4f, 100f, 100f);
-            AddComingSoon(login, "Phần thưởng đăng nhập", popup);
-            AddComingSoon(daily, "Nhiệm vụ hằng ngày", popup);
+            EngagementSceneBuilder.EnsureRewardIconSet();
 
             // Nhãn Level + nút Play (Figma "Home / Play" tại 201,1192; nhãn Level ở trên 86 px).
             Image badge = Sliced(canvas, "LevelBadge", UiArt.Load(ProceduralUiSprites.CreamBadge), 331f, 1140f, 280f, 68f);
@@ -121,6 +120,9 @@ namespace AlchemyTileMatch.EditorTools
 
             CreateNav(canvas, NavigationBarView.Destination.Home, popup);
             CreateHeader(canvas, popup, settings);
+            // Điểm danh / Nhiệm vụ hằng ngày: popup phủ cả thanh điều hướng, mở từ hai nút tắt bên phải.
+            EngagementSceneBuilder.CreateLoginRewardPopup(canvas, login);
+            EngagementSceneBuilder.CreateDailyTasksPopup(canvas, daily);
             OrderPopupsLast(settings, popup);
 
             var controller = canvas.gameObject.AddComponent<MainMenuController>();

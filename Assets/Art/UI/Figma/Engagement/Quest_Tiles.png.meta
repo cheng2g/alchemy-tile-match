@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 5c9bdf2b15fae7e44b6993658a468c27
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2695472807611197681
+    second: Quest_Tiles_0
+  - first:
+      213: 4140010880284857360
+    second: Quest_Tiles_1
+  - first:
+      213: -8470051743088790039
+    second: Quest_Tiles_2
+  - first:
+      213: -8594245207171019175
+    second: Quest_Tiles_3
+  - first:
+      213: 4952779432835124374
+    second: Quest_Tiles_4
+  - first:
+      213: -8658286054738756292
+    second: Quest_Tiles_5
+  - first:
+      213: 4222368570991520006
+    second: Quest_Tiles_6
+  - first:
+      213: -5188886714988186314
+    second: Quest_Tiles_7
+  - first:
+      213: -3418811374628687599
+    second: Quest_Tiles_8
+  - first:
+      213: -6836934330964718787
+    second: Quest_Tiles_9
+  - first:
+      213: -3363329945418055268
+    second: Quest_Tiles_10
+  - first:
+      213: -7406231780056772508
+    second: Quest_Tiles_11
+  - first:
+      213: 2628400179356127396
+    second: Quest_Tiles_12
+  - first:
+      213: -5891757998988185756
+    second: Quest_Tiles_13
+  - first:
+      213: -2260003028215828672
+    second: Quest_Tiles_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quest_Tiles_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1505
+        height: 973
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f071c9043c1c79ad0800000000000000
+      internalID: -2695472807611197681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_1
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 961
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01491adf5f5447930800000000000000
+      internalID: 4140010880284857360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_2
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 967
+        width: 15
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5b300e0d4547a80800000000000000
+      internalID: -8470051743088790039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_3
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 966
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ec7f1b48b1bb880800000000000000
+      internalID: -8594245207171019175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_4
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 947
+        width: 28
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c8ff837aecbb440800000000000000
+      internalID: 4952779432835124374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_5
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 949
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3df39fe4b697d780800000000000000
+      internalID: -8658286054738756292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_6
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 941
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60929b028ddd89a30800000000000000
+      internalID: 4222368570991520006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_7
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 941
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635b26d460f5df7b0800000000000000
+      internalID: -5188886714988186314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_8
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 940
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111313d1b21fd80d0800000000000000
+      internalID: -3418811374628687599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_9
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 912
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3bcc2a13745e11a0800000000000000
+      internalID: -6836934330964718787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_10
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 919
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c914cecfb3d0351d0800000000000000
+      internalID: -3363329945418055268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_11
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 906
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460d1899f67c73990800000000000000
+      internalID: -7406231780056772508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_12
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 895
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0581a8904f97420800000000000000
+      internalID: 2628400179356127396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_13
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 780
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f2eb7d0554c3ea0800000000000000
+      internalID: -5891757998988185756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Tiles_14
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 21
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f63e7483bd2a0e0800000000000000
+      internalID: -2260003028215828672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quest_Tiles_0: -2695472807611197681
+      Quest_Tiles_1: 4140010880284857360
+      Quest_Tiles_10: -3363329945418055268
+      Quest_Tiles_11: -7406231780056772508
+      Quest_Tiles_12: 2628400179356127396
+      Quest_Tiles_13: -5891757998988185756
+      Quest_Tiles_14: -2260003028215828672
+      Quest_Tiles_2: -8470051743088790039
+      Quest_Tiles_3: -8594245207171019175
+      Quest_Tiles_4: 4952779432835124374
+      Quest_Tiles_5: -8658286054738756292
+      Quest_Tiles_6: 4222368570991520006
+      Quest_Tiles_7: -5188886714988186314
+      Quest_Tiles_8: -3418811374628687599
+      Quest_Tiles_9: -6836934330964718787
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 7510702d01bad20469977da058b59070
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3635976688796163035
+    second: Reward_Coin_0
+  - first:
+      213: 455271961035886944
+    second: Reward_Coin_1
+  - first:
+      213: 3834548080572430883
+    second: Reward_Coin_2
+  - first:
+      213: -2596809232204178743
+    second: Reward_Coin_3
+  - first:
+      213: 5779580990232362525
+    second: Reward_Coin_4
+  - first:
+      213: 6100937270905034495
+    second: Reward_Coin_5
+  - first:
+      213: 328520627443239628
+    second: Reward_Coin_6
+  - first:
+      213: 332949317618402180
+    second: Reward_Coin_7
+  - first:
+      213: 2917113044384987974
+    second: Reward_Coin_8
+  - first:
+      213: 8912672064294679795
+    second: Reward_Coin_9
+  - first:
+      213: 8710281462655683616
+    second: Reward_Coin_10
+  - first:
+      213: 3563100676242865138
+    second: Reward_Coin_11
+  - first:
+      213: -1063092151980409792
+    second: Reward_Coin_12
+  - first:
+      213: -4584989056623859925
+    second: Reward_Coin_13
+  - first:
+      213: 264518551930699685
+    second: Reward_Coin_14
+  - first:
+      213: -5854454400424062241
+    second: Reward_Coin_15
+  - first:
+      213: 2698103636083901549
+    second: Reward_Coin_16
+  - first:
+      213: 7455947349640635678
+    second: Reward_Coin_17
+  - first:
+      213: -4697464873632164340
+    second: Reward_Coin_18
+  - first:
+      213: -3270089180660483668
+    second: Reward_Coin_19
+  - first:
+      213: -4228910623880373196
+    second: Reward_Coin_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reward_Coin_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1252
+        height: 1218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52424bc377a6a8dc0800000000000000
+      internalID: -3635976688796163035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_1
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1086
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0615db9bf63715600800000000000000
+      internalID: 455271961035886944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_2
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 1093
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32afca8b92d073530800000000000000
+      internalID: 3834548080572430883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_3
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 875
+        width: 127
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cad30503c746fbd0800000000000000
+      internalID: -2596809232204178743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_4
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 928
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e76610a42353050800000000000000
+      internalID: 5779580990232362525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_5
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 891
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff65c3daf12eaa450800000000000000
+      internalID: 6100937270905034495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_6
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 843
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca842425c32f8400800000000000000
+      internalID: 328520627443239628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_7
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 440
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4838adce3afde9400800000000000000
+      internalID: 332949317618402180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_8
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 387
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bb93cbbdaab7820800000000000000
+      internalID: 2917113044384987974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 359
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4f4d7650c20bb70800000000000000
+      internalID: 8912672064294679795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_10
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 355
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c034b57d221e870800000000000000
+      internalID: 8710281462655683616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_11
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 327
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbf86adf2da27130800000000000000
+      internalID: 3563100676242865138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_12
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 320
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cb3bdf1532f31f0800000000000000
+      internalID: -1063092151980409792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_13
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 320
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27a1ecceb8de50c0800000000000000
+      internalID: -4584989056623859925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_14
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 290
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af7454b832cba300800000000000000
+      internalID: 264518551930699685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_15
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 243
+        width: 53
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd25005bdbcc0cea0800000000000000
+      internalID: -5854454400424062241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_16
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 67
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6488fb36f6917520800000000000000
+      internalID: 2698103636083901549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_17
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 77
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1568577c98d87760800000000000000
+      internalID: 7455947349640635678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 54
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06974ee5904fceb0800000000000000
+      internalID: -4697464873632164340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_19
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 63
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca932e2473f4e92d0800000000000000
+      internalID: -3270089180660483668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Coin_20
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 16
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c1cbc7134ef45c0800000000000000
+      internalID: -4228910623880373196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reward_Coin_0: -3635976688796163035
+      Reward_Coin_1: 455271961035886944
+      Reward_Coin_10: 8710281462655683616
+      Reward_Coin_11: 3563100676242865138
+      Reward_Coin_12: -1063092151980409792
+      Reward_Coin_13: -4584989056623859925
+      Reward_Coin_14: 264518551930699685
+      Reward_Coin_15: -5854454400424062241
+      Reward_Coin_16: 2698103636083901549
+      Reward_Coin_17: 7455947349640635678
+      Reward_Coin_18: -4697464873632164340
+      Reward_Coin_19: -3270089180660483668
+      Reward_Coin_2: 3834548080572430883
+      Reward_Coin_20: -4228910623880373196
+      Reward_Coin_3: -2596809232204178743
+      Reward_Coin_4: 5779580990232362525
+      Reward_Coin_5: 6100937270905034495
+      Reward_Coin_6: 328520627443239628
+      Reward_Coin_7: 332949317618402180
+      Reward_Coin_8: 2917113044384987974
+      Reward_Coin_9: 8912672064294679795
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

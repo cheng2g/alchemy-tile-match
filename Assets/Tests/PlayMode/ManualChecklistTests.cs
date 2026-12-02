@@ -188,14 +188,23 @@ namespace AlchemyTileMatch.Tests
             yield return Load(SceneNames.Gameplay);
             var controller = Object.FindFirstObjectByType<GameplayController>();
             LevelSession session = controller.Session;
-            Assert.AreEqual(LevelState.Paused, session.State, "B1: hướng dẫn làm Level tạm dừng");
-            Assert.IsTrue(Object.FindFirstObjectByType<TutorialPopup>().IsOpen, "B1: hướng dẫn hiện");
+            var tutorial = Object.FindFirstObjectByType<BoardTutorial>();
+            Assert.AreEqual(LevelState.Playing, session.State, "B1: hướng dẫn trực tiếp không tạm dừng Level");
+            Assert.IsTrue(tutorial.IsActive, "B1: bàn tay chỉ hiện ở Level 1");
+            yield return Wait(0.3f);
             Shot("B1_Tutorial");
-            Assert.IsTrue(TapLabel("Tiếp"), "B1: bước 1 → 2");
-            yield return null;
-            Assert.IsTrue(TapLabel("Đã hiểu") || TapLabel("Tiếp"), "B1: kết thúc hướng dẫn");
-            yield return Wait(0.4f);
-            Assert.AreEqual(LevelState.Playing, session.State, "B1: xem xong thì chơi tiếp");
+            for (int i = 0; i < 3; i++)
+            {
+                controller.HandleTileClicked(tutorial.CurrentTargetId);
+                yield return Wait(0.5f);
+                if (i == 0) Shot("B1_Tutorial_Step2");
+            }
+            yield return Wait(1.2f);
+            Shot("B1_Tutorial_Final");
+            yield return Wait(5f);
+            Assert.IsFalse(tutorial.IsActive, "B1: hướng dẫn kết thúc");
+            yield return WaitIdle(controller);
+            Assert.AreEqual(LevelState.Playing, session.State, "B1: xong hướng dẫn thì chơi tiếp");
 
             BoardTile first = BestTile(session);
             var sparks = Object.FindFirstObjectByType<SparkPool>();
@@ -593,7 +602,10 @@ namespace AlchemyTileMatch.Tests
             Assert.IsTrue(b1.gameObject.activeSelf && b2.gameObject.activeSelf, "I5: 2 nút dùng 2 ô dưới");
             float gap = (b1.position.y - b2.position.y) - b1.rect.height * b1.lossyScale.y;
             Assert.Greater(gap, 10f, $"I5: 2 nút phải cách nhau rõ (cách {gap:0} px)");
-            float bottomMargin = b2.position.y - b2.rect.height * b2.lossyScale.y - (panel.position.y - panel.rect.height * panel.lossyScale.y);
+            // Tâm xoay khung popup nằm giữa khung (PopupAnimator.CenterPivot), nên lấy đáy bảng từ góc dưới-trái thực tế.
+            var panelCorners = new Vector3[4];
+            panel.GetWorldCorners(panelCorners);
+            float bottomMargin = b2.position.y - b2.rect.height * b2.lossyScale.y - panelCorners[0].y;
             Assert.Greater(bottomMargin, 0f, "I5: nút dưới cùng nằm trong bảng");
             Assert.Less(bottomMargin, panel.rect.height * panel.lossyScale.y * 0.25f, "I5: nút dưới cùng sát đáy bảng");
             float bodyBottom = body.position.y - body.rect.height * body.lossyScale.y;

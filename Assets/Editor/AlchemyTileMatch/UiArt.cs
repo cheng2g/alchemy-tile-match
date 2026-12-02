@@ -33,6 +33,25 @@ namespace AlchemyTileMatch.EditorTools
         public const string UnlockAura = Folder + "/FX_Unlock_Aura.png";
         /// <summary>Khung vàng nền xanh của màn Booster Unlocked (ảnh xuất từ Figma "PNL_Booster_Unlock_Backplate", 1 sprite).</summary>
         public const string BoosterUnlockBackplate = Folder + "/UI_BoosterUnlock_Backplate.png";
+        // ----- Login Reward và Daily Tasks (ảnh xuất từ Figma 02/12/2026) -----
+        public const string EngagementFolder = Folder + "/Engagement";
+        public const string LoginBoard = EngagementFolder + "/Login_PopupBoard.png";
+        public const string RewardCoin = EngagementFolder + "/Reward_Coin.png";
+        public const string RewardUndo = EngagementFolder + "/Reward_Undo.png";
+        public const string RewardShuffle = EngagementFolder + "/Reward_Shuffle.png";
+        public const string RewardReserve = EngagementFolder + "/Reward_Reserve.png";
+        public const string RewardMagicMatch = EngagementFolder + "/Reward_MagicMatch.png";
+        public const string RewardExtraSlot = EngagementFolder + "/Reward_ExtraSlot.png";
+        public const string DailyHeader = EngagementFolder + "/Daily_Header.png";
+        public const string DailyGarden = EngagementFolder + "/Daily_Garden.png";
+        public const string DailyShelf = EngagementFolder + "/Daily_Shelf.png";
+        public const string DailyFlowerBadge = EngagementFolder + "/Daily_FlowerBadge.png";
+        public const string DailyFlowerReward = EngagementFolder + "/Daily_FlowerReward.png";
+        public const string QuestTiles = EngagementFolder + "/Quest_Tiles.png";
+        public const string QuestBackpack = EngagementFolder + "/Quest_Backpack.png";
+        public const string QuestScroll = EngagementFolder + "/Quest_Scroll.png";
+        public const string DayPennant = EngagementFolder + "/Day_Pennant.png";
+        public const string DayPennantCurrent = EngagementFolder + "/Day_PennantCurrent.png";
         public const string ArrowMore = Folder + "/UI_Arrow_More.png";
         public const string SlotEmpty = Folder + "/UI_Workshop_SlotEmpty.png";
         public const string InventoryBag = Folder + "/ICO_Inventory_Bag.png";
@@ -71,7 +90,10 @@ namespace AlchemyTileMatch.EditorTools
             foreach (string path in new[] { Tile, Tray, BackButton, SettingsButton, CloseButton, PillTeal, PillRed, PillCream,
                          SettingsToggleBack, SettingsIconSound, SettingsIconMusic, SettingsIconVibration, RecipesBook, ShopSectionFrame,
                          ShopCreamRibbon, ShopRefillRibbon, ShopDivider, CoinsBag, UnlockAura, BoosterUnlockBackplate, ArrowMore, SlotEmpty, InventoryBag, SideMenuBackplate,
-                         LoadingFrame, LoadingFill, LoadingGloss, LoadingLeadingEdge, LoadingSparkles })
+                         LoadingFrame, LoadingFill, LoadingGloss, LoadingLeadingEdge, LoadingSparkles,
+                         LoginBoard, RewardCoin, RewardUndo, RewardShuffle, RewardReserve, RewardMagicMatch, RewardExtraSlot,
+                         DailyHeader, DailyGarden, DailyShelf, DailyFlowerBadge, DailyFlowerReward,
+                         QuestTiles, QuestBackpack, QuestScroll, DayPennant, DayPennantCurrent })
             {
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
                 {

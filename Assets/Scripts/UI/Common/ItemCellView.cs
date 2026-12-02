@@ -60,6 +60,12 @@ namespace AlchemyTileMatch
             if (background != null && sprite != null) background.sprite = sprite;
         }
 
+        /// <summary>Ẩn/hiện nền ô (lưới Herb của popup Level Complete không có nền, người dùng 02/12/2026).</summary>
+        public void SetBackgroundVisible(bool visible)
+        {
+            if (background != null) background.enabled = visible;
+        }
+
         /// <summary>Gỡ sự kiện khi bị hủy.</summary>
         private void OnDestroy()
         {

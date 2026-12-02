@@ -40,7 +40,7 @@ namespace AlchemyTileMatch
     public sealed class SaveData
     {
         /// <summary>Phiên bản định dạng save hiện tại. Tăng lên khi đổi cấu trúc và thêm bước nâng cấp trong SaveSerializer.</summary>
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
 
         // Mặc định 0 để nhận ra file thiếu trường saveVersion. Save mới tạo bằng CreateNew().
         public int saveVersion;
@@ -60,6 +60,8 @@ namespace AlchemyTileMatch
         /// <summary>Booster đã hiện popup giới thiệu và đã tặng 1 lượt (chỉ 1 lần). Thêm 30/11/2026.</summary>
         public List<string> introducedBoosters = new List<string>();
         public AudioSettingsData audio = new AudioSettingsData();
+        /// <summary>Login Reward và Daily Tasks. Thêm ở save v3 (02/12/2026); save cũ thiếu trường này đọc thành trạng thái ban đầu.</summary>
+        public EngagementData engagement = new EngagementData();
 
         /// <summary>Tạo save mới cho người chơi lần đầu, dùng giá trị khởi đầu trong dữ liệu game.</summary>
         public static SaveData CreateNew(IGameCatalog catalog)

@@ -63,6 +63,20 @@ namespace AlchemyTileMatch
         /// <summary>Khoảng hở giữa đáy vùng nội dung và nút trên cùng (đơn vị Canvas).</summary>
         [SerializeField] private float bodyGapAboveButtons = 20f;
 
+        [Header("Bố cục thưởng Gold (popup thắng, Figma \"Win / Level Complete — Gold reward\")")]
+        /// <summary>Nhóm "Phần thưởng": nhãn, hàng xu, đường kẻ. Chỉ hiện ở popup thắng (ShowLevelReward).</summary>
+        [SerializeField] private GameObject rewardGroup;
+        [SerializeField] private Image rewardCoinIcon;
+        [SerializeField] private Text rewardAmountText;
+        /// <summary>Vị trí/kích thước ở chế độ thắng (đơn vị Canvas, gốc trên-trái của khung).</summary>
+        [SerializeField] private Vector2 rewardCaptionPosition;
+        [SerializeField] private Vector2 rewardGridPosition;
+        [SerializeField] private Vector2 rewardGridSize;
+        [SerializeField] private Vector2 rewardCellSize;
+        [SerializeField] private Vector2 rewardCellSpacing;
+        [SerializeField] private Vector2 rewardButtonPosition;
+        [SerializeField] private Vector2 rewardBodyPosition;
+
         [Header("Kiểu nút")]
         [SerializeField] private Sprite tealButtonSprite;
         [SerializeField] private Sprite creamButtonSprite;
@@ -72,6 +86,11 @@ namespace AlchemyTileMatch
         private static readonly Color DarkLabel = new Color(0.1f, 0.32f, 0.29f);
 
         private readonly List<ItemCellView> itemCells = new List<ItemCellView>();
+        private Vector2 captionDefaultPosition;
+        private Vector2 gridDefaultPosition;
+        private Vector2 gridDefaultSize;
+        private Vector2 gridDefaultCell;
+        private Vector2 gridDefaultSpacing;
         private Vector2 bodyDefaultPosition;
         private Vector2 bodyDefaultSize;
         private Vector2[] buttonDefaultPositions = Array.Empty<Vector2>();
@@ -110,10 +129,23 @@ namespace AlchemyTileMatch
         /// onClose = hành động nút X (null = ẩn nút X).
         /// </summary>
         public void Present(string title, string body, Sprite icon, Sprite decoration, IReadOnlyList<Item> items,
-            IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose)
+            IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose) =>
+            PresentCore(title, body, icon, decoration, items, buttonSpecs, onClose, -1);
+
+        /// <summary>
+        /// Popup thắng: nhãn "Phần thưởng" + hàng xu "+gold" (gold &lt;= 0 thì ẩn hàng xu), đường kẻ,
+        /// nhãn "Đã thu thập" + lưới Herb thu nhỏ, một nút. Chỉ popup này dùng bố cục thưởng; các popup khác giữ nguyên.
+        /// </summary>
+        public void ShowLevelReward(string title, int gold, string bodyWhenNoItems, IReadOnlyList<Item> items, ButtonSpec button) =>
+            PresentCore(title, bodyWhenNoItems, null, null, items, new[] { button }, null, Mathf.Max(0, gold));
+
+        private void PresentCore(string title, string body, Sprite icon, Sprite decoration, IReadOnlyList<Item> items,
+            IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose, int rewardGold)
         {
             if (root == null) return;
             Initialize();
+            bool rewardMode = rewardGold >= 0;
+            ApplyLayoutMode(rewardMode, rewardGold, items?.Count ?? 0);
 
             SetImage(iconImage, icon);
             SetImage(decorationImage, decoration);
@@ -123,9 +155,9 @@ namespace AlchemyTileMatch
             if (bodyText != null)
             {
                 bodyText.text = body;
-                bodyText.rectTransform.anchoredPosition = hasItems
-                    ? new Vector2(bodyDefaultPosition.x, bodyYWithItems)
-                    : bodyDefaultPosition;
+                bodyText.rectTransform.anchoredPosition = rewardMode
+                    ? rewardBodyPosition
+                    : hasItems ? new Vector2(bodyDefaultPosition.x, bodyYWithItems) : bodyDefaultPosition;
                 bodyText.rectTransform.sizeDelta = bodyDefaultSize;
                 // Không có lưới vật phẩm: vùng chữ giãn xuống sát nút trên cùng để chữ dài không bị nút đè.
                 if (!hasItems && count > 0)
@@ -149,8 +181,9 @@ namespace AlchemyTileMatch
                 bool used = i < count;
                 button.gameObject.SetActive(used);
                 if (!used) continue;
-                ((RectTransform)button.transform).anchoredPosition =
-                    SlotPosition(count, i) + new Vector2(0f, hasItems ? -buttonsDropWithItems : 0f);
+                ((RectTransform)button.transform).anchoredPosition = rewardMode
+                    ? rewardButtonPosition
+                    : SlotPosition(count, i) + new Vector2(0f, hasItems ? -buttonsDropWithItems : 0f);
 
                 ButtonSpec spec = buttonSpecs[i];
                 ApplyStyle(i, spec.Style);
@@ -164,6 +197,41 @@ namespace AlchemyTileMatch
             }
             root.transform.SetAsLastSibling();
             UIAnim.ShowOrSwapPopup(root); // animation mở; đang mở sẵn thì crossfade sang nội dung mới (ANIMATION_SPEC 1.3)
+        }
+
+        /// <summary>Độ dời xuống (đơn vị Figma 941) của khối thưởng khi chỉ có 1 hàng Herb.</summary>
+        private const float RewardBlockDropFigma = 36f;
+        private const float FigmaScale = 1080f / 941f;
+
+        /// <summary>
+        /// Bật/tắt bố cục thưởng Gold: dời nhãn "Đã thu thập" và lưới Herb sang vị trí Figma mới, đổi cỡ ô, hiện nhóm "Phần thưởng".
+        /// Tắt thì trả mọi thứ về giá trị mặc định đã lưu ở Initialize để popup khác không bị ảnh hưởng.
+        /// </summary>
+        private void ApplyLayoutMode(bool rewardMode, int gold, int itemCount)
+        {
+            if (rewardGroup != null) rewardGroup.SetActive(rewardMode);
+            // Chỉ 1 hàng Herb (tối đa 3 ô) thì cả khối nội dung dời xuống để cân giữa vùng kem (khoảng trên và dưới đều nhau);
+            // 2 hàng đã lấp gần kín vùng nên giữ nguyên.
+            float shiftY = rewardMode && itemCount > 0 && itemCount <= 3 ? -RewardBlockDropFigma * FigmaScale : 0f;
+            if (rewardGroup != null) ((RectTransform)rewardGroup.transform).anchoredPosition = new Vector2(0f, shiftY);
+            if (rewardMode)
+            {
+                if (rewardAmountText != null) rewardAmountText.text = "+" + gold;
+                // Không có Gold thì ẩn hàng xu (giữ nhãn và đường kẻ).
+                if (rewardCoinIcon != null) rewardCoinIcon.transform.parent.gameObject.SetActive(gold > 0);
+            }
+            if (itemCaption != null)
+                ((RectTransform)itemCaption.transform).anchoredPosition = rewardMode ? rewardCaptionPosition + new Vector2(0f, shiftY) : captionDefaultPosition;
+            if (itemGrid == null) return;
+            RectTransform gridRect = itemGrid;
+            gridRect.anchoredPosition = rewardMode ? rewardGridPosition + new Vector2(0f, shiftY) : gridDefaultPosition;
+            gridRect.sizeDelta = rewardMode ? rewardGridSize : gridDefaultSize;
+            GridLayoutGroup layout = itemGrid.GetComponent<GridLayoutGroup>();
+            if (layout == null) return;
+            layout.cellSize = rewardMode ? rewardCellSize : gridDefaultCell;
+            layout.spacing = rewardMode ? rewardCellSpacing : gridDefaultSpacing;
+            // Thưởng Gold: Herb căn giữa theo chiều dọc trong vùng giữa nhãn "Đã thu thập" và nút (ít Herb không bị lệch lên trên).
+            layout.childAlignment = rewardMode ? TextAnchor.MiddleCenter : TextAnchor.UpperCenter;
         }
 
         /// <summary>Ẩn popup.</summary>
@@ -200,6 +268,18 @@ namespace AlchemyTileMatch
             {
                 bodyDefaultPosition = bodyText.rectTransform.anchoredPosition;
                 bodyDefaultSize = bodyText.rectTransform.sizeDelta;
+            }
+            if (itemCaption != null) captionDefaultPosition = ((RectTransform)itemCaption.transform).anchoredPosition;
+            if (itemGrid != null)
+            {
+                gridDefaultPosition = itemGrid.anchoredPosition;
+                gridDefaultSize = itemGrid.sizeDelta;
+                GridLayoutGroup layout = itemGrid.GetComponent<GridLayoutGroup>();
+                if (layout != null)
+                {
+                    gridDefaultCell = layout.cellSize;
+                    gridDefaultSpacing = layout.spacing;
+                }
             }
             buttonDefaultPositions = new Vector2[buttons.Length];
             for (int i = 0; i < buttons.Length; i++)
@@ -247,7 +327,9 @@ namespace AlchemyTileMatch
             {
                 bool used = i < count;
                 itemCells[i].gameObject.SetActive(used);
-                if (used) itemCells[i].Set(items[i].Icon, items[i].Count, items[i].Name, null);
+                if (!used) continue;
+                itemCells[i].Set(items[i].Icon, items[i].Count, items[i].Name, null);
+                itemCells[i].SetBackgroundVisible(false); // Herb hiện trơn, không có ô nền xanh (người dùng 02/12/2026)
             }
         }
 

@@ -50,9 +50,23 @@ namespace AlchemyTileMatch
             if (overlay != null) overlayAlpha = overlay.color.a;
             if (panel != null)
             {
+                CenterPivot(panel);
                 panelGroup = panel.GetComponent<CanvasGroup>();
                 if (panelGroup == null) panelGroup = panel.gameObject.AddComponent<CanvasGroup>();
             }
+        }
+
+        /// <summary>
+        /// Đưa tâm xoay của khung popup về giữa khung mà không dời khung, để mọi popup nảy ra từ chính giữa
+        /// (khung đặt theo toạ độ Figma có tâm ở góc trên-trái nên trước đây bung ra từ góc).
+        /// </summary>
+        private static void CenterPivot(RectTransform rect)
+        {
+            if (rect.pivot == new Vector2(0.5f, 0.5f)) return;
+            Vector3 before = rect.TransformPoint(rect.rect.center);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            Vector3 after = rect.TransformPoint(rect.rect.center);
+            rect.position += before - after;
         }
 
         private void OnEnable()

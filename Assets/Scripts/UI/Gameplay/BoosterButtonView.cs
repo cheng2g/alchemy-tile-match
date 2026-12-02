@@ -16,6 +16,13 @@ namespace AlchemyTileMatch
         [Tooltip("Huy hiệu đỏ chứa số lượt; ẩn khi Booster chưa mở khóa.")]
         [SerializeField] private GameObject badge;
         [SerializeField] private Text lockText;
+        [Tooltip("Ổ khóa ở góc phải trên khi Booster chưa mở khóa (thay chữ \"Lv N\").")]
+        [SerializeField] private GameObject lockIcon;
+        [Tooltip("Nền nút, nhuộm xám khi khóa.")]
+        [SerializeField] private Image background;
+
+        [Tooltip("Vật liệu khử màu (shader AlchemyTileMatch/UI Grayscale) cho nền và icon khi khóa.")]
+        [SerializeField] private Material grayscaleMaterial;
         [SerializeField] private Image dimmer;
         [SerializeField] private Button button;
 
@@ -53,10 +60,16 @@ namespace AlchemyTileMatch
             if (countText != null) countText.text = unlocked ? count.ToString() : string.Empty;
             if (lockText != null)
             {
-                lockText.text = unlocked ? string.Empty : "Lv " + unlockLevel;
-                lockText.enabled = !unlocked;
+                lockText.text = string.Empty; // khóa được báo bằng ổ khóa, không còn chữ "Lv N"
+                lockText.enabled = false;
             }
-            if (dimmer != null) dimmer.enabled = !unlocked || count <= 0 || !usable;
+            if (lockIcon != null) lockIcon.SetActive(!unlocked);
+            // Khóa: nền và icon chuyển xám bằng vật liệu khử màu (như Figma), mở khóa: vật liệu mặc định.
+            Material locked = unlocked ? null : grayscaleMaterial;
+            if (background != null) background.material = locked;
+            if (icon != null) icon.material = locked;
+            // Khóa: nền/icon xám thay cho lớp tối; lớp tối chỉ dùng khi đã mở nhưng hết lượt hoặc không dùng được.
+            if (dimmer != null) dimmer.enabled = unlocked && (count <= 0 || !usable);
         }
 
         private void OnDestroy()

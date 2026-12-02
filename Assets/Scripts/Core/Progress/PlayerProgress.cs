@@ -21,6 +21,16 @@ namespace AlchemyTileMatch
         private bool tutorialDone;
         private long lifeRegenStartUtc;
         private AudioSettingsData audio = new AudioSettingsData();
+        private EngagementData engagement = new EngagementData();
+
+        /// <summary>
+        /// Trạng thái Login Reward và Daily Tasks. Chỉ LoginRewardService và DailyTaskService được sửa; sau khi sửa phải
+        /// gọi NotifyEngagementChanged để ghi save và cập nhật giao diện.
+        /// </summary>
+        public EngagementData Engagement => engagement;
+
+        /// <summary>Báo trạng thái Login Reward / Daily Tasks đã đổi (ghi save, cập nhật UI).</summary>
+        public void NotifyEngagementChanged() => NotifyChanged();
 
         /// <summary>Phát ra sau mỗi thay đổi hợp lệ.</summary>
         public event Action Changed;
@@ -261,6 +271,7 @@ namespace AlchemyTileMatch
                 }
             };
 
+            data.engagement = engagement.Clone();
             foreach (string id in catalog.GetIds(ItemKind.Potion))
                 if (discoveredPotions.Contains(id)) data.discoveredPotions.Add(id);
             foreach (string id in catalog.GetIds(ItemKind.Booster))
@@ -306,6 +317,8 @@ namespace AlchemyTileMatch
                 sfxVolume = Mathf.Clamp01(savedAudio.sfxVolume),
                 vibrationEnabled = savedAudio.vibrationEnabled
             };
+
+            engagement = (data.engagement ?? new EngagementData()).Sanitized();
 
             introducedBoosters.Clear();
             if (data.introducedBoosters != null)

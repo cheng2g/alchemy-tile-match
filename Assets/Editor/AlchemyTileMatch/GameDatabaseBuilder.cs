@@ -72,6 +72,7 @@ namespace AlchemyTileMatch.EditorTools
             database.EditorSetData(FinalLevel, WorkshopUnlockLevel, StartingGold, StartingBoosterCount,
                 BuildHerbs(), BuildPotions(), BuildBoosters(), LevelWinGold);
             database.EditorSetUiIcons(BuildUiIcons());
+            database.EditorSetEngagement(BuildEngagement());
 
             if (isNew) AssetDatabase.CreateAsset(database, AssetPath);
             else EditorUtility.SetDirty(database);
@@ -141,6 +142,50 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>5 Booster theo BOOSTER_SYSTEM.md mục 1. Icon chỉ có ký hiệu, cắt từ sheet Figma (BoosterIconSlicer) trong Art/Icons/Boosters.</summary>
+        /// <summary>
+        /// Số liệu Login Reward và Daily Tasks theo Figma "Login Reward" / "Daily Tasks" (người dùng chốt 02/12/2026).
+        /// Login Reward: icon từng ngày theo Figma; số lượng do mình đề xuất, người dùng đã đồng ý dùng.
+        /// Daily Tasks: người dùng chọn "mỗi ngày một bộ khác nhau" nhưng CHƯA gửi danh sách 7 ngày, nên cả 7 ngày tạm dùng
+        /// 4 nhiệm vụ trong Figma (xem TODO trong docs/DEVELOPMENT_STATUS.md). Mốc Hoa lấy theo Figma: 100, 285, 590, 810, 1100.
+        /// </summary>
+        private static EngagementConfig BuildEngagement()
+        {
+            RewardItem Gold(int n) => new RewardItem(RewardKind.Gold, n);
+            RewardItem Flower(int n) => new RewardItem(RewardKind.Flower, n);
+            RewardItem Booster(string id, int n = 1) => new RewardItem(RewardKind.Booster, n, id);
+            LoginRewardDay Day(params RewardItem[] rewards) => new LoginRewardDay { rewards = new List<RewardItem>(rewards) };
+
+            var config = new EngagementConfig();
+            config.loginDays.Add(Day(Gold(100)));
+            config.loginDays.Add(Day(Booster(BoosterIds.Undo)));
+            config.loginDays.Add(Day(Booster(BoosterIds.Shuffle)));
+            config.loginDays.Add(Day(Booster(BoosterIds.Reserve)));
+            config.loginDays.Add(Day(Booster(BoosterIds.MagicMatch)));
+            config.loginDays.Add(Day(Booster(BoosterIds.ExtraSlot)));
+            config.loginDays.Add(Day(Gold(500), Booster(BoosterIds.MagicMatch)));
+
+            for (int day = 0; day < 7; day++)
+            {
+                var tasks = new DailyTaskDay();
+                tasks.tasks.Add(new DailyTaskDefinition { id = "match_tiles", type = DailyTaskType.MatchTiles, target = 30,
+                    rewards = new List<RewardItem> { Flower(20), Booster(BoosterIds.MagicMatch) } });
+                tasks.tasks.Add(new DailyTaskDefinition { id = "complete_levels", type = DailyTaskType.CompleteLevels, target = 2,
+                    rewards = new List<RewardItem> { Flower(20), Gold(200) } });
+                tasks.tasks.Add(new DailyTaskDefinition { id = "use_booster", type = DailyTaskType.UseBooster, target = 1,
+                    rewards = new List<RewardItem> { Flower(40), Booster(BoosterIds.ExtraSlot) } });
+                tasks.tasks.Add(new DailyTaskDefinition { id = "play_level", type = DailyTaskType.PlayLevel, target = 1,
+                    rewards = new List<RewardItem> { Flower(30), Booster(BoosterIds.Shuffle) } });
+                config.taskDays.Add(tasks);
+            }
+
+            config.milestones.Add(new FlowerMilestone { flowers = 100, reward = Gold(200) });
+            config.milestones.Add(new FlowerMilestone { flowers = 285, reward = Booster(BoosterIds.ExtraSlot) });
+            config.milestones.Add(new FlowerMilestone { flowers = 590, reward = Booster(BoosterIds.Shuffle) });
+            config.milestones.Add(new FlowerMilestone { flowers = 810, reward = Booster(BoosterIds.Reserve) });
+            config.milestones.Add(new FlowerMilestone { flowers = 1100, reward = Booster(BoosterIds.Undo) });
+            return config;
+        }
+
         private static List<BoosterDefinition> BuildBoosters()
         {
             return new List<BoosterDefinition>

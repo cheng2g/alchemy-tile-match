@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad89d48bd4913e74582354ed2b216c10, type: 3}
+  m_Name: RewardIconSet
+  m_EditorClassIdentifier: AlchemyTileMatch::AlchemyTileMatch.RewardIconSet
+  gold: {fileID: 21300000, guid: 7510702d01bad20469977da058b59070, type: 3}
+  flower: {fileID: 21300000, guid: 3ffbdfc4d7a062445af2494071fe9464, type: 3}
+  boosters:
+  - boosterId: undo
+    sprite: {fileID: 21300000, guid: 2ee9881eebef65448b44b60c1c8ca7bd, type: 3}
+  - boosterId: shuffle
+    sprite: {fileID: 21300000, guid: 682bf540163483b47b2d41a42afcefcd, type: 3}
+  - boosterId: reserve
+    sprite: {fileID: 21300000, guid: 00fc2898aa2e88549a64cd67f64b8b8a, type: 3}
+  - boosterId: magic_match
+    sprite: {fileID: 21300000, guid: 1dd292b4592104040a60bbd941ec51b4, type: 3}
+  - boosterId: extra_slot
+    sprite: {fileID: 21300000, guid: cd61033044fd03748b447070a1774bd9, type: 3}
+  taskIcons:
+  - {fileID: 21300000, guid: 5c9bdf2b15fae7e44b6993658a468c27, type: 3}
+  - {fileID: 21300000, guid: b74cad143c2356144bec1c0abf5a9df4, type: 3}
+  - {fileID: 21300000, guid: 2ee9881eebef65448b44b60c1c8ca7bd, type: 3}
+  - {fileID: 21300000, guid: 02b451b0055cb114983d369529ed831b, type: 3}

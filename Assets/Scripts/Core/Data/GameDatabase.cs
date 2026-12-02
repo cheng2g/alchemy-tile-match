@@ -37,6 +37,9 @@ namespace AlchemyTileMatch
         [SerializeField] private List<PotionDefinition> potions = new List<PotionDefinition>();
         [SerializeField] private List<BoosterDefinition> boosters = new List<BoosterDefinition>();
 
+        [Header("Login Reward và Daily Tasks (người dùng chốt 02/12/2026)")]
+        [SerializeField] private EngagementConfig engagement = new EngagementConfig();
+
         [Header("Icon giao diện dùng lúc chạy (trái tim, đồng xu...)")]
         [SerializeField] private List<UiIcon> uiIcons = new List<UiIcon>();
 
@@ -64,6 +67,8 @@ namespace AlchemyTileMatch
         public IReadOnlyList<HerbDefinition> Herbs => herbs;
         public IReadOnlyList<PotionDefinition> Potions => potions;
         public IReadOnlyList<BoosterDefinition> Boosters => boosters;
+        /// <summary>Số liệu Login Reward và Daily Tasks.</summary>
+        public EngagementConfig Engagement => engagement ??= new EngagementConfig();
 
         /// <summary>Tìm Herb theo mã; trả về null nếu không có.</summary>
         public HerbDefinition GetHerb(string id)
@@ -208,7 +213,65 @@ namespace AlchemyTileMatch
                 if (booster.icon == null) warnings.Add($"Booster '{booster.id}' chưa có icon.");
             }
 
+            ValidateEngagement(boosterIds, errors, warnings);
             return errors.Count == errorCountBefore;
+        }
+
+        /// <summary>Kiểm tra số liệu Login Reward và Daily Tasks: Booster có thật, số lượng dương, mốc Hoa tăng dần.</summary>
+        private void ValidateEngagement(HashSet<string> boosterIds, List<string> errors, List<string> warnings)
+        {
+            EngagementConfig config = Engagement;
+            void CheckReward(string where, RewardItem reward)
+            {
+                if (reward == null) { errors.Add($"{where}: phần thưởng null."); return; }
+                if (reward.amount <= 0) errors.Add($"{where}: số lượng {reward.amount}.");
+                if (reward.kind == RewardKind.Booster && !boosterIds.Contains(reward.boosterId))
+                    errors.Add($"{where}: Booster không tồn tại '{reward.boosterId}'.");
+            }
+
+            if (config.loginDays.Count != 7) warnings.Add($"Login Reward có {config.loginDays.Count} ngày (Figma: 7).");
+            for (int i = 0; i < config.loginDays.Count; i++)
+            {
+                if (config.loginDays[i]?.rewards == null || config.loginDays[i].rewards.Count == 0)
+                    errors.Add($"Login Reward ngày {i + 1} không có phần thưởng.");
+                else foreach (RewardItem reward in config.loginDays[i].rewards) CheckReward($"Login Reward ngày {i + 1}", reward);
+            }
+
+            if (config.taskDays.Count != 7) warnings.Add($"Daily Tasks có {config.taskDays.Count} ngày (Figma: 7).");
+            var taskIds = new HashSet<string>();
+            for (int day = 0; day < config.taskDays.Count; day++)
+            {
+                taskIds.Clear();
+                if (config.taskDays[day]?.tasks == null) { errors.Add($"Daily Tasks ngày {day + 1} bị null."); continue; }
+                foreach (DailyTaskDefinition task in config.taskDays[day].tasks)
+                {
+                    if (task == null || string.IsNullOrWhiteSpace(task.id)) { errors.Add($"Daily Tasks ngày {day + 1}: nhiệm vụ chưa có mã."); continue; }
+                    if (!taskIds.Add(task.id)) errors.Add($"Daily Tasks ngày {day + 1}: trùng mã '{task.id}'.");
+                    if (task.target <= 0) errors.Add($"Daily Tasks ngày {day + 1}: '{task.id}' có mục tiêu {task.target}.");
+                    foreach (RewardItem reward in task.rewards) CheckReward($"Daily Tasks ngày {day + 1} '{task.id}'", reward);
+                }
+            }
+
+            int previous = 0;
+            for (int i = 0; i < config.milestones.Count; i++)
+            {
+                FlowerMilestone milestone = config.milestones[i];
+                if (milestone == null) { errors.Add($"Mốc Hoa #{i} bị null."); continue; }
+                if (milestone.flowers <= previous) errors.Add($"Mốc Hoa #{i} ({milestone.flowers}) phải lớn hơn mốc trước ({previous}).");
+                previous = milestone.flowers;
+                CheckReward($"Mốc Hoa {milestone.flowers}", milestone.reward);
+            }
+
+            // Tổng Hoa tối đa trong tuần phải đủ để chạm mốc cuối, không thì mốc đó không bao giờ mở được.
+            int maxFlowers = 0;
+            foreach (DailyTaskDay day in config.taskDays)
+                if (day?.tasks != null)
+                    foreach (DailyTaskDefinition task in day.tasks)
+                        if (task?.rewards != null)
+                            foreach (RewardItem reward in task.rewards)
+                                if (reward != null && reward.kind == RewardKind.Flower) maxFlowers += reward.amount;
+            if (config.milestones.Count > 0 && maxFlowers < previous)
+                warnings.Add($"Daily Tasks chỉ cho tối đa {maxFlowers} Hoa trong tuần, không đủ để mở mốc cuối ({previous}).");
         }
 
         /// <summary>Kiểm tra mã không rỗng và không trùng trong cùng bảng.</summary>
@@ -257,6 +320,9 @@ namespace AlchemyTileMatch
 #if UNITY_EDITOR
         /// <summary>Chỉ dùng cho Editor script: ghi danh sách icon giao diện.</summary>
         public void EditorSetUiIcons(List<UiIcon> icons) => uiIcons = icons ?? new List<UiIcon>();
+
+        /// <summary>Chỉ dùng cho Editor script: ghi số liệu Login Reward và Daily Tasks.</summary>
+        public void EditorSetEngagement(EngagementConfig config) => engagement = config ?? new EngagementConfig();
 
         /// <summary>Chỉ dùng cho Editor script: ghi toàn bộ dữ liệu vào asset.</summary>
         public void EditorSetData(int final, int workshopLevel, int gold, int boosterCount,

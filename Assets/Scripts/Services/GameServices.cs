@@ -19,6 +19,28 @@ namespace AlchemyTileMatch
         /// <summary>Tiến trình người chơi (lối tắt tới Save.Progress).</summary>
         public static PlayerProgress Progress => Save?.Progress;
 
+        /// <summary>Login Reward 7 ngày (dùng cùng Save.Progress).</summary>
+        public static LoginRewardService LoginReward { get; private set; }
+        /// <summary>Daily Tasks theo tuần 7 ngày (dùng cùng Save.Progress).</summary>
+        public static DailyTaskService DailyTasks { get; private set; }
+
+        private static System.Func<System.DateTime> clock;
+
+        /// <summary>Tạo lại hai dịch vụ gắn với Save/Progress hiện tại (gọi mỗi khi Save được thay).</summary>
+        private static void BuildEngagementServices()
+        {
+            LoginReward = new LoginRewardService(Database, Progress, clock);
+            DailyTasks = new DailyTaskService(Database, Progress, clock);
+        }
+
+        /// <summary>CHỈ DÙNG CHO TEST: đặt đồng hồ giả (ngày hôm nay) cho Login Reward và Daily Tasks.</summary>
+        public static void UseClockForTests(System.Func<System.DateTime> now)
+        {
+            EnsureInitialized();
+            clock = now;
+            BuildEngagementServices();
+        }
+
         /// <summary>Xóa trạng thái tĩnh khi vào Play Mode (cần khi tắt Domain Reload).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -28,6 +50,9 @@ namespace AlchemyTileMatch
             Save = null;
             Scenes = null;
             Audio = null;
+            LoginReward = null;
+            DailyTasks = null;
+            clock = null;
         }
 
         /// <summary>Unity tự gọi trước khi nạp scene đầu tiên.</summary>
@@ -44,6 +69,7 @@ namespace AlchemyTileMatch
             // Khi thiếu dữ liệu game, vẫn chạy để không văng lỗi null nhưng không ghi save,
             // tránh xóa mất vật phẩm trong save thật.
             Save = new SaveService(new FileSaveStorage(), Database, databaseReady);
+            BuildEngagementServices();
             Scenes = new SceneLoader();
 
             var host = new GameObject("[GameServices]");
@@ -64,7 +90,19 @@ namespace AlchemyTileMatch
         {
             EnsureInitialized();
             Save = new SaveService(storage, Database, true);
+            BuildEngagementServices();
         }
+
+#if UNITY_EDITOR
+        /// <summary>CHỈ DÙNG CHO CÔNG CỤ CHỤP ẢNH TRONG EDITOR (Edit Mode): dựng dịch vụ với save trong bộ nhớ, không tạo GameObject.</summary>
+        public static void InitializeForEditorSnapshot()
+        {
+            IsInitialized = true;
+            LoadDatabase();
+            Save = new SaveService(new MemorySaveStorage(), Database, true);
+            BuildEngagementServices();
+        }
+#endif
 
         /// <summary>Nạp GameDatabase từ Resources và kiểm tra dữ liệu. Trả về false nếu không dùng được.</summary>
         private static bool LoadDatabase()

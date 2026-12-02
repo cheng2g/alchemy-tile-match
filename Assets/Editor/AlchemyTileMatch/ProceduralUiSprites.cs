@@ -35,6 +35,16 @@ namespace AlchemyTileMatch.EditorTools
         public const string CoinsBagCrop = Folder + "/UI_Gen_CoinsBag.png";
         /// <summary>Ổ khóa nhỏ cho tab điều hướng chưa mở (vàng viền nâu, theo phong cách bo tròn của game).</summary>
         public const string LockIcon = Folder + "/UI_Gen_Lock.png";
+        /// <summary>Hình chữ nhật bo góc trắng 9-slice, tô màu bằng Image.color (khung, thẻ, thanh của Login Reward / Daily Tasks).</summary>
+        public const string RoundRect = Folder + "/UI_Gen_RoundRect.png";
+        /// <summary>Vòng tròn xanh lá có dấu tích trắng (thẻ ngày / nhiệm vụ đã nhận).</summary>
+        public const string CheckBadge = Folder + "/UI_Gen_CheckBadge.png";
+        /// <summary>Dấu tích xanh lá viền tối (tab ngày đã nhận hết thưởng).</summary>
+        public const string CheckMark = Folder + "/UI_Gen_CheckMark.png";
+        /// <summary>Bàn tay chỉ của hướng dẫn chơi: đầu ngón trỏ ở (0.38, 0.95) của ảnh.</summary>
+        public const string HandPointer = Folder + "/UI_Gen_HandPointer.png";
+        /// <summary>Bán kính góc (pixel ảnh) của RoundRect; Image.pixelsPerUnitMultiplier = RoundRectCorner / bán kính cần (px Canvas).</summary>
+        public const float RoundRectCorner = 56f;
 
         private struct Layer
         {
@@ -112,6 +122,10 @@ namespace AlchemyTileMatch.EditorTools
             Write(CreamCircle, 128, 128, 0, new Layer(0, 64, Hex("#fff5cf"), Hex("#f1dfa6")));
             WritePlayTriangle(PlayTriangle, 108, 120, Hex("#fff7d6"));
             WriteLock(LockIcon, 96, 112);
+            Write(RoundRect, 128, 128, RoundRectCorner, new Layer(0, RoundRectCorner, Color.white, Color.white));
+            WriteCheck(CheckBadge, 96, true);
+            WriteCheck(CheckMark, 96, false);
+            WriteHand(HandPointer, 192);
             CropFromTop(UiArt.CoinsBag, CoinsBagCrop, 50, 0, 580, 620);
             AssetDatabase.Refresh();
             Configure();
@@ -140,6 +154,10 @@ namespace AlchemyTileMatch.EditorTools
             SetBorder(PlayTriangle, 0);
             SetBorder(CoinsBagCrop, 0);
             SetBorder(LockIcon, 0);
+            SetBorder(RoundRect, RoundRectCorner);
+            SetBorder(CheckBadge, 0);
+            SetBorder(CheckMark, 0);
+            SetBorder(HandPointer, 0);
         }
 
         /// <summary>Cắt vùng (x, y tính từ đỉnh, w, h) của ảnh nguồn ra file mới; ảnh nguồn giữ nguyên.</summary>
@@ -251,6 +269,84 @@ namespace AlchemyTileMatch.EditorTools
                 pixels[y * width + x] = col;
             }
             Save(path, width, height, pixels);
+        }
+
+        /// <summary>
+        /// Dấu tích: withCircle = vòng tròn xanh lá (#4cc82f, viền #2f8d1e) có dấu tích trắng;
+        /// không có vòng = dấu tích xanh lá (#6bd41f) viền tối cho dễ thấy trên nền xanh.
+        /// </summary>
+        private static void WriteCheck(string path, int size, bool withCircle)
+        {
+            Vector2 a = new Vector2(0.27f, 0.50f), b = new Vector2(0.43f, 0.34f), c = new Vector2(0.74f, 0.70f);
+            Color green = Hex("#4cc82f"), darkGreen = Hex("#2f8d1e"), plain = Hex("#6bd41f");
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                Vector2 p = new Vector2((x + 0.5f) / size, (y + 0.5f) / size);
+                float segment = Mathf.Min(DistanceToSegment(p, a, b), DistanceToSegment(p, b, c));
+                float half = withCircle ? 0.075f : 0.085f;
+                float tick = Mathf.Clamp01((half - segment) * size + 0.5f);
+                float outer = Mathf.Clamp01((half + 0.04f - segment) * size + 0.5f);
+                Color color = Color.clear;
+                if (withCircle)
+                {
+                    float radius = Vector2.Distance(p, new Vector2(0.5f, 0.5f));
+                    color = Blend(color, WithAlpha(darkGreen, Mathf.Clamp01((0.49f - radius) * size + 0.5f)));
+                    color = Blend(color, WithAlpha(green, Mathf.Clamp01((0.44f - radius) * size + 0.5f)));
+                    color = Blend(color, WithAlpha(Color.white, tick));
+                }
+                else
+                {
+                    color = Blend(color, WithAlpha(darkGreen, outer));
+                    color = Blend(color, WithAlpha(plain, tick));
+                }
+                pixels[y * size + x] = color;
+            }
+            Save(path, size, size, pixels);
+        }
+
+        /// <summary>
+        /// Bàn tay hoạt hình chỉ lên: lòng bàn tay bo tròn, ngón trỏ duỗi, ngón cái và 2 đốt ngón gập; nền kem #fff3df, viền nâu #7a4a1d.
+        /// </summary>
+        private static void WriteHand(string path, int size)
+        {
+            Color fill = Hex("#fff3df"), outline = Hex("#7a4a1d");
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                Vector2 p = new Vector2((x + 0.5f) / size, (y + 0.5f) / size);
+                // Bàn tay chỉ: nắm tay, ngón trỏ giơ thẳng lên, 3 ngón còn lại gập thành các mấu tròn chồng nhau bên phải,
+                // ngón cái ép chéo phía trước nắm tay. Mỗi bộ phận có viền riêng, vẽ chồng từ sau ra trước nên tự có nếp ngăn.
+                Color color = Color.clear;
+                void Part(float d)
+                {
+                    color = Blend(color, WithAlpha(outline, Mathf.Clamp01(0.5f - (d - 0.02f) * size)));
+                    color = Blend(color, WithAlpha(fill, Mathf.Clamp01(0.5f - d * size)));
+                }
+                Part(RoundBoxDistance(p, new Vector2(0.52f, 0.30f), new Vector2(0.30f, 0.24f), 0.14f));       // nắm tay
+                Part(Vector2.Distance(p, new Vector2(0.74f, 0.50f)) - 0.075f);                                // ngón út gập
+                Part(Vector2.Distance(p, new Vector2(0.63f, 0.54f)) - 0.08f);                                 // ngón áp út gập
+                Part(Vector2.Distance(p, new Vector2(0.52f, 0.56f)) - 0.085f);                                // ngón giữa gập
+                Part(DistanceToSegment(p, new Vector2(0.37f, 0.45f), new Vector2(0.37f, 0.87f)) - 0.075f);    // ngón trỏ giơ lên
+                Part(DistanceToSegment(p, new Vector2(0.30f, 0.21f), new Vector2(0.40f, 0.31f)) - 0.095f);    // ngón cái
+                pixels[y * size + x] = color;
+            }
+            Save(path, size, size, pixels);
+        }
+
+        private static float RoundBoxDistance(Vector2 p, Vector2 center, Vector2 half, float radius)
+        {
+            Vector2 q = new Vector2(Mathf.Abs(p.x - center.x), Mathf.Abs(p.y - center.y)) - (half - new Vector2(radius, radius));
+            return new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - radius;
+        }
+
+        private static float DistanceToSegment(Vector2 p, Vector2 from, Vector2 to)
+        {
+            Vector2 edge = to - from;
+            float t = Mathf.Clamp01(Vector2.Dot(p - from, edge) / edge.sqrMagnitude);
+            return Vector2.Distance(p, from + edge * t);
         }
 
         private static Color WithAlpha(Color color, float alpha)

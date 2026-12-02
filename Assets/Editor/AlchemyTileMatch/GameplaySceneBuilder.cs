@@ -169,7 +169,6 @@ namespace AlchemyTileMatch.EditorTools
             sparkSerialized.ApplyModifiedPropertiesWithoutUndo();
 
             MessagePopup popup = CreatePopup(canvas);
-            TutorialPopup tutorial = CreateTutorialPopup(canvas);
             BoosterUnlockPopup boosterUnlock = CreateBoosterUnlockPopup(canvas);
 
             var controller = canvas.gameObject.AddComponent<GameplayController>();
@@ -188,7 +187,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("pauseButton").objectReferenceValue = pause;
             serialized.FindProperty("backButton").objectReferenceValue = back;
             serialized.FindProperty("lifeBrokenIcon").objectReferenceValue = GameDatabaseBuilder.FindSprite("ICO_Life_Broken");
-            serialized.FindProperty("tutorialPopup").objectReferenceValue = tutorial;
+            serialized.FindProperty("boardTutorial").objectReferenceValue = CreateBoardTutorial(canvas);
             serialized.FindProperty("boosterUnlockPopup").objectReferenceValue = boosterUnlock;
             SerializedProperty reserveProperty = serialized.FindProperty("reserveSlots");
             reserveProperty.arraySize = reserveSlots.Length;
@@ -271,8 +270,23 @@ namespace AlchemyTileMatch.EditorTools
             Text lockText = SceneBuilder.CreateText(rect, "Lock", "", 34, FontStyle.Bold);
             SceneBuilder.Stretch(lockText.rectTransform);
 
+            // Ổ khóa góc phải trên (dùng lại UI_Gen_Lock như thanh điều hướng); chỉ hiện khi Booster chưa mở khóa.
+            RectTransform lockRect = CreateRect(rect, "LockIcon");
+            lockRect.anchorMin = lockRect.anchorMax = new Vector2(1f, 1f);
+            lockRect.pivot = new Vector2(0.5f, 0.5f);
+            lockRect.anchoredPosition = new Vector2(-14f, -6f);
+            lockRect.sizeDelta = new Vector2(52f, 60f);
+            Image lockImage = lockRect.gameObject.AddComponent<Image>();
+            lockImage.sprite = UiArt.Load(ProceduralUiSprites.LockIcon);
+            lockImage.preserveAspect = true;
+            lockImage.raycastTarget = false;
+            lockRect.gameObject.SetActive(false);
+
             BoosterButtonView view = rect.gameObject.AddComponent<BoosterButtonView>();
             var serialized = new SerializedObject(view);
+            serialized.FindProperty("lockIcon").objectReferenceValue = lockRect.gameObject;
+            serialized.FindProperty("background").objectReferenceValue = background;
+            serialized.FindProperty("grayscaleMaterial").objectReferenceValue = EnsureGrayscaleMaterial();
             serialized.FindProperty("icon").objectReferenceValue = icon;
             serialized.FindProperty("nameText").objectReferenceValue = name;
             serialized.FindProperty("countText").objectReferenceValue = count;
@@ -282,6 +296,31 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("button").objectReferenceValue = button;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return view;
+        }
+
+        private const string GrayscaleMaterialPath = "Assets/Materials/UI_Grayscale.mat";
+
+        /// <summary>Vật liệu khử màu cho nút Booster khóa; tạo nếu chưa có (nền xám sáng như Figma).</summary>
+        private static Material EnsureGrayscaleMaterial()
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(GrayscaleMaterialPath);
+            Shader shader = Shader.Find("AlchemyTileMatch/UI Grayscale");
+            if (shader == null)
+            {
+                Debug.LogError("[GameplaySceneBuilder] Không tìm thấy shader AlchemyTileMatch/UI Grayscale.");
+                return material;
+            }
+            if (material == null)
+            {
+                Directory.CreateDirectory("Assets/Materials");
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, GrayscaleMaterialPath);
+            }
+            material.shader = shader;
+            material.SetFloat("_Saturation", 0f);
+            material.SetFloat("_Brightness", 1.25f);
+            EditorUtility.SetDirty(material);
+            return material;
         }
 
         /// <summary>Tạo prefab TileView nếu chưa có; đã có thì giữ nguyên.</summary>
@@ -423,8 +462,34 @@ namespace AlchemyTileMatch.EditorTools
             gridLayout.childAlignment = TextAnchor.UpperCenter;
             grid.gameObject.SetActive(false);
 
+            // Nhóm "Phần thưởng" của popup thắng (Figma "Win / Level Complete — Gold reward", toạ độ trong khung 800 × 1100):
+            // nhãn x240 y283 320×75; hàng xu x293 y368 214×92 (icon xu 92×92 + "+N" cỡ 68 #5C3300, không nền/viền); đường kẻ x140 y474 520×5.
+            RectTransform rewardGroup = FigmaUi.Place(CreateRect(panel, "RewardGroup"), 0f, 0f, 800f, 1100f);
+            Image rewardCaption = FigmaUi.Sliced(rewardGroup, "RewardCaption", UiArt.Load(ProceduralUiSprites.CreamBadge), 240f, 283f, 320f, 75f);
+            FigmaUi.Label(rewardCaption.transform, "Label", "Phần thưởng", 34f, FigmaUi.DarkBrown, 0f, 0f, 320f, 75f);
+            RectTransform coinRow = FigmaUi.Place(CreateRect(rewardGroup, "CoinRow"), 293f, 368f, 214f, 92f);
+            Image coinIcon = FigmaUi.Img(coinRow, "Coin", GameDatabaseBuilder.FindSprite("ICO_Coin"), 0f, 0f, 92f, 92f);
+            Text coinAmount = FigmaUi.Label(coinRow, "Amount", "+10", 68f, Hex("#5C3300"), 100f, 0f, 114f, 92f, false, TextAnchor.MiddleLeft);
+            coinAmount.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Image divider = FigmaUi.Sliced(rewardGroup, "Divider", UiArt.Load(ProceduralUiSprites.RoundRect), 140f, 474f, 520f, 5f,
+                ProceduralUiSprites.RoundRectCorner / (2.5f * FigmaUi.K));
+            divider.color = new Color(Hex("#EDBD45").r, Hex("#EDBD45").g, Hex("#EDBD45").b, 0.55f);
+            rewardGroup.gameObject.SetActive(false);
+
             var serialized = new SerializedObject(popup);
             serialized.FindProperty("root").objectReferenceValue = root.gameObject;
+            serialized.FindProperty("rewardGroup").objectReferenceValue = rewardGroup.gameObject;
+            serialized.FindProperty("rewardCoinIcon").objectReferenceValue = coinIcon;
+            serialized.FindProperty("rewardAmountText").objectReferenceValue = coinAmount;
+            // Chế độ thắng: "Đã thu thập" x240 y493; lưới Herb thu 86% (ô 138×157, cách ngang 29,5, cách dọc 2) x145 y576;
+            // nút "Tiếp tục" x130 y915. Toạ độ anchored = (x, -y) × K (gốc trên-trái khung).
+            serialized.FindProperty("rewardCaptionPosition").vector2Value = new Vector2(240f, -493f) * FigmaUi.K;
+            serialized.FindProperty("rewardGridPosition").vector2Value = new Vector2(145f, -576f) * FigmaUi.K;
+            serialized.FindProperty("rewardGridSize").vector2Value = new Vector2(510f, 320f) * FigmaUi.K;
+            serialized.FindProperty("rewardCellSize").vector2Value = new Vector2(138f, 157f) * FigmaUi.K;
+            serialized.FindProperty("rewardCellSpacing").vector2Value = new Vector2(29.5f, 2f) * FigmaUi.K;
+            serialized.FindProperty("rewardButtonPosition").vector2Value = new Vector2(130f, -915f) * FigmaUi.K;
+            serialized.FindProperty("rewardBodyPosition").vector2Value = new Vector2(75f, -600f) * FigmaUi.K;
             serialized.FindProperty("itemGrid").objectReferenceValue = grid;
             serialized.FindProperty("itemCaption").objectReferenceValue = caption.gameObject;
             serialized.FindProperty("itemCellPrefab").objectReferenceValue = MetaSceneBuilder.EnsureItemCellPrefab();
@@ -528,59 +593,70 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>
-        /// Hướng dẫn Level 1 (Figma "Tutorial / 1 — Select and drop", "Tutorial / 2 — Match and collect"): 2 trang, nút Tiếp / Đã hiểu.
+        /// Lớp hướng dẫn chơi trực tiếp (Level 1): vầng sáng vàng quanh Tile được chỉ, bàn tay chỉ vào Tile (ngón trỏ ở đỉnh ảnh),
+        /// bong bóng chữ kem. Nằm trên Board, dưới popup; mọi hình tắt raycast để chạm xuyên xuống Tile.
         /// </summary>
-        internal static TutorialPopup CreateTutorialPopup(RectTransform canvas)
+        internal static BoardTutorial CreateBoardTutorial(RectTransform canvas)
         {
-            RectTransform host = CreateRect(canvas, "TutorialPopup");
-            SceneBuilder.Stretch(host);
-            TutorialPopup tutorial = host.gameObject.AddComponent<TutorialPopup>();
-            RectTransform root = CreateRect(host, "Root");
-            SceneBuilder.Stretch(root);
-            root.gameObject.AddComponent<Image>().color = OverlayColor;
+            RectTransform layer = CreateRect(canvas, "TutorialLayer");
+            SceneBuilder.Stretch(layer);
+            var tutorial = layer.gameObject.AddComponent<BoardTutorial>();
 
-            RectTransform panel = FigmaUi.Place(CreateRect(root, "Panel"), 70.5f, 286f, 800f, 1100f);
-            AddPopupAnimator(root, panel);
-            ApplyPanelArt(panel.gameObject.AddComponent<Image>());
-            Text title = FigmaUi.Label(panel, "Title", "", 50f, FigmaUi.Cream, 140f, 131f, 520f, 100f, true);
-            Text counter = FigmaUi.Label(panel, "PageCounter", "1 / 2", 30f, DarkTextColor, 300f, 282f, 200f, 40f);
+            // Lớp phủ đen 4 mảnh (trên, dưới, trái, phải) chừa ô sáng quanh Tile được chỉ; BoardTutorial đặt kích thước mỗi khung hình.
+            var dimPieces = new RectTransform[4];
+            string[] dimNames = { "DimTop", "DimBottom", "DimLeft", "DimRight" };
+            for (int i = 0; i < 4; i++)
+            {
+                dimPieces[i] = CreateRect(layer, dimNames[i]);
+                dimPieces[i].anchorMin = dimPieces[i].anchorMax = new Vector2(0.5f, 0.5f);
+                dimPieces[i].pivot = Vector2.zero;
+                Image dimImage = dimPieces[i].gameObject.AddComponent<Image>();
+                dimImage.color = new Color(0f, 0f, 0f, FigmaOverlayAlpha(0.75f));
+                dimImage.raycastTarget = false;
+                dimPieces[i].gameObject.SetActive(false);
+            }
 
-            Sprite tileArt = UiArt.Load(UiArt.Tile);
-            Sprite herb = GameDatabaseBuilder.FindSprite("ICO_H01_MoonMint");
-            Sprite tray = UiArt.Load(UiArt.Tray);
-            Color arrowColor = new Color(0.9f, 0.55f, 0.15f);
+            RectTransform ring = CreateRect(layer, "Ring");
+            ring.anchorMin = ring.anchorMax = ring.pivot = new Vector2(0.5f, 0.5f);
+            Image ringImage = ring.gameObject.AddComponent<Image>();
+            ringImage.sprite = UiArt.Load(ProceduralUiSprites.RoundRect);
+            ringImage.type = Image.Type.Sliced;
+            ringImage.pixelsPerUnitMultiplier = ProceduralUiSprites.RoundRectCorner / (28f * FigmaUi.K);
+            ringImage.color = new Color(1f, 0.85f, 0.3f, 0.38f);
+            ringImage.raycastTarget = false;
 
-            // Trang 1: chạm Tile → Tile xuống Tray.
-            RectTransform page1 = FigmaUi.Place(CreateRect(panel, "Page_1"), 0f, 320f, 800f, 560f);
-            TutorialTile(page1, tileArt, herb, 323f, 20f);
-            FigmaUi.Label(page1, "Arrow", "↓", 90f, arrowColor, 350f, 185f, 100f, 100f);
-            FigmaUi.Img(page1, "Tray", tray, 90f, 290f, 620f, 156f);
-            FigmaUi.Label(page1, "Text", "Chạm vào Tile để đưa nó xuống Tray.\nTile bị che thì chưa chọn được.", 34f, DarkTextColor,
-                60f, 450f, 680f, 100f);
+            RectTransform hand = CreateRect(layer, "Hand");
+            hand.anchorMin = hand.anchorMax = new Vector2(0.5f, 0.5f);
+            hand.pivot = new Vector2(0.37f, 0.945f); // đầu ngón trỏ nằm ở (0.37, 0.945) của ảnh
+            hand.sizeDelta = new Vector2(190f, 190f);
+            Image handImage = hand.gameObject.AddComponent<Image>();
+            handImage.sprite = UiArt.Load(ProceduralUiSprites.HandPointer);
+            handImage.preserveAspect = true;
+            handImage.raycastTarget = false;
 
-            // Trang 2: 3 Tile giống nhau → ghép, nhận Herb.
-            RectTransform page2 = FigmaUi.Place(CreateRect(panel, "Page_2"), 0f, 320f, 800f, 560f);
-            for (int i = 0; i < 3; i++) TutorialTile(page2, tileArt, herb, 150f + i * 175f, 40f);
-            FigmaUi.Label(page2, "Arrow", "↓", 90f, arrowColor, 350f, 215f, 100f, 100f);
-            FigmaUi.Img(page2, "Herb", herb, 335f, 315f, 130f, 130f);
-            FigmaUi.Label(page2, "Text", "Ghép 3 Tile giống nhau trong Tray\nđể thu thập Herb. Đừng để Tray đầy!", 34f, DarkTextColor,
-                60f, 450f, 680f, 100f);
-            page2.gameObject.SetActive(false);
-
-            Button next = FigmaUi.PillButton(panel, "NextButton", "Tiếp", FigmaUi.Pill.Teal, 130f, 900f);
+            // Bong bóng chữ dưới thanh tiêu đề, trên Board.
+            Image bubbleImage = FigmaUi.Sliced(layer, "Bubble", UiArt.Load(ProceduralUiSprites.CreamBadge), 100f, 170f, 741f, 130f);
+            Text bubbleText = FigmaUi.Label(bubbleImage.transform, "Text", "", 32f, FigmaUi.DarkBrown, 24f, 8f, 693f, 114f);
+            bubbleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            bubbleText.lineSpacing = 0.85f;
+            bubbleText.verticalOverflow = VerticalWrapMode.Truncate;
+            bubbleText.resizeTextForBestFit = true;
+            bubbleText.resizeTextMinSize = Mathf.RoundToInt(22f * FigmaUi.K);
+            bubbleText.resizeTextMaxSize = Mathf.RoundToInt(32f * FigmaUi.K);
+            bubbleText.raycastTarget = false;
 
             var serialized = new SerializedObject(tutorial);
-            serialized.FindProperty("root").objectReferenceValue = root.gameObject;
-            serialized.FindProperty("titleText").objectReferenceValue = title;
-            serialized.FindProperty("pageCounterText").objectReferenceValue = counter;
-            serialized.FindProperty("nextButton").objectReferenceValue = next;
-            serialized.FindProperty("nextLabel").objectReferenceValue = next.GetComponentInChildren<Text>();
-            SerializedProperty pages = serialized.FindProperty("pages");
-            pages.arraySize = 2;
-            pages.GetArrayElementAtIndex(0).objectReferenceValue = page1.gameObject;
-            pages.GetArrayElementAtIndex(1).objectReferenceValue = page2.gameObject;
+            SerializedProperty dimProperty = serialized.FindProperty("dimPieces");
+            dimProperty.arraySize = 4;
+            for (int i = 0; i < 4; i++) dimProperty.GetArrayElementAtIndex(i).objectReferenceValue = dimPieces[i];
+            serialized.FindProperty("hand").objectReferenceValue = hand;
+            serialized.FindProperty("ring").objectReferenceValue = ring;
+            serialized.FindProperty("bubble").objectReferenceValue = bubbleImage.rectTransform;
+            serialized.FindProperty("bubbleText").objectReferenceValue = bubbleText;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            root.gameObject.SetActive(false);
+            ring.gameObject.SetActive(false);
+            hand.gameObject.SetActive(false);
+            bubbleImage.gameObject.SetActive(false);
             return tutorial;
         }
 
@@ -659,12 +735,6 @@ namespace AlchemyTileMatch.EditorTools
             QualitySettings.activeColorSpace == ColorSpace.Linear ? 1f - Mathf.Pow(1f - figmaAlpha, 2.2f) : figmaAlpha;
 
         internal static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
-
-        private static void TutorialTile(RectTransform parent, Sprite tileArt, Sprite herb, float x, float y)
-        {
-            Image tile = FigmaUi.Img(parent, "Tile", tileArt, x, y, 154f, 164f);
-            FigmaUi.Img(tile.transform, "Herb", herb, 22f, 12f, 110f, 110f);
-        }
 
         /// <summary>Nút có nền bo góc và nhãn chữ.</summary>
         internal static Button CreateButton(RectTransform parent, string name, string label, Vector2 size)

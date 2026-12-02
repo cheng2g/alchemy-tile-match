@@ -226,6 +226,353 @@ MonoBehaviour:
     price: 450
     amountPerPurchase: 3
     icon: {fileID: 21300000, guid: 42a58e474dd860344b3fd8dae9e7a033, type: 3}
+  engagement:
+    loginDays:
+    - rewards:
+      - kind: 0
+        boosterId: 
+        amount: 100
+    - rewards:
+      - kind: 1
+        boosterId: undo
+        amount: 1
+    - rewards:
+      - kind: 1
+        boosterId: shuffle
+        amount: 1
+    - rewards:
+      - kind: 1
+        boosterId: reserve
+        amount: 1
+    - rewards:
+      - kind: 1
+        boosterId: magic_match
+        amount: 1
+    - rewards:
+      - kind: 1
+        boosterId: extra_slot
+        amount: 1
+    - rewards:
+      - kind: 0
+        boosterId: 
+        amount: 500
+      - kind: 1
+        boosterId: magic_match
+        amount: 1
+    taskDays:
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    - tasks:
+      - id: match_tiles
+        type: 0
+        target: 30
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 1
+          boosterId: magic_match
+          amount: 1
+      - id: complete_levels
+        type: 1
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 200
+      - id: use_booster
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: extra_slot
+          amount: 1
+      - id: play_level
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+    milestones:
+    - flowers: 100
+      reward:
+        kind: 0
+        boosterId: 
+        amount: 200
+    - flowers: 285
+      reward:
+        kind: 1
+        boosterId: extra_slot
+        amount: 1
+    - flowers: 590
+      reward:
+        kind: 1
+        boosterId: shuffle
+        amount: 1
+    - flowers: 810
+      reward:
+        kind: 1
+        boosterId: reserve
+        amount: 1
+    - flowers: 1100
+      reward:
+        kind: 1
+        boosterId: undo
+        amount: 1
   uiIcons:
   - key: ICO_Heart
     sprite: {fileID: -80854544468582175, guid: 3c98bb97ace931c4ba117999d88b49ed, type: 3}

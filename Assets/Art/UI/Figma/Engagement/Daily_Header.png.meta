@@ -1,0 +1,1586 @@
+fileFormatVersion: 2
+guid: d1bb9ddaef020584a893eb52173b1101
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6754940133209720794
+    second: Daily_Header_0
+  - first:
+      213: -687570039138138456
+    second: Daily_Header_1
+  - first:
+      213: -546534308130490066
+    second: Daily_Header_2
+  - first:
+      213: -6249847227289032389
+    second: Daily_Header_3
+  - first:
+      213: -7253304327495271406
+    second: Daily_Header_4
+  - first:
+      213: 162062588247991754
+    second: Daily_Header_5
+  - first:
+      213: 5584801644949433891
+    second: Daily_Header_6
+  - first:
+      213: -3134396321886372804
+    second: Daily_Header_7
+  - first:
+      213: 7217563799564372962
+    second: Daily_Header_8
+  - first:
+      213: -1408615381371867936
+    second: Daily_Header_9
+  - first:
+      213: -4151982758165480932
+    second: Daily_Header_10
+  - first:
+      213: -4282463555368931266
+    second: Daily_Header_11
+  - first:
+      213: 1815949483028282080
+    second: Daily_Header_12
+  - first:
+      213: -8415597689375582049
+    second: Daily_Header_13
+  - first:
+      213: 3306028477834762974
+    second: Daily_Header_14
+  - first:
+      213: 7514875859164801121
+    second: Daily_Header_15
+  - first:
+      213: -7270161640730021951
+    second: Daily_Header_16
+  - first:
+      213: -6932965478113912667
+    second: Daily_Header_17
+  - first:
+      213: -5378947665923505946
+    second: Daily_Header_18
+  - first:
+      213: -5575178676034210763
+    second: Daily_Header_19
+  - first:
+      213: -4662556453548148837
+    second: Daily_Header_20
+  - first:
+      213: -7982830189567623988
+    second: Daily_Header_21
+  - first:
+      213: -3872616763074806713
+    second: Daily_Header_22
+  - first:
+      213: 6754805098240116115
+    second: Daily_Header_23
+  - first:
+      213: 3325931289784459398
+    second: Daily_Header_24
+  - first:
+      213: -3958180266188943087
+    second: Daily_Header_25
+  - first:
+      213: -8502555917950891961
+    second: Daily_Header_26
+  - first:
+      213: -8194036857916909069
+    second: Daily_Header_27
+  - first:
+      213: -2978562773920087183
+    second: Daily_Header_28
+  - first:
+      213: 2280256193941164092
+    second: Daily_Header_29
+  - first:
+      213: 6827692433270300344
+    second: Daily_Header_30
+  - first:
+      213: -5137388537252005697
+    second: Daily_Header_31
+  - first:
+      213: -2729005994996319212
+    second: Daily_Header_32
+  - first:
+      213: -3066767234070034542
+    second: Daily_Header_33
+  - first:
+      213: -4500070401970804209
+    second: Daily_Header_34
+  - first:
+      213: -6540737596502644463
+    second: Daily_Header_35
+  - first:
+      213: 229325327779695624
+    second: Daily_Header_36
+  - first:
+      213: -3472750340348617813
+    second: Daily_Header_37
+  - first:
+      213: 4674620661744457589
+    second: Daily_Header_38
+  - first:
+      213: 3173913280766303167
+    second: Daily_Header_39
+  - first:
+      213: 1217056980764486744
+    second: Daily_Header_40
+  - first:
+      213: -2870001965670923610
+    second: Daily_Header_41
+  - first:
+      213: -5921131098197049561
+    second: Daily_Header_42
+  - first:
+      213: 1381657183280621054
+    second: Daily_Header_43
+  - first:
+      213: 4790541660344814418
+    second: Daily_Header_44
+  - first:
+      213: 5521719421054372714
+    second: Daily_Header_45
+  - first:
+      213: -1137128026498307653
+    second: Daily_Header_46
+  - first:
+      213: 7009330307965090888
+    second: Daily_Header_47
+  - first:
+      213: -1551264361501717310
+    second: Daily_Header_48
+  - first:
+      213: 2279311181329822216
+    second: Daily_Header_49
+  - first:
+      213: 7202456571546845835
+    second: Daily_Header_50
+  - first:
+      213: 7080445555206922379
+    second: Daily_Header_51
+  - first:
+      213: -6215023525995212827
+    second: Daily_Header_52
+  - first:
+      213: 303586597722031099
+    second: Daily_Header_53
+  - first:
+      213: -4735338904986052385
+    second: Daily_Header_54
+  - first:
+      213: -5993148309287258399
+    second: Daily_Header_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Daily_Header_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2163
+        height: 704
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6283101fcb1a142a0800000000000000
+      internalID: -6754940133209720794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_1
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 681
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a648fa31b24576f0800000000000000
+      internalID: -687570039138138456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_2
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 675
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29715241f15a68f0800000000000000
+      internalID: -546534308130490066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_3
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 681
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b392af45f051449a0800000000000000
+      internalID: -6249847227289032389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_4
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 673
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c37dfc426175b90800000000000000
+      internalID: -7253304327495271406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_5
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 651
+        width: 37
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5e6ebb013cf3200800000000000000
+      internalID: 162062588247991754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_6
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 671
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e6a3ca183318d40800000000000000
+      internalID: 5584801644949433891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_7
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 675
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3cfba8e6236084d0800000000000000
+      internalID: -3134396321886372804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_8
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 679
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebc0c01900f92460800000000000000
+      internalID: 7217563799564372962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_9
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 667
+        width: 119
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecad2816c7937ce0800000000000000
+      internalID: -1408615381371867936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_10
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 678
+        width: 49
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1afff9fda13166c0800000000000000
+      internalID: -4151982758165480932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_11
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 673
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30bdaaf512a194c0800000000000000
+      internalID: -4282463555368931266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_12
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 671
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea74f9fe6c833910800000000000000
+      internalID: 1815949483028282080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_13
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 681
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f989b204d7ac53b80800000000000000
+      internalID: -8415597689375582049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_14
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 671
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda9aae626f51ed20800000000000000
+      internalID: 3306028477834762974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_15
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 646
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1682da447c33a4860800000000000000
+      internalID: 7514875859164801121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_16
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 649
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfad98b1823b1b90800000000000000
+      internalID: -7270161640730021951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_17
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 633
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a859fc41a829cf90800000000000000
+      internalID: -6932965478113912667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_18
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 125
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e08633c8932a55b0800000000000000
+      internalID: -5378947665923505946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_19
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 118
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534f5af588cf0a2b0800000000000000
+      internalID: -5575178676034210763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_20
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 119
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b97be09db954b4fb0800000000000000
+      internalID: -4662556453548148837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_21
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 99
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cccbe88cc3a473190800000000000000
+      internalID: -7982830189567623988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_22
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 127
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74cf3bd6293b14ac0800000000000000
+      internalID: -3872616763074806713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_23
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 98
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3958997c273edbd50800000000000000
+      internalID: 6754805098240116115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_24
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 107
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680a5f2f2e4182e20800000000000000
+      internalID: 3325931289784459398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_25
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 101
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111d8dce408b119c0800000000000000
+      internalID: -3958180266188943087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_26
+      rect:
+        serializedVersion: 2
+        x: 2080
+        y: 93
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74844abe07ad00a80800000000000000
+      internalID: -8502555917950891961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_27
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 97
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9976f34eee84e80800000000000000
+      internalID: -8194036857916909069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_28
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 47
+        width: 44
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1738a4f20f40aa6d0800000000000000
+      internalID: -2978562773920087183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_29
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 77
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c305fb45de815af10800000000000000
+      internalID: 2280256193941164092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_30
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 43
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bed2b8e716d0ce50800000000000000
+      internalID: 6827692433270300344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_31
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 41
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb83eeb285454b8b0800000000000000
+      internalID: -5137388537252005697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_32
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c3556a18f902ad0800000000000000
+      internalID: -2729005994996319212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_33
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 77
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297c274f277a075d0800000000000000
+      internalID: -3066767234070034542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_34
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 79
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ae742dfc98c81c0800000000000000
+      internalID: -4500070401970804209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_35
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 71
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119ea6f6fc1aa35a0800000000000000
+      internalID: -6540737596502644463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_36
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 65
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c0f4cab2abe2300800000000000000
+      internalID: 229325327779695624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_37
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 67
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab57e107ff4ecfc0800000000000000
+      internalID: -3472750340348617813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_38
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 69
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577daf289b69fd040800000000000000
+      internalID: 4674620661744457589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_39
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 47
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb58ff00510c0c20800000000000000
+      internalID: 3173913280766303167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_40
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 73
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c60e130ead3e010800000000000000
+      internalID: 1217056980764486744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_41
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 51
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a2038b0b64bb28d0800000000000000
+      internalID: -2870001965670923610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_42
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 47
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f327f33aae3dda0800000000000000
+      internalID: -5921131098197049561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_43
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 49
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5eeca43e1ac2310800000000000000
+      internalID: 1381657183280621054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_44
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 47
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b009a324c6b7240800000000000000
+      internalID: 4790541660344814418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_45
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 62
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b4251ee8611ac40800000000000000
+      internalID: 5521719421054372714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_46
+      rect:
+        serializedVersion: 2
+        x: 1878
+        y: 47
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb96d6ca51c1830f0800000000000000
+      internalID: -1137128026498307653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_47
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 31
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c73af27c4264160800000000000000
+      internalID: 7009330307965090888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_48
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 49
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc87fb384dc87ae0800000000000000
+      internalID: -1551264361501717310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_49
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 47
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8027dbf617db1af10800000000000000
+      internalID: 2279311181329822216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_50
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b824a31771444f360800000000000000
+      internalID: 7202456571546845835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 25
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b802a99f7bbc24260800000000000000
+      internalID: 7080445555206922379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_52
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 18
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef0c5e180dcfb9a0800000000000000
+      internalID: -6215023525995212827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_53
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 31
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf38ac3f66e863400800000000000000
+      internalID: 303586597722031099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_54
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 31
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd81835da52b84eb0800000000000000
+      internalID: -4735338904986052385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Daily_Header_55
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 29
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e633b2ad5f04dca0800000000000000
+      internalID: -5993148309287258399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Daily_Header_0: -6754940133209720794
+      Daily_Header_1: -687570039138138456
+      Daily_Header_10: -4151982758165480932
+      Daily_Header_11: -4282463555368931266
+      Daily_Header_12: 1815949483028282080
+      Daily_Header_13: -8415597689375582049
+      Daily_Header_14: 3306028477834762974
+      Daily_Header_15: 7514875859164801121
+      Daily_Header_16: -7270161640730021951
+      Daily_Header_17: -6932965478113912667
+      Daily_Header_18: -5378947665923505946
+      Daily_Header_19: -5575178676034210763
+      Daily_Header_2: -546534308130490066
+      Daily_Header_20: -4662556453548148837
+      Daily_Header_21: -7982830189567623988
+      Daily_Header_22: -3872616763074806713
+      Daily_Header_23: 6754805098240116115
+      Daily_Header_24: 3325931289784459398
+      Daily_Header_25: -3958180266188943087
+      Daily_Header_26: -8502555917950891961
+      Daily_Header_27: -8194036857916909069
+      Daily_Header_28: -2978562773920087183
+      Daily_Header_29: 2280256193941164092
+      Daily_Header_3: -6249847227289032389
+      Daily_Header_30: 6827692433270300344
+      Daily_Header_31: -5137388537252005697
+      Daily_Header_32: -2729005994996319212
+      Daily_Header_33: -3066767234070034542
+      Daily_Header_34: -4500070401970804209
+      Daily_Header_35: -6540737596502644463
+      Daily_Header_36: 229325327779695624
+      Daily_Header_37: -3472750340348617813
+      Daily_Header_38: 4674620661744457589
+      Daily_Header_39: 3173913280766303167
+      Daily_Header_4: -7253304327495271406
+      Daily_Header_40: 1217056980764486744
+      Daily_Header_41: -2870001965670923610
+      Daily_Header_42: -5921131098197049561
+      Daily_Header_43: 1381657183280621054
+      Daily_Header_44: 4790541660344814418
+      Daily_Header_45: 5521719421054372714
+      Daily_Header_46: -1137128026498307653
+      Daily_Header_47: 7009330307965090888
+      Daily_Header_48: -1551264361501717310
+      Daily_Header_49: 2279311181329822216
+      Daily_Header_5: 162062588247991754
+      Daily_Header_50: 7202456571546845835
+      Daily_Header_51: 7080445555206922379
+      Daily_Header_52: -6215023525995212827
+      Daily_Header_53: 303586597722031099
+      Daily_Header_54: -4735338904986052385
+      Daily_Header_55: -5993148309287258399
+      Daily_Header_6: 5584801644949433891
+      Daily_Header_7: -3134396321886372804
+      Daily_Header_8: 7217563799564372962
+      Daily_Header_9: -1408615381371867936
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 682bf540163483b47b2d41a42afcefcd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4643672350701634567
+    second: Reward_Shuffle_0
+  - first:
+      213: 4872169034713939
+    second: Reward_Shuffle_1
+  - first:
+      213: -6290464930149568078
+    second: Reward_Shuffle_2
+  - first:
+      213: 2063845372676969785
+    second: Reward_Shuffle_3
+  - first:
+      213: -5735172903200519134
+    second: Reward_Shuffle_4
+  - first:
+      213: 1859759134683572795
+    second: Reward_Shuffle_5
+  - first:
+      213: -4619568443881837500
+    second: Reward_Shuffle_6
+  - first:
+      213: 9155310385434568194
+    second: Reward_Shuffle_7
+  - first:
+      213: -1934831996219358391
+    second: Reward_Shuffle_8
+  - first:
+      213: -5091251416226939130
+    second: Reward_Shuffle_9
+  - first:
+      213: -8362293148683708443
+    second: Reward_Shuffle_10
+  - first:
+      213: -2174213743817797595
+    second: Reward_Shuffle_11
+  - first:
+      213: 1621126657600032217
+    second: Reward_Shuffle_12
+  - first:
+      213: 4071828798489231254
+    second: Reward_Shuffle_13
+  - first:
+      213: -3198973613498648718
+    second: Reward_Shuffle_14
+  - first:
+      213: -8004114638112733826
+    second: Reward_Shuffle_15
+  - first:
+      213: -4617220470133280297
+    second: Reward_Shuffle_16
+  - first:
+      213: 6705369830633268870
+    second: Reward_Shuffle_17
+  - first:
+      213: -5929026924365582377
+    second: Reward_Shuffle_18
+  - first:
+      213: 1991117769129076291
+    second: Reward_Shuffle_19
+  - first:
+      213: -3816688985502392092
+    second: Reward_Shuffle_20
+  - first:
+      213: 1717637508121292123
+    second: Reward_Shuffle_21
+  - first:
+      213: -7107160833950596011
+    second: Reward_Shuffle_22
+  - first:
+      213: 597914607532630979
+    second: Reward_Shuffle_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reward_Shuffle_0
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1245
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb302ba99c5e8fb0800000000000000
+      internalID: -4643672350701634567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_1
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1179
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b8990463f411000800000000000000
+      internalID: 4872169034713939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_2
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1193
+        width: 75
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1f16e6977c3b8a0800000000000000
+      internalID: -6290464930149568078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_3
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 1140
+        width: 94
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9359eb58e6044ac10800000000000000
+      internalID: 2063845372676969785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_4
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 1221
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c894b71a29860b0800000000000000
+      internalID: -5735172903200519134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_5
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 1219
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a2a9e54113fc910800000000000000
+      internalID: 1859759134683572795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_6
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 1142
+        width: 25
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ca1dec9fef3efb0800000000000000
+      internalID: -4619568443881837500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_7
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1189
+        width: 60
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206a544e9423e0f70800000000000000
+      internalID: 9155310385434568194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_8
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1187
+        width: 45
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9430945fc881625e0800000000000000
+      internalID: -1934831996219358391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_9
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 1197
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fb691cfcd3859b0800000000000000
+      internalID: -5091251416226939130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_10
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 1189
+        width: 27
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e75605cfaa23fb80800000000000000
+      internalID: -8362293148683708443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1173
+        height: 1158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520d7f59e14a3d1e0800000000000000
+      internalID: -2174213743817797595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_12
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 1158
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd8a222b166f7610800000000000000
+      internalID: 1621126657600032217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_13
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 1158
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ff72008ba028830800000000000000
+      internalID: 4071828798489231254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_14
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1056
+        width: 56
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277b0998276fa93d0800000000000000
+      internalID: -3198973613498648718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1004
+        width: 64
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7549cde42cabe090800000000000000
+      internalID: -8004114638112733826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_16
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1049
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d13b0c02765cefb0800000000000000
+      internalID: -4617220470133280297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_17
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1014
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 686648a95524e0d50800000000000000
+      internalID: 6705369830633268870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_18
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1004
+        width: 38
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df6675fc6dd7bda0800000000000000
+      internalID: -5929026924365582377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_19
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 87
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34628e6cf0fd1ab10800000000000000
+      internalID: 1991117769129076291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_20
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 79
+        width: 106
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0ebf0e695680bc0800000000000000
+      internalID: -3816688985502392092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_21
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 64
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5de474963646d710800000000000000
+      internalID: 1717637508121292123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_22
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 37
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5544eca70ea4e5d90800000000000000
+      internalID: -7107160833950596011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reward_Shuffle_23
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 15
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3effbea283c4800800000000000000
+      internalID: 597914607532630979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reward_Shuffle_0: -4643672350701634567
+      Reward_Shuffle_1: 4872169034713939
+      Reward_Shuffle_10: -8362293148683708443
+      Reward_Shuffle_11: -2174213743817797595
+      Reward_Shuffle_12: 1621126657600032217
+      Reward_Shuffle_13: 4071828798489231254
+      Reward_Shuffle_14: -3198973613498648718
+      Reward_Shuffle_15: -8004114638112733826
+      Reward_Shuffle_16: -4617220470133280297
+      Reward_Shuffle_17: 6705369830633268870
+      Reward_Shuffle_18: -5929026924365582377
+      Reward_Shuffle_19: 1991117769129076291
+      Reward_Shuffle_2: -6290464930149568078
+      Reward_Shuffle_20: -3816688985502392092
+      Reward_Shuffle_21: 1717637508121292123
+      Reward_Shuffle_22: -7107160833950596011
+      Reward_Shuffle_23: 597914607532630979
+      Reward_Shuffle_3: 2063845372676969785
+      Reward_Shuffle_4: -5735172903200519134
+      Reward_Shuffle_5: 1859759134683572795
+      Reward_Shuffle_6: -4619568443881837500
+      Reward_Shuffle_7: 9155310385434568194
+      Reward_Shuffle_8: -1934831996219358391
+      Reward_Shuffle_9: -5091251416226939130
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

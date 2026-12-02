@@ -69,6 +69,12 @@ namespace AlchemyTileMatch
                 if (data.audio != null) data.audio.musicVolume = 0.2f;
                 data.saveVersion = 2;
             }
+            // v2 → v3: thêm Login Reward và Daily Tasks (engagement); thiếu thì bắt đầu từ trạng thái ban đầu.
+            if (data.saveVersion == 2)
+            {
+                data.engagement ??= new EngagementData();
+                data.saveVersion = 3;
+            }
         }
     }
 }

@@ -18,15 +18,37 @@ namespace AlchemyTileMatch.Tests
         }
 
         [UnityTest]
-        public IEnumerator NewPlayer_LevelOne_ShowsTutorialAndPauses()
+        public IEnumerator NewPlayer_LevelOne_GuidesThreeTilesAndBlocksOthers()
         {
             GameServices.UseSaveStorageForTests(new MemorySaveStorage());
             SceneManager.LoadScene(SceneNames.Gameplay);
             yield return null;
             yield return null;
             var controller = Object.FindFirstObjectByType<GameplayController>();
-            Assert.AreEqual(LevelState.Paused, controller.Session.State, "Người chơi mới thấy hướng dẫn ở Level 1");
-            Assert.IsTrue(Object.FindFirstObjectByType<TutorialPopup>().IsOpen);
+            var tutorial = Object.FindFirstObjectByType<BoardTutorial>();
+            Assert.AreEqual(LevelState.Playing, controller.Session.State, "Hướng dẫn trực tiếp không tạm dừng Level");
+            Assert.IsTrue(tutorial.IsActive, "Người chơi mới thấy hướng dẫn ở Level 1");
+
+            string target = tutorial.CurrentTargetId;
+            string targetHerb = controller.Session.GetTile(target).HerbId;
+            string wrong = controller.Session.Tiles.First(t => t.State == TileState.Selectable && t.Id != target && t.HerbId != targetHerb).Id;
+            controller.HandleTileClicked(wrong);
+            Assert.AreEqual(TileState.Selectable, controller.Session.GetTile(wrong).State, "Tile không được chỉ thì không chọn được");
+            Assert.AreEqual(0, controller.Session.Tray.Count, "Tray vẫn trống");
+
+            for (int i = 0; i < 3; i++)
+            {
+                string id = tutorial.CurrentTargetId;
+                Assert.IsNotNull(id, "còn Tile được chỉ ở bước " + (i + 1));
+                controller.HandleTileClicked(id);
+                yield return null;
+            }
+            Assert.IsNull(tutorial.CurrentTargetId, "hết 3 bước chỉ");
+            Assert.AreEqual(0, controller.Session.Tray.Count, "3 Tile cùng loại đã tự ghép");
+            Assert.IsFalse(GameServices.Progress.TutorialDone, "chưa đánh dấu xong khi lời kết còn hiện");
+            yield return new WaitForSecondsRealtime(6.5f);
+            Assert.IsFalse(tutorial.IsActive, "lời kết tự tắt");
+            Assert.IsTrue(GameServices.Progress.TutorialDone, "xem xong thì đánh dấu đã xem, lần sau không hiện lại");
         }
 
         /// <summary>

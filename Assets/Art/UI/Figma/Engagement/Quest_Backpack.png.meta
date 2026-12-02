@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: b74cad143c2356144bec1c0abf5a9df4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7579063241773821160
+    second: Quest_Backpack_0
+  - first:
+      213: -7541265801065248679
+    second: Quest_Backpack_1
+  - first:
+      213: -3212947145295818962
+    second: Quest_Backpack_2
+  - first:
+      213: 7108386559607070553
+    second: Quest_Backpack_3
+  - first:
+      213: 1291182206095040338
+    second: Quest_Backpack_4
+  - first:
+      213: 7958696148950516758
+    second: Quest_Backpack_5
+  - first:
+      213: -6843860346302511583
+    second: Quest_Backpack_6
+  - first:
+      213: -2206892882912600295
+    second: Quest_Backpack_7
+  - first:
+      213: -6287289063594290380
+    second: Quest_Backpack_8
+  - first:
+      213: 1640195115187738385
+    second: Quest_Backpack_9
+  - first:
+      213: 1370090553794101745
+    second: Quest_Backpack_10
+  - first:
+      213: 4646449216538158166
+    second: Quest_Backpack_11
+  - first:
+      213: 6467214709537134880
+    second: Quest_Backpack_12
+  - first:
+      213: 6740058701168514997
+    second: Quest_Backpack_13
+  - first:
+      213: -3117348811919919256
+    second: Quest_Backpack_14
+  - first:
+      213: 4363546616213611006
+    second: Quest_Backpack_15
+  - first:
+      213: 1947853659855596405
+    second: Quest_Backpack_16
+  - first:
+      213: -40406003530100563
+    second: Quest_Backpack_17
+  - first:
+      213: -8564659629602152200
+    second: Quest_Backpack_18
+  - first:
+      213: -1703007370628173688
+    second: Quest_Backpack_19
+  - first:
+      213: 5205164692005838155
+    second: Quest_Backpack_20
+  - first:
+      213: 7812241340133155155
+    second: Quest_Backpack_21
+  - first:
+      213: -7226596508081340788
+    second: Quest_Backpack_22
+  - first:
+      213: -1009324005588621330
+    second: Quest_Backpack_23
+  - first:
+      213: 3180791548532684676
+    second: Quest_Backpack_24
+  - first:
+      213: 8478107493365442616
+    second: Quest_Backpack_25
+  - first:
+      213: -5200742334882734973
+    second: Quest_Backpack_26
+  - first:
+      213: 4157984617609818241
+    second: Quest_Backpack_27
+  - first:
+      213: 6387696777130180144
+    second: Quest_Backpack_28
+  - first:
+      213: 4582001161117626223
+    second: Quest_Backpack_29
+  - first:
+      213: 5970046882921113126
+    second: Quest_Backpack_30
+  - first:
+      213: 674281205193484175
+    second: Quest_Backpack_31
+  - first:
+      213: 8358836454061092848
+    second: Quest_Backpack_32
+  - first:
+      213: 771646576089123523
+    second: Quest_Backpack_33
+  - first:
+      213: 2195992427291723036
+    second: Quest_Backpack_34
+  - first:
+      213: 4662881009356422837
+    second: Quest_Backpack_35
+  - first:
+      213: -476882038653225553
+    second: Quest_Backpack_36
+  - first:
+      213: 7812002922425857022
+    second: Quest_Backpack_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Quest_Backpack_0
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1239
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813d9df1322c1d690800000000000000
+      internalID: -7579063241773821160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 1104
+        height: 1210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95844b295ba085790800000000000000
+      internalID: -7541265801065248679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_2
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 497
+        width: 138
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f898228915963d0800000000000000
+      internalID: -3212947145295818962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 168
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f5a830aef06a260800000000000000
+      internalID: 7108386559607070553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_4
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 35
+        width: 74
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f999e10633be110800000000000000
+      internalID: 1291182206095040338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_5
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 117
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61407710bf7f27e60800000000000000
+      internalID: 7958696148950516758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_6
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126c14e7649b501a0800000000000000
+      internalID: -6843860346302511583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_7
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 135
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f18a89d9a8f51e0800000000000000
+      internalID: -2206892882912600295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_8
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 128
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433934c78ef0fb8a0800000000000000
+      internalID: -6287289063594290380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_9
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 120
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117981364c423c610800000000000000
+      internalID: 1640195115187738385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_10
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 117
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f10401891a830310800000000000000
+      internalID: 1370090553794101745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_11
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 106
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65426aac1f08b7040800000000000000
+      internalID: 4646449216538158166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_12
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 111
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0295428738920c950800000000000000
+      internalID: 6467214709537134880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_13
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 98
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b71e68adaf798d50800000000000000
+      internalID: 6740058701168514997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_14
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867f680a5c3fcb4d0800000000000000
+      internalID: -3117348811919919256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_15
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 95
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef12544478e6e8c30800000000000000
+      internalID: 4363546616213611006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_16
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 95
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b232e559a280b10800000000000000
+      internalID: 1947853659855596405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_17
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 95
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da09bc034f2707ff0800000000000000
+      internalID: -40406003530100563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_18
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 93
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f06f63c177342980800000000000000
+      internalID: -8564659629602152200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_19
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 95
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880f5dfb1d3bd58e0800000000000000
+      internalID: -1703007370628173688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_20
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 95
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4dd96095b57c3840800000000000000
+      internalID: 5205164692005838155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_21
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 100
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351224a9b18aa6c60800000000000000
+      internalID: 7812241340133155155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_22
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 65
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ebbb893c8f5bb90800000000000000
+      internalID: -7226596508081340788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_23
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 57
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7ad9f1a292ef1f0800000000000000
+      internalID: -1009324005588621330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_24
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 82
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487fad29f01742c20800000000000000
+      internalID: 3180791548532684676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_25
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 31
+        width: 27
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838ef95a8d948a570800000000000000
+      internalID: 8478107493365442616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_26
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 59
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c9af0b66043d7b0800000000000000
+      internalID: -5200742334882734973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_27
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 71
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180fb22daf024b930800000000000000
+      internalID: 4157984617609818241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_28
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 48
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e70c51068a5a850800000000000000
+      internalID: 6387696777130180144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_29
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 39
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fe7d097c9869f30800000000000000
+      internalID: 4582001161117626223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_30
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 53
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626e0f4620ed9d250800000000000000
+      internalID: 5970046882921113126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_31
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87a7420f278b5900800000000000000
+      internalID: 674281205193484175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_32
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 39
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffa5ebc77d800470800000000000000
+      internalID: 8358836454061092848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_33
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 21
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca40fbf87075ba00800000000000000
+      internalID: 771646576089123523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_34
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 18
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c15cb2e4a7bb97e10800000000000000
+      internalID: 2195992427291723036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_35
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 45
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5beba90b291e5b040800000000000000
+      internalID: 4662881009356422837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_36
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 21
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa57f4eff46c169f0800000000000000
+      internalID: -476882038653225553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Quest_Backpack_37
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 0
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3b187a44fc96c60800000000000000
+      internalID: 7812002922425857022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Quest_Backpack_0: -7579063241773821160
+      Quest_Backpack_1: -7541265801065248679
+      Quest_Backpack_10: 1370090553794101745
+      Quest_Backpack_11: 4646449216538158166
+      Quest_Backpack_12: 6467214709537134880
+      Quest_Backpack_13: 6740058701168514997
+      Quest_Backpack_14: -3117348811919919256
+      Quest_Backpack_15: 4363546616213611006
+      Quest_Backpack_16: 1947853659855596405
+      Quest_Backpack_17: -40406003530100563
+      Quest_Backpack_18: -8564659629602152200
+      Quest_Backpack_19: -1703007370628173688
+      Quest_Backpack_2: -3212947145295818962
+      Quest_Backpack_20: 5205164692005838155
+      Quest_Backpack_21: 7812241340133155155
+      Quest_Backpack_22: -7226596508081340788
+      Quest_Backpack_23: -1009324005588621330
+      Quest_Backpack_24: 3180791548532684676
+      Quest_Backpack_25: 8478107493365442616
+      Quest_Backpack_26: -5200742334882734973
+      Quest_Backpack_27: 4157984617609818241
+      Quest_Backpack_28: 6387696777130180144
+      Quest_Backpack_29: 4582001161117626223
+      Quest_Backpack_3: 7108386559607070553
+      Quest_Backpack_30: 5970046882921113126
+      Quest_Backpack_31: 674281205193484175
+      Quest_Backpack_32: 8358836454061092848
+      Quest_Backpack_33: 771646576089123523
+      Quest_Backpack_34: 2195992427291723036
+      Quest_Backpack_35: 4662881009356422837
+      Quest_Backpack_36: -476882038653225553
+      Quest_Backpack_37: 7812002922425857022
+      Quest_Backpack_4: 1291182206095040338
+      Quest_Backpack_5: 7958696148950516758
+      Quest_Backpack_6: -6843860346302511583
+      Quest_Backpack_7: -2206892882912600295
+      Quest_Backpack_8: -6287289063594290380
+      Quest_Backpack_9: 1640195115187738385
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -32,6 +32,26 @@ namespace AlchemyTileMatch.EditorTools
                     Object.FindFirstObjectByType<NavigationBarView>()
                         ?.PreviewTransition(NavigationBarView.Destination.Home, NavigationBarView.Destination.Shop, t));
             }
+            // Điểm danh / Nhiệm vụ hằng ngày (popup từ nút tắt ở Home); GameServices dùng save trống trong Editor.
+            Capture(SceneNames.MainMenu, "Login", null, null, () =>
+            {
+                GameServices.InitializeForEditorSnapshot();
+                Object.FindFirstObjectByType<LoginRewardPopup>(FindObjectsInactive.Include)?.Show();
+            });
+            Capture(SceneNames.MainMenu, "LoginClaimed", null, null, () =>
+            {
+                GameServices.InitializeForEditorSnapshot();
+                GameServices.LoginReward.TryClaim(out _);
+                Object.FindFirstObjectByType<LoginRewardPopup>(FindObjectsInactive.Include)?.Show();
+            });
+            Capture(SceneNames.MainMenu, "Daily", null, null, () =>
+            {
+                GameServices.InitializeForEditorSnapshot();
+                GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 30);
+                GameServices.DailyTasks.Report(DailyTaskType.PlayLevel, 1);
+                GameServices.DailyTasks.Report(DailyTaskType.CompleteLevels, 1);
+                Object.FindFirstObjectByType<DailyTasksPopup>(FindObjectsInactive.Include)?.Show();
+            });
             Capture(SceneNames.Store);
             Capture(SceneNames.Workshop, "Brew", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Inventory", "WorkshopCanvas/BrewPanel", "WorkshopCanvas/InventoryPanel");
@@ -47,7 +67,6 @@ namespace AlchemyTileMatch.EditorTools
             });
             Capture(SceneNames.Gameplay);
             Capture(SceneNames.Gameplay, "Settings", null, "GameplayCanvas/SettingsPopup/PopupRoot");
-            Capture(SceneNames.Gameplay, "Tutorial", null, "GameplayCanvas/TutorialPopup/Root");
             Capture(SceneNames.Gameplay, "Popup", null, "GameplayCanvas/Popup/PopupRoot");
             Capture(SceneNames.Gameplay, "Win", null, null, ShowSampleWin);
             Capture(SceneNames.Gameplay, "About", null, null, () => ShowSampleMessage("Giới thiệu",
@@ -148,8 +167,8 @@ namespace AlchemyTileMatch.EditorTools
                 HerbDefinition herb = database.GetHerb(id);
                 items.Add(new MessagePopup.Item(herb?.icon, 3, herb?.displayName ?? id));
             }
-            popup.Present("Level Complete", "Gold +10", null, null, items,
-                new[] { new MessagePopup.ButtonSpec("Tiếp tục", null) }, null);
+            popup.ShowLevelReward("Level Complete", database.LevelWinGold, string.Empty, items,
+                new MessagePopup.ButtonSpec("Tiếp tục", null));
         }
 
         private static GameObject FindIncludingInactive(string path)
