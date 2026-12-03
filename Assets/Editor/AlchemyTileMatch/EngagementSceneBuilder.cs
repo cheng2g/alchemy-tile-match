@@ -46,10 +46,12 @@ namespace AlchemyTileMatch.EditorTools
                 new RewardIconSet.BoosterIcon { boosterId = BoosterIds.MagicMatch, sprite = UiArt.Load(UiArt.RewardMagicMatch) },
                 new RewardIconSet.BoosterIcon { boosterId = BoosterIds.ExtraSlot, sprite = UiArt.Load(UiArt.RewardExtraSlot) }
             };
-            // Thứ tự theo enum DailyTaskType: MatchTiles, CompleteLevels, UseBooster, PlayLevel.
+            // Thứ tự theo enum DailyTaskType: MatchTiles, CompleteLevels, UseBooster, PlayLevel, CraftPotion, SellPotion.
+            // Chế Potion dùng icon chai Healing Potion, Bán Potion dùng đồng xu (chưa có icon riêng trong Figma).
             var taskIcons = new[]
             {
-                UiArt.Load(UiArt.QuestTiles), UiArt.Load(UiArt.QuestBackpack), UiArt.Load(UiArt.RewardUndo), UiArt.Load(UiArt.QuestScroll)
+                UiArt.Load(UiArt.QuestTiles), UiArt.Load(UiArt.QuestBackpack), UiArt.Load(UiArt.RewardUndo), UiArt.Load(UiArt.QuestScroll),
+                GameDatabaseBuilder.FindSprite("ICO_P01_HealingPotion"), UiArt.Load(UiArt.RewardCoin)
             };
             set.EditorSet(UiArt.Load(UiArt.RewardCoin), UiArt.Load(UiArt.DailyFlowerReward), boosters, taskIcons);
             EditorUtility.SetDirty(set);
@@ -322,6 +324,13 @@ namespace AlchemyTileMatch.EditorTools
             var tabs = new DayTabView[7];
             for (int i = 0; i < tabs.Length; i++) tabs[i] = BuildDayTab(content, i + 1, 89f + 108f * i);
 
+            // Nút debug "Qua ngày kế tiếp" dưới bảng (DAILY_QUEST.md mục 5 việc 9); DailyTasksPopup ẩn nút ở bản phát hành.
+            Image debugPlate = Rounded(content, "DebugNextDay", 300f, 1560f, 341f, 64f, 22f, new Color(0.15f, 0.15f, 0.15f, 0.85f));
+            Txt(debugPlate.transform, "Label", "DEBUG: Qua ngày kế tiếp", 24f, Color.white, 0f, 0f, 341f, 64f);
+            Button debugNextDay = debugPlate.gameObject.AddComponent<Button>();
+            debugNextDay.targetGraphic = debugPlate;
+            debugPlate.raycastTarget = true;
+
             var serialized = new SerializedObject(popup);
             serialized.FindProperty("root").objectReferenceValue = root.gameObject;
             serialized.FindProperty("openButton").objectReferenceValue = openButton;
@@ -336,6 +345,7 @@ namespace AlchemyTileMatch.EditorTools
             SetArray(serialized, "milestoneGlows", glows);
             SetArray(serialized, "rows", rows);
             SetArray(serialized, "tabs", tabs);
+            serialized.FindProperty("debugNextDayButton").objectReferenceValue = debugNextDay;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             root.gameObject.SetActive(false);
             return popup;

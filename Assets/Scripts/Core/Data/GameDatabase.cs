@@ -40,6 +40,9 @@ namespace AlchemyTileMatch
         [Header("Login Reward và Daily Tasks (người dùng chốt 02/12/2026)")]
         [SerializeField] private EngagementConfig engagement = new EngagementConfig();
 
+        [Header("Ranking (người dùng chốt 03/12/2026)")]
+        [SerializeField] private RankingConfig ranking = new RankingConfig();
+
         [Header("Icon giao diện dùng lúc chạy (trái tim, đồng xu...)")]
         [SerializeField] private List<UiIcon> uiIcons = new List<UiIcon>();
 
@@ -69,6 +72,8 @@ namespace AlchemyTileMatch
         public IReadOnlyList<BoosterDefinition> Boosters => boosters;
         /// <summary>Số liệu Login Reward và Daily Tasks.</summary>
         public EngagementConfig Engagement => engagement ??= new EngagementConfig();
+        /// <summary>Số liệu Ranking: mã bảng online, người chơi ảo.</summary>
+        public RankingConfig Ranking => ranking ??= new RankingConfig();
 
         /// <summary>Tìm Herb theo mã; trả về null nếu không có.</summary>
         public HerbDefinition GetHerb(string id)
@@ -323,6 +328,9 @@ namespace AlchemyTileMatch
 
         /// <summary>Chỉ dùng cho Editor script: ghi số liệu Login Reward và Daily Tasks.</summary>
         public void EditorSetEngagement(EngagementConfig config) => engagement = config ?? new EngagementConfig();
+
+        /// <summary>Chỉ dùng cho Editor script: ghi số liệu Ranking.</summary>
+        public void EditorSetRanking(RankingConfig config) => ranking = config ?? new RankingConfig();
 
         /// <summary>Chỉ dùng cho Editor script: ghi toàn bộ dữ liệu vào asset.</summary>
         public void EditorSetData(int final, int workshopLevel, int gold, int boosterCount,

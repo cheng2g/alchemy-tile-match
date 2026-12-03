@@ -20,12 +20,15 @@ namespace AlchemyTileMatch
             public readonly string Label;
             public readonly Action Action;
             public readonly ButtonStyle Style;
+            /// <summary>Icon nhỏ đứng sau chữ trên nút (ví dụ đồng xu ở "Mua · 60"); null = chỉ có chữ.</summary>
+            public readonly Sprite LabelIcon;
 
-            public ButtonSpec(string label, Action action, ButtonStyle style = ButtonStyle.Teal)
+            public ButtonSpec(string label, Action action, ButtonStyle style = ButtonStyle.Teal, Sprite labelIcon = null)
             {
                 Label = label;
                 Action = action;
                 Style = style;
+                LabelIcon = labelIcon;
             }
         }
 
@@ -91,11 +94,16 @@ namespace AlchemyTileMatch
         private Vector2 gridDefaultSize;
         private Vector2 gridDefaultCell;
         private Vector2 gridDefaultSpacing;
+        private int gridDefaultColumns = 3;
         private Vector2 bodyDefaultPosition;
         private Vector2 bodyDefaultSize;
+        private Vector2 iconDefaultPosition;
+        private Vector2 iconDefaultSize;
         private Vector2[] buttonDefaultPositions = Array.Empty<Vector2>();
         private bool initialized;
         private Action closeAction;
+        /// <summary>Lưới thưởng đang thu nhỏ hơn cỡ gốc (nhiều Herb): icon được phóng to bù (IconScaleFor).</summary>
+        private bool rewardGridShrunk;
 
         public bool IsOpen => UIAnim.IsOpen(root);
 
@@ -133,6 +141,13 @@ namespace AlchemyTileMatch
             PresentCore(title, body, icon, decoration, items, buttonSpecs, onClose, -1);
 
         /// <summary>
+        /// Popup cảnh báo có hình lớn (mất Life: "Bạn chắc chứ?", "Rời Level?"; người dùng 03/12/2026): hình phóng to và căn giữa
+        /// khoảng trống giữa tiêu đề và chữ, chữ nằm ngay trên nút trên cùng.
+        /// </summary>
+        public void PresentWarning(string title, string body, Sprite icon, IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose) =>
+            PresentCore(title, body, icon, null, null, buttonSpecs, onClose, -1, warningLayout: true);
+
+        /// <summary>
         /// Popup thắng: nhãn "Phần thưởng" + hàng xu "+gold" (gold &lt;= 0 thì ẩn hàng xu), đường kẻ,
         /// nhãn "Đã thu thập" + lưới Herb thu nhỏ, một nút. Chỉ popup này dùng bố cục thưởng; các popup khác giữ nguyên.
         /// </summary>
@@ -140,7 +155,7 @@ namespace AlchemyTileMatch
             PresentCore(title, bodyWhenNoItems, null, null, items, new[] { button }, null, Mathf.Max(0, gold));
 
         private void PresentCore(string title, string body, Sprite icon, Sprite decoration, IReadOnlyList<Item> items,
-            IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose, int rewardGold)
+            IReadOnlyList<ButtonSpec> buttonSpecs, Action onClose, int rewardGold, bool warningLayout = false)
         {
             if (root == null) return;
             Initialize();
@@ -167,6 +182,9 @@ namespace AlchemyTileMatch
                     if (height > bodyDefaultSize.y) bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x, height);
                 }
             }
+            // Mọi popup có hình (không lưới vật phẩm) dùng chung bố cục căn giữa: hình lớn giữa vùng trống, chữ sát trên nút
+            // (người dùng 03/12/2026: hình popup bị lệch lên trên, để trống khoảng lớn).
+            ApplyWarningLayout((warningLayout || (!hasItems && !rewardMode)) && icon != null && count > 0, count);
             ShowItems(items);
             if (itemCaption != null) itemCaption.SetActive(items != null);
 
@@ -188,6 +206,7 @@ namespace AlchemyTileMatch
                 ButtonSpec spec = buttonSpecs[i];
                 ApplyStyle(i, spec.Style);
                 if (i < buttonLabels.Length && buttonLabels[i] != null) buttonLabels[i].text = spec.Label;
+                ApplyLabelIcon(i, spec.LabelIcon);
                 Action action = spec.Action;
                 button.onClick.AddListener(() =>
                 {
@@ -197,6 +216,51 @@ namespace AlchemyTileMatch
             }
             root.transform.SetAsLastSibling();
             UIAnim.ShowOrSwapPopup(root); // animation mở; đang mở sẵn thì crossfade sang nội dung mới (ANIMATION_SPEC 1.3)
+        }
+
+        // Bố cục cảnh báo (đơn vị Figma trong khung 800 × 1100): vùng hình bắt đầu dưới tiêu đề, chữ cao 110 cách nút 15.
+        private const float WarningIconAreaTopFigma = 245f;
+        private const float WarningIconMaxHeightFigma = 330f;
+        private const float WarningIconAspect = 1.2f;
+        private const float WarningBodyHeightFigma = 110f;
+        private const float WarningBodyGapFigma = 15f;
+        private const float WarningIconPaddingFigma = 15f;
+        private const float PanelCenterXFigma = 400f;
+
+        /// <summary>Bật: hình lớn căn giữa vùng trống, chữ sát trên nút. Tắt: trả hình và chữ về vị trí mặc định.</summary>
+        private void ApplyWarningLayout(bool enabled, int buttonCount)
+        {
+            RectTransform iconRect = iconImage != null ? iconImage.rectTransform : null;
+            if (!enabled)
+            {
+                if (iconRect != null)
+                {
+                    iconRect.anchoredPosition = iconDefaultPosition;
+                    iconRect.sizeDelta = iconDefaultSize;
+                }
+                return;
+            }
+            float s = FigmaScale;
+            float buttonTop = SlotPosition(buttonCount, 0).y; // đỉnh nút trên cùng (âm, tính từ đỉnh khung)
+            // Chữ dài (nhiều dòng) thì vùng chữ cao theo chữ, hình tự nhỏ lại cho vừa.
+            float bodyHeight = WarningBodyHeightFigma * s;
+            if (bodyText != null)
+            {
+                bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x, bodyHeight);
+                bodyHeight = Mathf.Max(bodyHeight, bodyText.preferredHeight);
+            }
+            float bodyTop = buttonTop + WarningBodyGapFigma * s + bodyHeight;
+            if (bodyText != null)
+            {
+                bodyText.rectTransform.anchoredPosition = new Vector2(bodyDefaultPosition.x, bodyTop);
+                bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x, bodyHeight);
+            }
+            if (iconRect == null) return;
+            float areaTop = -WarningIconAreaTopFigma * s;
+            float available = areaTop - bodyTop;
+            float height = Mathf.Max(iconDefaultSize.y, Mathf.Min(WarningIconMaxHeightFigma * s, available - 2f * WarningIconPaddingFigma * s));
+            iconRect.sizeDelta = new Vector2(height * WarningIconAspect, height);
+            iconRect.anchoredPosition = new Vector2(PanelCenterXFigma * s, (areaTop + bodyTop) * 0.5f); // pivot giữa
         }
 
         /// <summary>Độ dời xuống (đơn vị Figma 941) của khối thưởng khi chỉ có 1 hàng Herb.</summary>
@@ -230,8 +294,33 @@ namespace AlchemyTileMatch
             if (layout == null) return;
             layout.cellSize = rewardMode ? rewardCellSize : gridDefaultCell;
             layout.spacing = rewardMode ? rewardCellSpacing : gridDefaultSpacing;
+            layout.constraintCount = gridDefaultColumns;
+            rewardGridShrunk = false;
+            if (rewardMode && itemCount > 0) FitRewardGrid(layout, itemCount);
             // Thưởng Gold: Herb căn giữa theo chiều dọc trong vùng giữa nhãn "Đã thu thập" và nút (ít Herb không bị lệch lên trên).
             layout.childAlignment = rewardMode ? TextAnchor.MiddleCenter : TextAnchor.UpperCenter;
+        }
+
+        /// <summary>
+        /// Nhiều Herb (người dùng 03/12/2026: 10 Herb bị tràn đè lên nhau): chọn số cột 3–5 (ưu tiên 2 hàng), rồi thu nhỏ ô
+        /// và khoảng cách theo cùng tỉ lệ để cả lưới nằm trong vùng thưởng (không phóng to quá cỡ gốc).
+        /// </summary>
+        private void FitRewardGrid(GridLayoutGroup layout, int itemCount)
+        {
+            Vector2 area = rewardGridSize;
+            Vector2 cell = rewardCellSize;
+            Vector2 gap = rewardCellSpacing;
+            // Tối đa 6 Herb: giữ 3 cột như cũ. Nhiều hơn: ưu tiên 2 hàng (người dùng 03/12/2026: 10 Herb để 2 hàng),
+            // tối đa 5 cột; quá 10 Herb thì 5 cột và thêm hàng.
+            int columns = itemCount <= 6 ? gridDefaultColumns : Mathf.Clamp(Mathf.CeilToInt(itemCount / 2f), 3, 5);
+            int rows = Mathf.CeilToInt(itemCount / (float)columns);
+            float width = columns * cell.x + (columns - 1) * gap.x;
+            float height = rows * cell.y + (rows - 1) * gap.y;
+            float scale = Mathf.Min(1f, area.x / width, area.y / height);
+            layout.constraintCount = columns;
+            layout.cellSize = cell * scale;
+            layout.spacing = gap * scale;
+            rewardGridShrunk = scale < 0.999f;
         }
 
         /// <summary>Ẩn popup.</summary>
@@ -270,6 +359,11 @@ namespace AlchemyTileMatch
                 bodyDefaultSize = bodyText.rectTransform.sizeDelta;
             }
             if (itemCaption != null) captionDefaultPosition = ((RectTransform)itemCaption.transform).anchoredPosition;
+            if (iconImage != null)
+            {
+                iconDefaultPosition = iconImage.rectTransform.anchoredPosition;
+                iconDefaultSize = iconImage.rectTransform.sizeDelta;
+            }
             if (itemGrid != null)
             {
                 gridDefaultPosition = itemGrid.anchoredPosition;
@@ -279,6 +373,7 @@ namespace AlchemyTileMatch
                 {
                     gridDefaultCell = layout.cellSize;
                     gridDefaultSpacing = layout.spacing;
+                    gridDefaultColumns = layout.constraintCount;
                 }
             }
             buttonDefaultPositions = new Vector2[buttons.Length];
@@ -302,6 +397,64 @@ namespace AlchemyTileMatch
             }
         }
 
+        /// <summary>Icon sau chữ của nút: tạo lúc cần (không cần dựng lại scene), chữ + icon căn giữa cùng nhau.</summary>
+        private const float LabelIconSizeRatio = 1.05f; // so với cỡ chữ
+        private const float LabelIconGapRatio = 0.2f;
+        private Image[] labelIcons;
+        private Vector2[] labelDefaultPositions;
+        private bool[] labelPositionSaved;
+
+        private void ApplyLabelIcon(int index, Sprite sprite)
+        {
+            if (index >= buttonLabels.Length || buttonLabels[index] == null) return;
+            Text label = buttonLabels[index];
+            if (labelIcons == null || labelIcons.Length != buttonLabels.Length)
+            {
+                labelIcons = new Image[buttonLabels.Length];
+                labelDefaultPositions = new Vector2[buttonLabels.Length];
+                labelPositionSaved = new bool[buttonLabels.Length];
+            }
+            if (!labelPositionSaved[index])
+            {
+                labelDefaultPositions[index] = label.rectTransform.anchoredPosition;
+                labelPositionSaved[index] = true;
+            }
+            label.rectTransform.anchoredPosition = labelDefaultPositions[index];
+
+            Image icon = labelIcons[index];
+            if (sprite == null)
+            {
+                if (icon != null) icon.gameObject.SetActive(false);
+                return;
+            }
+            if (icon == null)
+            {
+                var go = new GameObject("LabelIcon", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(label.transform.parent, false);
+                icon = go.GetComponent<Image>();
+                icon.raycastTarget = false;
+                icon.preserveAspect = true;
+                labelIcons[index] = icon;
+            }
+            icon.gameObject.SetActive(true);
+            icon.sprite = sprite;
+
+            float size = label.fontSize * LabelIconSizeRatio;
+            float gap = label.fontSize * LabelIconGapRatio;
+            float textWidth = label.preferredWidth;
+            float total = textWidth + gap + size;
+            Vector2 center = labelDefaultPositions[index];
+            // Chữ căn giữa: dời chữ sang trái nửa phần icon, icon đặt ngay sau chữ.
+            label.rectTransform.anchoredPosition = center - new Vector2((gap + size) * 0.5f, 0f);
+            RectTransform rect = icon.rectTransform;
+            rect.anchorMin = rect.anchorMax = label.rectTransform.anchorMin == label.rectTransform.anchorMax
+                ? label.rectTransform.anchorMin : new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(size, size);
+            rect.anchoredPosition = new Vector2(center.x + total * 0.5f - size * 0.5f, center.y);
+            rect.SetAsLastSibling();
+        }
+
         private static void SetImage(Image image, Sprite sprite)
         {
             if (image == null) return;
@@ -311,6 +464,13 @@ namespace AlchemyTileMatch
         }
 
         /// <summary>Hiện lưới vật phẩm; không có thì ẩn lưới.</summary>
+        /// <summary>Chữ số lượng trên nhãn (Figma #0F4F40).</summary>
+        private static readonly Color QuantityTextColor = new Color(0.059f, 0.31f, 0.251f);
+
+        /// <summary>Ảnh nhãn kem viền vàng lấy từ nhãn "Đã thu thập" đã có trong scene.</summary>
+        private Sprite CaptionBadgeSprite =>
+            itemCaption != null && itemCaption.TryGetComponent(out Image image) ? image.sprite : null;
+
         private void ShowItems(IReadOnlyList<Item> items)
         {
             if (itemGrid == null) return;
@@ -330,7 +490,32 @@ namespace AlchemyTileMatch
                 if (!used) continue;
                 itemCells[i].Set(items[i].Icon, items[i].Count, items[i].Name, null);
                 itemCells[i].SetBackgroundVisible(false); // Herb hiện trơn, không có ô nền xanh (người dùng 02/12/2026)
+                // Số lượng trên nhãn kem viền vàng, chữ xanh đậm như Figma (dùng lại ảnh nhãn "Đã thu thập", không cần dựng lại scene).
+                itemCells[i].ShowCountBadge(CaptionBadgeSprite, QuantityTextColor);
+                itemCells[i].SetIconScale(IconScaleFor(itemCells[i]));
             }
+        }
+
+        /// <summary>Phóng icon Herb khi lưới thưởng đã bị thu nhỏ (người dùng 03/12/2026: 7+ Herb trông quá bé, to lên 1,5 lần).</summary>
+        private const float ShrunkGridIconBoost = 1.5f;
+        /// <summary>Phần bước lưới tối đa icon được chiếm sau khi phóng, để các Herb cạnh nhau không chạm nhau.</summary>
+        private const float IconMaxPitchFill = 0.95f;
+
+        /// <summary>
+        /// Lưới thưởng bị thu nhỏ (nhiều Herb) thì icon to lên 1,5 lần trong ô, nhưng không vượt 95% khoảng cách giữa hai ô;
+        /// lưới cỡ gốc (≤ 6 Herb) và các lưới khác giữ nguyên.
+        /// </summary>
+        private float IconScaleFor(ItemCellView cell)
+        {
+            if (!rewardGridShrunk || itemGrid == null) return 1f;
+            GridLayoutGroup layout = itemGrid.GetComponent<GridLayoutGroup>();
+            if (layout == null) return 1f;
+            Vector2 iconBox = layout.cellSize - cell.IconInset;
+            float iconSize = Mathf.Min(iconBox.x, iconBox.y); // icon Herb vuông, giữ tỉ lệ
+            if (iconSize <= 0f) return 1f;
+            Vector2 pitch = layout.cellSize + layout.spacing;
+            float cap = IconMaxPitchFill * Mathf.Min(pitch.x, pitch.y) / iconSize;
+            return Mathf.Max(1f, Mathf.Min(ShrunkGridIconBoost, cap));
         }
 
         private void OnDestroy()

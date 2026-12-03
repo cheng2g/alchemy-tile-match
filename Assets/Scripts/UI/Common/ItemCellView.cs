@@ -66,6 +66,57 @@ namespace AlchemyTileMatch
             if (background != null) background.enabled = visible;
         }
 
+        /// <summary>
+        /// Nhãn số lượng dạng viên thuốc kem viền vàng ở góc dưới phải (Figma "Quantity / Badge" của popup Level Complete,
+        /// người dùng 03/12/2026: số lượng bị chìm). Tạo lúc chạy, co giãn theo ô. Chỉ ô gọi hàm này mới đổi;
+        /// Inventory và các nơi dùng chung prefab giữ kiểu cũ.
+        /// </summary>
+        public void ShowCountBadge(Sprite badgeSprite, Color textColor)
+        {
+            if (countText == null || badgeSprite == null) return;
+            if (countBadge == null)
+            {
+                var go = new GameObject("CountBadge", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(countText.transform.parent, false);
+                go.transform.SetSiblingIndex(countText.transform.GetSiblingIndex()); // nằm ngay dưới chữ
+                countBadge = go.GetComponent<Image>();
+                countBadge.raycastTarget = false;
+                countBadge.type = Image.Type.Sliced;
+                countBadge.pixelsPerUnitMultiplier = 2f; // bo góc vừa nhãn nhỏ
+
+                // Toạ độ Figma trong ô 137,6 × 156,7: nhãn x55–135, y111–155 (tính từ trên).
+                RectTransform badgeRect = countBadge.rectTransform;
+                badgeRect.anchorMin = new Vector2(0.40f, 0.01f);
+                badgeRect.anchorMax = new Vector2(0.985f, 0.29f);
+                badgeRect.offsetMin = badgeRect.offsetMax = Vector2.zero;
+
+                RectTransform textRect = countText.rectTransform;
+                textRect.anchorMin = badgeRect.anchorMin;
+                textRect.anchorMax = badgeRect.anchorMax;
+                textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+                countText.alignment = TextAnchor.MiddleCenter;
+                countText.resizeTextForBestFit = true;
+                countText.resizeTextMinSize = 12;
+                countText.resizeTextMaxSize = countText.fontSize;
+                Outline outline = countText.GetComponent<Outline>();
+                if (outline != null) outline.enabled = false;
+            }
+            countBadge.sprite = badgeSprite;
+            countBadge.enabled = countText.enabled;
+            countText.color = textColor;
+        }
+
+        private Image countBadge;
+
+        /// <summary>Phóng to/thu nhỏ riêng icon quanh tâm của nó (không đổi kích thước ô, không ảnh hưởng bố cục lưới).</summary>
+        public void SetIconScale(float scale)
+        {
+            if (icon != null) icon.rectTransform.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        /// <summary>Phần chênh giữa kích thước ô và khung icon (lề icon trong ô), để tính cỡ icon khi ô đổi kích thước.</summary>
+        public Vector2 IconInset => icon != null ? icon.rectTransform.offsetMin - icon.rectTransform.offsetMax : Vector2.zero;
+
         /// <summary>Gỡ sự kiện khi bị hủy.</summary>
         private void OnDestroy()
         {

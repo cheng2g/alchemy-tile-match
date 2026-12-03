@@ -64,6 +64,17 @@ namespace AlchemyTileMatch
             return result;
         }
 
+        /// <summary>
+        /// Booster cần hướng dẫn dùng thử: đã mở khóa, đã giới thiệu (đã tặng lượt), chưa xem hướng dẫn và còn lượt để dùng.
+        /// Hết lượt thì không chỉ (không có gì để bấm); mua thêm sau đó vẫn được hướng dẫn 1 lần.
+        /// </summary>
+        public bool NeedsTutorial(BoosterDefinition booster) =>
+            booster != null && IsUnlocked(booster) && progress.IsBoosterIntroduced(booster.id) &&
+            !progress.IsBoosterTutorialDone(booster.id) && GetCount(booster.id) > 0;
+
+        /// <summary>Đánh dấu đã xem xong hướng dẫn dùng thử (sau khi người chơi bấm đúng nút Booster được chỉ).</summary>
+        public bool CompleteTutorial(string boosterId) => progress.MarkBoosterTutorialDone(boosterId);
+
         /// <summary>Giới thiệu Booster: đánh dấu đã giới thiệu và tặng 1 lượt dùng thử. Gọi lại lần sau không tặng thêm.</summary>
         public bool Introduce(string boosterId)
         {

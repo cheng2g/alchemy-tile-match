@@ -43,6 +43,23 @@ namespace AlchemyTileMatch.EditorTools
         public const string CheckMark = Folder + "/UI_Gen_CheckMark.png";
         /// <summary>Bàn tay chỉ của hướng dẫn chơi: đầu ngón trỏ ở (0.38, 0.95) của ảnh.</summary>
         public const string HandPointer = Folder + "/UI_Gen_HandPointer.png";
+        // ----- Ranking (Figma "UI / Ranking / Row": 850 × 110, bo 30, viền #fff7cc 4 px, gradient dọc) — ảnh 2x -----
+        public const string RankRowGold = Folder + "/UI_Gen_RankRowGold.png";
+        public const string RankRowSilver = Folder + "/UI_Gen_RankRowSilver.png";
+        public const string RankRowBronze = Folder + "/UI_Gen_RankRowBronze.png";
+        public const string RankRowRegular = Folder + "/UI_Gen_RankRowRegular.png";
+        public const string RankRowYou = Folder + "/UI_Gen_RankRowYou.png";
+        /// <summary>Viền vàng avatar (Figma "Avatar / Gold rim" #ebad45, 102 × 102, bo 26).</summary>
+        public const string RankAvatarRim = Folder + "/UI_Gen_RankAvatarRim.png";
+        /// <summary>Nền dòng "You" ghim đáy (Figma "Backing / Pinned player row": #0f2e2b 90%, viền #f2c759 90% 3 px, bo 30).</summary>
+        public const string RankPinnedBacking = Folder + "/UI_Gen_RankPinnedBacking.png";
+        /// <summary>Lớp mờ cuối danh sách (Figma "Fade / Bottom of list": #0f2e2b 0% → 85%).</summary>
+        public const string RankFade = Folder + "/UI_Gen_RankFade.png";
+        /// <summary>Thanh cuộn (Figma "Scroll / Track" #856e3d, "Scroll / Thumb" #ffde87, rộng 7, bo 3).</summary>
+        public const string RankScrollTrack = Folder + "/UI_Gen_RankScrollTrack.png";
+        public const string RankScrollThumb = Folder + "/UI_Gen_RankScrollThumb.png";
+        /// <summary>Viền 9-slice của ảnh dòng Ranking (pixel ảnh 2x).</summary>
+        public const float RankRowBorder = 68f;
         /// <summary>Bán kính góc (pixel ảnh) của RoundRect; Image.pixelsPerUnitMultiplier = RoundRectCorner / bán kính cần (px Canvas).</summary>
         public const float RoundRectCorner = 56f;
 
@@ -126,6 +143,7 @@ namespace AlchemyTileMatch.EditorTools
             WriteCheck(CheckBadge, 96, true);
             WriteCheck(CheckMark, 96, false);
             WriteHand(HandPointer, 192);
+            WriteRankingSprites();
             CropFromTop(UiArt.CoinsBag, CoinsBagCrop, 50, 0, 580, 620);
             AssetDatabase.Refresh();
             Configure();
@@ -158,6 +176,32 @@ namespace AlchemyTileMatch.EditorTools
             SetBorder(CheckBadge, 0);
             SetBorder(CheckMark, 0);
             SetBorder(HandPointer, 0);
+            foreach (string row in new[] { RankRowGold, RankRowSilver, RankRowBronze, RankRowRegular, RankRowYou })
+                SetBorder(row, RankRowBorder);
+            SetBorder(RankAvatarRim, 0);
+            SetBorder(RankPinnedBacking, RankRowBorder);
+            SetBorder(RankFade, 0);
+            SetBorder(RankScrollTrack, 6);
+            SetBorder(RankScrollThumb, 6);
+        }
+
+        /// <summary>Ảnh cho màn Ranking (Figma "Ranking / Global leaderboard"), vẽ ở 2x.</summary>
+        private static void WriteRankingSprites()
+        {
+            Color rim = Hex("#fff7cc");
+            void Row(string path, string top, string bottom) =>
+                Write(path, 400, 220, RankRowBorder, new Layer(0, 60, Hex(top), Hex(bottom), 8, rim));
+            Row(RankRowGold, "#fff5a3", "#ffc928");
+            Row(RankRowSilver, "#f2faff", "#a9c6e7");
+            Row(RankRowBronze, "#ffe3bf", "#ffad68");
+            Row(RankRowRegular, "#fff9eb", "#ffe9bb");
+            Row(RankRowYou, "#7bffe1", "#16d5b6");
+            Write(RankAvatarRim, 204, 204, 0, new Layer(0, 52, Hex("#ebad45"), Hex("#ebad45")));
+            Color backing = new Color(15f / 255f, 46f / 255f, 43f / 255f, 0.9f);
+            Write(RankPinnedBacking, 400, 284, RankRowBorder, new Layer(0, 60, backing, backing, 6, new Color(242f / 255f, 199f / 255f, 89f / 255f, 0.9f)));
+            Write(RankFade, 8, 180, 0, new Layer(0, 0, new Color(15f / 255f, 46f / 255f, 43f / 255f, 0f), new Color(15f / 255f, 46f / 255f, 43f / 255f, 0.85f)));
+            Write(RankScrollTrack, 14, 40, 6, new Layer(0, 6, Hex("#856e3d"), Hex("#856e3d")));
+            Write(RankScrollThumb, 14, 40, 6, new Layer(0, 6, Hex("#ffde87"), Hex("#ffde87")));
         }
 
         /// <summary>Cắt vùng (x, y tính từ đỉnh, w, h) của ảnh nguồn ra file mới; ảnh nguồn giữ nguyên.</summary>

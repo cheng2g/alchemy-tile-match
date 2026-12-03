@@ -130,16 +130,17 @@ namespace AlchemyTileMatch.Tests
             Assert.IsTrue(popup.IsOpen, "L2: bấm nút tắt mở popup Nhiệm vụ");
             Shot("L2_Daily_Open");
 
-            // Xong nhiệm vụ "Ghép 30 Tile" rồi bấm vào dòng để nhận: 20 Hoa + 1 Magic Match.
-            GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 30);
+            Assert.IsTrue(GameServices.DailyTasks.IsStarted, "L2: mở popup lần đầu = bắt đầu sự kiện 7 ngày");
+            // Xong nhiệm vụ Ngày 1 "Ghép 15 Tile" rồi bấm vào dòng để nhận: 15 điểm + 25 Gold.
+            GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 15);
             popup.Refresh();
-            int magic = GameServices.Progress.GetCount(ItemKind.Booster, BoosterIds.MagicMatch);
+            int goldBefore = GameServices.Progress.Gold;
             Button row = Find("DailyTasksPopup/Root/Content/Quest0/ClaimButton");
             Assert.IsNotNull(row, "L2: dòng nhiệm vụ 1 bấm được");
             row.onClick.Invoke();
             yield return null;
-            Assert.AreEqual(20, GameServices.DailyTasks.Flowers, "L2: nhận 20 Hoa");
-            Assert.AreEqual(magic + 1, GameServices.Progress.GetCount(ItemKind.Booster, BoosterIds.MagicMatch), "L2: nhận 1 Magic Match");
+            Assert.AreEqual(15, GameServices.DailyTasks.Flowers, "L2: nhận 15 điểm");
+            Assert.AreEqual(goldBefore + 25, GameServices.Progress.Gold, "L2: nhận 25 Gold");
             Shot("L2_Daily_TaskClaimed");
 
             // Mốc 100 Hoa: cộng thêm Hoa bằng 4 nhiệm vụ còn lại ở dịch vụ rồi nhận mốc đầu (200 Gold).
@@ -150,8 +151,18 @@ namespace AlchemyTileMatch.Tests
             Assert.IsNotNull(milestone, "L2: mốc 100 Hoa bấm được");
             milestone.onClick.Invoke();
             yield return null;
-            Assert.AreEqual(gold + 200, GameServices.Progress.Gold, "L2: mốc 100 Hoa tặng 200 Gold");
+            Assert.AreEqual(gold + 100, GameServices.Progress.Gold, "L2: mốc 100 điểm tặng 100 Gold");
             Shot("L2_Daily_MilestoneClaimed");
+
+            // Nút debug "Qua ngày kế tiếp" (Editor): sang Ngày 2, Ngày 3 vẫn khóa.
+            Button nextDay = Find("DailyTasksPopup/Root/Content/DebugNextDay");
+            Assert.IsNotNull(nextDay, "L2: có nút debug Qua ngày kế tiếp trong Editor");
+            nextDay.onClick.Invoke();
+            yield return null;
+            Assert.AreEqual(2, GameServices.DailyTasks.CurrentDay, "L2: sang Ngày 2");
+            Assert.AreEqual(2, popup.ViewDay, "L2: popup xem Ngày 2");
+            Assert.AreEqual(TaskDayState.Locked, GameServices.DailyTasks.GetDayState(3));
+            Shot("L2_Daily_Day2");
         }
     }
 }

@@ -14,6 +14,8 @@ namespace AlchemyTileMatch.EditorTools
         public const string Folder = "Assets/Art/UI/Figma";
         public const string Tile = Folder + "/UI_Tile_Normal.png";
         public const string Tray = Folder + "/UI_Tray_SevenSlots.png";
+        /// <summary>Tray 8 ô cho Extra Slot (Figma 516:11296, 2x), ô thứ 8 có chữ "+1".</summary>
+        public const string TrayEightSlots = Folder + "/UI_Tray_EightSlots.png";
         public const string BackButton = Folder + "/UI_Button_Back.png";
         public const string SettingsButton = Folder + "/UI_Button_Settings.png";
         public const string CloseButton = Folder + "/UI_Button_Close.png";
@@ -64,6 +66,21 @@ namespace AlchemyTileMatch.EditorTools
         public const string LoadingGloss = Folder + "/UI_Loading_Gloss.png";
         public const string LoadingLeadingEdge = Folder + "/UI_Loading_LeadingEdge.png";
         public const string LoadingSparkles = Folder + "/UI_Loading_Sparkles.png";
+        /// <summary>Logo game trên màn Loading: ảnh gốc của Figma "Art / Logo" (284:5460), 1536 × 1024, nền trong suốt.</summary>
+        public const string LoadingLogo = Folder + "/UI_Loading_Logo.png";
+        // ----- Ranking (Figma "Ranking / Global leaderboard"): avatar người chơi ảo và cúp top 3 -----
+        public const string AvatarFolder = "Assets/Art/Avatar";
+        public const string AvatarLuna = AvatarFolder + "/Luna the pink moon witch.png";
+        public const string AvatarFlora = AvatarFolder + "/Flora the Forest Elf-3.png";
+        public const string AvatarMilo = AvatarFolder + "/Milo the Smiling Starry Wizard-4.png";
+        public const string AvatarIvy = AvatarFolder + "/Ivy the Cheerful Alchemist-1.png";
+        public const string AvatarNova = AvatarFolder + "/Nova the cheerful star witch-8.png";
+        public const string AvatarHazel = AvatarFolder + "/Hazel the cheerful herbalist-6.png";
+        public const string AvatarFinn = AvatarFolder + "/Finn, the cheerful alchemist-7.png";
+        public const string AvatarAria = AvatarFolder + "/Aria, the violet-haired witch-5.png";
+        public const string TrophyGold = AvatarFolder + "/Blank gold leaderboard trophy-11.png";
+        public const string TrophySilver = AvatarFolder + "/Silver leaderboard trophy cup-9.png";
+        public const string TrophyBronze = AvatarFolder + "/Polished bronze leaderboard trophy cup-10.png";
 
         /// <summary>Phần chạy (930 × 122, 2x): giữ nguyên đầu bo tròn + quầng sáng (61 px) khi kéo giãn.</summary>
         private static readonly Vector4 LoadingFillBorder = new Vector4(61f, 0f, 61f, 0f);
@@ -87,13 +104,15 @@ namespace AlchemyTileMatch.EditorTools
         /// <summary>Cài import cho các ảnh UI Figma: Sprite Single, có mipmap (xem ConfigureQuality); nút viên thuốc có viền 9-slice.</summary>
         public static void Configure()
         {
-            foreach (string path in new[] { Tile, Tray, BackButton, SettingsButton, CloseButton, PillTeal, PillRed, PillCream,
+            foreach (string path in new[] { Tile, Tray, TrayEightSlots, BackButton, SettingsButton, CloseButton, PillTeal, PillRed, PillCream,
                          SettingsToggleBack, SettingsIconSound, SettingsIconMusic, SettingsIconVibration, RecipesBook, ShopSectionFrame,
                          ShopCreamRibbon, ShopRefillRibbon, ShopDivider, CoinsBag, UnlockAura, BoosterUnlockBackplate, ArrowMore, SlotEmpty, InventoryBag, SideMenuBackplate,
-                         LoadingFrame, LoadingFill, LoadingGloss, LoadingLeadingEdge, LoadingSparkles,
+                         LoadingFrame, LoadingFill, LoadingGloss, LoadingLeadingEdge, LoadingSparkles, LoadingLogo,
                          LoginBoard, RewardCoin, RewardUndo, RewardShuffle, RewardReserve, RewardMagicMatch, RewardExtraSlot,
                          DailyHeader, DailyGarden, DailyShelf, DailyFlowerBadge, DailyFlowerReward,
-                         QuestTiles, QuestBackpack, QuestScroll, DayPennant, DayPennantCurrent })
+                         QuestTiles, QuestBackpack, QuestScroll, DayPennant, DayPennantCurrent,
+                         AvatarLuna, AvatarFlora, AvatarMilo, AvatarIvy, AvatarNova, AvatarHazel, AvatarFinn, AvatarAria,
+                         TrophyGold, TrophySilver, TrophyBronze })
             {
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
                 {

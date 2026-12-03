@@ -87,6 +87,7 @@ namespace AlchemyTileMatch.EditorTools
             MetaSceneBuilder.BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
             MetaSceneBuilder.BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
             MetaSceneBuilder.BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
+            MetaSceneBuilder.BuildRanking(SceneBuilder.GetScenePath(SceneNames.Ranking));
             GameplaySceneBuilder.Build(SceneBuilder.GetScenePath(SceneNames.Gameplay), rebuildTilePrefab: true);
             bool buildSettingsOk = SceneBuilder.UpdateBuildSettings();
             ButtonFeedbackInstaller.InstallAll(); // phản hồi nhấn cho mọi Button (ANIMATION_SPEC 1.4)

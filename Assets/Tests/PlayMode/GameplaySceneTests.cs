@@ -284,5 +284,38 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(1, GameServices.Progress.CurrentLevel);
             Assert.AreEqual(0, GameServices.Progress.GetCount(ItemKind.Herb, "moon_mint"));
         }
+
+        /// <summary>
+        /// Tray 8 ô (Extra Slot) thu nhỏ Tile trong Tray (người dùng chọn 03/12/2026): Tile đổi cỡ dần theo chuyển động,
+        /// tới ô là đúng cỡ; về Board thì trở lại cỡ 1; hiệu ứng ghép nhân theo cỡ hiện tại.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TileView_BaseScale_FollowsMoveAndRestores()
+        {
+            var go = new GameObject("TileScaleTest", typeof(RectTransform));
+            TileView view = go.AddComponent<TileView>();
+            view.SetBaseScale(0.9f);
+            Assert.AreEqual(1f, go.transform.localScale.x, 0.001f, "Chưa di chuyển: chưa đổi cỡ");
+            view.MoveTo(Vector2.zero, 0.3f); // đã ở đích: đổi cỡ ngay
+            Assert.AreEqual(0.9f, go.transform.localScale.x, 0.001f, "Không cần di chuyển: đổi cỡ ngay");
+
+            view.SetBaseScale(1f);
+            view.MoveTo(Vector2.zero, 0.3f);
+            view.SetBaseScale(0.85f);
+            view.MoveTo(new Vector2(300f, 0f), 0.3f);
+            yield return null;
+            yield return null;
+            float mid = go.transform.localScale.x;
+            Assert.Less(mid, 1f);
+            Assert.Greater(mid, 0.85f, "Đang di chuyển: đổi cỡ dần, không nhảy");
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreEqual(0.85f, go.transform.localScale.x, 0.001f, "Tới đích: đúng cỡ Tray");
+
+            view.SetBaseScale(1f);
+            view.MoveTo(Vector2.zero, 0.2f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(1f, go.transform.localScale.x, 0.001f, "Về Board: cỡ 1");
+            Object.Destroy(go);
+        }
     }
 }

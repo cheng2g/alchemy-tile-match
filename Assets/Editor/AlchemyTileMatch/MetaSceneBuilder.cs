@@ -9,8 +9,8 @@ using static AlchemyTileMatch.EditorTools.FigmaUi;
 namespace AlchemyTileMatch.EditorTools
 {
     /// <summary>
-    /// Dựng scene Boot (Loading), MainMenu (Home), Workshop (Brew + Inventory), Store (Shop) theo đúng các màn Figma
-    /// (toạ độ khung 941 × 1672 nhân K). Tính năng chưa chốt (Login Reward, Daily Tasks, Ranking, Coins tiền thật) hiện "Sắp có".
+    /// Dựng scene Boot (Loading), MainMenu (Home), Workshop (Brew + Inventory), Store (Shop), Ranking theo đúng các màn Figma
+    /// (toạ độ khung 941 × 1672 nhân K). Tính năng chưa chốt (Coins tiền thật) hiện "Sắp có".
     /// </summary>
     public static class MetaSceneBuilder
     {
@@ -30,16 +30,17 @@ namespace AlchemyTileMatch.EditorTools
             text.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
-        [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop + Store Scenes", priority = 22)]
+        [MenuItem("Tools/Alchemy Tile Match/Rebuild MainMenu + Workshop + Store + Ranking Scenes", priority = 22)]
         private static void RebuildFromMenu()
         {
             if (!EditorUtility.DisplayDialog("Dựng lại scene",
-                    "Ghi đè Assets/Scenes/Boot, MainMenu, Workshop, Store bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
+                    "Ghi đè Assets/Scenes/Boot, MainMenu, Workshop, Store, Ranking bằng bản dựng mới?", "Ghi đè", "Hủy")) return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             BuildBoot(SceneBuilder.GetScenePath(SceneNames.Boot));
             BuildMainMenu(SceneBuilder.GetScenePath(SceneNames.MainMenu));
             BuildWorkshop(SceneBuilder.GetScenePath(SceneNames.Workshop));
             BuildStore(SceneBuilder.GetScenePath(SceneNames.Store));
+            BuildRanking(SceneBuilder.GetScenePath(SceneNames.Ranking));
         }
 
         // ================= Boot / Loading (Figma "02 / Loading") =================
@@ -48,8 +49,17 @@ namespace AlchemyTileMatch.EditorTools
         {
             Scene scene = NewScene(out RectTransform canvas, "BootCanvas", UiArt.LoadingBackground);
 
+            // Logo Figma "Art / Logo" (120,155, 701×467) nằm đúng giữa khung 941 nên neo giữa-trên: màn cao hơn/thấp hơn
+            // vẫn cách mép trên như Figma và luôn ở giữa. Ngay sau Background, dưới thanh tiến trình và chữ. Không animation.
+            Image logo = Img(canvas, "Logo", UiArt.Load(UiArt.LoadingLogo), 120f, 155f, 701f, 467f);
+            RectTransform logoRect = logo.rectTransform;
+            logoRect.anchorMin = logoRect.anchorMax = new Vector2(0.5f, 1f);
+            logoRect.pivot = new Vector2(0.5f, 1f);
+            logoRect.anchoredPosition = new Vector2((120f + 701f * 0.5f - 941f * 0.5f) * K, -155f * K);
+
             // Thanh tiến trình Figma "Loading / Polished gold and aqua progress" (100,1420, 741×88), toạ độ con tính trong thanh.
             RectTransform bar = PlaceFromBottom(Rect(canvas, "ProgressBar"), 100f, 1420f, 741f, 88f);
+            CenterHorizontally(bar, 100f, 741f); // màn dài hơn 9:16 (canvas rộng hơn 1080) vẫn ở giữa, không lệch/cắt mép phải
             Img(bar, "Frame", UiArt.Load(UiArt.LoadingFrame), 0f, 0f, 741f, 88f, false);
 
             // Phần chạy: ảnh fill (rãnh 445×41 tại 28,21 + quầng sáng 10 px) kéo giãn ngang; BootController đổi chiều rộng.
@@ -78,6 +88,7 @@ namespace AlchemyTileMatch.EditorTools
             // Chữ Figma "Loading…  65%": Baloo 2 Bold 34, #fff5d6, không viền.
             Text text = Label(canvas, "LoadingText", "Đang tải... 0%", 34f, new Color(1f, 0.96f, 0.84f), 150f, 1505f, 641f, 60f);
             PlaceFromBottom(text.rectTransform, 150f, 1505f, 641f, 60f);
+            CenterHorizontally(text.rectTransform, 150f, 641f);
 
             var boot = new GameObject("Boot").AddComponent<BootController>();
             Assign(boot, ("progressFill", fillRect), ("progressText", text));
@@ -149,8 +160,6 @@ namespace AlchemyTileMatch.EditorTools
             // ----- Brew -----
             RectTransform brew = Rect(canvas, "BrewPanel");
             SceneBuilder.Stretch(brew);
-            Image aura = Img(brew, "BrewAura", GameDatabaseBuilder.FindSprite("FX_Workshop_BrewAura"), 360.5f, 229f, 220f, 330f);
-            aura.color = new Color(1f, 1f, 1f, 0f);
             Image cauldron = Img(brew, "Cauldron", GameDatabaseBuilder.FindSprite("ICO_Workshop_Cauldron"), 160.5f, 399f, 620f, 413.3f);
             Text mystery = Label(brew, "Mystery", "?", 120f, Cream, 384.5f, 368f, 190f, 160f, true);
             Image mysteryPotion = Img(brew, "MysteryPotion", null, 404.5f, 330f, 150f, 150f);
@@ -215,6 +224,8 @@ namespace AlchemyTileMatch.EditorTools
             SellPotionPopup sell = CreateSellPopup(canvas);
             NavigationBarView nav = CreateNav(canvas, NavigationBarView.Destination.Workshop, popup);
             CreateHeader(canvas, popup, settings);
+            // Hướng dẫn pha chế phủ lên thanh trên và thanh điều hướng (chặn bấm), dưới popup Potion mới hiện ra sau khi Brew.
+            BoardTutorial brewTutorial = GameplaySceneBuilder.CreateBoardTutorial(canvas);
             // Popup Recipes, Bán Potion, Potion mới phủ lên cả thanh trên và thanh điều hướng.
             recipesRoot.SetAsLastSibling();
             sell.transform.SetAsLastSibling();
@@ -226,13 +237,13 @@ namespace AlchemyTileMatch.EditorTools
                 ("recipesButton", recipes), ("recipesPopupRoot", recipesRoot.gameObject), ("recipesCloseButton", recipesClose),
                 ("brewLockedOverlay", locked.gameObject), ("brewLockedText", lockedText), ("brewButton", brewButton),
                 ("brewFeedbackText", feedback), ("ingredientContainer", stockContent), ("ingredientScroll", scroll),
-                ("moreIngredientsButton", more), ("cauldron", (RectTransform)cauldron.transform), ("brewAura", aura),
+                ("moreIngredientsButton", more), ("cauldron", (RectTransform)cauldron.transform),
                 ("mysteryText", mystery), ("mysteryPotion", mysteryPotion), ("slotEmptySprite", slotEmpty),
                 ("slotFilledSprite", UiArt.Load(ProceduralUiSprites.SlotFilled)), ("stockCellPrefab", stockPrefab),
                 ("herbsSubTabButton", herbsTab), ("potionsSubTabButton", potionsTab), ("inventoryContainer", invContent),
                 ("inventoryHintText", hint), ("recipeContainer", recipeContent), ("recipesLockedText", recipesLocked),
                 ("itemCellPrefab", cellPrefab), ("recipeRowPrefab", rowPrefab), ("messagePopup", popup), ("sellPopup", sell),
-                ("newPotionPopup", newPotion), ("tabSelectedSprite", UiArt.Load(ProceduralUiSprites.TabSelected)),
+                ("newPotionPopup", newPotion), ("brewTutorial", brewTutorial), ("tabSelectedSprite", UiArt.Load(ProceduralUiSprites.TabSelected)),
                 ("tabNormalSprite", UiArt.Load(ProceduralUiSprites.TabNormal)));
             var so = new SerializedObject(controller);
             SerializedProperty slotProperty = so.FindProperty("slotCells");
@@ -324,6 +335,150 @@ namespace AlchemyTileMatch.EditorTools
             for (int i = 0; i < coinButtons.Length; i++) packProperty.GetArrayElementAtIndex(i).objectReferenceValue = coinButtons[i];
             so.ApplyModifiedPropertiesWithoutUndo();
             Save(scene, path);
+        }
+
+        // ================= Ranking (Figma "Ranking / Global leaderboard") =================
+
+        /// <summary>Chữ trắng kem viền nâu của dòng Ranking (Figma: Baloo 2 ExtraBold #fffceb, viền nâu).</summary>
+        private static readonly Color RankText = new Color(1f, 0xfc / 255f, 0xeb / 255f);
+        private static readonly Color RankOutline = new Color(0x59 / 255f, 0x33 / 255f, 0x17 / 255f, 1f);
+
+        public static void BuildRanking(string path)
+        {
+            Scene scene = NewScene(out RectTransform canvas, "RankingCanvas", "Assets/Art/Background/BG_Home_Master.png");
+            // Figma "Background / Black overlay 85%" (quy đổi cho màu Linear như các màn khác).
+            Overlay(canvas, "BlackOverlay", GameplaySceneBuilder.FigmaOverlayAlpha(0.85f));
+            MessagePopup popup = GameplaySceneBuilder.CreatePopup(canvas);
+            SettingsPopup settings = GameplaySceneBuilder.CreateSettingsPopup(canvas, popup);
+
+            RankingConfig config = GameServicesDatabase()?.Ranking ?? new RankingConfig();
+            int rowCount = Mathf.Max(1, config.rowCount);
+            const float rowPitch = 120f, rowH = 110f;
+
+            // Vùng cuộn Figma "Ranking / Scroll viewport" (40,220, 850 × 1090); danh sách cao 30 × 120 − 10.
+            RectTransform viewport = Place(Rect(canvas, "RankingScroll"), 40f, 220f, 850f, 1090f);
+            ScrollRect scrollRect = viewport.gameObject.AddComponent<ScrollRect>();
+            scrollRect.horizontal = false;
+            scrollRect.movementType = ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect(viewport, "Content");
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, ((rowCount - 1) * rowPitch + rowH) * K);
+            scrollRect.viewport = viewport;
+            scrollRect.content = content;
+            var rows = new RankingRowView[rowCount];
+            for (int i = 0; i < rowCount; i++) rows[i] = RankRow(content, "Row_" + (i + 1), 0f, i * rowPitch);
+
+            // Thanh cuộn Figma "Scroll / Track" (906,220, 7 × 1090) và "Scroll / Thumb".
+            Image track = Sliced(canvas, "Scrollbar", UiArt.Load(ProceduralUiSprites.RankScrollTrack), 906f, 220f, 7f, 1090f, 2f / K);
+            track.raycastTarget = true;
+            Scrollbar scrollbar = track.gameObject.AddComponent<Scrollbar>();
+            RectTransform slidingArea = Rect(track.transform, "SlidingArea");
+            SceneBuilder.Stretch(slidingArea);
+            RectTransform handle = Rect(slidingArea, "Handle");
+            SceneBuilder.Stretch(handle);
+            Image thumb = handle.gameObject.AddComponent<Image>();
+            thumb.sprite = UiArt.Load(ProceduralUiSprites.RankScrollThumb);
+            thumb.type = Image.Type.Sliced;
+            thumb.pixelsPerUnitMultiplier = 2f / K;
+            scrollbar.handleRect = handle;
+            scrollbar.targetGraphic = thumb;
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            scrollRect.verticalScrollbar = scrollbar;
+            scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+
+            // Mờ cuối danh sách + nền dòng "You" ghim đáy (Figma "Fade / Bottom of list", "Backing / Pinned player row").
+            Img(canvas, "BottomFade", UiArt.Load(ProceduralUiSprites.RankFade), 40f, 1220f, 850f, 90f, false);
+            Sliced(canvas, "PinnedBacking", UiArt.Load(ProceduralUiSprites.RankPinnedBacking), 40f, 1312f, 850f, 142f, 2f / K);
+            RankingRowView pinned = RankRow(canvas, "PinnedPlayerRow", 40f, 1328f);
+            Shadow pinnedShadow = pinned.transform.Find("Background").gameObject.AddComponent<Shadow>();
+            pinnedShadow.effectColor = new Color(0f, 0f, 0f, 0.48f); // Figma drop-shadow 0 7 8 rgba(0,0,0,.48)
+            pinnedShadow.effectDistance = new Vector2(0f, -7f * K);
+
+            // Dòng báo trạng thái (đang tải / không kết nối được) giữa thanh trên và danh sách.
+            Text status = Label(canvas, "StatusText", "", 26f, Cream, 40f, 184f, 850f, 34f);
+            status.gameObject.SetActive(false);
+
+            CreateNav(canvas, NavigationBarView.Destination.Ranking, popup);
+            CreateHeader(canvas, popup, settings);
+            OrderPopupsLast(settings, popup);
+
+            var controller = canvas.gameObject.AddComponent<RankingController>();
+            Assign(controller, ("pinnedRow", pinned), ("scroll", scrollRect), ("content", content), ("statusText", status));
+            var so = new SerializedObject(controller);
+            SerializedProperty rowsProperty = so.FindProperty("rows");
+            rowsProperty.arraySize = rows.Length;
+            for (int i = 0; i < rows.Length; i++) rowsProperty.GetArrayElementAtIndex(i).objectReferenceValue = rows[i];
+            string[] backgrounds =
+            {
+                ProceduralUiSprites.RankRowGold, ProceduralUiSprites.RankRowSilver, ProceduralUiSprites.RankRowBronze,
+                ProceduralUiSprites.RankRowRegular, ProceduralUiSprites.RankRowYou
+            };
+            SerializedProperty bgProperty = so.FindProperty("rowBackgrounds");
+            bgProperty.arraySize = backgrounds.Length;
+            for (int i = 0; i < backgrounds.Length; i++) bgProperty.GetArrayElementAtIndex(i).objectReferenceValue = UiArt.Load(backgrounds[i]);
+            string[] trophies = { UiArt.TrophyGold, UiArt.TrophySilver, UiArt.TrophyBronze };
+            SerializedProperty trophyProperty = so.FindProperty("trophies");
+            trophyProperty.arraySize = trophies.Length;
+            for (int i = 0; i < trophies.Length; i++) trophyProperty.GetArrayElementAtIndex(i).objectReferenceValue = UiArt.Load(trophies[i]);
+            so.FindProperty("rowStep").floatValue = rowPitch * K;
+            so.FindProperty("rowHeight").floatValue = rowH * K;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            Save(scene, path);
+        }
+
+        private static GameDatabase GameServicesDatabase() => AssetDatabase.LoadAssetAtPath<GameDatabase>(GameDatabaseBuilder.AssetPath);
+
+        /// <summary>Một dòng Ranking (Figma component "UI / Ranking / Row", 850 × 110) tại toạ độ Figma (x, y) trong parent.</summary>
+        private static RankingRowView RankRow(RectTransform parent, string name, float x, float y)
+        {
+            RectTransform row = Place(Rect(parent, name), x, y, 850f, 110f);
+            Sliced(row, "Background", UiArt.Load(ProceduralUiSprites.RankRowRegular), 0f, 0f, 850f, 110f, 2f / K);
+            Img(row, "AvatarRim", UiArt.Load(ProceduralUiSprites.RankAvatarRim), 136f, 0f, 102f, 102f, false);
+            // Ảnh avatar bo góc 21 (Figma "Avatar / Image" 141,5, 92 × 92): mặt nạ RoundRect.
+            RectTransform mask = Place(Rect(row, "AvatarMask"), 141f, 5f, 92f, 92f);
+            Image maskImage = mask.gameObject.AddComponent<Image>();
+            maskImage.sprite = UiArt.Load(ProceduralUiSprites.RoundRect);
+            maskImage.type = Image.Type.Sliced;
+            maskImage.pixelsPerUnitMultiplier = ProceduralUiSprites.RoundRectCorner / (21f * K);
+            maskImage.raycastTarget = false;
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            RectTransform avatarRect = Rect(mask, "Avatar");
+            SceneBuilder.Stretch(avatarRect);
+            Image avatar = avatarRect.gameObject.AddComponent<Image>();
+            avatar.preserveAspect = true;
+            avatar.raycastTarget = false;
+            Image trophy = Img(row, "Trophy", null, 4f, -1f, 120f, 104f);
+            Font extraBold = SceneBuilder.LoadFont(SceneBuilder.FontExtraBoldPath);
+            Text rank = RankLabel(row, "Rank", 55f, 6f, 10f, 116f, 82f, TextAnchor.MiddleCenter, extraBold);
+            Text playerName = RankLabel(row, "Name", 49f, 278f, 9f, 315f, 84f, TextAnchor.MiddleLeft, extraBold);
+            Text level = RankLabel(row, "Level", 46f, 606f, 11f, 220f, 80f, TextAnchor.MiddleLeft, extraBold);
+            RankingRowView view = row.gameObject.AddComponent<RankingRowView>();
+            Assign(view, ("background", row.Find("Background").GetComponent<Image>()), ("trophy", trophy), ("rankText", rank),
+                ("avatar", avatar), ("nameText", playerName), ("levelText", level));
+            var so = new SerializedObject(view);
+            so.FindProperty("trophyRankFontSize").intValue = Mathf.RoundToInt(42f * K);
+            so.FindProperty("rankFontSize").intValue = Mathf.RoundToInt(55f * K);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return view;
+        }
+
+        private static Text RankLabel(RectTransform row, string name, float size, float x, float y, float w, float h, TextAnchor anchor, Font font)
+        {
+            Text text = Label(row, name, "", size, RankText, x, y, w, h, true, anchor);
+            text.font = font;
+            FitOneLine(text, size, size * 0.6f);
+            Outline outline = text.GetComponent<Outline>();
+            if (outline != null)
+            {
+                outline.effectColor = RankOutline;
+                outline.effectDistance = new Vector2(3f * K, -3f * K);
+            }
+            return text;
         }
 
         /// <summary>Mục Shop: khung kem viền vàng (Figma "Panel / Editable cream and gold frame") + dải tiêu đề PNL_Shop_Section_Header.</summary>
@@ -570,6 +725,18 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         // ================= Tiện ích =================
+
+        /// <summary>
+        /// Đổi neo ngang về giữa (giữ neo dọc và vị trí dọc): phần tử Figma nằm giữa khung 941 vẫn ở giữa khi canvas
+        /// rộng hơn 1080 (Canvas Scaler match 0.5 trên màn dài 9:19.5, 9:21).
+        /// </summary>
+        private static void CenterHorizontally(RectTransform rect, float x, float w)
+        {
+            rect.anchorMin = new Vector2(0.5f, rect.anchorMin.y);
+            rect.anchorMax = new Vector2(0.5f, rect.anchorMax.y);
+            rect.pivot = new Vector2(0.5f, rect.pivot.y);
+            rect.anchoredPosition = new Vector2((x + w * 0.5f - 941f * 0.5f) * K, rect.anchoredPosition.y);
+        }
 
         private static Scene NewScene(out RectTransform canvas, string canvasName, string backgroundPath)
         {

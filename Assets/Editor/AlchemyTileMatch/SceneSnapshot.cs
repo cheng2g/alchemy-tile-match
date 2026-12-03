@@ -2,6 +2,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace AlchemyTileMatch.EditorTools
 {
@@ -20,6 +21,9 @@ namespace AlchemyTileMatch.EditorTools
             Directory.CreateDirectory(OutputFolder);
             Capture(SceneNames.Boot);
             Capture(SceneNames.Boot, "Full", null, null, () => SetBootProgress(1f));
+            // Logo Loading trên màn dài hơn 9:16 (9:19.5, 9:21): không bị cắt, không đè nhân vật ở nền.
+            Capture(SceneNames.Boot, "Ratio9x19_5", null, null, null, 1080, 2340);
+            Capture(SceneNames.Boot, "Ratio9x21", null, null, null, 1080, 2520);
             Capture(SceneNames.MainMenu);
             // Người chơi mới: Workshop và Ranking đang khóa (không có save trong Editor = chưa thắng Level nào).
             Capture(SceneNames.MainMenu, "NavLocked", null, null,
@@ -47,12 +51,20 @@ namespace AlchemyTileMatch.EditorTools
             Capture(SceneNames.MainMenu, "Daily", null, null, () =>
             {
                 GameServices.InitializeForEditorSnapshot();
+                GameServices.DailyTasks.StartIfNeeded(); // sự kiện bắt đầu khi mở popup; bắt đầu trước để Report được tính
                 GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 30);
                 GameServices.DailyTasks.Report(DailyTaskType.PlayLevel, 1);
                 GameServices.DailyTasks.Report(DailyTaskType.CompleteLevels, 1);
                 Object.FindFirstObjectByType<DailyTasksPopup>(FindObjectsInactive.Include)?.Show();
             });
             Capture(SceneNames.Store);
+            // Ranking: người chơi đã thắng Level 10 (Edit Mode không gọi mạng nên chỉ có dòng You).
+            Capture(SceneNames.Ranking, "Leaderboard", null, null, () =>
+            {
+                GameServices.InitializeForEditorSnapshot();
+                GameServices.Progress.SetCurrentLevelForDebug(GameServices.Progress.FinalLevel + 1);
+                Object.FindFirstObjectByType<RankingController>()?.Show(null, null);
+            });
             Capture(SceneNames.Workshop, "Brew", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Inventory", "WorkshopCanvas/BrewPanel", "WorkshopCanvas/InventoryPanel");
             Capture(SceneNames.Workshop, "Recipes", "WorkshopCanvas/InventoryPanel", "WorkshopCanvas/RecipesPopup");
@@ -93,7 +105,7 @@ namespace AlchemyTileMatch.EditorTools
 
         /// <summary>Mở scene, ẩn/hiện đối tượng theo đường dẫn, render Canvas qua camera ra PNG.</summary>
         private static void Capture(string sceneName, string suffix = null, string hide = null, string show = null,
-            System.Action prepare = null)
+            System.Action prepare = null, int width = 1080, int height = 1920)
         {
             EditorSceneManager.OpenScene(SceneBuilder.GetScenePath(sceneName), OpenSceneMode.Single);
             if (hide != null) GameObject.Find(hide)?.SetActive(false);
@@ -101,20 +113,28 @@ namespace AlchemyTileMatch.EditorTools
             prepare?.Invoke();
 
             Camera camera = Object.FindFirstObjectByType<Camera>();
-            var texture = new RenderTexture(1080, 1920, 24);
+            var texture = new RenderTexture(width, height, 24);
             foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
             {
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
                 canvas.planeDistance = 5f;
+                // Canvas Scaler không tự chạy khi chụp trong Editor: tính tỉ lệ như Scale With Screen Size cho kích thước chụp.
+                CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
+                if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize && canvas.isRootCanvas)
+                {
+                    float logW = Mathf.Log(width / scaler.referenceResolution.x, 2f);
+                    float logH = Mathf.Log(height / scaler.referenceResolution.y, 2f);
+                    canvas.scaleFactor = Mathf.Pow(2f, Mathf.Lerp(logW, logH, scaler.matchWidthOrHeight));
+                }
             }
             camera.targetTexture = texture;
             Canvas.ForceUpdateCanvases();
             camera.Render();
 
             RenderTexture.active = texture;
-            var image = new Texture2D(1080, 1920, TextureFormat.RGB24, false);
-            image.ReadPixels(new Rect(0, 0, 1080, 1920), 0, 0);
+            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
             image.Apply();
             RenderTexture.active = null;
             camera.targetTexture = null;

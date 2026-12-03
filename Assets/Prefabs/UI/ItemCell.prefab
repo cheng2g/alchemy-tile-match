@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5704404524091251260}
   - component: {fileID: 1414833436855444687}
   - component: {fileID: 7194818287663544008}
-  - component: {fileID: 720507994878084699}
+  - component: {fileID: 2127684185195168719}
   m_Layer: 0
   m_Name: ItemCell
   m_TagString: Untagged
@@ -165,7 +165,7 @@ MonoBehaviour:
   labelText: {fileID: 6326114871852889184}
   dimmer: {fileID: 5035903117011230095}
   button: {fileID: 5704404524091251260}
---- !u!114 &720507994878084699
+--- !u!114 &2127684185195168719
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

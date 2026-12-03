@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace AlchemyTileMatch.Tests
 {
-    /// <summary>Login Reward 7 ngày và Daily Tasks theo tuần: luật nhận quà, giữ chuỗi, tiến độ, mốc Hoa, reset tuần, Save/Load.</summary>
+    /// <summary>Login Reward 7 ngày và Daily Quest 7 ngày (docs/DAILY_QUEST.md): nhận quà, tiến độ, thay nhiệm vụ, quy đổi Gold, mốc điểm, Save/Load.</summary>
     public sealed class EngagementServicesTests
     {
         private GameDatabase database;
@@ -89,115 +89,202 @@ namespace AlchemyTileMatch.Tests
             for (int day = 2; day <= 7; day++) Assert.AreEqual(LoginDayState.Locked, login.GetState(day));
         }
 
-        // ================= Daily Tasks =================
+        // ================= Daily Quest (docs/DAILY_QUEST.md) =================
 
-        private DailyTaskView Task(int day, DailyTaskType type) => tasks.GetTasks(day).First(t => t.Definition.type == type);
+        private DailyTaskView Quest(int day, string id) => tasks.GetTasks(day).First(t => t.Definition.id == id);
+
+        /// <summary>Hoàn thành mọi nhiệm vụ của hôm nay bằng cách báo đủ tiến độ cho từng loại.</summary>
+        private void CompleteAllToday()
+        {
+            foreach (DailyTaskView task in tasks.GetTasks(tasks.CurrentDay)) tasks.Report(task.Definition.type, task.Target);
+        }
 
         [Test]
-        public void Tasks_StartOnDayOne_WithTimerAndLockedFutureDays()
+        public void Quest_StartsOnFirstOpen_DayOneWithTimerAndLockedFutureDays()
         {
+            Assert.IsFalse(tasks.IsStarted, "Chưa mở popup thì sự kiện chưa bắt đầu");
+            Assert.IsFalse(tasks.Report(DailyTaskType.MatchTiles, 3), "Chưa bắt đầu thì không cộng tiến độ");
+
+            tasks.StartIfNeeded();
+            Assert.IsTrue(tasks.IsStarted);
             Assert.AreEqual(1, tasks.CurrentDay);
             Assert.AreEqual(TaskDayState.Current, tasks.GetDayState(1));
             for (int day = 2; day <= 7; day++) Assert.AreEqual(TaskDayState.Locked, tasks.GetDayState(day));
             Assert.AreEqual(4, tasks.GetTasks(1).Count);
             Assert.AreEqual(0, tasks.Flowers);
-            // 9h sáng ngày 1: còn 6 ngày 15 giờ tới hết tuần.
+            // 9h sáng ngày 1: còn 6 ngày 15 giờ tới hết Ngày 7.
             Assert.AreEqual(6, tasks.TimeLeftInWeek.Days);
             Assert.AreEqual(15, tasks.TimeLeftInWeek.Hours);
         }
 
         [Test]
-        public void Tasks_ProgressCountsOnlyTodayAndStopsAtTarget()
+        public void Quest_MatchAddsThreeTiles_PlayLevelCountsRetry_OnlyToday()
         {
-            Assert.IsTrue(tasks.Report(DailyTaskType.MatchTiles, 18));
-            Assert.AreEqual(18, Task(1, DailyTaskType.MatchTiles).Progress);
-            Assert.IsFalse(Task(1, DailyTaskType.MatchTiles).Completed);
-            tasks.Report(DailyTaskType.MatchTiles, 100);
-            Assert.AreEqual(30, Task(1, DailyTaskType.MatchTiles).Progress, "Tiến độ không vượt mục tiêu");
-            Assert.IsTrue(Task(1, DailyTaskType.MatchTiles).Completed);
-            Assert.IsFalse(tasks.Report(DailyTaskType.MatchTiles, 5), "Đã đủ thì không đổi nữa");
+            tasks.StartIfNeeded();
+            for (int i = 0; i < 4; i++) tasks.Report(DailyTaskType.MatchTiles, 3); // 4 lần ghép 3
+            Assert.AreEqual(12, Quest(1, "d1q1").Progress, "Mỗi lần ghép 3 cộng 3 Tile");
+            tasks.Report(DailyTaskType.MatchTiles, 30);
+            Assert.AreEqual(15, Quest(1, "d1q1").Progress, "Tiến độ không vượt mục tiêu");
+
+            tasks.Report(DailyTaskType.PlayLevel); // vào Level
+            tasks.Report(DailyTaskType.PlayLevel); // Chơi lại sau khi thua
+            Assert.IsTrue(Quest(1, "d1q2").Completed);
 
             NextDay();
             Assert.AreEqual(2, tasks.CurrentDay);
             tasks.Report(DailyTaskType.PlayLevel);
-            Assert.AreEqual(1, Task(2, DailyTaskType.PlayLevel).Progress, "Tiến độ cộng cho bộ nhiệm vụ của hôm nay");
-            Assert.AreEqual(0, Task(1, DailyTaskType.PlayLevel).Progress, "Ngày cũ không cộng thêm");
+            Assert.AreEqual(1, Quest(2, "d2q4").Progress, "Tiến độ cộng cho nhiệm vụ của hôm nay");
+            Assert.AreEqual(0, Quest(1, "d1q3").Progress, "Ngày cũ không cộng thêm");
         }
 
         [Test]
-        public void Tasks_ClaimOnceGivesFlowersAndItems_AndLockedDayCannotClaim()
+        public void Quest_PointsOnlyAfterClaim_AndClaimOnce()
         {
-            tasks.Report(DailyTaskType.CompleteLevels, 2);
-            string id = Task(1, DailyTaskType.CompleteLevels).Definition.id;
-            Assert.IsFalse(tasks.TryClaimTask(1, "match_tiles", out _), "Chưa đủ tiến độ thì không nhận được");
+            tasks.StartIfNeeded();
+            tasks.Report(DailyTaskType.CompleteLevels);
+            Assert.AreEqual(0, tasks.Flowers, "Xong nhiệm vụ chưa cộng điểm khi chưa bấm Nhận");
+            Assert.IsFalse(tasks.TryClaimTask(1, "d1q1", out _), "Chưa đủ tiến độ thì không nhận được");
+
             int gold = progress.Gold;
-            Assert.IsTrue(tasks.TryClaimTask(1, id, out IReadOnlyList<RewardItem> rewards));
-            Assert.AreEqual(20, tasks.Flowers, "Nhiệm vụ cho 20 Hoa");
-            Assert.AreEqual(gold + 200, progress.Gold, "Và 200 Gold");
-            Assert.IsTrue(Task(1, DailyTaskType.CompleteLevels).Claimed);
-            Assert.IsFalse(tasks.TryClaimTask(1, id, out _), "Không nhận 2 lần");
-            Assert.AreEqual(20, tasks.Flowers);
-            Assert.IsFalse(tasks.TryClaimTask(3, id, out _), "Ngày chưa tới không nhận được");
+            Assert.IsTrue(tasks.TryClaimTask(1, "d1q3", out _));
+            Assert.AreEqual(25, tasks.Flowers, "Hoàn thành 1 Level = 25 điểm");
+            Assert.AreEqual(gold + 50, progress.Gold, "và 50 Gold");
+            Assert.IsTrue(Quest(1, "d1q3").Claimed);
+            Assert.IsFalse(tasks.TryClaimTask(1, "d1q3", out _), "Không nhận 2 lần");
+            Assert.AreEqual(25, tasks.Flowers);
+            Assert.IsFalse(tasks.TryClaimTask(3, "d3q3", out _), "Ngày chưa tới không nhận được");
         }
 
         [Test]
-        public void Tasks_FlowerMilestones_ReachClaimOnce()
+        public void Quest_LockedBoosterReward_IsPaidInGold()
         {
-            Assert.AreEqual(5, tasks.Milestones.Count);
-            Assert.IsFalse(tasks.IsMilestoneReached(0));
-            Assert.IsFalse(tasks.TryClaimMilestone(0, out _), "Chưa đủ Hoa");
+            tasks.StartIfNeeded();
+            // Người chơi mới: d2q1 thưởng Magic Match (mở ở Level 9) → 80 Gold.
+            NextDay();
+            tasks.Report(DailyTaskType.MatchTiles, 30);
+            DailyTaskView quest = Quest(2, "d2q1");
+            RewardItem item = quest.Rewards.First(r => r.kind != RewardKind.Flower);
+            Assert.AreEqual(RewardKind.Gold, item.kind, "Booster chưa mở khóa hiện và trao dưới dạng Gold");
+            Assert.AreEqual(80, item.amount, "Magic Match 1 lượt = 80 Gold");
+            int gold = progress.Gold;
+            int magic = progress.GetCount(ItemKind.Booster, BoosterIds.MagicMatch);
+            Assert.IsTrue(tasks.TryClaimTask(2, "d2q1", out _));
+            Assert.AreEqual(gold + 80, progress.Gold);
+            Assert.AreEqual(magic, progress.GetCount(ItemKind.Booster, BoosterIds.MagicMatch), "Không thêm lượt Booster chưa mở");
 
-            // 4 nhiệm vụ = 110 Hoa trong một ngày: đủ mốc 100.
-            foreach (DailyTaskType type in Enum.GetValues(typeof(DailyTaskType))) tasks.Report(type, 100);
+            // Giá 1 lượt của cả 5 Booster theo bảng mục 1.
+            var expected = new Dictionary<string, int>
+            {
+                { BoosterIds.Undo, 20 }, { BoosterIds.Shuffle, 40 }, { BoosterIds.Reserve, 100 },
+                { BoosterIds.MagicMatch, 80 }, { BoosterIds.ExtraSlot, 150 }
+            };
+            foreach (KeyValuePair<string, int> pair in expected)
+                Assert.AreEqual(pair.Value, tasks.ResolveReward(new RewardItem(RewardKind.Booster, 1, pair.Key)).amount, pair.Key);
+
+            // Đã mở khóa (đang ở Level 10) thì nhận đúng lượt Booster.
+            progress.SetCurrentLevelForDebug(10);
+            RewardItem unlocked = tasks.ResolveReward(new RewardItem(RewardKind.Booster, 1, BoosterIds.MagicMatch));
+            Assert.AreEqual(RewardKind.Booster, unlocked.kind);
+        }
+
+        [Test]
+        public void Quest_UseBoosterBeforeLevelSix_BecomesMatch15_SamePointsAndReward()
+        {
+            tasks.StartIfNeeded();
+            DailyTaskView quest = Quest(1, "d1q4");
+            Assert.AreEqual(DailyTaskType.MatchTiles, quest.Definition.type, "Chưa mở Booster nào: Dùng Booster → Ghép Tile");
+            Assert.AreEqual(15, quest.Target);
+            Assert.AreEqual(40, quest.Rewards.First(r => r.kind == RewardKind.Flower).amount, "Giữ nguyên điểm");
+
+            // Mở khóa giữa ngày: nhiệm vụ đã chốt lúc mở ngày, không đổi loại.
+            progress.SetCurrentLevelForDebug(6);
+            Assert.AreEqual(DailyTaskType.MatchTiles, Quest(1, "d1q4").Definition.type);
+
+            // Ngày kế tiếp mở sau khi đã có Booster: giữ nhiệm vụ gốc.
+            NextDay();
+            Assert.AreEqual(DailyTaskType.UseBooster, Quest(2, "d2q3").Definition.type);
+        }
+
+        [Test]
+        public void Quest_PotionQuestsBeforeWorkshop_BecomeMatch15()
+        {
+            tasks.StartIfNeeded();
+            NextDay(3); // Ngày 4: Chế 1 Potion
+            Assert.AreEqual(DailyTaskType.MatchTiles, Quest(4, "d4q3").Definition.type, "Chưa mở Workshop: Chế Potion → Ghép Tile");
+
+            progress.SetCurrentLevelForDebug(6); // đã thắng Level 5: Workshop mở
+            NextDay(); // Ngày 5: Bán 2 Potion
+            DailyTaskView sell = Quest(5, "d5q3");
+            Assert.AreEqual(DailyTaskType.SellPotion, sell.Definition.type);
+            Assert.AreEqual(2, sell.Target);
+            tasks.Report(DailyTaskType.SellPotion, 2);
+            Assert.IsTrue(Quest(5, "d5q3").Completed);
+        }
+
+        [Test]
+        public void Quest_Milestones_OpenAtThresholds_ClaimOnce()
+        {
+            tasks.StartIfNeeded();
+            CollectionAssert.AreEqual(new[] { 100, 285, 590, 810, 1100 }, tasks.Milestones.Select(m => m.flowers).ToArray());
+            Assert.IsFalse(tasks.TryClaimMilestone(0, out _), "Chưa đủ điểm");
+
+            CompleteAllToday();
             foreach (DailyTaskView task in tasks.GetTasks(1)) Assert.IsTrue(tasks.TryClaimTask(1, task.Definition.id, out _));
-            Assert.AreEqual(110, tasks.Flowers);
-            Assert.IsTrue(tasks.IsMilestoneReached(0));
-            Assert.IsTrue(tasks.HasUnclaimed(), "Có mốc đủ Hoa chưa nhận");
+            Assert.AreEqual(100, tasks.Flowers, "Ngày 1 đủ 100 điểm");
+            Assert.IsTrue(tasks.HasUnclaimed(), "Có mốc đủ điểm chưa nhận");
 
             int gold = progress.Gold;
             Assert.IsTrue(tasks.TryClaimMilestone(0, out RewardItem reward));
+            Assert.AreEqual(gold + 100, progress.Gold, "Mốc 100 = 100 Gold");
             Assert.AreEqual(RewardKind.Gold, reward.kind);
-            Assert.AreEqual(gold + 200, progress.Gold, "Mốc 100 Hoa = 200 Gold");
-            Assert.IsTrue(tasks.IsMilestoneClaimed(0));
             Assert.IsFalse(tasks.TryClaimMilestone(0, out _), "Mỗi mốc nhận 1 lần");
             Assert.IsFalse(tasks.IsMilestoneReached(1));
-            Assert.IsFalse(tasks.HasUnclaimed());
+
+            progress.Engagement.dailyFlowers = 1100;
+            for (int i = 1; i < 5; i++) Assert.IsTrue(tasks.TryClaimMilestone(i, out _), "Mốc " + i);
         }
 
         [Test]
-        public void Tasks_PastDayRewardStillClaimable_AndDayStatesFollowClaims()
+        public void Quest_PastDayStillClaimable_NextDayHasNewQuests()
         {
+            tasks.StartIfNeeded();
             tasks.Report(DailyTaskType.PlayLevel);
-            NextDay();
+            tasks.DebugAdvanceDay(); // nút debug "Qua ngày kế tiếp"
+            Assert.AreEqual(2, tasks.CurrentDay);
+            Assert.AreEqual("d2q1", tasks.GetTasks(2)[0].Definition.id, "Ngày sau có bộ nhiệm vụ mới");
+            Assert.AreEqual(TaskDayState.Locked, tasks.GetDayState(3), "Ngày chưa tới vẫn khóa");
             Assert.AreEqual(TaskDayState.PastOpen, tasks.GetDayState(1));
-            Assert.IsTrue(tasks.TryClaimTask(1, "play_level", out _), "Ngày đã qua vẫn nhận được thưởng nhiệm vụ đã xong");
-            Assert.AreEqual(TaskDayState.PastOpen, tasks.GetDayState(1), "Còn nhiệm vụ khác chưa nhận");
-
-            foreach (DailyTaskDefinition task in database.Engagement.taskDays[1].tasks)
-            {
-                tasks.Report(task.type, task.target);
-                Assert.IsTrue(tasks.TryClaimTask(2, task.id, out _));
-            }
-            NextDay();
-            Assert.AreEqual(TaskDayState.PastDone, tasks.GetDayState(2), "Nhận hết thưởng thì tab có dấu tích");
+            Assert.IsTrue(tasks.TryClaimTask(1, "d1q2", out _), "Ngày đã qua vẫn nhận được nhiệm vụ đã xong");
         }
 
         [Test]
-        public void Tasks_NewWeekResetsFlowersProgressAndMilestones()
+        public void Quest_AfterDaySeven_EventStops_AndDoesNotRepeat()
         {
-            foreach (DailyTaskDefinition task in database.Engagement.taskDays[0].tasks)
-            {
-                tasks.Report(task.type, task.target);
-                tasks.TryClaimTask(1, task.id, out _);
-            }
-            tasks.TryClaimMilestone(0, out _);
-            Assert.Greater(tasks.Flowers, 0);
+            tasks.StartIfNeeded();
+            NextDay(6);
+            Assert.AreEqual(7, tasks.CurrentDay);
+            tasks.Report(DailyTaskType.CompleteLevels);
 
-            NextDay(7); // hết tuần: ngày thứ 8 mở tuần mới
-            Assert.AreEqual(1, tasks.CurrentDay, "Tuần mới bắt đầu từ ngày 1");
-            Assert.AreEqual(0, tasks.Flowers, "Hoa reset");
-            Assert.IsFalse(tasks.IsMilestoneClaimed(0), "Mốc đã nhận được reset");
-            Assert.IsTrue(tasks.GetTasks(1).All(t => t.Progress == 0 && !t.Claimed), "Tiến độ nhiệm vụ reset");
+            NextDay(); // ngày thứ 8
+            Assert.IsTrue(tasks.IsEventOver);
+            Assert.AreEqual(7, tasks.CurrentDay, "Không quay lại Ngày 1");
+            Assert.AreEqual(TimeSpan.Zero, tasks.TimeLeftInWeek);
+            Assert.IsFalse(tasks.Report(DailyTaskType.MatchTiles, 9), "Hết sự kiện không cộng tiến độ");
+            for (int day = 1; day <= 7; day++) Assert.AreNotEqual(TaskDayState.Locked, tasks.GetDayState(day));
+            Assert.IsTrue(tasks.TryClaimTask(7, "d7q2", out _), "Thưởng chưa nhận vẫn nhận được");
+        }
+
+        [Test]
+        public void Database_DailyQuest_SevenDaysOf4_Total1130Points()
+        {
+            Assert.AreEqual(7, database.Engagement.taskDays.Count);
+            int total = 0;
+            foreach (DailyTaskDay day in database.Engagement.taskDays)
+            {
+                Assert.AreEqual(4, day.tasks.Count);
+                total += day.tasks.Sum(t => t.rewards.Where(r => r.kind == RewardKind.Flower).Sum(r => r.amount));
+            }
+            Assert.AreEqual(1130, total);
         }
 
         // ================= Save / Load =================
@@ -206,18 +293,21 @@ namespace AlchemyTileMatch.Tests
         public void Engagement_SurvivesSaveAndLoad_AndOldSaveStartsFresh()
         {
             login.TryClaim(out _);
+            tasks.StartIfNeeded();
             tasks.Report(DailyTaskType.MatchTiles, 12);
             tasks.Report(DailyTaskType.PlayLevel);
-            tasks.TryClaimTask(1, "play_level", out _);
+            tasks.TryClaimTask(1, "d1q2", out _);
 
             Assert.IsTrue(SaveSerializer.TryFromJson(SaveSerializer.ToJson(progress.CreateSnapshot()), out SaveData data, out string error), error);
             var loaded = new PlayerProgress(data, database);
             var loadedLogin = new LoginRewardService(database, loaded, () => now);
             var loadedTasks = new DailyTaskService(database, loaded, () => now);
             Assert.IsTrue(loadedLogin.ClaimedToday, "Login Reward: hôm nay đã nhận được lưu");
-            Assert.AreEqual(12, loadedTasks.GetTasks(1).First(t => t.Definition.type == DailyTaskType.MatchTiles).Progress);
-            Assert.IsTrue(loadedTasks.GetTasks(1).First(t => t.Definition.id == "play_level").Claimed);
-            Assert.AreEqual(30, loadedTasks.Flowers, "Hoa của nhiệm vụ đã nhận được lưu");
+            Assert.AreEqual(12, loadedTasks.GetTasks(1).First(t => t.Definition.id == "d1q1").Progress);
+            Assert.IsTrue(loadedTasks.GetTasks(1).First(t => t.Definition.id == "d1q2").Claimed, "Đã nhận được lưu");
+            Assert.IsFalse(loadedTasks.TryClaimTask(1, "d1q2", out _), "Mở lại game cũng không nhận 2 lần");
+            Assert.AreEqual(20, loadedTasks.Flowers, "Điểm của nhiệm vụ đã nhận được lưu");
+            Assert.IsTrue(loadedTasks.IsStarted, "Ngày bắt đầu được lưu");
 
             Assert.IsTrue(SaveSerializer.TryFromJson("{\"saveVersion\":2,\"gold\":7}", out SaveData old, out _));
             Assert.AreEqual(SaveData.CurrentVersion, old.saveVersion, "Save v2 được nâng lên v3");

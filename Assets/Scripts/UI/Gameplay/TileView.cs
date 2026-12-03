@@ -143,6 +143,25 @@ namespace AlchemyTileMatch
             if (button != null) button.interactable = interactable;
         }
 
+        private float baseScale = 1f;
+        private float scaleFrom = 1f;
+        private float scaleStartElapsed;
+
+        /// <summary>Tỉ lệ hiện tại của Tile (1 = cỡ Board; nhỏ hơn khi nằm trong Tray 8 ô đã thu nhỏ).</summary>
+        public float BaseScale => baseScale;
+
+        /// <summary>
+        /// Đặt tỉ lệ đích của Tile; gọi trước MoveTo. Đang di chuyển thì đổi dần trong phần thời gian còn lại;
+        /// đứng yên thì MoveTo kế tiếp đổi dần theo chuyển động (không giật cỡ lúc bắt đầu bay).
+        /// </summary>
+        public void SetBaseScale(float scale)
+        {
+            if (Mathf.Approximately(scale, baseScale)) return;
+            scaleFrom = transform.localScale.x;
+            scaleStartElapsed = moveElapsed; // đang bay giữa chừng: đổi cỡ trong phần thời gian còn lại
+            baseScale = scale;
+        }
+
         /// <summary>Đặt vị trí ngay, không animation.</summary>
         public void SnapTo(Vector2 position)
         {
@@ -191,8 +210,11 @@ namespace AlchemyTileMatch
             if (duration <= 0f || !isActiveAndEnabled || (Rect.anchoredPosition - target).sqrMagnitude < 0.01f)
             {
                 Rect.anchoredPosition = target;
+                transform.localScale = new Vector3(baseScale, baseScale, 1f);
                 return;
             }
+            scaleFrom = transform.localScale.x;
+            scaleStartElapsed = 0f;
             moveTarget = target;
             moveStyle = style;
             moveDuration = duration;
@@ -202,9 +224,13 @@ namespace AlchemyTileMatch
 
         private IEnumerator MoveRoutine(Vector2 start)
         {
+            // Bước đầu không cộng deltaTime: đó là độ dài frame TRƯỚC lúc bắt đầu bay. Frame trước bị giật (vd. vừa nạp scene)
+            // mà dài hơn lượt bay thì Tile sẽ nhảy thẳng tới đích ngay lúc chạm.
+            bool firstStep = true;
             while (moveElapsed < moveDuration)
             {
-                moveElapsed += Time.unscaledDeltaTime;
+                if (!firstStep) moveElapsed += Time.unscaledDeltaTime;
+                firstStep = false;
                 float t = moveElapsed / moveDuration;
                 float tx, ty;
                 if (moveStyle == MoveStyle.Fly)
@@ -215,9 +241,13 @@ namespace AlchemyTileMatch
                 else tx = ty = Ease.OutQuad(t);
                 Rect.anchoredPosition = new Vector2(Mathf.LerpUnclamped(start.x, moveTarget.x, tx),
                                                     Mathf.LerpUnclamped(start.y, moveTarget.y, ty));
+                float span = moveDuration - scaleStartElapsed;
+                float s = span > 0f ? Mathf.Lerp(scaleFrom, baseScale, Mathf.Clamp01((moveElapsed - scaleStartElapsed) / span)) : baseScale;
+                transform.localScale = new Vector3(s, s, 1f);
                 if (moveElapsed < moveDuration) yield return null;
             }
             Rect.anchoredPosition = moveTarget;
+            transform.localScale = new Vector3(baseScale, baseScale, 1f);
             moveRoutine = null;
         }
 
@@ -228,6 +258,7 @@ namespace AlchemyTileMatch
             if (moveRoutine == null) return;
             moveRoutine = null;
             Rect.anchoredPosition = moveTarget;
+            transform.localScale = new Vector3(baseScale, baseScale, 1f);
         }
 
         /// <summary>Hiệu ứng ghép: phóng to nhẹ rồi thu nhỏ biến mất, sau đó ẩn Tile (giữ nguyên như trước spec).</summary>
@@ -239,7 +270,7 @@ namespace AlchemyTileMatch
                 time += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(time / duration);
                 float scale = t < 0.3f ? Mathf.Lerp(1f, 1.15f, t / 0.3f) : Mathf.Lerp(1.15f, 0f, (t - 0.3f) / 0.7f);
-                transform.localScale = Vector3.one * scale;
+                transform.localScale = Vector3.one * (scale * baseScale);
                 yield return null;
             }
             gameObject.SetActive(false);

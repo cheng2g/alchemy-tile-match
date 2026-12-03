@@ -73,6 +73,7 @@ namespace AlchemyTileMatch.EditorTools
                 BuildHerbs(), BuildPotions(), BuildBoosters(), LevelWinGold);
             database.EditorSetUiIcons(BuildUiIcons());
             database.EditorSetEngagement(BuildEngagement());
+            database.EditorSetRanking(BuildRanking());
 
             if (isNew) AssetDatabase.CreateAsset(database, AssetPath);
             else EditorUtility.SetDirty(database);
@@ -145,8 +146,7 @@ namespace AlchemyTileMatch.EditorTools
         /// <summary>
         /// Số liệu Login Reward và Daily Tasks theo Figma "Login Reward" / "Daily Tasks" (người dùng chốt 02/12/2026).
         /// Login Reward: icon từng ngày theo Figma; số lượng do mình đề xuất, người dùng đã đồng ý dùng.
-        /// Daily Tasks: người dùng chọn "mỗi ngày một bộ khác nhau" nhưng CHƯA gửi danh sách 7 ngày, nên cả 7 ngày tạm dùng
-        /// 4 nhiệm vụ trong Figma (xem TODO trong docs/DEVELOPMENT_STATUS.md). Mốc Hoa lấy theo Figma: 100, 285, 590, 810, 1100.
+        /// Daily Quest: 7 ngày × 4 nhiệm vụ theo docs/DAILY_QUEST.md mục 4; mốc Hoa 100, 285, 590, 810, 1100.
         /// </summary>
         private static EngagementConfig BuildEngagement()
         {
@@ -164,25 +164,40 @@ namespace AlchemyTileMatch.EditorTools
             config.loginDays.Add(Day(Booster(BoosterIds.ExtraSlot)));
             config.loginDays.Add(Day(Gold(500), Booster(BoosterIds.MagicMatch)));
 
-            for (int day = 0; day < 7; day++)
+            // Daily Quest 7 ngày theo docs/DAILY_QUEST.md mục 3–4 (người dùng duyệt 03/12/2026).
+            // Mỗi nhiệm vụ = Điểm (Hoa) + 1 phần thưởng. Tổng điểm 1.130.
+            DailyTaskDefinition Quest(string id, DailyTaskType type, int target, int points, RewardItem reward) =>
+                new DailyTaskDefinition { id = id, type = type, target = target, rewards = new List<RewardItem> { Flower(points), reward } };
+            const DailyTaskType Match = DailyTaskType.MatchTiles, Play = DailyTaskType.PlayLevel, Win = DailyTaskType.CompleteLevels,
+                Use = DailyTaskType.UseBooster, Craft = DailyTaskType.CraftPotion, Sell = DailyTaskType.SellPotion;
+            var days = new[]
             {
-                var tasks = new DailyTaskDay();
-                tasks.tasks.Add(new DailyTaskDefinition { id = "match_tiles", type = DailyTaskType.MatchTiles, target = 30,
-                    rewards = new List<RewardItem> { Flower(20), Booster(BoosterIds.MagicMatch) } });
-                tasks.tasks.Add(new DailyTaskDefinition { id = "complete_levels", type = DailyTaskType.CompleteLevels, target = 2,
-                    rewards = new List<RewardItem> { Flower(20), Gold(200) } });
-                tasks.tasks.Add(new DailyTaskDefinition { id = "use_booster", type = DailyTaskType.UseBooster, target = 1,
-                    rewards = new List<RewardItem> { Flower(40), Booster(BoosterIds.ExtraSlot) } });
-                tasks.tasks.Add(new DailyTaskDefinition { id = "play_level", type = DailyTaskType.PlayLevel, target = 1,
-                    rewards = new List<RewardItem> { Flower(30), Booster(BoosterIds.Shuffle) } });
-                config.taskDays.Add(tasks);
-            }
+                new[] { Quest("d1q1", Match, 15, 15, Gold(25)), Quest("d1q2", Play, 1, 20, Gold(25)),
+                        Quest("d1q3", Win, 1, 25, Gold(50)), Quest("d1q4", Use, 1, 40, Booster(BoosterIds.Undo)) },
+                new[] { Quest("d2q1", Match, 30, 20, Booster(BoosterIds.MagicMatch)), Quest("d2q2", Win, 1, 20, Gold(100)),
+                        Quest("d2q3", Use, 1, 40, Booster(BoosterIds.Reserve)), Quest("d2q4", Play, 1, 30, Booster(BoosterIds.Shuffle)) },
+                new[] { Quest("d3q1", Match, 40, 30, Gold(50)), Quest("d3q2", Play, 2, 30, Booster(BoosterIds.Shuffle)),
+                        Quest("d3q3", Win, 1, 30, Gold(50)), Quest("d3q4", Use, 2, 50, Booster(BoosterIds.Undo)) },
+                new[] { Quest("d4q1", Match, 45, 30, Gold(50)), Quest("d4q2", Win, 1, 40, Gold(75)),
+                        Quest("d4q3", Craft, 1, 40, Booster(BoosterIds.Reserve)), Quest("d4q4", Use, 1, 50, Booster(BoosterIds.Shuffle)) },
+                new[] { Quest("d5q1", Match, 50, 40, Gold(75)), Quest("d5q2", Win, 1, 40, Booster(BoosterIds.MagicMatch)),
+                        Quest("d5q3", Sell, 2, 50, Gold(75)), Quest("d5q4", Use, 2, 50, Booster(BoosterIds.Undo)) },
+                new[] { Quest("d6q1", Match, 60, 50, Gold(75)), Quest("d6q2", Win, 1, 40, Gold(75)),
+                        Quest("d6q3", Craft, 2, 50, Booster(BoosterIds.Reserve)), Quest("d6q4", Use, 2, 60, Booster(BoosterIds.Shuffle)) },
+                new[] { Quest("d7q1", Match, 70, 60, Gold(100)), Quest("d7q2", Win, 1, 50, Gold(100)),
+                        Quest("d7q3", Sell, 3, 60, Booster(BoosterIds.ExtraSlot)), Quest("d7q4", Use, 3, 70, Booster(BoosterIds.Reserve)) }
+            };
+            foreach (DailyTaskDefinition[] quests in days)
+                config.taskDays.Add(new DailyTaskDay { tasks = new List<DailyTaskDefinition>(quests) });
 
-            config.milestones.Add(new FlowerMilestone { flowers = 100, reward = Gold(200) });
-            config.milestones.Add(new FlowerMilestone { flowers = 285, reward = Booster(BoosterIds.ExtraSlot) });
+            config.milestones.Add(new FlowerMilestone { flowers = 100, reward = Gold(100) });
+            config.milestones.Add(new FlowerMilestone { flowers = 285, reward = Booster(BoosterIds.Reserve) });
             config.milestones.Add(new FlowerMilestone { flowers = 590, reward = Booster(BoosterIds.Shuffle) });
-            config.milestones.Add(new FlowerMilestone { flowers = 810, reward = Booster(BoosterIds.Reserve) });
-            config.milestones.Add(new FlowerMilestone { flowers = 1100, reward = Booster(BoosterIds.Undo) });
+            config.milestones.Add(new FlowerMilestone { flowers = 810, reward = Booster(BoosterIds.ExtraSlot) });
+            config.milestones.Add(new FlowerMilestone { flowers = 1100, reward = Booster(BoosterIds.MagicMatch) });
+            // Nhiệm vụ chưa làm được (chưa mở Booster/Workshop) đổi thành Ghép 15 Tile, giữ điểm và thưởng (mục 1).
+            config.fallbackTaskType = DailyTaskType.MatchTiles;
+            config.fallbackTaskTarget = 15;
             return config;
         }
 
@@ -237,6 +252,23 @@ namespace AlchemyTileMatch.EditorTools
             };
 
         /// <summary>Tìm Sprite đầu tiên trong file ảnh có tên chỉ định ở Assets/Art. Trả về null và cảnh báo nếu không có.</summary>
+        /// <summary>
+        /// Ranking: chỉ người chơi thật (người dùng bỏ người chơi ảo 03/12/2026). 8 avatar có sẵn dùng cho người chơi thật khác.
+        /// </summary>
+        private static RankingConfig BuildRanking()
+        {
+            Sprite[] avatars =
+            {
+                UiArt.Load(UiArt.AvatarLuna), UiArt.Load(UiArt.AvatarFlora), UiArt.Load(UiArt.AvatarMilo), UiArt.Load(UiArt.AvatarIvy),
+                UiArt.Load(UiArt.AvatarNova), UiArt.Load(UiArt.AvatarHazel), UiArt.Load(UiArt.AvatarFinn), UiArt.Load(UiArt.AvatarAria)
+            };
+            for (int i = 0; i < avatars.Length; i++)
+                if (avatars[i] == null) Debug.LogWarning($"[GameDatabase] Ranking: thiếu ảnh avatar thứ {i + 1} trong {UiArt.AvatarFolder}.");
+            var config = new RankingConfig { leaderboardId = "level_ranking", rowCount = 30, playerAvatar = FindSprite("AVT_Witch_Blonde_Framed") };
+            config.avatars.AddRange(avatars.Where(a => a != null));
+            return config;
+        }
+
         public static Sprite FindSprite(string fileName)
         {
             if (string.IsNullOrEmpty(fileName)) return null;

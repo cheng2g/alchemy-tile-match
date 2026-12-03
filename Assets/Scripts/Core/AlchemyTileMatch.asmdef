@@ -2,7 +2,10 @@
     "name": "AlchemyTileMatch",
     "rootNamespace": "AlchemyTileMatch",
     "references": [
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Leaderboards"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

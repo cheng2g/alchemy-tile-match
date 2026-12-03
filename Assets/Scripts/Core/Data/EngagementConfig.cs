@@ -31,17 +31,24 @@ namespace AlchemyTileMatch
         }
     }
 
-    /// <summary>Loại sự kiện gameplay mà nhiệm vụ đếm.</summary>
+    /// <summary>
+    /// Loại sự kiện gameplay mà nhiệm vụ đếm (docs/DAILY_QUEST.md mục 4: MatchTile, WinLevel, UseBooster, PlayLevel, CraftPotion, SellPotion).
+    /// Giữ thứ tự cũ vì số thứ tự được lưu trong GameDatabase; loại mới thêm ở cuối.
+    /// </summary>
     public enum DailyTaskType
     {
-        /// <summary>Số Tile đã ghép (mỗi lần ghép 3 = 3 Tile).</summary>
+        /// <summary>Số Tile đã ghép (mỗi lần ghép 3 = 3 Tile). Spec: MatchTile.</summary>
         MatchTiles,
-        /// <summary>Số Level đã thắng.</summary>
+        /// <summary>Số Level đã thắng. Spec: WinLevel.</summary>
         CompleteLevels,
         /// <summary>Số lần dùng Booster thành công.</summary>
         UseBooster,
-        /// <summary>Số lần vào chơi một Level (tính lúc bắt đầu Level, thắng hay thua đều được).</summary>
-        PlayLevel
+        /// <summary>Số lần vào chơi một Level (tính lúc bắt đầu Level, thắng hay thua đều được, kể cả Chơi lại).</summary>
+        PlayLevel,
+        /// <summary>Số chai Potion đã pha thành công ở Workshop.</summary>
+        CraftPotion,
+        /// <summary>Số chai Potion đã bán.</summary>
+        SellPotion
     }
 
     /// <summary>Một nhiệm vụ trong ngày.</summary>
@@ -86,5 +93,9 @@ namespace AlchemyTileMatch
         public List<LoginRewardDay> loginDays = new List<LoginRewardDay>();
         public List<DailyTaskDay> taskDays = new List<DailyTaskDay>();
         public List<FlowerMilestone> milestones = new List<FlowerMilestone>();
+
+        [UnityEngine.Tooltip("Nhiệm vụ thay thế khi loại gốc chưa làm được (Booster/Workshop chưa mở): loại và mục tiêu. Giữ nguyên điểm và thưởng.")]
+        public DailyTaskType fallbackTaskType = DailyTaskType.MatchTiles;
+        public int fallbackTaskTarget = 15;
     }
 }

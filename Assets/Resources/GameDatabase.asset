@@ -261,7 +261,48 @@ MonoBehaviour:
         amount: 1
     taskDays:
     - tasks:
-      - id: match_tiles
+      - id: d1q1
+        type: 0
+        target: 15
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 15
+        - kind: 0
+          boosterId: 
+          amount: 25
+      - id: d1q2
+        type: 3
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 20
+        - kind: 0
+          boosterId: 
+          amount: 25
+      - id: d1q3
+        type: 1
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 25
+        - kind: 0
+          boosterId: 
+          amount: 50
+      - id: d1q4
+        type: 2
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 1
+          boosterId: undo
+          amount: 1
+    - tasks:
+      - id: d2q1
         type: 0
         target: 30
         rewards:
@@ -271,17 +312,17 @@ MonoBehaviour:
         - kind: 1
           boosterId: magic_match
           amount: 1
-      - id: complete_levels
+      - id: d2q2
         type: 1
-        target: 2
+        target: 1
         rewards:
         - kind: 2
           boosterId: 
           amount: 20
         - kind: 0
           boosterId: 
-          amount: 200
-      - id: use_booster
+          amount: 100
+      - id: d2q3
         type: 2
         target: 1
         rewards:
@@ -289,9 +330,9 @@ MonoBehaviour:
           boosterId: 
           amount: 40
         - kind: 1
-          boosterId: extra_slot
+          boosterId: reserve
           amount: 1
-      - id: play_level
+      - id: d2q4
         type: 3
         target: 1
         rewards:
@@ -302,261 +343,220 @@ MonoBehaviour:
           boosterId: shuffle
           amount: 1
     - tasks:
-      - id: match_tiles
+      - id: d3q1
         type: 0
-        target: 30
+        target: 40
         rewards:
         - kind: 2
           boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
+          amount: 30
+        - kind: 0
+          boosterId: 
+          amount: 50
+      - id: d3q2
+        type: 3
         target: 2
         rewards:
         - kind: 2
           boosterId: 
-          amount: 20
+          amount: 30
+        - kind: 1
+          boosterId: shuffle
+          amount: 1
+      - id: d3q3
+        type: 1
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
         - kind: 0
           boosterId: 
-          amount: 200
-      - id: use_booster
+          amount: 50
+      - id: d3q4
         type: 2
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 50
+        - kind: 1
+          boosterId: undo
+          amount: 1
+    - tasks:
+      - id: d4q1
+        type: 0
+        target: 45
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 30
+        - kind: 0
+          boosterId: 
+          amount: 50
+      - id: d4q2
+        type: 1
+        target: 1
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 40
+        - kind: 0
+          boosterId: 
+          amount: 75
+      - id: d4q3
+        type: 4
         target: 1
         rewards:
         - kind: 2
           boosterId: 
           amount: 40
         - kind: 1
-          boosterId: extra_slot
+          boosterId: reserve
           amount: 1
-      - id: play_level
-        type: 3
+      - id: d4q4
+        type: 2
         target: 1
         rewards:
         - kind: 2
           boosterId: 
-          amount: 30
+          amount: 50
         - kind: 1
           boosterId: shuffle
           amount: 1
     - tasks:
-      - id: match_tiles
+      - id: d5q1
         type: 0
-        target: 30
+        target: 50
         rewards:
         - kind: 2
           boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
-        target: 2
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
+          amount: 40
         - kind: 0
           boosterId: 
-          amount: 200
-      - id: use_booster
-        type: 2
+          amount: 75
+      - id: d5q2
+        type: 1
         target: 1
         rewards:
         - kind: 2
           boosterId: 
           amount: 40
         - kind: 1
-          boosterId: extra_slot
+          boosterId: magic_match
           amount: 1
-      - id: play_level
-        type: 3
+      - id: d5q3
+        type: 5
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 50
+        - kind: 0
+          boosterId: 
+          amount: 75
+      - id: d5q4
+        type: 2
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 50
+        - kind: 1
+          boosterId: undo
+          amount: 1
+    - tasks:
+      - id: d6q1
+        type: 0
+        target: 60
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 50
+        - kind: 0
+          boosterId: 
+          amount: 75
+      - id: d6q2
+        type: 1
         target: 1
         rewards:
         - kind: 2
           boosterId: 
-          amount: 30
+          amount: 40
+        - kind: 0
+          boosterId: 
+          amount: 75
+      - id: d6q3
+        type: 4
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 50
+        - kind: 1
+          boosterId: reserve
+          amount: 1
+      - id: d6q4
+        type: 2
+        target: 2
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 60
         - kind: 1
           boosterId: shuffle
           amount: 1
     - tasks:
-      - id: match_tiles
+      - id: d7q1
         type: 0
-        target: 30
+        target: 70
         rewards:
         - kind: 2
           boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
-        target: 2
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
+          amount: 60
         - kind: 0
           boosterId: 
-          amount: 200
-      - id: use_booster
-        type: 2
+          amount: 100
+      - id: d7q2
+        type: 1
         target: 1
         rewards:
         - kind: 2
           boosterId: 
-          amount: 40
+          amount: 50
+        - kind: 0
+          boosterId: 
+          amount: 100
+      - id: d7q3
+        type: 5
+        target: 3
+        rewards:
+        - kind: 2
+          boosterId: 
+          amount: 60
         - kind: 1
           boosterId: extra_slot
           amount: 1
-      - id: play_level
-        type: 3
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 30
-        - kind: 1
-          boosterId: shuffle
-          amount: 1
-    - tasks:
-      - id: match_tiles
-        type: 0
-        target: 30
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
-        target: 2
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 0
-          boosterId: 
-          amount: 200
-      - id: use_booster
+      - id: d7q4
         type: 2
-        target: 1
+        target: 3
         rewards:
         - kind: 2
           boosterId: 
-          amount: 40
+          amount: 70
         - kind: 1
-          boosterId: extra_slot
-          amount: 1
-      - id: play_level
-        type: 3
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 30
-        - kind: 1
-          boosterId: shuffle
-          amount: 1
-    - tasks:
-      - id: match_tiles
-        type: 0
-        target: 30
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
-        target: 2
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 0
-          boosterId: 
-          amount: 200
-      - id: use_booster
-        type: 2
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 40
-        - kind: 1
-          boosterId: extra_slot
-          amount: 1
-      - id: play_level
-        type: 3
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 30
-        - kind: 1
-          boosterId: shuffle
-          amount: 1
-    - tasks:
-      - id: match_tiles
-        type: 0
-        target: 30
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 1
-          boosterId: magic_match
-          amount: 1
-      - id: complete_levels
-        type: 1
-        target: 2
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 20
-        - kind: 0
-          boosterId: 
-          amount: 200
-      - id: use_booster
-        type: 2
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 40
-        - kind: 1
-          boosterId: extra_slot
-          amount: 1
-      - id: play_level
-        type: 3
-        target: 1
-        rewards:
-        - kind: 2
-          boosterId: 
-          amount: 30
-        - kind: 1
-          boosterId: shuffle
+          boosterId: reserve
           amount: 1
     milestones:
     - flowers: 100
       reward:
         kind: 0
         boosterId: 
-        amount: 200
+        amount: 100
     - flowers: 285
       reward:
         kind: 1
-        boosterId: extra_slot
+        boosterId: reserve
         amount: 1
     - flowers: 590
       reward:
@@ -566,13 +566,28 @@ MonoBehaviour:
     - flowers: 810
       reward:
         kind: 1
-        boosterId: reserve
+        boosterId: extra_slot
         amount: 1
     - flowers: 1100
       reward:
         kind: 1
-        boosterId: undo
+        boosterId: magic_match
         amount: 1
+    fallbackTaskType: 0
+    fallbackTaskTarget: 15
+  ranking:
+    leaderboardId: level_ranking
+    rowCount: 30
+    playerAvatar: {fileID: 4610260765201801186, guid: 6bb09dd4c4a50334bb6f4273cd2d8856, type: 3}
+    avatars:
+    - {fileID: 21300000, guid: e37177be7d819b342b330122f3ec74ce, type: 3}
+    - {fileID: 21300000, guid: 65c48b5c560794d49892735c43722459, type: 3}
+    - {fileID: 21300000, guid: b0bf4aed2ef410b439b4cc80bf5c42c2, type: 3}
+    - {fileID: 21300000, guid: fd82aa895ccf6d247ac576fba99b2eab, type: 3}
+    - {fileID: 21300000, guid: c5a4f2c083c1a904a81bcc176958cfaf, type: 3}
+    - {fileID: 21300000, guid: 7fcbe5a7f3923fe4784d5bc1ce709ae0, type: 3}
+    - {fileID: 21300000, guid: 0b4ae34cb27984244892a61723fcb13f, type: 3}
+    - {fileID: 21300000, guid: a369bd86c606ed0489e8c96cbcd00d3a, type: 3}
   uiIcons:
   - key: ICO_Heart
     sprite: {fileID: -80854544468582175, guid: 3c98bb97ace931c4ba117999d88b49ed, type: 3}

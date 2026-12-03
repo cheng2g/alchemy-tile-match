@@ -27,9 +27,15 @@ namespace AlchemyTileMatch
         /// <summary>Ngày nhận quà gần nhất ("" = chưa nhận lần nào).</summary>
         public string loginLastClaimDate = "";
 
-        // ----- Daily Tasks -----
-        /// <summary>Ngày bắt đầu tuần hiện tại ("" = chưa bắt đầu).</summary>
+        // ----- Daily Tasks (Daily Quest, docs/DAILY_QUEST.md) -----
+        /// <summary>Ngày bắt đầu sự kiện 7 ngày = ngày đầu tiên mở popup Daily Quest ("" = chưa bắt đầu).</summary>
         public string dailyWeekStartDate = "";
+        /// <summary>Phiên bản dữ liệu nhiệm vụ đã lưu; khác DailyTaskService.EventVersion thì xóa tiến độ cũ (bộ nhiệm vụ tạm trước 03/12/2026).</summary>
+        public int dailyEventVersion;
+        /// <summary>Các ngày đã chốt việc thay nhiệm vụ (chốt lúc ngày đó mở).</summary>
+        public List<int> dailyResolvedDays = new List<int>();
+        /// <summary>Nhiệm vụ đã bị thay bằng "Ghép 15 Tile", dạng "ngày:id" (ví dụ "1:d1q4").</summary>
+        public List<string> dailySubstitutedTasks = new List<string>();
         /// <summary>Điểm Hoa tích lũy trong tuần.</summary>
         public int dailyFlowers;
         public List<DailyTaskProgress> dailyTasks = new List<DailyTaskProgress>();
@@ -45,6 +51,9 @@ namespace AlchemyTileMatch
                 loginLastClaimDate = loginLastClaimDate ?? "",
                 dailyWeekStartDate = dailyWeekStartDate ?? "",
                 dailyFlowers = dailyFlowers,
+                dailyEventVersion = dailyEventVersion,
+                dailyResolvedDays = new List<int>(dailyResolvedDays ?? new List<int>()),
+                dailySubstitutedTasks = new List<string>(dailySubstitutedTasks ?? new List<string>()),
                 claimedMilestones = new List<int>(claimedMilestones ?? new List<int>())
             };
             if (dailyTasks != null)
@@ -63,6 +72,8 @@ namespace AlchemyTileMatch
             copy.dailyTasks.RemoveAll(t => t.day < 1 || t.day > 7 || string.IsNullOrEmpty(t.taskId));
             foreach (DailyTaskProgress task in copy.dailyTasks) task.progress = Math.Max(0, task.progress);
             copy.claimedMilestones.RemoveAll(i => i < 0);
+            copy.dailyResolvedDays.RemoveAll(d => d < 1 || d > 7);
+            copy.dailySubstitutedTasks.RemoveAll(string.IsNullOrEmpty);
             return copy;
         }
     }

@@ -49,9 +49,10 @@ namespace AlchemyTileMatch
                 fill.sizeDelta = new Vector2(fillMaxWidth * ratio, fill.sizeDelta.y);
             }
 
-            // Thưởng: Hoa trước, vật phẩm còn lại sau (Figma: "x20 + Booster").
+            // Thưởng: Điểm (Hoa) trước, vật phẩm còn lại sau (Figma: "x20 + Booster"). Dùng thưởng thực nhận
+            // (Booster chưa mở khóa đã quy ra Gold) để người chơi thấy đúng thứ sẽ nhận.
             RewardItem flower = null, item = null;
-            foreach (RewardItem reward in definition.rewards)
+            foreach (RewardItem reward in task.Rewards ?? definition.rewards)
             {
                 if (reward.kind == RewardKind.Flower && flower == null) flower = reward;
                 else if (item == null) item = reward;
@@ -79,6 +80,8 @@ namespace AlchemyTileMatch
                 case DailyTaskType.CompleteLevels: return $"HOÀN THÀNH {target} LEVEL";
                 case DailyTaskType.UseBooster: return $"DÙNG {target} BOOSTER";
                 case DailyTaskType.PlayLevel: return $"CHƠI {target} LEVEL";
+                case DailyTaskType.CraftPotion: return $"CHẾ {target} POTION";
+                case DailyTaskType.SellPotion: return $"BÁN {target} POTION";
                 default: return definition.id.ToUpperInvariant();
             }
         }

@@ -108,7 +108,7 @@ namespace AlchemyTileMatch
 
         private static void SetState(Button button, Image icon, Text label, string name, bool on)
         {
-            if (label != null) label.text = on ? name : name + " (tắt)";
+            if (label != null) label.text = name; // trạng thái tắt chỉ thể hiện bằng nút tối, không thêm chữ
             if (icon != null) icon.color = on ? OnTint : new Color(1f, 1f, 1f, 0.35f);
             if (button != null && button.targetGraphic != null) button.targetGraphic.color = on ? OnTint : OffTint;
         }

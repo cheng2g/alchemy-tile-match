@@ -36,8 +36,6 @@ namespace AlchemyTileMatch
         [SerializeField] private RectTransform ingredientContainer;
         [Tooltip("Vạc pha chế: nảy lên khi pha thành công.")]
         [SerializeField] private RectTransform cauldron;
-        [Tooltip("Vầng sáng (FX_Workshop_BrewAura) hiện lên rồi tắt khi pha thành công.")]
-        [SerializeField] private Image brewAura;
         [Tooltip("Dấu \"?\" trên vạc (Figma \"Mystery potion\"); khi tổ hợp khớp công thức thì hiện lọ Potion.")]
         [SerializeField] private Text mysteryText;
         [SerializeField] private Image mysteryPotion;
@@ -70,6 +68,8 @@ namespace AlchemyTileMatch
         [SerializeField] private RecipeRowView recipeRowPrefab;
         [SerializeField] private MessagePopup messagePopup;
         [SerializeField] private SellPotionPopup sellPopup;
+        [Tooltip("Hướng dẫn pha chế lần đầu vào Workshop: bàn tay chỉ từng Herb của 1 công thức rồi nút Brew.")]
+        [SerializeField] private BoardTutorial brewTutorial;
 
         private readonly List<ItemCellView> ingredientCells = new List<ItemCellView>();
         private readonly List<ItemCellView> inventoryCells = new List<ItemCellView>();
@@ -144,6 +144,7 @@ namespace AlchemyTileMatch
                 animateNavigation);
             if (tab != WorkshopTab.Brew) CloseRecipes();
             RefreshAll();
+            if (tab == WorkshopTab.Brew) TryStartBrewTutorial();
         }
 
         /// <summary>Vẽ lại tab đang mở (và popup Recipes nếu đang mở) theo dữ liệu hiện tại.</summary>
@@ -225,6 +226,7 @@ namespace AlchemyTileMatch
                 case AddIngredientResult.Added:
                     Sfx.Play(SoundId.ButtonClick);
                     SetFeedback(string.Empty);
+                    if (brewTutorial != null && brewTutorial.IsGuide) brewTutorial.AdvanceGuide();
                     break;
                 case AddIngredientResult.NotEnoughHerb:
                     Sfx.Play(SoundId.Invalid);
@@ -254,6 +256,8 @@ namespace AlchemyTileMatch
             switch (result.Outcome)
             {
                 case BrewOutcome.Brewed:
+                    GameServices.DailyTasks?.Report(DailyTaskType.CraftPotion); // Daily Quest "Chế Potion": +1 chai
+                    if (brewTutorial != null && brewTutorial.IsGuide) brewTutorial.AdvanceGuide(); // bước Brew là bước cuối
                     StartCoroutine(PlayBrewFeedback(result));
                     break;
                 case BrewOutcome.NoMatchingRecipe:
@@ -278,7 +282,7 @@ namespace AlchemyTileMatch
         {
             brewing = true;
             Sfx.Play(SoundId.BrewPotion);
-            SetFeedback($"Đã pha {result.Potion.displayName}!");
+            SetFeedback(string.Empty); // pha thành công không hiện chữ "Đã pha ..." (người dùng 03/12/2026), popup Potion đã báo
             // Lần đầu pha → màn "NEW POTION"; Potion đã từng pha → màn "POTION BREWED!" (người dùng 01/12/2026).
             if (newPotionPopup != null)
             {
@@ -291,24 +295,131 @@ namespace AlchemyTileMatch
                     result.Potion.icon, ("Nhận", () => messagePopup.Hide()));
             }
 
-            // Hiệu ứng phản hồi khi pha (CLAUDE.md mục 7): vạc nảy, vầng sáng phép thuật lóe lên rồi tắt.
+            // Hiệu ứng phản hồi khi pha (CLAUDE.md mục 7): vạc nảy. Khói xoáy BrewAura đã bỏ (người dùng 03/12/2026).
             const float duration = 0.6f;
             for (float t = 0f; t < duration; t += Time.deltaTime)
             {
-                float k = t / duration;
-                float bump = Mathf.Sin(k * Mathf.PI);
+                float bump = Mathf.Sin(t / duration * Mathf.PI);
                 if (cauldron != null) cauldron.localScale = Vector3.one * (1f + 0.15f * bump);
-                if (brewAura != null)
-                {
-                    brewAura.color = new Color(1f, 1f, 1f, bump);
-                    brewAura.transform.localRotation = Quaternion.Euler(0f, 0f, -90f * k);
-                }
                 yield return null;
             }
             if (cauldron != null) cauldron.localScale = Vector3.one;
-            if (brewAura != null) brewAura.color = new Color(1f, 1f, 1f, 0f);
             Sfx.Play(SoundId.PotionComplete);
             brewing = false;
+        }
+
+        // ---------- Hướng dẫn pha chế ----------
+
+        /// <summary>Potion dùng để hướng dẫn pha chế (Moon Mint ×2 + Dawn Flower).</summary>
+        public const string TutorialPotionId = "healing_potion";
+
+        /// <summary>Đang hướng dẫn pha chế (dùng cho test).</summary>
+        public BoardTutorial BrewTutorial => brewTutorial;
+
+        /// <summary>
+        /// Hướng dẫn pha chế lần đầu vào Workshop (người dùng 03/12/2026): chọn công thức đã mở đầu tiên mà người chơi đủ Herb,
+        /// bàn tay chỉ lần lượt từng Herb (ô sáng duy nhất bấm được) rồi chỉ nút Brew. Pha xong thì đánh dấu đã xem.
+        /// Người chơi đã từng pha Potion (save cũ) coi như đã biết, không hiện.
+        /// </summary>
+        private void TryStartBrewTutorial()
+        {
+            if (brewTutorial == null || brewTutorial.IsActive || progress.BrewTutorialDone) return;
+            if (currentTab != WorkshopTab.Brew || !workshop.IsWorkshopUnlocked) return;
+            foreach (PotionDefinition potion in database.Potions)
+                if (progress.IsPotionDiscovered(potion.id))
+                {
+                    progress.MarkBrewTutorialDone();
+                    return;
+                }
+
+            PotionDefinition recipe = null;
+            List<string> sequence = null;
+            // Hướng dẫn dùng Healing Potion (người dùng chọn 03/12/2026). Lỡ thiếu Herb thì lấy công thức khác đủ Herb,
+            // ưu tiên Potion đã có icon để màn POTION MỚI có hình lọ.
+            PotionDefinition healing = database.GetPotion(TutorialPotionId);
+            sequence = BrewableSequence(healing);
+            if (sequence != null) recipe = healing;
+            else Debug.LogWarning($"[Workshop] Không đủ Herb pha {TutorialPotionId} cho hướng dẫn, dùng công thức khác.");
+            for (int pass = 0; pass < 2 && recipe == null; pass++)
+                foreach (PotionDefinition potion in database.Potions)
+                {
+                    if (pass == 0 && potion.icon == null) continue;
+                    sequence = BrewableSequence(potion);
+                    if (sequence != null) { recipe = potion; break; }
+                }
+            if (recipe == null)
+            {
+                Debug.LogWarning("[Workshop] Không có công thức nào đủ Herb để hướng dẫn pha chế; để lần sau.");
+                return;
+            }
+
+            workshop.ClearSlots();
+            RefreshBrew();
+            Canvas.ForceUpdateCanvases(); // ô Herb vừa tạo cần có vị trí thật trước khi chỉ
+            var targets = new List<System.Func<RectTransform>>();
+            var messages = new List<string>();
+            for (int i = 0; i < sequence.Count; i++)
+            {
+                HerbDefinition herb = database.GetHerb(sequence[i]);
+                targets.Add(() => IngredientCellRect(herb));
+                messages.Add(i == 0
+                    ? $"Workshop đã mở khóa! Chạm {herb.displayName} để cho vào ô pha chế"
+                    : $"Thêm {herb.displayName} nữa nào!");
+            }
+            targets.Add(() => brewButton != null ? (RectTransform)brewButton.transform : null);
+            messages.Add($"Bấm Brew để pha {recipe.displayName}!");
+            brewTutorial.BeginGuide(targets, messages, progress.MarkBrewTutorialDone);
+        }
+
+        /// <summary>Danh sách Herb (lặp theo số lượng) của công thức nếu đã mở và người chơi đủ Herb; ngược lại null.</summary>
+        private List<string> BrewableSequence(PotionDefinition potion)
+        {
+            if (potion == null || potion.ingredients == null || !workshop.IsRecipeUnlocked(potion)) return null;
+            var sequence = new List<string>();
+            foreach (IngredientAmount ingredient in potion.ingredients)
+            {
+                HerbDefinition herb = database.GetHerb(ingredient.herbId);
+                if (herb == null || !workshop.IsHerbAvailable(herb) || progress.GetCount(ItemKind.Herb, herb.id) < ingredient.amount) return null;
+                for (int i = 0; i < ingredient.amount; i++) sequence.Add(herb.id);
+            }
+            return sequence.Count >= WorkshopService.MinIngredients && sequence.Count <= WorkshopService.SlotCount ? sequence : null;
+        }
+
+        /// <summary>Ô Herb trong khung Nguyên liệu; cuộn khung để ô nằm trọn trong vùng nhìn thấy.</summary>
+        private RectTransform IngredientCellRect(HerbDefinition herb)
+        {
+            if (herb == null) return null;
+            int index = 0;
+            foreach (HerbDefinition h in database.Herbs)
+            {
+                if (!workshop.IsHerbAvailable(h)) continue;
+                if (h == herb) break;
+                index++;
+            }
+            if (index >= ingredientCells.Count || ingredientCells[index] == null) return null;
+            var cell = (RectTransform)ingredientCells[index].transform;
+            ScrollIntoView(cell);
+            return cell;
+        }
+
+        private void ScrollIntoView(RectTransform cell)
+        {
+            if (ingredientScroll == null || ingredientScroll.content == null || ingredientScroll.viewport == null) return;
+            RectTransform viewport = ingredientScroll.viewport;
+            Vector3[] corners = new Vector3[4];
+            cell.GetWorldCorners(corners);
+            float cellMin = viewport.InverseTransformPoint(corners[0]).x;
+            float cellMax = viewport.InverseTransformPoint(corners[2]).x;
+            Rect view = viewport.rect;
+            float shift = 0f;
+            if (cellMin < view.xMin) shift = view.xMin - cellMin;
+            else if (cellMax > view.xMax) shift = view.xMax - cellMax;
+            if (Mathf.Abs(shift) < 0.5f) return;
+            ingredientScroll.StopMovement();
+            // Đổi độ dời từ toạ độ viewport sang toạ độ cha của content (anchoredPosition tính theo cha).
+            Vector3 world = viewport.TransformVector(new Vector3(shift, 0f, 0f));
+            Vector3 local = ingredientScroll.content.parent.InverseTransformVector(world);
+            ingredientScroll.content.anchoredPosition += new Vector2(local.x, 0f);
         }
 
         // ---------- Inventory ----------
@@ -361,6 +472,7 @@ namespace AlchemyTileMatch
                 if (gold < 0) Debug.LogWarning($"[Workshop] Không bán được {quantity} {id}.");
                 else
                 {
+                    GameServices.DailyTasks?.Report(DailyTaskType.SellPotion, quantity); // Daily Quest "Bán Potion": tính số chai
                     Sfx.Play(SoundId.SellPotion);
                     Sfx.Play(SoundId.GoldReceive);
                 }

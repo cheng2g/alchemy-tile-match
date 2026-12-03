@@ -23,6 +23,10 @@ namespace AlchemyTileMatch
         public static LoginRewardService LoginReward { get; private set; }
         /// <summary>Daily Tasks theo tuần 7 ngày (dùng cùng Save.Progress).</summary>
         public static DailyTaskService DailyTasks { get; private set; }
+        /// <summary>Bảng Ranking (người ảo + người thật), logic thuần.</summary>
+        public static RankingService Ranking { get; private set; }
+        /// <summary>Bảng xếp hạng online (Unity Leaderboards); chỉ kết nối khi được gọi.</summary>
+        public static OnlineLeaderboard Online { get; private set; }
 
         private static System.Func<System.DateTime> clock;
 
@@ -31,6 +35,15 @@ namespace AlchemyTileMatch
         {
             LoginReward = new LoginRewardService(Database, Progress, clock);
             DailyTasks = new DailyTaskService(Database, Progress, clock);
+            Ranking = new RankingService(Database, Progress, clock);
+            if (Online == null && Database != null) Online = new OnlineLeaderboard(Database.Ranking.leaderboardId);
+        }
+
+        /// <summary>Gửi số Level đã thắng lên bảng online (không chờ; lỗi chỉ ghi cảnh báo).</summary>
+        public static void SubmitRankingScore()
+        {
+            if (Online == null || Progress == null || Progress.HighestCompletedLevel <= 0) return;
+            _ = Online.SubmitAsync(Progress.HighestCompletedLevel);
         }
 
         /// <summary>CHỈ DÙNG CHO TEST: đặt đồng hồ giả (ngày hôm nay) cho Login Reward và Daily Tasks.</summary>
@@ -52,6 +65,8 @@ namespace AlchemyTileMatch
             Audio = null;
             LoginReward = null;
             DailyTasks = null;
+            Ranking = null;
+            Online = null;
             clock = null;
         }
 
@@ -89,6 +104,7 @@ namespace AlchemyTileMatch
         public static void UseSaveStorageForTests(ISaveStorage storage)
         {
             EnsureInitialized();
+            OnlineLeaderboard.Enabled = false; // test tự động không gọi mạng
             Save = new SaveService(storage, Database, true);
             BuildEngagementServices();
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,11 +15,14 @@ namespace AlchemyTileMatch
         private readonly Dictionary<ItemKind, Dictionary<string, int>> counts = new Dictionary<ItemKind, Dictionary<string, int>>();
         private readonly HashSet<string> discoveredPotions = new HashSet<string>();
         private readonly HashSet<string> introducedBoosters = new HashSet<string>();
+        private readonly HashSet<string> boosterTutorialsDone = new HashSet<string>();
         private int highestCompletedLevel;
         private int gold;
         private int lives;
         private bool tutorialDone;
+        private bool brewTutorialDone;
         private long lifeRegenStartUtc;
+        private long levelReachedUtc;
         private AudioSettingsData audio = new AudioSettingsData();
         private EngagementData engagement = new EngagementData();
 
@@ -69,6 +72,17 @@ namespace AlchemyTileMatch
             tutorialDone = true;
             NotifyChanged();
         }
+
+        /// <summary>Đã xem hướng dẫn pha chế ở Workshop.</summary>
+        public bool BrewTutorialDone => brewTutorialDone;
+
+        /// <summary>Đánh dấu đã xem hướng dẫn pha chế (không hiện lại).</summary>
+        public void MarkBrewTutorialDone()
+        {
+            if (brewTutorialDone) return;
+            brewTutorialDone = true;
+            NotifyChanged();
+        }
         /// <summary>Mốc UTC (giây Unix) bắt đầu đếm hồi Life; 0 khi đầy.</summary>
         public long LifeRegenStartUtc => lifeRegenStartUtc;
 
@@ -112,14 +126,31 @@ namespace AlchemyTileMatch
                 return false;
             }
             highestCompletedLevel = level;
+            StampLevelReached(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             NotifyChanged();
             return true;
+        }
+
+        // ---------- Ranking ----------
+
+        /// <summary>Mốc UTC (giây Unix) đạt Level cao nhất hiện tại; 0 = chưa có (chưa thắng Level hoặc save cũ).</summary>
+        public long LevelReachedUtc => levelReachedUtc;
+
+        /// <summary>Ghi mốc đạt Level (không phát Changed; người gọi tự phát).</summary>
+        private void StampLevelReached(long nowUtc) => levelReachedUtc = nowUtc;
+
+        /// <summary>CHỈ DÙNG CHO TEST: đặt mốc đạt Level.</summary>
+        public void SetLevelReachedUtcForTests(long reachedUtc)
+        {
+            levelReachedUtc = Math.Max(0, reachedUtc);
+            NotifyChanged();
         }
 
         /// <summary>Công cụ debug: đặt Level hiện tại (các level trước coi như đã qua).</summary>
         public void SetCurrentLevelForDebug(int level)
         {
             highestCompletedLevel = Mathf.Clamp(level - 1, 0, catalog.FinalLevel);
+            if (highestCompletedLevel > 0) StampLevelReached(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             NotifyChanged();
         }
 
@@ -218,6 +249,18 @@ namespace AlchemyTileMatch
             return true;
         }
 
+        /// <summary>Đã xem xong hướng dẫn dùng thử Booster này chưa.</summary>
+        public bool IsBoosterTutorialDone(string boosterId) => boosterId != null && boosterTutorialsDone.Contains(boosterId);
+
+        /// <summary>Đánh dấu đã xem xong hướng dẫn dùng thử Booster. Trả về true nếu là lần đầu.</summary>
+        public bool MarkBoosterTutorialDone(string boosterId)
+        {
+            if (!catalog.Contains(ItemKind.Booster, boosterId)) return Reject($"Booster '{boosterId}' không có trong dữ liệu game.");
+            if (!boosterTutorialsDone.Add(boosterId)) return false;
+            NotifyChanged();
+            return true;
+        }
+
         // ---------- Audio ----------
 
         /// <summary>Đổi cài đặt âm thanh; âm lượng được giới hạn trong 0..1.</summary>
@@ -260,7 +303,9 @@ namespace AlchemyTileMatch
                 gold = gold,
                 lives = lives,
                 tutorialDone = tutorialDone,
+                brewTutorialDone = brewTutorialDone,
                 lifeRegenStartUtc = lifeRegenStartUtc,
+                levelReachedUtc = levelReachedUtc,
                 audio = new AudioSettingsData
                 {
                     musicEnabled = audio.musicEnabled,
@@ -276,6 +321,8 @@ namespace AlchemyTileMatch
                 if (discoveredPotions.Contains(id)) data.discoveredPotions.Add(id);
             foreach (string id in catalog.GetIds(ItemKind.Booster))
                 if (introducedBoosters.Contains(id)) data.introducedBoosters.Add(id);
+            foreach (string id in catalog.GetIds(ItemKind.Booster))
+                if (boosterTutorialsDone.Contains(id)) data.boosterTutorialsDone.Add(id);
 
             foreach (ItemKind kind in AllKinds)
             {
@@ -305,8 +352,10 @@ namespace AlchemyTileMatch
             highestCompletedLevel = Mathf.Clamp(data.highestCompletedLevel, 0, catalog.FinalLevel);
             gold = Math.Max(0, data.gold);
             tutorialDone = data.tutorialDone;
+            brewTutorialDone = data.brewTutorialDone;
             lives = data.lives < 0 ? catalog.MaxLives : Math.Min(data.lives, catalog.MaxLives);
             lifeRegenStartUtc = lives >= catalog.MaxLives ? 0 : Math.Max(0, data.lifeRegenStartUtc);
+            levelReachedUtc = highestCompletedLevel > 0 ? Math.Max(0, data.levelReachedUtc) : 0;
 
             AudioSettingsData savedAudio = data.audio ?? new AudioSettingsData();
             audio = new AudioSettingsData
@@ -324,6 +373,10 @@ namespace AlchemyTileMatch
             if (data.introducedBoosters != null)
                 foreach (string id in data.introducedBoosters)
                     if (catalog.Contains(ItemKind.Booster, id)) introducedBoosters.Add(id);
+            boosterTutorialsDone.Clear();
+            if (data.boosterTutorialsDone != null)
+                foreach (string id in data.boosterTutorialsDone)
+                    if (catalog.Contains(ItemKind.Booster, id)) boosterTutorialsDone.Add(id);
             discoveredPotions.Clear();
             if (data.discoveredPotions != null)
                 foreach (string id in data.discoveredPotions)

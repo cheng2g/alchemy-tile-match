@@ -59,9 +59,15 @@ namespace AlchemyTileMatch
         public long lifeRegenStartUtc;
         /// <summary>Booster đã hiện popup giới thiệu và đã tặng 1 lượt (chỉ 1 lần). Thêm 30/11/2026.</summary>
         public List<string> introducedBoosters = new List<string>();
+        /// <summary>Booster đã xem xong hướng dẫn dùng thử (bàn tay chỉ nút Booster). Thêm 03/12/2026; save cũ thiếu = chưa xem.</summary>
+        public List<string> boosterTutorialsDone = new List<string>();
+        /// <summary>Đã xem hướng dẫn pha chế ở Workshop (bàn tay chỉ Herb rồi nút Brew). Thêm 03/12/2026; save cũ thiếu = chưa xem.</summary>
+        public bool brewTutorialDone;
         public AudioSettingsData audio = new AudioSettingsData();
         /// <summary>Login Reward và Daily Tasks. Thêm ở save v3 (02/12/2026); save cũ thiếu trường này đọc thành trạng thái ban đầu.</summary>
         public EngagementData engagement = new EngagementData();
+        /// <summary>Ranking: mốc UTC (giây Unix) đạt Level cao nhất hiện tại; cùng Lv thì ai đạt trước đứng trên. 0 = chưa có. Thêm 03/12/2026.</summary>
+        public long levelReachedUtc;
 
         /// <summary>Tạo save mới cho người chơi lần đầu, dùng giá trị khởi đầu trong dữ liệu game.</summary>
         public static SaveData CreateNew(IGameCatalog catalog)

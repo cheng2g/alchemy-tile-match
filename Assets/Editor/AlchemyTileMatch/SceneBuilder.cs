@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace AlchemyTileMatch.EditorTools
 {
     /// <summary>
-    /// Dựng 5 scene (Boot, MainMenu, Gameplay, Workshop, Store) dạng placeholder và cập nhật Build Settings.
+    /// Dựng 6 scene (Boot, MainMenu, Gameplay, Workshop, Store, Ranking) dạng placeholder và cập nhật Build Settings.
     /// Scene đã tồn tại sẽ được giữ nguyên, không ghi đè.
     /// </summary>
     public static class SceneBuilder
@@ -42,7 +42,8 @@ namespace AlchemyTileMatch.EditorTools
             new SceneSpec { Name = SceneNames.Workshop, Title = "Workshop", BackgroundFile = null,
                 Destinations = new[] { SceneNames.MainMenu, SceneNames.Store } },
             new SceneSpec { Name = SceneNames.Store, Title = "Store", BackgroundFile = null,
-                Destinations = new[] { SceneNames.MainMenu, SceneNames.Workshop } }
+                Destinations = new[] { SceneNames.MainMenu, SceneNames.Workshop } },
+            new SceneSpec { Name = SceneNames.Ranking, Title = "Ranking", BackgroundFile = null, Destinations = new string[0] }
         };
 
         /// <summary>Menu: dựng các scene còn thiếu và cập nhật Build Settings.</summary>
@@ -83,7 +84,7 @@ namespace AlchemyTileMatch.EditorTools
         }
 
         /// <summary>
-        /// Build Settings: 5 scene (Boot đầu tiên) đều bật (scene prototype đã xóa 01/12/2026);
+        /// Build Settings: 6 scene (Boot đầu tiên) đều bật (scene prototype đã xóa 01/12/2026);
         /// bỏ các dòng trỏ tới file không tồn tại (ví dụ SampleScene). Trả về false nếu thiếu scene mới.
         /// </summary>
         public static bool UpdateBuildSettings()
@@ -132,6 +133,11 @@ namespace AlchemyTileMatch.EditorTools
             if (spec.Name == SceneNames.Store)
             {
                 MetaSceneBuilder.BuildStore(path);
+                return;
+            }
+            if (spec.Name == SceneNames.Ranking)
+            {
+                MetaSceneBuilder.BuildRanking(path);
                 return;
             }
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

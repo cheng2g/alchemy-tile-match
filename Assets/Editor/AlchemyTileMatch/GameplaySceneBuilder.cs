@@ -179,6 +179,7 @@ namespace AlchemyTileMatch.EditorTools
             serialized.FindProperty("trayArea").objectReferenceValue = tray;
             serialized.FindProperty("trayArt").objectReferenceValue = trayArt;
             serialized.FindProperty("trayFallback").objectReferenceValue = trayImage;
+            serialized.FindProperty("trayArtEightSlots").objectReferenceValue = UiArt.Load(UiArt.TrayEightSlots);
             serialized.FindProperty("tileLayer").objectReferenceValue = tileLayer;
             serialized.FindProperty("sparkPool").objectReferenceValue = sparkPool;
             serialized.FindProperty("tilePrefab").objectReferenceValue = tilePrefab;
@@ -432,7 +433,7 @@ namespace AlchemyTileMatch.EditorTools
             Image icon = FigmaUi.Img(panel, "Icon", null, 280f, 250f, 240f, 200f);
 
             Image caption = FigmaUi.Sliced(panel, "ItemCaption", UiArt.Load(ProceduralUiSprites.CreamBadge), 240f, 289f, 320f, 75f);
-            FigmaUi.Label(caption.transform, "Label", "Đã thu thập", 34f, FigmaUi.DarkBrown, 0f, 0f, 320f, 75f);
+            FigmaUi.Label(caption.transform, "Label", "Đã thu thập", 44f, Hex("#0F4F40"), 0f, 0f, 320f, 75f);
             caption.gameObject.SetActive(false);
 
             Text body = FigmaUi.Label(panel, "Body", "", 36f, DarkTextColor, 75f, 460f, 650f, 200f);
@@ -466,7 +467,7 @@ namespace AlchemyTileMatch.EditorTools
             // nhãn x240 y283 320×75; hàng xu x293 y368 214×92 (icon xu 92×92 + "+N" cỡ 68 #5C3300, không nền/viền); đường kẻ x140 y474 520×5.
             RectTransform rewardGroup = FigmaUi.Place(CreateRect(panel, "RewardGroup"), 0f, 0f, 800f, 1100f);
             Image rewardCaption = FigmaUi.Sliced(rewardGroup, "RewardCaption", UiArt.Load(ProceduralUiSprites.CreamBadge), 240f, 283f, 320f, 75f);
-            FigmaUi.Label(rewardCaption.transform, "Label", "Phần thưởng", 34f, FigmaUi.DarkBrown, 0f, 0f, 320f, 75f);
+            FigmaUi.Label(rewardCaption.transform, "Label", "Phần thưởng", 44f, Hex("#0F4F40"), 0f, 0f, 320f, 75f);
             RectTransform coinRow = FigmaUi.Place(CreateRect(rewardGroup, "CoinRow"), 293f, 368f, 214f, 92f);
             Image coinIcon = FigmaUi.Img(coinRow, "Coin", GameDatabaseBuilder.FindSprite("ICO_Coin"), 0f, 0f, 92f, 92f);
             Text coinAmount = FigmaUi.Label(coinRow, "Amount", "+10", 68f, Hex("#5C3300"), 100f, 0f, 114f, 92f, false, TextAnchor.MiddleLeft);

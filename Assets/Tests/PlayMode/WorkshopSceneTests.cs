@@ -17,6 +17,7 @@ namespace AlchemyTileMatch.Tests
         {
             PlayerProgress progress = GameServices.Progress;
             progress.SetCurrentLevelForDebug(6); // đã thắng Level 5
+            progress.MarkBrewTutorialDone();
             progress.AddItem(ItemKind.Herb, "moon_mint", 2);
             progress.AddItem(ItemKind.Herb, "crystal_dew", 2);
 
@@ -54,6 +55,7 @@ namespace AlchemyTileMatch.Tests
         {
             PlayerProgress progress = GameServices.Progress;
             progress.SetCurrentLevelForDebug(6);
+            progress.MarkBrewTutorialDone();
             progress.AddItem(ItemKind.Herb, "moon_mint", 2);
             progress.AddItem(ItemKind.Herb, "crystal_dew", 4);
             WorkshopNavigation.RequestedTab = WorkshopTab.Brew;
@@ -82,6 +84,55 @@ namespace AlchemyTileMatch.Tests
                 yield return null;
             }
             Assert.AreEqual(2, progress.GetCount(ItemKind.Potion, "cooling_potion"));
+        }
+
+        /// <summary>
+        /// Lần đầu vào Workshop: bàn tay chỉ lần lượt từng Herb của một công thức rồi nút Brew; lớp phủ tối chặn chạm chỗ khác.
+        /// Bấm đúng từng bước thì pha ra Potion, hướng dẫn tắt và không hiện lại.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator BrewTutorial_GuidesHerbsThenBrew_Once()
+        {
+            PlayerProgress progress = GameServices.Progress;
+            progress.SetCurrentLevelForDebug(6);
+            progress.AddItem(ItemKind.Herb, "moon_mint", 2);
+            progress.AddItem(ItemKind.Herb, "dawn_flower", 1);
+            progress.AddItem(ItemKind.Herb, "crystal_dew", 4);
+            WorkshopNavigation.RequestedTab = WorkshopTab.Brew;
+            SceneManager.LoadScene(SceneNames.Workshop);
+            yield return null;
+            yield return null;
+
+            var controller = Object.FindFirstObjectByType<WorkshopController>();
+            BoardTutorial tutorial = controller.BrewTutorial;
+            Assert.IsNotNull(tutorial, "Workshop phải có lớp hướng dẫn pha chế");
+            Assert.IsTrue(tutorial.IsGuide, "Lần đầu vào Workshop phải hiện hướng dẫn pha chế");
+            var dim = tutorial.transform.Find("DimTop").GetComponent<UnityEngine.UI.Image>();
+            Assert.IsTrue(dim.raycastTarget, "Lớp phủ tối phải chặn chạm ngoài nút được chỉ");
+
+            int guard = 0;
+            while (tutorial.IsGuide && guard++ < 5)
+            {
+                RectTransform target = tutorial.CurrentGuideTarget;
+                Assert.IsNotNull(target, $"Bước {tutorial.GuideStep} phải chỉ vào một nút");
+                yield return null; // để vầng sáng bám theo nút
+                Vector3 center = target.TransformPoint(target.rect.center);
+                Vector3 ringPos = tutorial.transform.Find("Ring").position;
+                Assert.Less(Vector2.Distance(center, ringPos), 0.5f * target.rect.height * target.lossyScale.y * 0.1f,
+                    $"Bước {tutorial.GuideStep}: vầng sáng phải nằm đúng tâm nút {target.name}");
+                target.GetComponentInChildren<UnityEngine.UI.Button>().onClick.Invoke();
+                yield return null;
+            }
+            Assert.IsFalse(tutorial.IsActive, "Pha xong thì hướng dẫn tắt");
+            Assert.IsTrue(progress.BrewTutorialDone);
+            Assert.IsFalse(dim.raycastTarget, "Xong hướng dẫn thì lớp phủ không chặn chạm nữa");
+            int potions = 0;
+            foreach (PotionDefinition potion in GameServices.Database.Potions) potions += progress.GetCount(ItemKind.Potion, potion.id);
+            Assert.AreEqual(1, potions, "Hướng dẫn phải pha ra đúng 1 Potion");
+            Assert.AreEqual(1, progress.GetCount(ItemKind.Potion, WorkshopController.TutorialPotionId), "Hướng dẫn pha Healing Potion");
+
+            controller.ShowTab(WorkshopTab.Brew);
+            Assert.IsFalse(tutorial.IsActive, "Hướng dẫn chỉ hiện một lần");
         }
     }
 }

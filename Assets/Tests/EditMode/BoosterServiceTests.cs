@@ -88,6 +88,29 @@ namespace AlchemyTileMatch.Tests
         }
 
         [Test]
+        public void Tutorial_NeededAfterIntroduction_UntilCompleted_AndSaved()
+        {
+            progress.SetCurrentLevelForDebug(6);
+            BoosterDefinition undo = database.GetBooster(BoosterIds.Undo);
+            Assert.IsFalse(boosters.NeedsTutorial(undo), "Chưa giới thiệu (chưa tặng lượt) thì chưa hướng dẫn");
+            boosters.Introduce(BoosterIds.Undo);
+            Assert.IsTrue(boosters.NeedsTutorial(undo), "Có lượt tặng thì cần hướng dẫn");
+            Assert.IsTrue(boosters.CompleteTutorial(BoosterIds.Undo));
+            Assert.IsFalse(boosters.NeedsTutorial(undo), "Xong rồi thì không hướng dẫn lại");
+            Assert.IsTrue(SaveSerializer.TryFromJson(SaveSerializer.ToJson(progress.CreateSnapshot()), out SaveData data, out _));
+            Assert.IsTrue(new PlayerProgress(data, database).IsBoosterTutorialDone(BoosterIds.Undo), "Lưu vào save");
+        }
+
+        [Test]
+        public void Tutorial_NotNeededWithoutUses()
+        {
+            progress.SetCurrentLevelForDebug(6);
+            boosters.Introduce(BoosterIds.Undo);
+            boosters.TryConsume(BoosterIds.Undo);
+            Assert.IsFalse(boosters.NeedsTutorial(database.GetBooster(BoosterIds.Undo)), "Hết lượt thì không có gì để chỉ");
+        }
+
+        [Test]
         public void EveryBoosterHasSymbolOnlyIcon()
         {
             foreach (BoosterDefinition booster in database.Boosters)

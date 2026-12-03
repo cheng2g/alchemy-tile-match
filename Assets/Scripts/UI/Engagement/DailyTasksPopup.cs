@@ -30,6 +30,8 @@ namespace AlchemyTileMatch
         [SerializeField] private GameObject[] milestoneGlows;
         [SerializeField] private QuestRowView[] rows;
         [SerializeField] private DayTabView[] tabs;
+        [Tooltip("Nút debug \"Qua ngày kế tiếp\": chỉ hiện trong Editor hoặc development build (test 7 ngày).")]
+        [SerializeField] private Button debugNextDayButton;
 
         private RewardIconSet icons;
         private int viewDay = 1;
@@ -60,7 +62,24 @@ namespace AlchemyTileMatch
                 int day = i + 1;
                 tabs[i].Button?.onClick.AddListener(() => SelectDay(day));
             }
+            if (debugNextDayButton != null)
+            {
+                // Chỉ cho test: bản phát hành (không phải development build) ẩn hẳn nút này.
+                bool debugAllowed = Application.isEditor || Debug.isDebugBuild;
+                debugNextDayButton.gameObject.SetActive(debugAllowed);
+                if (debugAllowed) debugNextDayButton.onClick.AddListener(DebugNextDay);
+            }
             if (root != null) root.SetActive(false);
+        }
+
+        /// <summary>Nút debug: sang ngày kế tiếp của sự kiện rồi xem ngày đó.</summary>
+        public void DebugNextDay()
+        {
+            DailyTaskService service = GameServices.DailyTasks;
+            if (service == null) return;
+            service.DebugAdvanceDay();
+            viewDay = service.CurrentDay;
+            Refresh();
         }
 
         private void OnDestroy()
@@ -83,6 +102,7 @@ namespace AlchemyTileMatch
         public void Show()
         {
             if (root == null || GameServices.DailyTasks == null) return;
+            GameServices.DailyTasks.StartIfNeeded(); // lần đầu mở popup = ngày bắt đầu sự kiện 7 ngày
             viewDay = GameServices.DailyTasks.CurrentDay;
             Refresh();
             root.transform.SetAsLastSibling();
@@ -145,7 +165,7 @@ namespace AlchemyTileMatch
                     if (milestoneButtons[i] != null) milestoneButtons[i].interactable = false;
                     continue;
                 }
-                milestoneRewards[i].Bind(milestones[i].reward, icons);
+                milestoneRewards[i].Bind(service.GetMilestoneReward(i), icons); // Booster chưa mở khóa hiện dạng Gold
                 milestoneThresholds[i].text = milestones[i].flowers.ToString();
                 bool claimed = service.IsMilestoneClaimed(i);
                 bool claimable = service.IsMilestoneReached(i) && !claimed;

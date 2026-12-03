@@ -9,7 +9,7 @@ namespace AlchemyTileMatch
     /// Thanh điều hướng dưới (Figma "Home / Navigation — five destinations"): Shop, Inventory, Home, Workshop, Ranking
     /// (thứ tự người dùng đổi 01/12/2026).
     /// Workshop khóa đến khi thắng Level 5, Ranking khóa đến khi thắng Level 10 (người dùng chốt 01/12/2026): tab khóa ẩn icon,
-    /// hiện ổ khóa to giữa thẻ, chữ xám, không bấm được. Ranking mở rồi vẫn báo "Sắp có" vì bảng xếp hạng chưa làm trong bản này.
+    /// hiện ổ khóa to giữa thẻ, chữ xám, không bấm được. Ranking mở ra scene Ranking (làm 03/12/2026).
     /// Chuyển tab có chuyển động (người dùng 02/12/2026): tab cũ biến từ nhà vàng về ô xanh, tab mới biến từ ô xanh thành nhà vàng
     /// (mái nâng lên dần, đổi màu, icon nhô lên); chuyển sang scene khác thì chờ chuyển động xong rồi mới nạp scene.
     /// </summary>
@@ -312,7 +312,7 @@ namespace AlchemyTileMatch
                     OpenWorkshopTab(destination, WorkshopTab.Inventory, current);
                     break;
                 case Destination.Ranking:
-                    popup?.Show("Ranking", "Bảng xếp hạng chưa có trong bản chạy thử.\n(Sắp có)", ("Đã hiểu", popup.Hide));
+                    if (current != SceneNames.Ranking) MorphThenLoad(destination, () => GameServices.Scenes.Load(SceneNames.Ranking));
                     break;
             }
         }
