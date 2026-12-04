@@ -54,6 +54,7 @@ namespace AlchemyTileMatch
             DrawGoldSection(progress);
             DrawItemSection(progress);
             DrawSceneSection();
+            DrawFirebaseSection();
             DrawResetSection();
             GUILayout.EndScrollView();
             GUILayout.EndArea();
@@ -166,6 +167,24 @@ namespace AlchemyTileMatch
             foreach (string sceneName in SceneNames.All)
                 if (GUILayout.Button(sceneName, buttonStyle)) GameServices.Scenes?.Load(sceneName);
             GUILayout.EndHorizontal();
+        }
+
+        /// <summary>Trạng thái Firebase và nút gửi lỗi thử lên Crashlytics.</summary>
+        private void DrawFirebaseSection()
+        {
+            Section("Firebase");
+            string state = !FirebaseServices.SdkInstalled ? "chưa cài SDK"
+                : FirebaseServices.IsReady ? "đã sẵn sàng" : "chưa sẵn sàng (xem Console)";
+            GUILayout.Label($"Firebase: {state}", labelStyle);
+            if (GameServices.Online?.PlayerId != null) GUILayout.Label($"UID: {GameServices.Online.PlayerId}", labelStyle);
+            // Ném lỗi ở frame sau (ngoài OnGUI) để không làm hỏng bố cục GUI.
+            if (GUILayout.Button("Gửi lỗi thử (Crashlytics)", buttonStyle)) StartCoroutine(ThrowTestException());
+        }
+
+        private static System.Collections.IEnumerator ThrowTestException()
+        {
+            yield return null;
+            throw new System.InvalidOperationException("[Crashlytics] Lỗi thử từ bảng DEBUG.");
         }
 
         /// <summary>Xóa save, cần bấm xác nhận lần hai.</summary>

@@ -502,8 +502,9 @@ namespace AlchemyTileMatch
                 PotionDefinition potion = i < count ? database.Potions[i] : null;
                 recipeRows[i].gameObject.SetActive(potion != null);
                 if (potion == null) continue;
-                if (workshop.IsRecipeUnlocked(potion)) recipeRows[i].ShowUnlocked(potion, database, progress);
-                else recipeRows[i].ShowLocked(potion);
+                // Bản hiện tại hiện đủ mọi công thức (người dùng 03/12/2026). GDD vẫn để người chơi tự mở công thức:
+                // khi bật lại thì dùng ShowLocked cho công thức chưa mở (workshop.IsRecipeUnlocked). Luật pha không đổi.
+                recipeRows[i].ShowUnlocked(potion, database, progress);
             }
         }
 

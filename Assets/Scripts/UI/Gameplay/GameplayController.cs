@@ -185,6 +185,7 @@ namespace AlchemyTileMatch
             session.StateChanged += HandleStateChanged;
             BuildViews();
             session.Start();
+            GameAnalytics.LevelStart(levelNumber);
             GameServices.DailyTasks?.Report(DailyTaskType.PlayLevel); // nhiệm vụ "Chơi 1 Level": tính lúc vào Level (cả Chơi lại)
             RefreshInfo();
             RefreshBoosters();
@@ -687,12 +688,14 @@ namespace AlchemyTileMatch
                 case LevelState.Win:
                     GameServices.Audio?.PlayMusic(MusicId.None); // tắt nhạc nền để nghe rõ nhạc thắng
                     Sfx.Play(SoundId.LevelComplete);
+                    GameAnalytics.LevelEnd(levelNumber, "win");
                     GrantWinRewards();
                     ShowLevelComplete();
                     break;
                 case LevelState.Failed:
                     GameServices.Audio?.PlayMusic(MusicId.None); // tắt nhạc nền để nghe rõ nhạc thua
                     Sfx.Play(SoundId.LevelFailed);
+                    GameAnalytics.LevelEnd(levelNumber, "fail");
                     Sfx.Vibrate();
                     ShowOutOfSpace();
                     break;
@@ -878,7 +881,7 @@ namespace AlchemyTileMatch
                 new[]
                 {
                     new MessagePopup.ButtonSpec("Ở lại", stay),
-                    new MessagePopup.ButtonSpec("Rời đi", () => { LoseLifeOnce(); GoToMainMenu(); }, MessagePopup.ButtonStyle.Red)
+                    new MessagePopup.ButtonSpec("Rời đi", () => { GameAnalytics.LevelEnd(levelNumber, "quit"); LoseLifeOnce(); GoToMainMenu(); }, MessagePopup.ButtonStyle.Red)
                 },
                 stay);
         }
@@ -1087,6 +1090,7 @@ namespace AlchemyTileMatch
             if (!boosters.TryConsume(boosterId))
                 Debug.LogError($"[Gameplay] Đã dùng {boosterId} nhưng không trừ được lượt.");
             Sfx.Play(BoosterSound(boosterId));
+            GameAnalytics.BoosterUse(boosterId, levelNumber);
             // Đã dùng thử: xong hướng dẫn (kể cả khi tự bấm trước lúc được chỉ).
             if (boardTutorial != null && boardTutorial.PointedBoosterId == boosterId) boardTutorial.Finish();
             boosters.CompleteTutorial(boosterId);

@@ -692,12 +692,17 @@ namespace AlchemyTileMatch.EditorTools
 
             var icons = new Image[3];
             var texts = new Text[3];
+            var plusSigns = new Text[2];
             for (int i = 0; i < 3; i++)
             {
                 float x = -300f + i * 145f;
                 icons[i] = RowIcon(rect, "Ingredient_" + (i + 1), new Vector2(x, 22f), 90f);
                 texts[i] = RowText(rect, "IngredientText_" + (i + 1), new Vector2(x, -52f), new Vector2(140f, 50f), 28);
-                if (i < 2) RowText(rect, "Plus_" + (i + 1), new Vector2(x + 72f, 22f), new Vector2(40f, 60f), 40).text = "+";
+                if (i < 2)
+                {
+                    plusSigns[i] = RowText(rect, "Plus_" + (i + 1), new Vector2(x + 72f, 22f), new Vector2(40f, 60f), 40);
+                    plusSigns[i].text = "+";
+                }
             }
             Text arrow = RowText(rect, "Arrow", new Vector2(130f, 22f), new Vector2(60f, 60f), 46);
             arrow.text = "→";
@@ -718,6 +723,9 @@ namespace AlchemyTileMatch.EditorTools
             }
             serialized.FindProperty("potionIcon").objectReferenceValue = potionIcon;
             serialized.FindProperty("potionText").objectReferenceValue = potionText;
+            SerializedProperty plusProperty = serialized.FindProperty("plusSigns");
+            plusProperty.arraySize = plusSigns.Length;
+            for (int i = 0; i < plusSigns.Length; i++) plusProperty.GetArrayElementAtIndex(i).objectReferenceValue = plusSigns[i];
             serialized.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, RecipeRowPrefabPath);
             Object.DestroyImmediate(root);

@@ -2,10 +2,7 @@
     "name": "AlchemyTileMatch",
     "rootNamespace": "AlchemyTileMatch",
     "references": [
-        "UnityEngine.UI",
-        "Unity.Services.Core",
-        "Unity.Services.Authentication",
-        "Unity.Services.Leaderboards"
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -14,6 +11,32 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.google.firebase.app",
+            "expression": "0.0.0",
+            "define": "ATM_FIREBASE_APP"
+        },
+        {
+            "name": "com.google.firebase.auth",
+            "expression": "0.0.0",
+            "define": "ATM_FIREBASE_AUTH"
+        },
+        {
+            "name": "com.google.firebase.firestore",
+            "expression": "0.0.0",
+            "define": "ATM_FIREBASE_FIRESTORE"
+        },
+        {
+            "name": "com.google.firebase.analytics",
+            "expression": "0.0.0",
+            "define": "ATM_FIREBASE_ANALYTICS"
+        },
+        {
+            "name": "com.google.firebase.crashlytics",
+            "expression": "0.0.0",
+            "define": "ATM_FIREBASE_CRASHLYTICS"
+        }
+    ],
     "noEngineReferences": false
 }

@@ -295,6 +295,7 @@ namespace AlchemyTileMatch
             FindProgress(day, taskId).claimed = true;
             RewardGranter.GrantAll(progress, task.Value.Rewards);
             progress.NotifyEngagementChanged();
+            GameAnalytics.DailyQuestClaim(day, taskId);
             rewards = task.Value.Rewards;
             return true;
         }
@@ -344,6 +345,7 @@ namespace AlchemyTileMatch
             Data.claimedMilestones.Add(index);
             RewardGranter.Grant(progress, reward);
             progress.NotifyEngagementChanged();
+            GameAnalytics.DailyMilestoneClaim(index);
             return true;
         }
 

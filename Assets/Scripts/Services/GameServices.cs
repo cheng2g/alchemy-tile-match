@@ -25,7 +25,7 @@ namespace AlchemyTileMatch
         public static DailyTaskService DailyTasks { get; private set; }
         /// <summary>Bảng Ranking (người ảo + người thật), logic thuần.</summary>
         public static RankingService Ranking { get; private set; }
-        /// <summary>Bảng xếp hạng online (Unity Leaderboards); chỉ kết nối khi được gọi.</summary>
+        /// <summary>Bảng xếp hạng online (Firebase Auth + Firestore); chỉ kết nối khi được gọi.</summary>
         public static OnlineLeaderboard Online { get; private set; }
 
         private static System.Func<System.DateTime> clock;
@@ -86,6 +86,7 @@ namespace AlchemyTileMatch
             Save = new SaveService(new FileSaveStorage(), Database, databaseReady);
             BuildEngagementServices();
             Scenes = new SceneLoader();
+            _ = FirebaseServices.EnsureInitializedAsync(); // Analytics + Crashlytics; chưa cài Firebase thì bỏ qua
 
             var host = new GameObject("[GameServices]");
             Object.DontDestroyOnLoad(host);
@@ -105,6 +106,7 @@ namespace AlchemyTileMatch
         {
             EnsureInitialized();
             OnlineLeaderboard.Enabled = false; // test tự động không gọi mạng
+            FirebaseServices.Enabled = false; // không gửi Analytics từ test
             Save = new SaveService(storage, Database, true);
             BuildEngagementServices();
         }

@@ -8,7 +8,7 @@ namespace AlchemyTileMatch
     /// <summary>
     /// Màn Ranking (Figma "Ranking / Global leaderboard"): danh sách cuộn tối đa 30 dòng, dòng "You" ghim ở đáy.
     /// Chỉ người chơi thật (người dùng bỏ người chơi ảo 03/12/2026): hiện ngay dòng "You", gửi điểm, tải người chơi thật
-    /// từ Unity Leaderboards rồi vẽ lại. Không tải được thì chỉ có dòng "You" và một dòng chữ báo lỗi.
+    /// từ Firebase Firestore rồi vẽ lại. Không tải được thì chỉ có dòng "You" và một dòng chữ báo lỗi.
     /// </summary>
     public sealed class RankingController : MonoBehaviour
     {
@@ -66,7 +66,7 @@ namespace AlchemyTileMatch
             IsLoading = true;
             SetStatus("Đang tải bảng xếp hạng...");
             int limit = rows != null && rows.Length > 0 ? rows.Length : 30;
-            // Gửi lại điểm hiện tại (bảng Keep best: không đổi gì nếu đã gửi) để bù lần thắng lúc mất mạng.
+            // Gửi lại điểm hiện tại (chỉ ghi khi cao hơn điểm trên máy chủ) để bù lần thắng lúc mất mạng.
             if (GameServices.Progress != null && GameServices.Progress.HighestCompletedLevel > 0)
                 await online.SubmitAsync(GameServices.Progress.HighestCompletedLevel);
             List<OnlineScore> scores = await online.FetchTopAsync(limit);
@@ -74,7 +74,9 @@ namespace AlchemyTileMatch
             if (destroyed) return;
             if (scores == null)
             {
-                SetStatus((online.LastError ?? "Không kết nối được máy chủ xếp hạng.") + " Kiểm tra mạng rồi mở lại.");
+                SetStatus(!OnlineLeaderboard.SdkInstalled
+                    ? online.LastError
+                    : (online.LastError ?? "Không kết nối được máy chủ xếp hạng.") + " Kiểm tra mạng rồi mở lại.");
                 return;
             }
             SetStatus(null);

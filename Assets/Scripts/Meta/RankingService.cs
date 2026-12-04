@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace AlchemyTileMatch
 {
-    /// <summary>Điểm của một người chơi thật lấy từ Unity Leaderboards.</summary>
+    /// <summary>Điểm của một người chơi thật lấy từ Firebase Firestore.</summary>
     public readonly struct OnlineScore
     {
         public readonly string PlayerId;
@@ -37,7 +37,7 @@ namespace AlchemyTileMatch
     }
 
     /// <summary>
-    /// Bảng Ranking: chỉ người chơi thật trên Unity Leaderboards + dòng "You" (người dùng bỏ người chơi ảo 03/12/2026).
+    /// Bảng Ranking: chỉ người chơi thật trên Firebase Firestore + dòng "You" (người dùng bỏ người chơi ảo 03/12/2026).
     /// Điểm = số Level đã thắng, cùng Lv thì ai đạt trước đứng trên. Logic thuần, không gọi mạng.
     /// </summary>
     public sealed class RankingService

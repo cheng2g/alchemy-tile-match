@@ -128,8 +128,8 @@ MonoBehaviour:
       amount: 1
     - herbId: dawn_flower
       amount: 1
-    icon: {fileID: 0}
-    fullIcon: {fileID: 0}
+    icon: {fileID: -2330577557343871255, guid: a90169f9f4d14f1797b8691395bb2bf3, type: 3}
+    fullIcon: {fileID: -1694939018, guid: a90169f9f4d14f1797b8691395bb2bf3, type: 3}
   - id: golden_tonic
     displayName: Golden Tonic
     sellPrice: 90
@@ -139,8 +139,8 @@ MonoBehaviour:
       amount: 2
     - herbId: vital_root
       amount: 1
-    icon: {fileID: 0}
-    fullIcon: {fileID: 0}
+    icon: {fileID: -7277177824540243108, guid: ff78671624844aad929b03ce41e6bec6, type: 3}
+    fullIcon: {fileID: -1443676187, guid: ff78671624844aad929b03ce41e6bec6, type: 3}
   - id: warming_potion
     displayName: Warming Potion
     sellPrice: 70
@@ -150,8 +150,8 @@ MonoBehaviour:
       amount: 1
     - herbId: turmeric
       amount: 1
-    icon: {fileID: 0}
-    fullIcon: {fileID: 0}
+    icon: {fileID: -8556395720215503172, guid: a7132c5feeca4d35937907cf04ada5dc, type: 3}
+    fullIcon: {fileID: 1150186286, guid: a7132c5feeca4d35937907cf04ada5dc, type: 3}
   - id: rose_elixir
     displayName: Rose Elixir
     sellPrice: 120
@@ -163,8 +163,8 @@ MonoBehaviour:
       amount: 1
     - herbId: crystal_dew
       amount: 1
-    icon: {fileID: 0}
-    fullIcon: {fileID: 0}
+    icon: {fileID: 7361522055279335378, guid: 203155e4e17c4ccb8ab17a711e27904b, type: 3}
+    fullIcon: {fileID: 2039388044, guid: 203155e4e17c4ccb8ab17a711e27904b, type: 3}
   - id: harmony_potion
     displayName: Harmony Potion
     sellPrice: 150
@@ -176,8 +176,8 @@ MonoBehaviour:
       amount: 1
     - herbId: ember_mushroom
       amount: 1
-    icon: {fileID: 0}
-    fullIcon: {fileID: 0}
+    icon: {fileID: -1835168617844963276, guid: f5520519c9864a38a5c786a997e0e2c5, type: 3}
+    fullIcon: {fileID: 1856243894, guid: f5520519c9864a38a5c786a997e0e2c5, type: 3}
   boosters:
   - id: undo
     displayName: Undo

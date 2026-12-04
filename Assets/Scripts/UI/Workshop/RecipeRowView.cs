@@ -5,7 +5,8 @@ namespace AlchemyTileMatch
 {
     /// <summary>
     /// Một dòng trong tab Recipes (theo Figma "Workshop / Recipes"): tối đa 3 nguyên liệu kèm "có/cần"
-    /// (đỏ khi thiếu) → Potion. Công thức chưa mở hiện "?" và Level mở khóa.
+    /// (đỏ khi thiếu) → Potion. Không hiện giá bán (người dùng 03/12/2026). ShowLocked ("?") giữ cho thiết kế tự mở công thức
+    /// trong GDD; bản hiện tại không dùng (WorkshopController hiện đủ mọi công thức).
     /// </summary>
     public sealed class RecipeRowView : MonoBehaviour
     {
@@ -16,6 +17,8 @@ namespace AlchemyTileMatch
         [SerializeField] private Text[] ingredientTexts = new Text[3];
         [SerializeField] private Image potionIcon;
         [SerializeField] private Text potionText;
+        [Tooltip("Dấu + giữa nguyên liệu 1–2 và 2–3; ẩn khi công thức không có nguyên liệu phía sau.")]
+        [SerializeField] private Text[] plusSigns = new Text[2];
 
         /// <summary>Hiện công thức đã mở.</summary>
         public void ShowUnlocked(PotionDefinition potion, GameDatabase database, PlayerProgress progress)
@@ -37,9 +40,11 @@ namespace AlchemyTileMatch
                     text.color = owned >= ingredient.amount ? EnoughColor : MissingColor;
                 }
             }
+            int count = potion.ingredients?.Count ?? 0;
+            for (int i = 0; i < plusSigns.Length; i++)
+                if (plusSigns[i] != null) plusSigns[i].enabled = i + 1 < count;
             SetIcon(potionIcon, potion.icon, true);
-            if (potionText != null)
-                potionText.text = $"{potion.displayName}\n{potion.sellPrice} Gold";
+            if (potionText != null) potionText.text = potion.displayName;
         }
 
         /// <summary>Hiện công thức chưa mở: "?" và Level cần thắng.</summary>
@@ -55,6 +60,8 @@ namespace AlchemyTileMatch
                     ingredientTexts[i].color = Color.gray;
                 }
             }
+            foreach (Text plus in plusSigns)
+                if (plus != null) plus.enabled = true;
             SetIcon(potionIcon, null, false);
             if (potionText != null) potionText.text = $"Chưa khám phá\n(thắng Level {potion.unlockLevel})";
         }

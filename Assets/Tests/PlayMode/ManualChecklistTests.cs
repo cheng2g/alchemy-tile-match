@@ -333,6 +333,46 @@ namespace AlchemyTileMatch.Tests
             Shot("F_BrewTutorial_NewPotion");
         }
 
+        /// <summary>Đủ 10 Potion đều có icon (thêm ICO_P06–P10 ngày 03/12/2026); chụp Inventory > Potions, Recipes và màn bán để soát.</summary>
+        [UnityTest]
+        public IEnumerator F_AllPotionsHaveIcons_InventoryRecipesSell()
+        {
+            PlayerProgress progress = GameServices.Progress;
+            progress.SetCurrentLevelForDebug(8); // đã thắng Level 7: đủ 10 Recipe
+            progress.MarkBrewTutorialDone();
+            foreach (PotionDefinition potion in GameServices.Database.Potions)
+            {
+                Assert.IsNotNull(potion.icon, $"{potion.displayName} thiếu icon");
+                Assert.IsNotNull(potion.fullIcon, $"{potion.displayName} thiếu icon toàn khung");
+                progress.AddItem(ItemKind.Potion, potion.id, 2);
+            }
+            WorkshopNavigation.RequestedTab = WorkshopTab.Inventory;
+            yield return Load(SceneNames.Workshop);
+            var workshop = Object.FindFirstObjectByType<WorkshopController>();
+            Assert.IsTrue(TapLabel("Potions"), "Tab Potions");
+            yield return Wait(0.4f);
+            Shot("F_AllPotions_Inventory");
+            Object.FindObjectsByType<SellPotionPopup>(FindObjectsSortMode.None)[0]
+                .Show(GameServices.Database.GetPotion("harmony_potion"), 2, (id, quantity) => 0);
+            yield return Wait(0.6f);
+            Shot("F_AllPotions_SellHarmony");
+            workshop.ShowTab(WorkshopTab.Brew);
+            progress.SetCurrentLevelForDebug(6); // Focus Elixir, Harmony Potion chưa mở theo Level nhưng bảng vẫn hiện đủ (03/12/2026)
+            workshop.OpenRecipes();
+            yield return Wait(0.6f);
+            Shot("F_AllPotions_Recipes");
+            RecipeRowView[] rows = Object.FindObjectsByType<RecipeRowView>(FindObjectsSortMode.None);
+            Assert.AreEqual(GameServices.Database.Potions.Count, rows.Count(r => r.gameObject.activeSelf), "Bảng Công thức hiện đủ công thức");
+            foreach (RecipeRowView row in rows)
+                foreach (Text text in row.GetComponentsInChildren<Text>())
+                {
+                    // Giá có dạng "50 Gold"; tên "Golden Tonic" chứa chữ Gold nên phải bắt theo số đứng trước.
+                    Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch(text.text, @"\d+\s*Gold"),
+                        $"Bảng Công thức không hiện giá: '{text.text}'");
+                    Assert.IsFalse(text.text.Contains("Chưa khám phá"), "Bản hiện tại không ẩn công thức");
+                }
+        }
+
         [UnityTest]
         public IEnumerator B_Lose_OutOfSpace_ThenGiveUpCostsOneLife()
         {

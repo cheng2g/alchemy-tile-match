@@ -675,6 +675,9 @@ MonoBehaviour:
   - {fileID: 9133953666930886574}
   potionIcon: {fileID: 6907550907564845381}
   potionText: {fileID: 6076945847992571530}
+  plusSigns:
+  - {fileID: 620226022879237790}
+  - {fileID: 2101670162317821163}
 --- !u!1 &5325893117075554376
 GameObject:
   m_ObjectHideFlags: 0

@@ -154,6 +154,7 @@ namespace AlchemyTileMatch
             progress.AddItem(ItemKind.Potion, potion.id, 1);
             bool isNew = progress.MarkPotionDiscovered(potion.id);
             slots.Clear();
+            GameAnalytics.PotionBrew(potion.id, isNew);
             return new BrewResult(BrewOutcome.Brewed, potion, isNew);
         }
 
@@ -168,6 +169,7 @@ namespace AlchemyTileMatch
             if (total > int.MaxValue) return -1;
             if (!progress.TrySpendItem(ItemKind.Potion, potionId, quantity)) return -1;
             if (total > 0) progress.AddGold((int)total);
+            GameAnalytics.PotionSell(potionId, quantity, (int)total);
             return (int)total;
         }
 

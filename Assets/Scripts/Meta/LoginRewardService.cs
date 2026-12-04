@@ -91,6 +91,7 @@ namespace AlchemyTileMatch
             Data.loginClaimedTotal++;
             Data.loginLastClaimDate = TodayKey;
             progress.NotifyEngagementChanged();
+            GameAnalytics.LoginRewardClaim(day);
             rewards = given;
             return true;
         }

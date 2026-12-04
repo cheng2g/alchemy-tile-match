@@ -49,6 +49,7 @@ namespace AlchemyTileMatch
             if (!IsUnlocked(booster)) return BoosterPurchaseResult.Locked;
             if (!progress.TrySpendGold(booster.price)) return BoosterPurchaseResult.NotEnoughGold;
             progress.AddItem(ItemKind.Booster, booster.id, booster.amountPerPurchase);
+            GameAnalytics.BoosterBuy(booster.id, booster.price);
             return BoosterPurchaseResult.Bought;
         }
 

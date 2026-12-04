@@ -99,6 +99,7 @@ namespace AlchemyTileMatch
             if (progress.Lives >= MaxLives) return LifeRefillResult.AlreadyFull;
             if (RefillCost > 0 && !progress.TrySpendGold(RefillCost)) return LifeRefillResult.NotEnoughGold;
             progress.SetLifeState(MaxLives, 0);
+            GameAnalytics.LifeRefill(RefillCost);
             return LifeRefillResult.Refilled;
         }
 
