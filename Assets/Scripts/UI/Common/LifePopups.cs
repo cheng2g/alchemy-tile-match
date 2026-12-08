@@ -16,8 +16,8 @@ namespace AlchemyTileMatch
             if (popup == null || lives == null) return;
             Action close = () => { popup.Hide(); onClose?.Invoke(); };
             string countdown = LifeService.FormatCountdown(lives.SecondsUntilNextLife);
-            popup.Present("Hết Life",
-                $"{lives.Lives} / {lives.MaxLives}\nLife tiếp theo sau {countdown}\nHồi đầy {lives.MaxLives} Life",
+            popup.Present("Hết mạng",
+                $"{lives.Lives} / {lives.MaxLives}\nMạng tiếp theo sau {countdown}\nHồi đầy {lives.MaxLives} mạng",
                 HeartIcon, null, null,
                 new[]
                 {
@@ -33,12 +33,12 @@ namespace AlchemyTileMatch
             if (popup == null || lives == null) return;
             if (lives.IsFull)
             {
-                popup.Present("Life đã đầy", $"{lives.MaxLives} / {lives.MaxLives}", HeartIcon, null, null,
+                popup.Present("Mạng đã đầy", $"{lives.MaxLives} / {lives.MaxLives}", HeartIcon, null, null,
                     new[] { new MessagePopup.ButtonSpec("Đã hiểu", popup.Hide) }, popup.Hide);
                 return;
             }
-            popup.Present("Hồi đầy Life",
-                $"{lives.Lives} / {lives.MaxLives}\nLife tiếp theo sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}\nHồi đầy {lives.MaxLives} Life",
+            popup.Present("Hồi đầy mạng",
+                $"{lives.Lives} / {lives.MaxLives}\nMạng tiếp theo sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}\nHồi đầy {lives.MaxLives} mạng",
                 HeartIcon, null, null,
                 new[]
                 {
@@ -55,7 +55,7 @@ namespace AlchemyTileMatch
                 case LifeRefillResult.Refilled:
                     // Không phát tiếng nhận Gold: hồi Life là tiêu Gold (người dùng bỏ 01/12/2026).
                     // Figma "Home / Lives refilled".
-                    popup.Present("Đã hồi Life", $"{lives.MaxLives} / {lives.MaxLives}\nLife đã được hồi đầy!", HeartIcon, null, null,
+                    popup.Present("Đã hồi mạng", $"{lives.MaxLives} / {lives.MaxLives}\nMạng đã được hồi đầy!", HeartIcon, null, null,
                         new[] { new MessagePopup.ButtonSpec("Tiếp tục", () => { popup.Hide(); onRefilled?.Invoke(); }) },
                         () => { popup.Hide(); onRefilled?.Invoke(); });
                     break;
@@ -84,7 +84,7 @@ namespace AlchemyTileMatch
                     new MessagePopup.ButtonSpec("Đến Shop", () => GameServices.Scenes?.Load(SceneNames.Store)),
                     new MessagePopup.ButtonSpec("Đã hiểu", close, MessagePopup.ButtonStyle.Cream)
                 };
-            popup.Present("Không đủ Gold", $"Cần {cost} Gold, bạn đang có {gold} Gold.\nBán Potion ở Inventory để có thêm Gold.",
+            popup.Present("Không đủ vàng", $"Cần {cost} vàng, bạn đang có {gold} vàng.\nBán Potion ở Túi đồ để có thêm vàng.",
                 FindIcon("ICO_Coin"), null, null, buttons, close);
         }
 

@@ -135,6 +135,73 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(LevelState.Win, last.Outcome);
         }
 
+        // ---------- Chơi tiếp ----------
+
+        /// <summary>4 loại, mỗi loại 6 Tile; chọn theo thứ tự này không tạo bộ 3 nào trong 8 lần chọn đầu.</summary>
+        private static LevelSession StartForPlayOn()
+        {
+            var tiles = new List<TileDefinition>();
+            string[] herbs = { "a", "b", "c", "d" };
+            for (int i = 0; i < 24; i++) tiles.Add(T(herbs[i % 4] + (i / 4 + 1), herbs[i % 4], i));
+            return Start(tiles.ToArray());
+        }
+
+        private static string[] Ids(IEnumerable<BoardTile> tiles) => tiles.Select(t => t.Id).ToArray();
+
+        [Test]
+        public void PlayOn_FullTray_MovesRightmostThreeToReserve_AndContinues()
+        {
+            var s = StartForPlayOn();
+            Assert.IsFalse(s.CanPlayOn, "Đang chơi thì không dùng được");
+            foreach (string id in new[] { "a1", "b1", "c1", "d1", "a2", "b2", "c2" }) Pick(s, id);
+            Assert.AreEqual(LevelState.Failed, s.State);
+            Assert.IsTrue(s.CanPlayOn);
+            string[] trayBefore = Ids(s.Tray);
+
+            SelectionResult result = Done(s, s.TryPlayOn());
+            Assert.IsTrue(result.Accepted);
+            Assert.AreEqual(LevelState.Playing, s.State);
+            Assert.AreEqual(SelectionStepKind.MovedToReserve, result.Steps[0].Kind);
+            CollectionAssert.AreEqual(trayBefore.Take(4).ToArray(), Ids(s.Tray));
+            CollectionAssert.AreEqual(trayBefore.Skip(4).ToArray(), Ids(s.Reserve));
+        }
+
+        [Test]
+        public void PlayOn_OnlyOncePerSession()
+        {
+            var s = StartForPlayOn();
+            foreach (string id in new[] { "a1", "b1", "c1", "d1", "a2", "b2", "c2" }) Pick(s, id);
+            Done(s, s.TryPlayOn());
+            // Tray còn a1 a2 b1 b2; thêm 3 Tile không tạo bộ 3 để đầy lại.
+            foreach (string id in new[] { "c3", "c4", "d2" }) Pick(s, id);
+            Assert.AreEqual(LevelState.Failed, s.State);
+            Assert.IsFalse(s.CanPlayOn);
+            Assert.IsFalse(s.TryPlayOn().Accepted);
+        }
+
+        [Test]
+        public void PlayOn_StacksOnReserveBoosterTiles_TopMustBeTakenFirst()
+        {
+            var s = StartForPlayOn();
+            foreach (string id in new[] { "a1", "b1", "c1" }) Pick(s, id);
+            Done(s, s.TryReserve());
+            foreach (string id in new[] { "a2", "b2", "c2", "d1", "a3", "b3", "c3" }) Pick(s, id);
+            Assert.AreEqual(LevelState.Failed, s.State);
+            Done(s, s.TryPlayOn());
+
+            Assert.AreEqual(6, s.Reserve.Count);
+            BoardTile bottom = s.GetTile("a1");
+            BoardTile top = s.Reserve.Single(t => t.ReserveSlot == bottom.ReserveSlot && t != bottom);
+            Assert.IsTrue(s.IsCoveredInReserve(bottom));
+            Assert.IsFalse(s.IsCoveredInReserve(top));
+            Assert.AreEqual(1, s.ReserveDepth(top));
+            Assert.AreEqual(SelectionRejectReason.TileNotSelectable, s.TryReturnFromReserve("a1").RejectReason);
+
+            Done(s, s.TryReturnFromReserve(top.Id));
+            Assert.IsFalse(s.IsCoveredInReserve(bottom), "Lấy Tile trên thì Tile dưới mở ra");
+            Assert.IsTrue(Done(s, s.TryReturnFromReserve("a1")).Accepted);
+        }
+
         // ---------- Magic Match ----------
 
         [Test]

@@ -108,6 +108,57 @@ namespace AlchemyTileMatch
 
         private Image countBadge;
 
+        public const string NewTagLabel = "MỚI";
+        // Figma "Tag MỚI (C)": chữ 38 trong ô cao 156,7, đỏ viền trắng, nghiêng 12°, ở góc trên phải ô.
+        private const float NewTagFontRatio = 38f / 156.7f;
+        private const float NewTagOutlineRatio = 0.075f; // so với cỡ chữ
+        private const int NewTagMinFont = 36; // ô bị thu nhỏ (nhiều Herb) chữ vẫn phải đọc được
+        private const float NewTagTilt = -12f;
+        private static readonly Vector2 NewTagAnchor = new Vector2(0.83f, 0.86f);
+        private static readonly Color NewTagColor = new Color(0.91f, 0.22f, 0.188f);
+        private Text newTag;
+
+        /// <summary>
+        /// Chữ "MỚI" (không nền) đánh dấu Herb vừa mở khóa ở popup thắng. Tạo lúc chạy; cỡ chữ theo chiều cao ô.
+        /// Ô được tái sử dụng nên phải gọi cả khi isNew = false để ẩn chữ cũ.
+        /// </summary>
+        public void SetNewTag(bool isNew, float cellHeight)
+        {
+            if (!isNew || countText == null)
+            {
+                if (newTag != null) newTag.gameObject.SetActive(false);
+                return;
+            }
+            if (newTag == null)
+            {
+                var go = new GameObject("NewTag", typeof(RectTransform), typeof(Text));
+                go.transform.SetParent(transform, false);
+                newTag = go.GetComponent<Text>();
+                newTag.font = countText.font;
+                newTag.fontStyle = countText.fontStyle;
+                newTag.text = NewTagLabel;
+                newTag.color = NewTagColor;
+                newTag.alignment = TextAnchor.MiddleCenter;
+                newTag.horizontalOverflow = HorizontalWrapMode.Overflow;
+                newTag.verticalOverflow = VerticalWrapMode.Overflow;
+                newTag.raycastTarget = false;
+                // Hai lớp viền (chéo + ngang dọc) để viền trắng liền quanh nét chữ.
+                go.AddComponent<Outline>().effectColor = Color.white;
+                go.AddComponent<Outline>().effectColor = Color.white;
+                RectTransform rect = newTag.rectTransform;
+                rect.anchorMin = rect.anchorMax = NewTagAnchor;
+                rect.localEulerAngles = new Vector3(0f, 0f, NewTagTilt);
+            }
+            newTag.gameObject.SetActive(true);
+            newTag.transform.SetAsLastSibling();
+            newTag.fontSize = Mathf.Max(NewTagMinFont, Mathf.RoundToInt(cellHeight * NewTagFontRatio));
+            newTag.rectTransform.sizeDelta = new Vector2(newTag.fontSize * 2.4f, newTag.fontSize * 1.4f);
+            float d = newTag.fontSize * NewTagOutlineRatio;
+            Outline[] outlines = newTag.GetComponents<Outline>();
+            outlines[0].effectDistance = new Vector2(d, d);
+            outlines[1].effectDistance = new Vector2(d * 0.6f, 0f);
+        }
+
         /// <summary>Phóng to/thu nhỏ riêng icon quanh tâm của nó (không đổi kích thước ô, không ảnh hưởng bố cục lưới).</summary>
         public void SetIconScale(float scale)
         {

@@ -53,7 +53,7 @@ namespace AlchemyTileMatch
             int current = lives.Lives;
             if (lifeCountText != null) lifeCountText.text = current.ToString();
             if (lifeStatusText != null)
-                lifeStatusText.text = current >= lives.MaxLives ? "FULL" : LifeService.FormatCountdown(lives.SecondsUntilNextLife);
+                lifeStatusText.text = current >= lives.MaxLives ? "ĐẦY" : LifeService.FormatCountdown(lives.SecondsUntilNextLife);
         }
 
         private static void OpenShop()

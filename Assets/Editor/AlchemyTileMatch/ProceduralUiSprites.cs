@@ -30,7 +30,10 @@ namespace AlchemyTileMatch.EditorTools
         public const string RedBadge = Folder + "/UI_Gen_RedBadge.png";
         public const string GreenPlus = Folder + "/UI_Gen_GreenPlus.png";
         public const string CreamCircle = Folder + "/UI_Gen_CreamCircle.png";
+        /// <summary>Tam giác vàng bo tròn của nút Chơi (Figma "Icon / Play triangle (level)"), 90 × 99 đơn vị Figma, vẽ 3x.</summary>
         public const string PlayTriangle = Folder + "/UI_Gen_PlayTriangle.png";
+        /// <summary>Bông hoa cắt từ ảnh nền nút Chơi, đặt đè lên tam giác (Figma "Decor / Flower on top").</summary>
+        public const string PlayFlower = Folder + "/UI_Gen_PlayFlower.png";
         /// <summary>Túi xu cắt từ ảnh Figma ICO_Coins_Pack_Bag (ảnh gốc gồm 4 icon; Figma chỉ hiện góc trên-trái).</summary>
         public const string CoinsBagCrop = Folder + "/UI_Gen_CoinsBag.png";
         /// <summary>Ổ khóa nhỏ cho tab điều hướng chưa mở (vàng viền nâu, theo phong cách bo tròn của game).</summary>
@@ -137,7 +140,8 @@ namespace AlchemyTileMatch.EditorTools
             Write(GreenPlus, 96, 96, 0, new Layer(0, 22, Hex("#fff3cb"), Hex("#e8cf8e")),
                 new Layer(5, 17, Hex("#6cc04a"), Hex("#3f8c2a")));
             Write(CreamCircle, 128, 128, 0, new Layer(0, 64, Hex("#fff5cf"), Hex("#f1dfa6")));
-            WritePlayTriangle(PlayTriangle, 108, 120, Hex("#fff7d6"));
+            WritePlayTriangle(PlayTriangle);
+            WritePlayFlower(PlayFlower);
             WriteLock(LockIcon, 96, 112);
             Write(RoundRect, 128, 128, RoundRectCorner, new Layer(0, RoundRectCorner, Color.white, Color.white));
             WriteCheck(CheckBadge, 96, true);
@@ -148,6 +152,17 @@ namespace AlchemyTileMatch.EditorTools
             AssetDatabase.Refresh();
             Configure();
             Debug.Log($"[ProceduralUiSprites] Đã tạo khung UI trong {Folder}.");
+        }
+
+        /// <summary>Chỉ tạo lại 2 ảnh của nút Chơi ở Home (không đụng các khung UI khác).</summary>
+        public static void GeneratePlayButtonSprites()
+        {
+            Directory.CreateDirectory(Folder);
+            WritePlayTriangle(PlayTriangle);
+            WritePlayFlower(PlayFlower);
+            AssetDatabase.Refresh();
+            SetBorder(PlayTriangle, 0);
+            SetBorder(PlayFlower, 0);
         }
 
         /// <summary>Cài import Sprite Single + viền 9-slice cho các ảnh vừa tạo.</summary>
@@ -170,6 +185,7 @@ namespace AlchemyTileMatch.EditorTools
             SetBorder(GreenPlus, 0);
             SetBorder(CreamCircle, 0);
             SetBorder(PlayTriangle, 0);
+            SetBorder(PlayFlower, 0);
             SetBorder(CoinsBagCrop, 0);
             SetBorder(LockIcon, 0);
             SetBorder(RoundRect, RoundRectCorner);
@@ -263,18 +279,74 @@ namespace AlchemyTileMatch.EditorTools
             Save(path, width, height, pixels);
         }
 
-        private static void WritePlayTriangle(string path, int width, int height, Color color)
+        /// <summary>
+        /// Tam giác vàng bo tròn (người dùng duyệt 08/12/2026): bóng đổ, viền nâu, mặt gradient vàng → cam, vệt sáng.
+        /// Toạ độ theo đơn vị Figma trong nút 540 × 216; ảnh phủ vùng (133, 80) – (223, 179).
+        /// </summary>
+        private static void WritePlayTriangle(string path)
         {
+            const int width = 270, height = 297;
+            const float scale = 3f;
+            Vector2 a = new Vector2(148f, 95f), b = new Vector2(208f, 128f), c = new Vector2(148f, 161f);
+            Color rim = Hex("#9a4f0a"), top = Hex("#ffe869"), bottom = Hex("#ffa412");
+            Color shadow = new Color(0f, 0.16f, 0.16f, 0.27f), shine = new Color(1f, 1f, 1f, 0.67f);
             var pixels = new Color[width * height];
-            Vector2 a = new Vector2(8, 8), b = new Vector2(8, height - 8), c = new Vector2(width - 6, height * 0.5f);
             for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++)
             {
-                var p = new Vector2(x + 0.5f, y + 0.5f);
-                float d = Mathf.Min(EdgeDistance(p, a, b), Mathf.Min(EdgeDistance(p, b, c), EdgeDistance(p, c, a)));
-                Color col = color;
-                col.a = Mathf.Clamp01(d + 0.5f);
+                var p = new Vector2(133f + (x + 0.5f) / scale, 80f + (height - (y + 0.5f)) / scale); // y: từ đỉnh xuống
+                float d = TriangleDistance(p, a, b, c);
+                float Cover(float distance) => Mathf.Clamp01(0.5f - distance * scale);
+                Color col = WithAlpha(shadow, Cover(TriangleDistance(p - new Vector2(0f, 3f), a, b, c) - 15f));
+                col = Blend(col, WithAlpha(rim, Cover(d - 15f)));
+                col = Blend(col, WithAlpha(Color.Lerp(top, bottom, Mathf.InverseLerp(83.5f, 172.5f, p.y)), Cover(d - 11.5f)));
+                col = Blend(col, WithAlpha(shine, Cover(DistanceToSegment(p, new Vector2(145f, 92f), new Vector2(164f, 101f)) - 1.75f)));
                 pixels[y * width + x] = col;
+            }
+            Save(path, width, height, pixels);
+        }
+
+        /// <summary>Khoảng cách có dấu tới tam giác (âm = bên trong).</summary>
+        private static float TriangleDistance(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float distance = Mathf.Min(DistanceToSegment(p, a, b), Mathf.Min(DistanceToSegment(p, b, c), DistanceToSegment(p, c, a)));
+            float Side(Vector2 from, Vector2 to) => (to.x - from.x) * (p.y - from.y) - (to.y - from.y) * (p.x - from.x);
+            float s1 = Side(a, b), s2 = Side(b, c), s3 = Side(c, a);
+            bool inside = (s1 >= 0f && s2 >= 0f && s3 >= 0f) || (s1 <= 0f && s2 <= 0f && s3 <= 0f);
+            return inside ? -distance : distance;
+        }
+
+        /// <summary>
+        /// Cắt bông hoa khỏi ảnh nền nút Chơi bằng mặt nạ các hình tròn (cánh + nhụy); ảnh gốc giữ nguyên.
+        /// Toạ độ tính trên ảnh gốc rộng 1983 px, tính từ đỉnh: vùng cắt (362, 576) – (548, 752).
+        /// </summary>
+        private static void WritePlayFlower(string path)
+        {
+            if (!File.Exists(UiArt.PlayButton))
+            {
+                Debug.LogError($"[ProceduralUiSprites] Thiếu {UiArt.PlayButton}, không cắt được bông hoa của nút Chơi.");
+                return;
+            }
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            source.LoadImage(File.ReadAllBytes(UiArt.PlayButton));
+            float k = source.width / 1983f;
+            var circles = new[]
+            {
+                new Vector3(457, 616, 36), new Vector3(512, 658, 32), new Vector3(496, 652, 32), new Vector3(405, 650, 40),
+                new Vector3(486, 709, 37), new Vector3(426, 711, 38), new Vector3(456, 662, 44)
+            };
+            int left = Mathf.RoundToInt(362f * k), top = Mathf.RoundToInt(576f * k);
+            int width = Mathf.RoundToInt(186f * k), height = Mathf.RoundToInt(176f * k);
+            Color[] pixels = source.GetPixels(left, source.height - top - height, width, height);
+            Object.DestroyImmediate(source);
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                var p = new Vector2((left + x + 0.5f) / k, (top + height - (y + 0.5f)) / k);
+                float coverage = 0f;
+                foreach (Vector3 circle in circles)
+                    coverage = Mathf.Max(coverage, Mathf.Clamp01(0.5f - (Vector2.Distance(p, new Vector2(circle.x, circle.y)) - circle.z) * k));
+                pixels[y * width + x].a *= coverage;
             }
             Save(path, width, height, pixels);
         }
@@ -397,13 +469,6 @@ namespace AlchemyTileMatch.EditorTools
         {
             color.a *= alpha;
             return color;
-        }
-
-        /// <summary>Khoảng cách có dấu tới cạnh (dương = phía trong tam giác theo chiều ngược kim đồng hồ).</summary>
-        private static float EdgeDistance(Vector2 p, Vector2 from, Vector2 to)
-        {
-            Vector2 edge = to - from;
-            return (edge.x * (p.y - from.y) - edge.y * (p.x - from.x)) / edge.magnitude * -1f;
         }
 
         private static float RoundedRectCoverage(float px, float py, float x0, float y0, float x1, float y1, float radius)

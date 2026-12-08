@@ -8,6 +8,7 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emory[Cc]aptures/
 /[Rr]ecordings/
+/.utmp/
 
 # IDE and generated project files
 .vs/

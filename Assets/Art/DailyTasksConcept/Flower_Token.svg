@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2a0"/><stop offset=".55" stop-color="#ffc52e"/><stop offset="1" stop-color="#b96e13"/></linearGradient><radialGradient id="teal"><stop stop-color="#46e9d6"/><stop offset="1" stop-color="#007c83"/></radialGradient></defs>
-  <path d="M64 3 116 33v62l-52 30L12 95V33z" fill="url(#gold)" stroke="#8f5b19" stroke-width="3"/>
-  <path d="M64 12 107 37v54l-43 25-43-25V37z" fill="url(#teal)" stroke="#fff0a3" stroke-width="3"/>
-  <g fill="#ffdb48" stroke="#db8e17" stroke-width="2"><ellipse cx="64" cy="42" rx="12" ry="20"/><ellipse cx="85" cy="57" rx="12" ry="20" transform="rotate(72 85 57)"/><ellipse cx="77" cy="82" rx="12" ry="20" transform="rotate(144 77 82)"/><ellipse cx="51" cy="82" rx="12" ry="20" transform="rotate(216 51 82)"/><ellipse cx="43" cy="57" rx="12" ry="20" transform="rotate(288 43 57)"/></g>
-  <circle cx="64" cy="65" r="12" fill="#fff4ad" stroke="#c7801a" stroke-width="3"/>
-</svg>

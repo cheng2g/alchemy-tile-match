@@ -12,20 +12,13 @@ namespace AlchemyTileMatch
         TileSelect,
         TileMoveToTray,
         Match3,
-        HerbCollect,
-        TrayAlmostFull,
-        BoosterUndo,
-        BoosterShuffle,
-        BoosterReserve,
-        BoosterMagicMatch,
-        BoosterExtraSlot,
+        /// <summary>Dùng chung cho cả 5 Booster (người dùng 08/12/2026).</summary>
+        UseBooster,
         LevelComplete,
         LevelFailed,
-        BrewPotion,
+        /// <summary>Pha xong Potion; dùng chung cho mọi lần mở khóa / nhận thưởng không phải Gold (người dùng 08/12/2026).</summary>
         PotionComplete,
-        SellPotion,
-        GoldReceive,
-        Unlock
+        GoldReceive
     }
 
     /// <summary>Nhạc nền (AUDIO_SYSTEM.md mục 2). File thay thế: Assets/Resources/Audio/BGM/{Tên}.</summary>

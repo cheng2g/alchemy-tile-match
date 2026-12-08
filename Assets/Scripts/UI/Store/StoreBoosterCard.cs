@@ -40,7 +40,7 @@ namespace AlchemyTileMatch
         {
             if (ownedText != null) ownedText.text = unlocked ? $"Đang có: {owned}" : string.Empty;
             // Nút đã có icon đồng xu nên chỉ ghi số, không thêm chữ "Gold" (người dùng 01/12/2026; tránh xuống dòng).
-            if (buyLabel != null) buyLabel.text = unlocked ? booster.price.ToString() : $"Level {booster.unlockLevel}";
+            if (buyLabel != null) buyLabel.text = unlocked ? booster.price.ToString() : $"Màn {booster.unlockLevel}";
             if (buyButton != null) buyButton.interactable = unlocked;
         }
 

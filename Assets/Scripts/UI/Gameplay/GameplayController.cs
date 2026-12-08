@@ -29,6 +29,8 @@ namespace AlchemyTileMatch
         private const float TraySpacing = 8f;
         private const float MatchDuration = 0.25f;
         private const float LayerOffset = 6f;
+        /// <summary>Tile chồng trong Reserve nhích lên theo tỉ lệ chiều cao Tile để còn thấy Tile bên dưới.</summary>
+        private const float ReserveStackOffset = 0.22f;
 
         // Vị trí 7 ô trong ảnh Tray Figma (UI_Tray_SevenSlots.png, 1839 × 463 pixel).
         private const float TrayArtWidth = 1839f;
@@ -147,14 +149,14 @@ namespace AlchemyTileMatch
             if (progress.IsFinished)
             {
                 SetTexts("Đã hoàn thành", "");
-                popup?.Show("Đã qua hết Level", $"Bạn đã hoàn thành cả {progress.FinalLevel} Level.",
-                    ("Về Menu", GoToMainMenu));
+                popup?.Show("Đã qua hết màn", $"Bạn đã hoàn thành cả {progress.FinalLevel} màn.",
+                    ("Về trang chủ", GoToMainMenu));
                 return;
             }
 
             if (lives != null && !lives.HasLife)
             {
-                SetTexts("Hết Life", "");
+                SetTexts("Hết mạng", "");
                 LifePopups.ShowOutOfLives(popup, lives, LoadCurrentLevel, GoToMainMenu);
                 return;
             }
@@ -164,7 +166,7 @@ namespace AlchemyTileMatch
             if (!LevelLoader.TryLoad(levelNumber, GameServices.Database, out levelDefinition, errors))
             {
                 foreach (string error in errors) Debug.LogError($"[Level {levelNumber}] {error}");
-                ShowError($"Level {levelNumber} có lỗi dữ liệu ({errors.Count} lỗi). Xem Console.");
+                ShowError($"Màn {levelNumber} có lỗi dữ liệu ({errors.Count} lỗi). Xem Console.");
                 return;
             }
             StartSession();
@@ -233,7 +235,7 @@ namespace AlchemyTileMatch
                 views[tile.Id] = view;
             }
             RefreshBoardVisuals();
-            SetTexts($"Level {levelNumber}", null);
+            SetTexts($"Màn {levelNumber}", null);
         }
 
         /// <summary>Tính tỉ lệ thu nhỏ để Tile vừa khung Board (Tray dùng cùng kích thước Tile).</summary>
@@ -528,9 +530,6 @@ namespace AlchemyTileMatch
             }
             RefreshBoardVisuals();
             RefreshInfo();
-            if (result.Outcome == LevelState.Playing && session.State == LevelState.Playing &&
-                session.Tray.Count >= session.TrayCapacity - 1)
-                Sfx.Play(SoundId.TrayAlmostFull);
             if (endsLevel) session.CompleteProcessing();
             RefreshBoosters();
         }
@@ -735,7 +734,7 @@ namespace AlchemyTileMatch
                 settingsPopup.Show(() => session?.Resume());
                 return;
             }
-            popup?.Show("Tạm dừng", $"Level {levelNumber}", ("Tiếp tục", ResumeFromPause), ("Rời Level", ConfirmLeave));
+            popup?.Show("Tạm dừng", $"Màn {levelNumber}", ("Tiếp tục", ResumeFromPause), ("Rời màn", ConfirmLeave));
         }
 
         private void ResumeFromPause()
@@ -757,13 +756,15 @@ namespace AlchemyTileMatch
             foreach (KeyValuePair<string, int> herb in session.CollectedHerbs)
             {
                 HerbDefinition definition = GameServices.Database.GetHerb(herb.Key);
-                items.Add(new MessagePopup.Item(definition?.icon, herb.Value, definition?.displayName ?? herb.Key));
+                // Herb mở khóa đúng ở Level vừa thắng thì gắn "MỚI" (Level đã thắng không chơi lại nên chỉ hiện 1 lần).
+                bool isNew = definition != null && definition.unlockLevel == levelNumber;
+                items.Add(new MessagePopup.Item(definition?.icon, herb.Value, definition?.displayName ?? herb.Key, isNew));
             }
             int gold = GameServices.Database != null ? GameServices.Database.LevelWinGold : 0;
             string bodyWhenNoItems = items.Count == 0 ? "Không ghép được Herb nào." : string.Empty;
             // Bố cục Figma "Gold reward" (02/12/2026): nhãn "Phần thưởng" + hàng xu "+gold" (số lấy từ LevelWinGold, không gán cứng),
             // rồi "Đã thu thập" + lưới Herb. Không có lọ thuốc trang trí trên đỉnh bảng (người dùng bỏ 01/12/2026).
-            popup.ShowLevelReward("Level Complete", gold, bodyWhenNoItems, items,
+            popup.ShowLevelReward("Hoàn thành màn", gold, bodyWhenNoItems, items,
                 new MessagePopup.ButtonSpec("Tiếp tục", ShouldOpenWorkshopAfterWin() ? OpenWorkshopForTutorial : GoToMainMenu));
         }
 
@@ -782,27 +783,48 @@ namespace AlchemyTileMatch
         private void OpenWorkshopForTutorial() => WorkshopNavigation.Open(WorkshopTab.Brew);
 
         /// <summary>
-        /// Popup "Hết chỗ!" (Figma "Lose / Out of Space"): "Chơi tiếp · 250" (Sắp có — luật chưa chốt) và "Bỏ cuộc" (đỏ).
-        /// Bỏ cuộc hoặc X → popup xác nhận mất 1 Life.
+        /// Popup "Hết chỗ!" (Figma "Lose / Out of Space"): "Chơi tiếp · 250" (chỉ khi còn dùng được trong lượt này)
+        /// và "Bỏ cuộc" (đỏ). Bỏ cuộc hoặc X → popup xác nhận mất 1 Life.
         /// </summary>
         private void ShowOutOfSpace()
         {
             if (popup == null) return;
-            popup.Present("Hết chỗ!", "Tray đã đầy.\nHerb trong lượt này sẽ không được nhận.", null, null, null,
-                new[]
-                {
-                    new MessagePopup.ButtonSpec("Chơi tiếp · 250", () => popup.Present("Chơi tiếp", "Tính năng chơi tiếp bằng Gold chưa có.\n(Sắp có)",
-                        null, null, null, new[] { new MessagePopup.ButtonSpec("Đã hiểu", ShowOutOfSpace) }, ShowOutOfSpace)),
-                    new MessagePopup.ButtonSpec("Bỏ cuộc", ShowConfirmGiveUp, MessagePopup.ButtonStyle.Red)
-                },
-                ShowConfirmGiveUp);
+            var buttons = new List<MessagePopup.ButtonSpec>(2);
+            if (session != null && session.CanPlayOn)
+                buttons.Add(new MessagePopup.ButtonSpec($"Chơi tiếp · {LevelSession.PlayOnCost}", PlayOn));
+            buttons.Add(new MessagePopup.ButtonSpec("Bỏ cuộc", ShowConfirmGiveUp, MessagePopup.ButtonStyle.Red));
+            popup.Present("Hết chỗ!", "Khay đã đầy.\nHerb trong lượt này sẽ không được nhận.", null, null, null,
+                buttons.ToArray(), ShowConfirmGiveUp);
+        }
+
+        /// <summary>
+        /// Chơi tiếp (người dùng xác nhận 07/12/2026): trả 250 Gold, 3 Tile ngoài cùng bên phải bay lên Reserve, không mất Life.
+        /// Không đủ Gold thì báo rồi quay lại popup thua; không có nút "Đến Shop" vì rời Level là bỏ lượt chơi.
+        /// </summary>
+        private void PlayOn()
+        {
+            PlayerProgress progress = GameServices.Progress;
+            if (session == null || progress == null || !session.CanPlayOn) return;
+            if (!progress.TrySpendGold(LevelSession.PlayOnCost))
+            {
+                Sfx.Play(SoundId.Invalid);
+                popup.Present("Không đủ vàng",
+                    $"Cần {LevelSession.PlayOnCost} vàng, bạn đang có {progress.Gold} vàng.",
+                    LifePopups.FindIcon("ICO_Coin"), null, null,
+                    new[] { new MessagePopup.ButtonSpec("Đã hiểu", ShowOutOfSpace) }, ShowOutOfSpace);
+                return;
+            }
+            popup.Hide();
+            GameAnalytics.PlayOn(levelNumber, LevelSession.PlayOnCost);
+            GameServices.Audio?.PlayMusic(MusicId.Gameplay); // nhạc nền đã tắt lúc thua
+            StartCoroutine(PlaySelection(session.TryPlayOn()));
         }
 
         /// <summary>Popup "Bạn chắc chứ?" (Figma "Lose / Confirm Give Up"): tim vỡ, nút "Rời đi" (đỏ) trừ 1 Life rồi về Home.</summary>
         private void ShowConfirmGiveUp()
         {
             if (popup == null) return;
-            popup.PresentWarning("Bạn chắc chứ?", "Bạn sẽ mất 1 Life!", lifeBrokenIcon,
+            popup.PresentWarning("Bạn chắc chứ?", "Bạn sẽ mất 1 mạng!", lifeBrokenIcon,
                 new[] { new MessagePopup.ButtonSpec("Rời đi", () => { LoseLifeOnce(); GoToMainMenu(); }, MessagePopup.ButtonStyle.Red) },
                 ShowOutOfSpace);
         }
@@ -819,7 +841,7 @@ namespace AlchemyTileMatch
             if (targets.Count < 3) return;
             boardTutorial.Begin(targets,
                 id => views.TryGetValue(id, out TileView view) && view != null ? (RectTransform)view.transform : null,
-                progress.MarkTutorialDone);
+                progress.MarkTutorialDone, trayArea);
         }
 
         /// <summary>3 Tile cùng loại đang chọn được (ưu tiên loại của Tile chọn được đầu tiên); rỗng nếu không có.</summary>
@@ -877,7 +899,7 @@ namespace AlchemyTileMatch
                 popup.Hide();
                 if (paused) session?.Resume();
             };
-            popup?.PresentWarning("Rời Level?", "Bạn sẽ mất 1 Life\nvà Herb của lượt chơi này.", lifeBrokenIcon,
+            popup?.PresentWarning("Rời màn?", "Bạn sẽ mất 1 mạng\nvà Herb của lượt chơi này.", lifeBrokenIcon,
                 new[]
                 {
                     new MessagePopup.ButtonSpec("Ở lại", stay),
@@ -904,8 +926,8 @@ namespace AlchemyTileMatch
 
         private void ShowError(string message)
         {
-            SetTexts("Lỗi Level", message);
-            popup?.Show("Không mở được Level", message, ("Về Menu", GoToMainMenu));
+            SetTexts("Lỗi màn", message);
+            popup?.Show("Không mở được màn", message, ("Về trang chủ", GoToMainMenu));
         }
     
         // ---------------- Reserve ----------------
@@ -923,17 +945,23 @@ namespace AlchemyTileMatch
             }
         }
 
-        /// <summary>Di chuyển các Tile trong Reserve tới ô Reserve tương ứng (không chờ; Tile đã đúng ô thì đứng yên).</summary>
+        /// <summary>
+        /// Di chuyển các Tile trong Reserve tới đúng cột (không chờ; Tile đã đúng chỗ thì đứng yên). Tile chồng lên nhau
+        /// được nhích lên như Layer trên Board; Tile bên dưới bị làm tối. Tile cất sau đã được vẽ trên Tile cất trước.
+        /// </summary>
         private void LayoutReserve()
         {
             if (reserveSlots == null || session == null) return;
             float duration = GameFeelConfig.Current.tileShiftDuration;
-            for (int i = 0; i < session.Reserve.Count && i < reserveSlots.Length; i++)
-                if (reserveSlots[i] != null && views.TryGetValue(session.Reserve[i].Id, out TileView view))
-                {
-                    view.SetBaseScale(1f); // ô Reserve cùng cỡ Tile Board
-                    view.MoveTo(ToTileLayer(reserveSlots[i], reserveSlots[i].rect.center), duration);
-                }
+            foreach (BoardTile tile in session.Reserve)
+            {
+                RectTransform slot = tile.ReserveSlot < reserveSlots.Length ? reserveSlots[tile.ReserveSlot] : null;
+                if (slot == null || !views.TryGetValue(tile.Id, out TileView view)) continue;
+                view.SetBaseScale(1f); // ô Reserve cùng cỡ Tile Board
+                view.SetBlocked(session.IsCoveredInReserve(tile), animate: true);
+                Vector2 stack = new Vector2(0f, session.ReserveDepth(tile) * tileSize.y * ReserveStackOffset);
+                view.MoveTo(ToTileLayer(slot, slot.rect.center) + stack, duration);
+            }
         }
 
         /// <summary>Sắp lại thứ tự vẽ Tile trên Board theo Layer (sau Undo); Tile trong Tray/Reserve vẽ trên cùng.</summary>
@@ -1022,11 +1050,11 @@ namespace AlchemyTileMatch
         {
             switch (booster.id)
             {
-                case BoosterIds.Undo: return "Chạm Undo để đưa Tile vừa chọn về lại Board!";
-                case BoosterIds.Shuffle: return "Chạm Shuffle để xáo trộn các Tile trên Board!";
-                case BoosterIds.Reserve: return "Chạm Reserve để cất 3 Tile ra khỏi Tray!";
-                case BoosterIds.MagicMatch: return "Chạm Magic Match để tự động ghép một bộ 3 Tile!";
-                case BoosterIds.ExtraSlot: return "Chạm Extra Slot để Tray có thêm 1 ô chứa!";
+                case BoosterIds.Undo: return "Chạm Undo để đưa ô vừa chọn về lại bàn chơi!";
+                case BoosterIds.Shuffle: return "Chạm Shuffle để xáo trộn các ô trên bàn chơi!";
+                case BoosterIds.Reserve: return "Chạm Reserve để cất 3 ô ra khỏi khay!";
+                case BoosterIds.MagicMatch: return "Chạm Magic Match để tự động ghép một bộ 3 ô!";
+                case BoosterIds.ExtraSlot: return "Chạm Extra Slot để khay có thêm 1 ô chứa!";
                 default: return $"Chạm {booster.displayName} để dùng thử!";
             }
         }
@@ -1062,7 +1090,7 @@ namespace AlchemyTileMatch
 
             if (!boosters.IsUnlocked(booster))
             {
-                ShowInfo(booster.displayName, $"Mở khóa khi vào Level {booster.unlockLevel}.", booster.icon);
+                ShowInfo(booster.displayName, $"Mở khóa khi vào màn {booster.unlockLevel}.", booster.icon);
                 return;
             }
             if (boosters.GetCount(boosterId) <= 0)
@@ -1089,7 +1117,7 @@ namespace AlchemyTileMatch
             }
             if (!boosters.TryConsume(boosterId))
                 Debug.LogError($"[Gameplay] Đã dùng {boosterId} nhưng không trừ được lượt.");
-            Sfx.Play(BoosterSound(boosterId));
+            Sfx.Play(SoundId.UseBooster);
             GameAnalytics.BoosterUse(boosterId, levelNumber);
             // Đã dùng thử: xong hướng dẫn (kể cả khi tự bấm trước lúc được chỉ).
             if (boardTutorial != null && boardTutorial.PointedBoosterId == boosterId) boardTutorial.Finish();
@@ -1098,27 +1126,15 @@ namespace AlchemyTileMatch
             StartCoroutine(PlaySelection(result));
         }
 
-        private static SoundId BoosterSound(string boosterId)
-        {
-            switch (boosterId)
-            {
-                case BoosterIds.Undo: return SoundId.BoosterUndo;
-                case BoosterIds.Shuffle: return SoundId.BoosterShuffle;
-                case BoosterIds.Reserve: return SoundId.BoosterReserve;
-                case BoosterIds.MagicMatch: return SoundId.BoosterMagicMatch;
-                default: return SoundId.BoosterExtraSlot;
-            }
-        }
-
         private static string BoosterUnavailableReason(string boosterId)
         {
             switch (boosterId)
             {
-                case BoosterIds.Undo: return "Không có Tile nào để hoàn tác (Tile vừa chọn đã được ghép hoặc đã vào Reserve).";
-                case BoosterIds.Shuffle: return "Trên Board không còn đủ loại Herb để xáo.";
-                case BoosterIds.Reserve: return "Reserve đang có Tile hoặc Tray đang trống. Lấy hết Tile trong Reserve về Tray trước.";
-                case BoosterIds.MagicMatch: return "Không còn đủ Tile cùng loại để ghép.";
-                case BoosterIds.ExtraSlot: return "Extra Slot chỉ dùng được 1 lần mỗi Level.";
+                case BoosterIds.Undo: return "Không có ô nào để hoàn tác (ô vừa chọn đã được ghép hoặc đã vào Reserve).";
+                case BoosterIds.Shuffle: return "Trên bàn chơi không còn đủ loại Herb để xáo.";
+                case BoosterIds.Reserve: return "Reserve đang có ô hoặc khay đang trống. Lấy hết ô trong Reserve về khay trước.";
+                case BoosterIds.MagicMatch: return "Không còn đủ ô cùng loại để ghép.";
+                case BoosterIds.ExtraSlot: return "Extra Slot chỉ dùng được 1 lần mỗi màn.";
                 default: return "Không dùng được lúc này.";
             }
         }
@@ -1149,8 +1165,8 @@ namespace AlchemyTileMatch
                     case BoosterPurchaseResult.NotEnoughGold:
                         Sfx.Play(SoundId.Invalid);
                         int gold = GameServices.Progress?.Gold ?? 0;
-                        popup.Present("Không đủ Gold",
-                            $"Cần {booster.price} Gold, bạn đang có {gold} Gold.\nBán Potion ở Inventory để có thêm Gold.",
+                        popup.Present("Không đủ vàng",
+                            $"Cần {booster.price} vàng, bạn đang có {gold} vàng.\nBán Potion ở Túi đồ để có thêm vàng.",
                             LifePopups.FindIcon("ICO_Coin"), null, null,
                             new[] { new MessagePopup.ButtonSpec("Đã hiểu", Close) }, Close);
                         break;
@@ -1160,7 +1176,7 @@ namespace AlchemyTileMatch
                 }
             }
             popup.Present($"Hết {booster.displayName}",
-                $"Bạn đã hết lượt {booster.displayName}.\nMua {booster.amountPerPurchase} lượt với {booster.price} Gold?",
+                $"Bạn đã hết lượt {booster.displayName}.\nMua {booster.amountPerPurchase} lượt với {booster.price} vàng?",
                 booster.icon, null, null,
                 new[]
                 {
@@ -1207,7 +1223,7 @@ namespace AlchemyTileMatch
             }
             BoosterDefinition booster = pending[index];
             boosters.Introduce(booster.id); // tặng 1 lượt dùng thử (CLAUDE.md mục 6)
-            Sfx.Play(SoundId.Unlock);
+            Sfx.Play(SoundId.PotionComplete);
             if (boosterUnlockPopup != null)
             {
                 boosterUnlockPopup.Show(booster, () => ShowNextIntroduction(pending, index + 1, resumeAfter));

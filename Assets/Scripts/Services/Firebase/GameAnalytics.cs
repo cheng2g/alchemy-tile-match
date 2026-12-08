@@ -50,6 +50,9 @@ namespace AlchemyTileMatch
 
         public static void LifeRefill(int gold) => Log("life_refill", ("gold", gold));
 
+        /// <summary>Mua "Chơi tiếp" sau khi Tray đầy (level_end "fail" đã ghi trước đó).</summary>
+        public static void PlayOn(int level, int gold) => Log("play_on", ("level", level), ("gold", gold));
+
         // ---------- Workshop ----------
 
         public static void PotionBrew(string potionId, bool isNew) =>

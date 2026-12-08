@@ -122,7 +122,7 @@ namespace AlchemyTileMatch
         }
 
         /// <summary>"2d 14h": số ngày và giờ còn lại của tuần.</summary>
-        public static string FormatTimeLeft(TimeSpan left) => $"{(int)left.TotalDays}d {left.Hours}h";
+        public static string FormatTimeLeft(TimeSpan left) => $"{(int)left.TotalDays} ngày {left.Hours} giờ";
 
         /// <summary>Vẽ lại toàn bộ màn theo dữ liệu hiện tại.</summary>
         public void Refresh()
@@ -212,7 +212,7 @@ namespace AlchemyTileMatch
             if (index >= tasks.Count || !tasks[index].CanClaim) return;
             if (service.TryClaimTask(viewDay, tasks[index].Definition.id, out IReadOnlyList<RewardItem> rewards))
             {
-                Sfx.Play(PlaysGold(rewards) ? SoundId.GoldReceive : SoundId.Unlock);
+                Sfx.Play(PlaysGold(rewards) ? SoundId.GoldReceive : SoundId.PotionComplete);
                 Refresh();
             }
         }
@@ -223,7 +223,7 @@ namespace AlchemyTileMatch
             if (service == null) return;
             if (service.TryClaimMilestone(index, out RewardItem reward))
             {
-                Sfx.Play(reward.kind == RewardKind.Gold ? SoundId.GoldReceive : SoundId.Unlock);
+                Sfx.Play(reward.kind == RewardKind.Gold ? SoundId.GoldReceive : SoundId.PotionComplete);
                 Refresh();
             }
         }

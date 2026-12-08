@@ -46,7 +46,7 @@ namespace AlchemyTileMatch
             refillLifeButton?.onClick.AddListener(() => LifePopups.ShowRefillOffer(popup, lives, Refresh));
             if (coinPackButtons != null)
                 foreach (Button pack in coinPackButtons)
-                    pack?.onClick.AddListener(() => popup?.Show("Coins", "Mua Gold bằng tiền thật chưa có trong bản chạy thử.\n(Sắp có)", ("Đã hiểu", popup.Hide)));
+                    pack?.onClick.AddListener(() => popup?.Show("Vàng", "Mua vàng bằng tiền thật chưa có trong bản chạy thử.\n(Sắp có)", ("Đã hiểu", popup.Hide)));
             progress.Changed += Refresh;
 
             workshopNavButton?.onClick.AddListener(() => WorkshopNavigation.Open(WorkshopTab.Brew));
@@ -103,11 +103,11 @@ namespace AlchemyTileMatch
                     break;
                 case BoosterPurchaseResult.NotEnoughGold:
                     Sfx.Play(SoundId.Invalid);
-                    popup?.ShowWithIcon("Không đủ Gold", $"Cần {booster.price} Gold, bạn đang có {progress.Gold} Gold.\nBán Potion ở Inventory để có thêm Gold.",
+                    popup?.ShowWithIcon("Không đủ vàng", $"Cần {booster.price} vàng, bạn đang có {progress.Gold} vàng.\nBán Potion ở Túi đồ để có thêm vàng.",
                         booster.icon, ("Đã hiểu", () => popup.Hide()));
                     break;
                 case BoosterPurchaseResult.Locked:
-                    popup?.ShowWithIcon(booster.displayName, $"Mở khóa khi vào Level {booster.unlockLevel}.",
+                    popup?.ShowWithIcon(booster.displayName, $"Mở khóa khi vào màn {booster.unlockLevel}.",
                         booster.icon, ("Đã hiểu", () => popup.Hide()));
                     break;
             }

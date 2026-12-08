@@ -42,7 +42,7 @@ namespace AlchemyTileMatch
     /// </summary>
     public sealed class RankingService
     {
-        public const string PlayerDisplayName = "You";
+        public const string PlayerDisplayName = "Bạn";
 
         private readonly GameDatabase database;
         private readonly PlayerProgress progress;

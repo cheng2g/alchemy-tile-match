@@ -149,9 +149,10 @@ namespace AlchemyTileMatch.EditorTools
             SceneBuilder.Stretch(root);
             root.gameObject.AddComponent<Image>().color = overlay;
             RectTransform content = Place(Rect(root, "Content"), 0f, 0f, 941f, 1672f);
-            // Pivot giữa khung (không đổi vị trí) để hiệu ứng phóng to mở popup xuất phát từ chính giữa màn hình, không phải góc trên-trái.
-            content.pivot = new Vector2(0.5f, 0.5f);
-            content.anchoredPosition = new Vector2(941f * 0.5f * K, -1672f * 0.5f * K);
+            // Khung neo vào giữa màn hình: máy dài hơn 9:16 thì phần dư chia đều trên / dưới (neo mép trên làm popup bị cao, 08/12/2026).
+            // Pivot giữa để hiệu ứng phóng to mở popup xuất phát từ chính giữa.
+            content.anchorMin = content.anchorMax = content.pivot = new Vector2(0.5f, 0.5f);
+            content.anchoredPosition = Vector2.zero;
             GameplaySceneBuilder.AddPopupAnimator(root, content);
             return (host, root, content);
         }

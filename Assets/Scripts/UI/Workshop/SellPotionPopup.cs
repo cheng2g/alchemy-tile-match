@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace AlchemyTileMatch
 {
     /// <summary>
-    /// Popup bán Potion: chọn số lượng bằng nút − / + / Tối đa, hiện tổng Gold, bấm Bán để xác nhận
+    /// Popup bán Potion: chọn số lượng bằng nút − / + / Tối đa, hiện icon xu + tổng Gold, bấm Bán để xác nhận, đóng bằng nút X
     /// (xác nhận 30/11/2026: người chơi chọn số lượng muốn bán).
     /// </summary>
     public sealed class SellPotionPopup : MonoBehaviour
@@ -19,7 +19,6 @@ namespace AlchemyTileMatch
         [SerializeField] private Button plusButton;
         [SerializeField] private Button maxButton;
         [SerializeField] private Button sellButton;
-        [SerializeField] private Button cancelButton;
 
         private PotionDefinition potion;
         private int owned;
@@ -35,7 +34,6 @@ namespace AlchemyTileMatch
             plusButton?.onClick.AddListener(() => SetQuantity(quantity + 1));
             maxButton?.onClick.AddListener(() => SetQuantity(owned));
             sellButton?.onClick.AddListener(Confirm);
-            cancelButton?.onClick.AddListener(Hide);
             Hide();
         }
 
@@ -45,7 +43,6 @@ namespace AlchemyTileMatch
             plusButton?.onClick.RemoveAllListeners();
             maxButton?.onClick.RemoveAllListeners();
             sellButton?.onClick.RemoveAllListeners();
-            cancelButton?.onClick.RemoveAllListeners();
         }
 
         /// <summary>Mở popup cho một Potion. onSell(potionId, quantity) trả về Gold nhận được hoặc -1 nếu lỗi.</summary>
@@ -61,7 +58,7 @@ namespace AlchemyTileMatch
                 potionIcon.enabled = potion.icon != null;
                 potionIcon.preserveAspect = true;
             }
-            if (titleText != null) titleText.text = $"Bán {potion.displayName}\n(đang có {owned}, giá {potion.sellPrice} Gold/chai)";
+            if (titleText != null) titleText.text = potion.displayName;
             SetQuantity(1);
             root.transform.SetAsLastSibling();
             UIAnim.ShowPopup(root); // animation mở (ANIMATION_SPEC 1.3)
@@ -77,7 +74,7 @@ namespace AlchemyTileMatch
         {
             quantity = Mathf.Clamp(value, 1, Mathf.Max(1, owned));
             if (quantityText != null) quantityText.text = quantity.ToString();
-            if (totalText != null && potion != null) totalText.text = $"Nhận: {(long)potion.sellPrice * quantity} Gold";
+            if (totalText != null && potion != null) totalText.text = $"+{(long)potion.sellPrice * quantity}"; // cạnh là icon xu
             if (minusButton != null) minusButton.interactable = quantity > 1;
             if (plusButton != null) plusButton.interactable = quantity < owned;
         }

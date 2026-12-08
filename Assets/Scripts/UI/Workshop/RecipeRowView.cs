@@ -63,7 +63,7 @@ namespace AlchemyTileMatch
             foreach (Text plus in plusSigns)
                 if (plus != null) plus.enabled = true;
             SetIcon(potionIcon, null, false);
-            if (potionText != null) potionText.text = $"Chưa khám phá\n(thắng Level {potion.unlockLevel})";
+            if (potionText != null) potionText.text = $"Chưa khám phá\n(thắng màn {potion.unlockLevel})";
         }
 
         private static void SetIcon(Image image, Sprite sprite, bool visible)

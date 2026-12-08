@@ -206,20 +206,20 @@ namespace AlchemyTileMatch.EditorTools
             return new List<BoosterDefinition>
             {
                 Booster(BoosterIds.Undo, "Undo", 6, 60, "ICO_Booster_Undo",
-                    "Đưa Tile vừa chọn từ Tray về lại Board. Không hoàn tác Tile đã ghép.",
-                    "Đưa Tile vừa chọn\ntừ Tray về lại Board!"),
+                    "Đưa ô vừa chọn từ khay về lại bàn chơi. Không hoàn tác ô đã ghép.",
+                    "Đưa ô vừa chọn\ntừ khay về lại bàn chơi!"),
                 Booster(BoosterIds.Shuffle, "Shuffle", 7, 120, "ICO_Booster_Shuffle",
-                    "Xáo loại Herb của mọi Tile trên Board, kể cả Tile bị che. Vị trí Tile giữ nguyên.",
-                    "Xáo trộn các Tile\ncòn lại trên Board!"),
+                    "Xáo loại Herb của mọi ô trên bàn chơi, kể cả ô bị che. Vị trí ô giữ nguyên.",
+                    "Xáo trộn các ô\ncòn lại trên bàn chơi!"),
                 Booster(BoosterIds.Reserve, "Reserve", 8, 300, "ICO_Booster_Reserve",
-                    "Cất 3 Tile ngoài cùng bên phải của Tray sang khu Reserve. Chạm Tile trong Reserve để đưa lại Tray.",
-                    "Cất tối đa 3 Tile\nvào khu Reserve!"),
+                    "Cất 3 ô ngoài cùng bên phải của khay sang khu Reserve. Chạm ô trong Reserve để đưa lại khay.",
+                    "Cất tối đa 3 ô\nvào khu Reserve!"),
                 Booster(BoosterIds.MagicMatch, "Magic Match", 9, 240, "ICO_Booster_MagicMatch",
-                    "Tự động hoàn thành một bộ Match 3, lấy cả Tile bị che. Nhận Herb như ghép thường.",
-                    "Tự động ghép\nmột bộ 3 Tile!"),
+                    "Tự động hoàn thành một bộ ghép 3, lấy cả ô bị che. Nhận Herb như ghép thường.",
+                    "Tự động ghép\nmột bộ 3 ô!"),
                 Booster(BoosterIds.ExtraSlot, "Extra Slot", 10, 450, "ICO_Booster_ExtraSlot",
-                    "Tray tăng từ 7 lên 8 ô đến hết Level. Mỗi Level dùng 1 lần.",
-                    "Thêm 1 ô chứa\ncho Tray!")
+                    "Khay tăng từ 7 lên 8 ô đến hết màn. Mỗi màn dùng 1 lần.",
+                    "Thêm 1 ô chứa\ncho khay!")
             };
         }
 

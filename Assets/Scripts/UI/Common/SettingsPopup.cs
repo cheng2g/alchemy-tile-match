@@ -46,12 +46,12 @@ namespace AlchemyTileMatch
             });
             languageButton?.onClick.AddListener(() => Info("Ngôn ngữ", "Bản chạy thử dùng Tiếng Việt.\nĐổi ngôn ngữ, điều khoản và quyền riêng tư: (Sắp có)"));
             supportButton?.onClick.AddListener(() => Info("Hỗ trợ",
-                "Làm sao để có Herb?\nGhép 3 Tile giống nhau rồi hoàn thành Level.\n\n" +
-                "Làm sao để pha Potion?\nChọn 2–3 nguyên liệu ở Workshop rồi bấm Brew.\n\n" +
-                "Làm sao để có thêm Life?\nChờ Life tự hồi, hoặc hồi đầy bằng Gold."));
+                "Làm sao để có Herb?\nGhép 3 ô giống nhau rồi hoàn thành màn.\n\n" +
+                "Làm sao để pha Potion?\nChọn 2–3 nguyên liệu ở Xưởng\nrồi bấm Pha chế.\n\n" +
+                "Làm sao để có thêm mạng?\nChờ mạng tự hồi, hoặc hồi đầy bằng vàng."));
             aboutButton?.onClick.AddListener(() => Info("Giới thiệu",
                 "Alchemy Tile Match\n\nGhép. Thu thập. Pha chế.\nMột cuộc phiêu lưu giải đố giả kim ấm áp.\n\n" +
-                "Ghép ba Tile giống nhau, thu thập thảo mộc\nvà pha những lọ thuốc phép của riêng bạn."));
+                "Ghép ba ô giống nhau,\nthu thập thảo mộc và pha\nnhững lọ thuốc phép của riêng bạn."));
             closeButton?.onClick.AddListener(Hide);
             if (root != null) root.SetActive(false);
         }

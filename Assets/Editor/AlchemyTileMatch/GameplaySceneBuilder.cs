@@ -68,7 +68,7 @@ namespace AlchemyTileMatch.EditorTools
                 levelImage.pixelsPerUnitMultiplier = UiArt.SlicedMultiplier;
                 levelImage.raycastTarget = false;
             }
-            Text title = SceneBuilder.CreateText(canvas, "LevelTitle", "Level", 64, FontStyle.Bold);
+            Text title = SceneBuilder.CreateText(canvas, "LevelTitle", "Màn", 64, FontStyle.Bold);
             SetTopAnchored(title.rectTransform, new Vector2(0f, -110f), new Vector2(480f, 110f));
             Text info = SceneBuilder.CreateText(canvas, "InfoText", "", 34, FontStyle.Normal);
             SetTopAnchored(info.rectTransform, new Vector2(0f, -215f), new Vector2(1000f, 100f));
@@ -87,14 +87,14 @@ namespace AlchemyTileMatch.EditorTools
             RectTransform boardArea = CreateRect(canvas, "BoardArea");
             boardArea.anchorMin = new Vector2(0f, 0f);
             boardArea.anchorMax = new Vector2(1f, 1f);
-            boardArea.offsetMin = new Vector2(40f, 600f); // chừa chỗ cho Reserve, Tray và thanh Booster
+            boardArea.offsetMin = new Vector2(40f, 660f); // chừa chỗ cho Reserve, Tray và thanh Booster
             boardArea.offsetMax = new Vector2(-40f, -290f);
 
             // Tray
             RectTransform tray = CreateRect(canvas, "TrayArea");
             tray.anchorMin = tray.anchorMax = new Vector2(0.5f, 0f);
             tray.pivot = new Vector2(0.5f, 0.5f);
-            tray.anchoredPosition = new Vector2(0f, 300f);
+            tray.anchoredPosition = new Vector2(0f, 360f);
             tray.sizeDelta = new Vector2(1040f, 1040f * 463f / 1839f); // đúng tỉ lệ ảnh Tray Figma
             Image trayImage = tray.gameObject.AddComponent<Image>();
             trayImage.sprite = UiSprite();
@@ -131,7 +131,7 @@ namespace AlchemyTileMatch.EditorTools
             // Tile được cất vào Reserve mới hiện ở đó.
             RectTransform reserveArea = CreateRect(canvas, "ReserveArea");
             reserveArea.anchorMin = reserveArea.anchorMax = new Vector2(0.5f, 0f);
-            reserveArea.anchoredPosition = new Vector2(0f, 510f);
+            reserveArea.anchoredPosition = new Vector2(0f, 570f);
             reserveArea.sizeDelta = new Vector2(520f, 170f);
             var reserveSlots = new RectTransform[LevelSession.ReserveCapacity];
             for (int i = 0; i < reserveSlots.Length; i++)
@@ -145,7 +145,8 @@ namespace AlchemyTileMatch.EditorTools
             // Thanh Booster dưới cùng (theo Figma "03 / Gameplay"), thứ tự theo GameDatabase.
             RectTransform boosterBar = CreateRect(canvas, "BoosterBar");
             boosterBar.anchorMin = boosterBar.anchorMax = new Vector2(0.5f, 0f);
-            boosterBar.anchoredPosition = new Vector2(0f, 95f);
+            // Cách mép dưới đủ để không vướng thanh điều hướng / vạch vuốt của máy (người dùng 08/12/2026).
+            boosterBar.anchoredPosition = new Vector2(0f, 155f);
             boosterBar.sizeDelta = new Vector2(1040f, 160f);
             HorizontalLayoutGroup barLayout = boosterBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             barLayout.spacing = 22f;
@@ -628,10 +629,10 @@ namespace AlchemyTileMatch.EditorTools
 
             RectTransform hand = CreateRect(layer, "Hand");
             hand.anchorMin = hand.anchorMax = new Vector2(0.5f, 0.5f);
-            hand.pivot = new Vector2(0.37f, 0.945f); // đầu ngón trỏ nằm ở (0.37, 0.945) của ảnh
+            hand.pivot = new Vector2(0.525f, 0.977f); // đầu ngón trỏ nằm ở (0.525, 0.977) của ảnh
             hand.sizeDelta = new Vector2(190f, 190f);
             Image handImage = hand.gameObject.AddComponent<Image>();
-            handImage.sprite = UiArt.Load(ProceduralUiSprites.HandPointer);
+            handImage.sprite = UiArt.Load("Assets/Art/UI/Tutorial/UI_Tutorial_Hand.png");
             handImage.preserveAspect = true;
             handImage.raycastTarget = false;
 
@@ -787,6 +788,7 @@ namespace AlchemyTileMatch.EditorTools
         /// </summary>
         internal static void AddPopupAnimator(RectTransform root, RectTransform panel)
         {
+            FigmaUi.AnchorToCenter(panel);
             if (panel.GetComponent<CanvasGroup>() == null) panel.gameObject.AddComponent<CanvasGroup>();
             PopupAnimator animator = root.gameObject.AddComponent<PopupAnimator>();
             var serialized = new SerializedObject(animator);

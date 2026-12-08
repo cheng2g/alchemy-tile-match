@@ -38,12 +38,15 @@ namespace AlchemyTileMatch
             public readonly Sprite Icon;
             public readonly int Count;
             public readonly string Name;
+            /// <summary>Herb vừa mở khóa: hiện chữ "MỚI" ở góc trên phải ô.</summary>
+            public readonly bool IsNew;
 
-            public Item(Sprite icon, int count, string name)
+            public Item(Sprite icon, int count, string name, bool isNew = false)
             {
                 Icon = icon;
                 Count = count;
                 Name = name;
+                IsNew = isNew;
             }
         }
 
@@ -181,6 +184,7 @@ namespace AlchemyTileMatch
                     float height = bodyDefaultPosition.y - (buttonTop + bodyGapAboveButtons);
                     if (height > bodyDefaultSize.y) bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x, height);
                 }
+                ApplyTextOnlyLayout(!hasItems && !rewardMode && icon == null && count > 0, count);
             }
             // Mọi popup có hình (không lưới vật phẩm) dùng chung bố cục căn giữa: hình lớn giữa vùng trống, chữ sát trên nút
             // (người dùng 03/12/2026: hình popup bị lệch lên trên, để trống khoảng lớn).
@@ -226,6 +230,31 @@ namespace AlchemyTileMatch
         private const float WarningBodyGapFigma = 15f;
         private const float WarningIconPaddingFigma = 15f;
         private const float PanelCenterXFigma = 400f;
+
+        // Popup chỉ có chữ (Hỗ trợ, Giới thiệu...): vùng chữ chiếm cả chỗ dành cho hình, chữ to tối đa 40 (Figma)
+        // để lấp kín bảng (người dùng 05/12/2026: chữ nhỏ, chừa khoảng trống thừa).
+        private const float TextOnlyBodyTopFigma = 300f; // dưới đáy dải tiêu đề
+        private const float TextOnlyWidenFigma = 10f;     // nới mỗi bên: vùng chữ rộng 670 thay vì 650, còn cách viền kem
+        private const float TextOnlyMaxFontFigma = 40f; // to hơn nữa thì câu dài bị gãy dòng
+        private int bodyDefaultMaxFont = -1;
+
+        private void ApplyTextOnlyLayout(bool enabled, int buttonCount)
+        {
+            if (bodyText == null) return;
+            if (bodyDefaultMaxFont < 0) bodyDefaultMaxFont = bodyText.resizeTextMaxSize;
+            if (!enabled)
+            {
+                bodyText.resizeTextMaxSize = bodyDefaultMaxFont;
+                return;
+            }
+            float s = FigmaScale;
+            float top = -TextOnlyBodyTopFigma * s;
+            float bottom = SlotPosition(buttonCount, 0).y + bodyGapAboveButtons;
+            float widen = TextOnlyWidenFigma * s;
+            bodyText.rectTransform.anchoredPosition = new Vector2(bodyDefaultPosition.x - widen, top);
+            bodyText.rectTransform.sizeDelta = new Vector2(bodyDefaultSize.x + 2f * widen, Mathf.Max(bodyDefaultSize.y, top - bottom));
+            bodyText.resizeTextMaxSize = Mathf.Max(bodyDefaultMaxFont, Mathf.RoundToInt(TextOnlyMaxFontFigma * s));
+        }
 
         /// <summary>Bật: hình lớn căn giữa vùng trống, chữ sát trên nút. Tắt: trả hình và chữ về vị trí mặc định.</summary>
         private void ApplyWarningLayout(bool enabled, int buttonCount)
@@ -493,8 +522,12 @@ namespace AlchemyTileMatch
                 // Số lượng trên nhãn kem viền vàng, chữ xanh đậm như Figma (dùng lại ảnh nhãn "Đã thu thập", không cần dựng lại scene).
                 itemCells[i].ShowCountBadge(CaptionBadgeSprite, QuantityTextColor);
                 itemCells[i].SetIconScale(IconScaleFor(itemCells[i]));
+                itemCells[i].SetNewTag(items[i].IsNew, CellHeight);
             }
         }
+
+        /// <summary>Chiều cao ô hiện tại của lưới (lưới thưởng nhiều Herb bị thu nhỏ).</summary>
+        private float CellHeight => itemGrid.TryGetComponent(out GridLayoutGroup layout) ? layout.cellSize.y : 0f;
 
         /// <summary>Phóng icon Herb khi lưới thưởng đã bị thu nhỏ (người dùng 03/12/2026: 7+ Herb trông quá bé, to lên 1,5 lần).</summary>
         private const float ShrunkGridIconBoost = 1.5f;

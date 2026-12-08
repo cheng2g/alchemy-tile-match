@@ -9,7 +9,10 @@ namespace AlchemyTileMatch
     /// </summary>
     public sealed class MainMenuController : MonoBehaviour
     {
+        [Tooltip("Số màn sắp chơi, nằm trong tam giác của nút Play.")]
         [SerializeField] private Text levelText;
+        [Tooltip("Dấu tích hiện thay cho số màn khi đã qua hết Level.")]
+        [SerializeField] private GameObject finishedMark;
         [SerializeField] private Text messageText;
         [SerializeField] private Button playButton;
         [SerializeField] private Text playLabel;
@@ -26,6 +29,10 @@ namespace AlchemyTileMatch
         [SerializeField] private MessagePopup popup;
         [SerializeField] private Button settingsButton;
         [SerializeField] private SettingsPopup settingsPopup;
+
+        [Header("Chấm đỏ báo có quà chờ nhận trên hai nút tắt")]
+        [SerializeField] private GameObject loginRewardDot;
+        [SerializeField] private GameObject dailyTasksDot;
 
         private LifeService lives;
 
@@ -44,6 +51,7 @@ namespace AlchemyTileMatch
             popup?.Hide();
             settingsButton?.onClick.AddListener(() => settingsPopup?.Show());
             InvokeRepeating(nameof(RefreshLife), 0f, 1f);
+            InvokeRepeating(nameof(RefreshRewardDots), 1f, 1f); // qua 0h khi đang ở Home vẫn hiện chấm
             subscribed = GameServices.Progress;
             if (subscribed != null) subscribed.Changed += Refresh;
             Refresh();
@@ -68,34 +76,45 @@ namespace AlchemyTileMatch
             if (lifeCountText != null)
             {
                 lifeCountText.text = current.ToString();
-                lifeText.text = current >= lives.MaxLives ? "FULL" : LifeService.FormatCountdown(lives.SecondsUntilNextLife);
+                lifeText.text = current >= lives.MaxLives ? "ĐẦY" : LifeService.FormatCountdown(lives.SecondsUntilNextLife);
                 return;
             }
             lifeText.text = current >= lives.MaxLives
-                ? $"Life {current}/{lives.MaxLives}  FULL"
-                : $"Life {current}/{lives.MaxLives}  +1 sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}";
+                ? $"Mạng {current}/{lives.MaxLives}  ĐẦY"
+                : $"Mạng {current}/{lives.MaxLives}  +1 sau {LifeService.FormatCountdown(lives.SecondsUntilNextLife)}";
         }
 
-        /// <summary>Cập nhật Level, trạng thái nút Play và nút Workshop.</summary>
+        /// <summary>
+        /// Chấm đỏ (người dùng 07/12/2026): Điểm danh khi hôm nay chưa nhận; Nhiệm vụ khi có nhiệm vụ đã xong
+        /// hoặc mốc điểm đã đủ mà chưa nhận.
+        /// </summary>
+        private void RefreshRewardDots()
+        {
+            if (loginRewardDot != null) loginRewardDot.SetActive(GameServices.LoginReward?.CanClaim ?? false);
+            if (dailyTasksDot != null) dailyTasksDot.SetActive(GameServices.DailyTasks?.HasUnclaimed() ?? false);
+        }
+
+        /// <summary>Cập nhật Level, trạng thái nút Play, nút Workshop và chấm đỏ.</summary>
         private void Refresh()
         {
             PlayerProgress progress = GameServices.Progress;
             GameDatabase database = GameServices.Database;
             if (progress == null || database == null) return;
+            RefreshRewardDots();
 
             bool finished = progress.IsFinished;
-            if (levelText != null)
-                levelText.text = finished ? NoBreak($"Đã hoàn thành cả {progress.FinalLevel} Level") : $"Level {progress.CurrentLevel}";
+            if (levelText != null) levelText.text = finished ? "" : progress.CurrentLevel.ToString();
+            if (finishedMark != null) finishedMark.SetActive(finished);
             if (playButton != null) playButton.interactable = !finished;
-            if (playLabel != null) playLabel.text = finished ? NoBreak("Hoàn thành") : "Play";
+            if (playLabel != null) playLabel.text = finished ? NoBreak("Hoàn thành") : "Chơi";
 
             bool workshopOpen = progress.HighestCompletedLevel >= database.WorkshopUnlockLevel;
             if (workshopLabel != null)
-                workshopLabel.text = workshopOpen ? "Workshop" : $"Workshop\n(Level {database.WorkshopUnlockLevel})";
+                workshopLabel.text = workshopOpen ? "Xưởng" : $"Xưởng\n(màn {database.WorkshopUnlockLevel})";
         }
 
         /// <summary>
-        /// Đổi dấu cách thường thành dấu cách không ngắt dòng: chữ dài ở nhãn hẹp (Hoàn thành, Đã hoàn thành cả 10 Level)
+        /// Đổi dấu cách thường thành dấu cách không ngắt dòng: chữ dài ở nhãn hẹp (Hoàn thành)
         /// buộc phải tự thu nhỏ (best fit) thay vì bẻ thành nhiều dòng đè lên nhau.
         /// </summary>
         private static string NoBreak(string text) => text.Replace(' ', '\u00A0');
@@ -121,7 +140,7 @@ namespace AlchemyTileMatch
             if (progress == null || database == null) return;
             if (progress.HighestCompletedLevel < database.WorkshopUnlockLevel)
             {
-                ShowMessage($"Workshop mở sau khi thắng Level {database.WorkshopUnlockLevel}.");
+                ShowMessage($"Xưởng mở sau khi thắng màn {database.WorkshopUnlockLevel}.");
                 return;
             }
             WorkshopNavigation.Open(WorkshopTab.Brew);

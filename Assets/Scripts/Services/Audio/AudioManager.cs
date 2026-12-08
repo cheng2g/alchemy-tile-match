@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -11,12 +12,24 @@ namespace AlchemyTileMatch
     /// - Phát BGM theo scene (Menu cho MainMenu/Workshop/Store, Gameplay cho Gameplay), không phát trùng.
     /// - Phát SFX, chặn cùng một âm phát dồn dập (&lt; 60 ms).
     /// - Áp dụng cài đặt Âm thanh / Nhạc ngay khi đổi; rung khi bật Rung (chỉ trên điện thoại).
+    /// - Nhạc và hiệu ứng đi qua hai nhóm Music / SFX của Audio Mixer (Resources/Audio/GameAudio.mixer);
+    ///   thiếu mixer hoặc tham số thì chỉnh âm lượng thẳng trên AudioSource.
     /// - Dùng file thật nếu có trong Resources/Audio/SFX/{SoundId} và Resources/Audio/BGM/{MusicId}; không có thì dùng âm tạm.
     /// - Mọi Button trong scene tự phát tiếng ButtonClick.
     /// </summary>
     public sealed class AudioManager : MonoBehaviour
     {
         private const float MinRepeatInterval = 0.06f;
+
+        /// <summary>Đường dẫn mixer trong Resources, tên nhóm và tên tham số đã Expose trong cửa sổ Audio Mixer.</summary>
+        public const string MixerPath = "Audio/GameAudio";
+        public const string MusicGroupName = "Music";
+        public const string SfxGroupName = "SFX";
+        public const string MusicVolumeParameter = "MusicVolume";
+        public const string SfxVolumeParameter = "SfxVolume";
+
+        /// <summary>Mức dB coi là tắt hẳn (đáy của thanh trượt Audio Mixer).</summary>
+        public const float SilentDecibels = -80f;
 
         private readonly Dictionary<SoundId, AudioClip> effects = new Dictionary<SoundId, AudioClip>();
         private readonly Dictionary<MusicId, AudioClip> music = new Dictionary<MusicId, AudioClip>();
@@ -26,6 +39,16 @@ namespace AlchemyTileMatch
         private AudioSource musicSource;
         private AudioSource sfxSource;
         private PlayerProgress subscribed;
+        private AudioMixer mixer;
+        private float sfxLevel = 1f;
+
+        /// <summary>Hạ nhạc nền khi cần nghe rõ một hiệu ứng (người dùng 08/12/2026, âm pha chế thành công).</summary>
+        public const float DuckedMusicFactor = 0.25f;
+        private const float DuckFadeDown = 0.1f;
+        private const float DuckFadeUp = 0.6f;
+        private float musicBaseVolume = 1f;
+        private float duckStart;
+        private float duckLength = -1f;
 
         /// <summary>BGM đang phát.</summary>
         public MusicId CurrentMusic { get; private set; } = MusicId.None;
@@ -39,7 +62,29 @@ namespace AlchemyTileMatch
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.playOnAwake = false;
             sfxSource.spatialBlend = 0f;
+            RouteToMixer();
             SceneManager.sceneLoaded += HandleSceneLoaded;
+        }
+
+        /// <summary>Đưa hai AudioSource vào nhóm Music / SFX của mixer; thiếu thì cảnh báo, âm vẫn phát bình thường.</summary>
+        private void RouteToMixer()
+        {
+            mixer = Resources.Load<AudioMixer>(MixerPath);
+            if (mixer == null)
+            {
+                Debug.LogWarning($"[Audio] Chưa có Audio Mixer 'Resources/{MixerPath}.mixer'.");
+                return;
+            }
+            musicSource.outputAudioMixerGroup = FindGroup(MusicGroupName);
+            sfxSource.outputAudioMixerGroup = FindGroup(SfxGroupName);
+        }
+
+        private AudioMixerGroup FindGroup(string groupName)
+        {
+            foreach (AudioMixerGroup group in mixer.FindMatchingGroups(string.Empty))
+                if (group.name == groupName) return group;
+            Debug.LogWarning($"[Audio] Mixer không có nhóm '{groupName}'.");
+            return null;
         }
 
         private void Start()
@@ -60,12 +105,39 @@ namespace AlchemyTileMatch
         /// <summary>Phát một âm thanh hiệu ứng (bỏ qua nếu tắt Âm thanh hoặc vừa phát cùng âm).</summary>
         public void Play(SoundId id)
         {
-            if (sfxSource == null || sfxSource.volume <= 0f) return;
+            if (sfxSource == null || sfxLevel <= 0f) return;
             float now = Time.unscaledTime;
             if (lastPlayed.TryGetValue(id, out float last) && now - last < MinRepeatInterval) return;
             lastPlayed[id] = now;
             AudioClip clip = GetEffect(id);
             if (clip != null) sfxSource.PlayOneShot(clip, VolumeScale(id));
+        }
+
+        /// <summary>Phát hiệu ứng và hạ nhạc nền trong lúc nó kêu, hết thì nhạc to lại. Tắt Âm thanh thì nhạc giữ nguyên.</summary>
+        public void PlayOverMusic(SoundId id)
+        {
+            if (sfxSource == null || sfxLevel <= 0f) return;
+            Play(id);
+            AudioClip clip = GetEffect(id);
+            if (clip == null) return;
+            duckStart = Time.unscaledTime;
+            duckLength = clip.length;
+        }
+
+        /// <summary>Hệ số nhân âm lượng nhạc nền sau elapsed giây kể từ khi phát hiệu ứng dài length giây (1 = bình thường).</summary>
+        public static float DuckFactor(float elapsed, float length)
+        {
+            if (elapsed < length)
+                return Mathf.Lerp(1f, DuckedMusicFactor, elapsed / DuckFadeDown);
+            return Mathf.Lerp(DuckedMusicFactor, 1f, (elapsed - length) / DuckFadeUp);
+        }
+
+        private void Update()
+        {
+            if (duckLength < 0f || musicSource == null) return;
+            float elapsed = Time.unscaledTime - duckStart;
+            musicSource.volume = musicBaseVolume * DuckFactor(elapsed, duckLength);
+            if (elapsed >= duckLength + DuckFadeUp) duckLength = -1f;
         }
 
         /// <summary>Âm lượng riêng từng âm so với mức Âm thanh chung (1 = giữ nguyên).</summary>
@@ -74,6 +146,11 @@ namespace AlchemyTileMatch
             switch (id)
             {
                 case SoundId.ButtonClick: return 0.8f; // tiếng "pop" khi bấm nút hơi to (người dùng 01/12/2026)
+                // Hạ về cùng độ to với tiếng chạm Tile (đo đoạn to nhất 200 ms của từng file, người dùng 08/12/2026).
+                case SoundId.UseBooster: return 0.67f;
+                case SoundId.GoldReceive: return 0.7f;
+                case SoundId.LevelFailed: return 0.77f;
+                case SoundId.LevelComplete: return 0.91f;
                 default: return 1f;
             }
         }
@@ -105,9 +182,23 @@ namespace AlchemyTileMatch
         {
             PlayerProgress progress = GameServices.Progress;
             if (progress == null || musicSource == null) return;
-            musicSource.volume = progress.MusicEnabled ? progress.MusicVolume : 0f;
-            sfxSource.volume = progress.SfxEnabled ? progress.SfxVolume : 0f;
+            sfxLevel = progress.SfxEnabled ? progress.SfxVolume : 0f;
+            SetLevel(musicSource, MusicVolumeParameter, progress.MusicEnabled ? progress.MusicVolume : 0f);
+            SetLevel(sfxSource, SfxVolumeParameter, sfxLevel);
         }
+
+        /// <summary>Đặt âm lượng qua tham số của mixer; không đặt được thì đặt trên AudioSource.</summary>
+        private void SetLevel(AudioSource source, string parameter, float level)
+        {
+            bool viaMixer = source.outputAudioMixerGroup != null && mixer.SetFloat(parameter, ToDecibels(level));
+            float volume = viaMixer ? 1f : level;
+            if (source == musicSource) musicBaseVolume = volume; // Update nhân thêm hệ số khi đang hạ nhạc
+            source.volume = volume;
+        }
+
+        /// <summary>Đổi âm lượng 0–1 sang dB của Audio Mixer (1 = 0 dB, 0 = tắt hẳn).</summary>
+        public static float ToDecibels(float level) =>
+            level <= 0.0001f ? SilentDecibels : Mathf.Min(0f, 20f * Mathf.Log10(level));
 
         /// <summary>Đổi BGM theo scene và gắn tiếng click cho các Button của scene.</summary>
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -157,9 +248,11 @@ namespace AlchemyTileMatch
 
         /// <summary>
         /// Tiếng bấm nút / chạm Tile (tileclick.mp3) có ~0,2 s im lặng ở đầu file làm bấm có cảm giác trễ (người dùng 01/12/2026).
+        /// Tiếng pha xong cũng có ~0,16 s lặng làm tiếng ra sau popup (người dùng 08/12/2026).
         /// Cắt đoạn lặng khi nạp, không sửa file gốc.
         /// </summary>
-        private static bool TrimsLeadingSilence(SoundId id) => id == SoundId.ButtonClick || id == SoundId.TileSelect;
+        private static bool TrimsLeadingSilence(SoundId id) =>
+            id == SoundId.ButtonClick || id == SoundId.TileSelect || id == SoundId.PotionComplete;
 
         /// <summary>Ngưỡng coi là im lặng (biên độ tuyệt đối, ~ -34 dB).</summary>
         public const float SilenceThreshold = 0.02f;
@@ -217,6 +310,7 @@ namespace AlchemyTileMatch
     public static class Sfx
     {
         public static void Play(SoundId id) => GameServices.Audio?.Play(id);
+        public static void PlayOverMusic(SoundId id) => GameServices.Audio?.PlayOverMusic(id);
         public static void Vibrate() => GameServices.Audio?.Vibrate();
     }
 }

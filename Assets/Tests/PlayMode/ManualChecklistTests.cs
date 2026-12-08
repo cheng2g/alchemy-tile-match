@@ -279,7 +279,7 @@ namespace AlchemyTileMatch.Tests
             var popup = Object.FindFirstObjectByType<MessagePopup>();
             yield return WaitFor(() => popup.IsOpen, 5f);
             Assert.IsTrue(popup.IsOpen, "B7: hiện popup Level Complete");
-            Assert.AreEqual("Level Complete", PopupTitle(popup));
+            Assert.AreEqual("Hoàn thành màn", PopupTitle(popup));
             yield return Wait(0.7f);
             Shot("B7_LevelComplete");
             Assert.AreEqual(2, GameServices.Progress.CurrentLevel, "B8: Level 1 đã hoàn thành, Level kế là 2");
@@ -288,7 +288,9 @@ namespace AlchemyTileMatch.Tests
             yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.MainMenu, 6f);
             Assert.AreEqual(SceneNames.MainMenu, SceneManager.GetActiveScene().name, "B7: về Home");
             yield return Wait(0.3f);
-            Assert.IsTrue(AnyText("Level 2"), "B8: Home hiện Level 2, không chơi lại Level 1");
+            Assert.AreEqual("2", GameObject.Find("MainMenuCanvas/PlayButton/LevelText")?.GetComponent<Text>().text,
+                "B8: nút Play hiện số 2, không chơi lại Level 1");
+            Shot("B8_Home_Level2");
         }
 
         /// <summary>Thắng Level 5 (mở Workshop) lần đầu: "Tiếp tục" đưa thẳng vào Workshop và hướng dẫn pha chế chạy ngay.</summary>
@@ -315,7 +317,7 @@ namespace AlchemyTileMatch.Tests
             var workshop = Object.FindFirstObjectByType<WorkshopController>();
             Assert.AreEqual(WorkshopTab.Brew, workshop.CurrentTab);
             Assert.IsTrue(workshop.BrewTutorial.IsGuide, "Hướng dẫn pha chế chạy ngay");
-            Assert.IsTrue(AnyText("Workshop đã mở khóa!"), "Bong bóng báo Workshop đã mở");
+            Assert.IsTrue(AnyText("Xưởng đã mở khóa!"), "Bong bóng báo Workshop đã mở");
             Shot("F_BrewTutorial");
 
             // Bấm theo các Herb được chỉ tới bước Brew, chụp lại để soát vầng sáng nằm đúng nút Brew.
@@ -356,6 +358,13 @@ namespace AlchemyTileMatch.Tests
                 .Show(GameServices.Database.GetPotion("harmony_potion"), 2, (id, quantity) => 0);
             yield return Wait(0.6f);
             Shot("F_AllPotions_SellHarmony");
+            // Popup bán gọn (08/12/2026): chỉ tên Potion, icon xu + số Gold, không có nút Hủy.
+            var sellPopup = Object.FindObjectsByType<SellPotionPopup>(FindObjectsSortMode.None)[0];
+            PotionDefinition harmony = GameServices.Database.GetPotion("harmony_potion");
+            string[] sellTexts = sellPopup.GetComponentsInChildren<Text>().Select(text => text.text).ToArray();
+            CollectionAssert.Contains(sellTexts, harmony.displayName);
+            CollectionAssert.Contains(sellTexts, "+" + harmony.sellPrice);
+            CollectionAssert.DoesNotContain(sellTexts, "Hủy");
             workshop.ShowTab(WorkshopTab.Brew);
             progress.SetCurrentLevelForDebug(6); // Focus Elixir, Harmony Potion chưa mở theo Level nhưng bảng vẫn hiện đủ (03/12/2026)
             workshop.OpenRecipes();
@@ -390,9 +399,11 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual("Hết chỗ!", PopupTitle(popup));
             yield return Wait(0.7f);
             Shot("B9_OutOfSpace");
+            GameServices.Progress.TrySpendGold(GameServices.Progress.Gold);
             Assert.IsTrue(TapLabel("Chơi tiếp · 250"), "B9: nút Chơi tiếp");
             yield return Wait(0.3f);
-            Assert.IsTrue(AnyText("Sắp có"), "B9: Chơi tiếp báo Sắp có (luật chưa chốt)");
+            Assert.AreEqual("Không đủ vàng", PopupTitle(popup), "B9: 0 vàng thì không chơi tiếp được");
+            Assert.AreEqual(LevelState.Failed, controller.Session.State);
             Assert.IsTrue(TapLabel("Đã hiểu"));
             yield return Wait(0.3f);
             Assert.IsTrue(TapLabel("Bỏ cuộc"), "B9: nút Bỏ cuộc");
@@ -407,6 +418,92 @@ namespace AlchemyTileMatch.Tests
         }
 
         /// <summary>
+        /// Chơi tiếp (07/12/2026): Level 8 dùng Reserve trước, làm đầy Tray, trả 250 Gold → 3 Tile chồng lên Reserve,
+        /// không mất Life; chỉ Tile trên cùng lấy về được; đầy lần nữa thì không còn nút Chơi tiếp.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator B_PlayOn_Costs250_StacksOnReserve_OnlyOnce()
+        {
+            PlayerProgress progress = GameServices.Progress;
+            progress.SetCurrentLevelForDebug(8);
+            foreach (BoosterDefinition b in GameServices.Database.Boosters)
+            {
+                progress.MarkBoosterIntroduced(b.id);
+                progress.MarkBoosterTutorialDone(b.id);
+                progress.AddItem(ItemKind.Booster, b.id, 3);
+            }
+            progress.AddGold(1000);
+            yield return Load(SceneNames.Gameplay);
+            var controller = Object.FindFirstObjectByType<GameplayController>();
+            LevelSession session = controller.Session;
+            for (int i = 0; i < 3; i++)
+            {
+                controller.HandleTileClicked(WorstTile(session).Id);
+                yield return WaitIdle(controller);
+            }
+            controller.UseBooster(BoosterIds.Reserve);
+            yield return WaitIdle(controller);
+            int reserved = session.Reserve.Count;
+            Assert.Greater(reserved, 0, "Booster Reserve cất được Tile");
+
+            yield return PlayToEnd(controller, false);
+            if (session.State != LevelState.Failed || !session.CanPlayOn)
+                Assert.Inconclusive("Bot không làm đầy được Tray ở Level 8; luật do EditMode BoosterSessionTests đảm nhiệm");
+            var popup = Object.FindFirstObjectByType<MessagePopup>();
+            yield return WaitFor(() => popup.IsOpen, 6f);
+            yield return Wait(0.5f);
+
+            int gold = progress.Gold, lives = progress.Lives, tray = session.Tray.Count;
+            Assert.IsTrue(TapLabel("Chơi tiếp · 250"), "Nút Chơi tiếp");
+            yield return WaitIdle(controller);
+            yield return Wait(0.4f);
+            Assert.AreEqual(LevelState.Playing, session.State);
+            Assert.AreEqual(gold - 250, progress.Gold, "Trừ 250 Gold");
+            Assert.AreEqual(lives, progress.Lives, "Không mất Life");
+            Assert.AreEqual(tray - 3, session.Tray.Count);
+            Assert.AreEqual(reserved + 3, session.Reserve.Count);
+            Assert.IsFalse(popup.IsOpen);
+            Shot("B13_PlayOn_StackedReserve");
+
+            BoardTile covered = session.Reserve.First(t => session.IsCoveredInReserve(t));
+            controller.HandleTileClicked(covered.Id);
+            yield return WaitIdle(controller);
+            Assert.AreEqual(TileState.Reserved, covered.State, "Tile bị đè không lấy được");
+
+            yield return PlayToEnd(controller, false);
+            if (session.State == LevelState.Failed)
+            {
+                yield return WaitFor(() => popup.IsOpen, 6f);
+                yield return Wait(0.5f);
+                Assert.IsFalse(AnyText("Chơi tiếp · 250"), "Mỗi lượt chỉ chơi tiếp 1 lần");
+            }
+        }
+
+        /// <summary>
+        /// Chữ "MỚI" chỉ hiện trên Herb được đánh dấu mới, và không còn sót lại khi ô được dùng lại cho popup sau.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator B_WinPopup_NewHerb_ShowsTagOnlyOnThatHerb()
+        {
+            yield return Load(SceneNames.Gameplay);
+            var popup = Object.FindFirstObjectByType<MessagePopup>();
+            var herbs = GameServices.Database.Herbs.Take(3).ToList();
+            var items = herbs.Select((h, i) => new MessagePopup.Item(h.icon, 3, h.displayName, i == 1)).ToList();
+            popup.ShowLevelReward("Level Complete", 10, "", items, new MessagePopup.ButtonSpec("Tiếp tục", () => { }));
+            yield return Wait(0.7f);
+            var grid = popup.transform.Find("PopupRoot/Panel/ItemGrid");
+            bool[] Tags() => grid.Cast<Transform>().Where(t => t.gameObject.activeSelf)
+                .Select(t => t.Find("NewTag") is Transform tag && tag.gameObject.activeSelf).ToArray();
+            CollectionAssert.AreEqual(new[] { false, true, false }, Tags());
+            Shot("B9_Win_NewHerb");
+
+            items = herbs.Select(h => new MessagePopup.Item(h.icon, 3, h.displayName)).ToList();
+            popup.ShowLevelReward("Level Complete", 10, "", items, new MessagePopup.ButtonSpec("Tiếp tục", () => { }));
+            yield return Wait(0.7f);
+            CollectionAssert.AreEqual(new[] { false, false, false }, Tags());
+        }
+
+        /// <summary>
         /// Popup thắng có nhiều Herb (người dùng 03/12/2026: 10 Herb bị tràn đè lên chữ): lưới tự thêm cột và thu nhỏ ô,
         /// nằm gọn giữa nhãn "Đã thu thập" và nút "Tiếp tục", các ô không chồng nhau.
         /// </summary>
@@ -416,7 +513,7 @@ namespace AlchemyTileMatch.Tests
             yield return Load(SceneNames.Gameplay);
             var popup = Object.FindFirstObjectByType<MessagePopup>();
             var items = GameServices.Database.Herbs.Take(10)
-                .Select(h => new MessagePopup.Item(h.icon, 1, h.displayName)).ToList();
+                .Select(h => new MessagePopup.Item(h.icon, 1, h.displayName, h.unlockLevel == 6)).ToList(); // có chữ "MỚI" như thắng Level 6
             Assert.AreEqual(10, items.Count, "Cần đủ 10 Herb để thử");
             popup.ShowLevelReward("Level Complete", 10, "", items, new MessagePopup.ButtonSpec("Tiếp tục", () => { }));
             yield return Wait(0.7f);
@@ -488,7 +585,7 @@ namespace AlchemyTileMatch.Tests
             int lives = GameServices.Progress.Lives;
             Assert.IsTrue(Tap("BackButton"), "B11: nút Back");
             yield return Wait(0.7f);
-            Assert.AreEqual("Rời Level?", PopupTitle(popup), "B11: popup xác nhận");
+            Assert.AreEqual("Rời màn?", PopupTitle(popup), "B11: popup xác nhận");
             AssertWarningLayout(popup, "B11");
             Shot("B11_LeaveLevel");
             Assert.IsTrue(TapLabel("Ở lại"));
@@ -704,7 +801,7 @@ namespace AlchemyTileMatch.Tests
             foreach (StoreBoosterCard card in cards)
                 foreach (Button button in card.GetComponentsInChildren<Button>())
                     foreach (Text text in button.GetComponentsInChildren<Text>())
-                        Assert.IsFalse(text.text.Contains("Gold"), $"D1: nút mua chỉ ghi số, đang là '{text.text}'");
+                        Assert.IsFalse(text.text.Contains("vàng"), $"D1: nút mua chỉ ghi số, đang là '{text.text}'");
             Shot("D1_Store");
 
             // D3 thiếu Gold
@@ -714,7 +811,7 @@ namespace AlchemyTileMatch.Tests
             buy.onClick.Invoke();
             yield return Wait(0.6f);
             Assert.IsTrue(popup.IsOpen, "D3: thiếu Gold hiện popup");
-            Assert.AreEqual("Không đủ Gold", PopupTitle(popup));
+            Assert.AreEqual("Không đủ vàng", PopupTitle(popup));
             popup.Hide();
             yield return Wait(0.5f);
 
@@ -743,7 +840,7 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(SceneNames.MainMenu, SceneManager.GetActiveScene().name, "E2: hết Life thì không vào Level");
             var popup = Object.FindFirstObjectByType<MessagePopup>();
             Assert.IsTrue(popup.IsOpen, "E2: hiện popup Hết Life");
-            Assert.AreEqual("Hết Life", PopupTitle(popup));
+            Assert.AreEqual("Hết mạng", PopupTitle(popup));
             Shot("E2_OutOfLives");
 
             GameServices.Progress.SetLifeState(GameServices.Progress.MaxLives, 0);
@@ -761,13 +858,11 @@ namespace AlchemyTileMatch.Tests
             var nav = Object.FindFirstObjectByType<NavigationBarView>();
             Assert.IsTrue(NavigationBarView.IsUnlocked(NavigationBarView.Destination.Ranking), "G4: thắng Level 10 thì Ranking mở");
             Canvas.ForceUpdateCanvases();
-            foreach (string path in new[] { "PlayButton/Label", "LevelBadge/LevelText" })
-            {
-                Text text = GameObject.Find("MainMenuCanvas/" + path)?.GetComponent<Text>()
-                            ?? Object.FindObjectsByType<Text>(FindObjectsSortMode.None).FirstOrDefault(t => path.EndsWith(t.name) && t.transform.parent.name == path.Split('/')[0]);
-                Assert.IsNotNull(text, $"Home đã qua hết Level: không thấy {path}");
-                Assert.AreEqual(1, text.cachedTextGenerator.lineCount, $"Home đã qua hết Level: '{text.text}' phải nằm trên 1 dòng");
-            }
+            Transform play = GameObject.Find("MainMenuCanvas/PlayButton").transform;
+            Text label = play.Find("Label").GetComponent<Text>();
+            Assert.AreEqual(1, label.cachedTextGenerator.lineCount, $"Home đã qua hết Level: '{label.text}' phải nằm trên 1 dòng");
+            Assert.AreEqual("", play.Find("LevelText").GetComponent<Text>().text, "Home đã qua hết Level: không còn số màn");
+            Assert.IsTrue(play.Find("FinishedMark").gameObject.activeSelf, "Home đã qua hết Level: tam giác hiện dấu tích");
             Shot("G4_Navigation_AllUnlocked");
             nav.Go(NavigationBarView.Destination.Ranking);
             yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Ranking, 6f);
@@ -793,11 +888,21 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(10, player.Level, "G4: dòng You hiện Lv. 10");
             Assert.AreEqual(2, player.Rank, "G4: Alice đạt Lv 10 trước nên đứng trên You");
             Transform pinned = GameObject.Find("RankingCanvas/PinnedPlayerRow").transform;
-            Assert.AreEqual("You", pinned.Find("Name").GetComponent<Text>().text, "G4: dòng ghim đáy là You");
+            Assert.AreEqual("Bạn", pinned.Find("Name").GetComponent<Text>().text, "G4: dòng ghim đáy là You");
             Assert.AreEqual(player.Rank.ToString(), pinned.Find("Rank").GetComponent<Text>().text, "G4: dòng ghim hiện đúng hạng");
             Transform first = GameObject.Find("RankingCanvas/RankingScroll/Content/Row_1").transform;
             Assert.AreEqual("Alice", first.Find("Name").GetComponent<Text>().text, "G4: hạng 1 là người thật Lv cao nhất");
             Assert.IsTrue(first.Find("Trophy").gameObject.activeSelf, "G4: top 3 có cúp");
+            // Vùng cuộn kéo giãn tới thanh điều hướng (04/12/2026): dòng đầu vẫn nằm trong vùng cuộn và không bị RectMask2D cắt.
+            yield return null;
+            var viewportRect = (RectTransform)GameObject.Find("RankingCanvas/RankingScroll").transform;
+            var viewportCorners = new Vector3[4];
+            var rowCorners = new Vector3[4];
+            viewportRect.GetWorldCorners(viewportCorners);
+            ((RectTransform)first).GetWorldCorners(rowCorners);
+            Assert.LessOrEqual(rowCorners[1].y, viewportCorners[1].y + 1f, "G4: dòng 1 không vượt mép trên vùng cuộn");
+            Assert.Greater(rowCorners[0].y, viewportCorners[0].y, "G4: dòng 1 nằm trong vùng cuộn");
+            Assert.IsFalse(first.Find("Name").GetComponent<Text>().canvasRenderer.cull, "G4: dòng 1 không bị cắt khỏi vùng cuộn");
             Assert.IsFalse(GameObject.Find("RankingCanvas/RankingScroll/Content/Row_4/Trophy") != null
                            && GameObject.Find("RankingCanvas/RankingScroll/Content/Row_4/Trophy").activeSelf, "G4: hạng 4 không có cúp");
             Assert.IsFalse(GameObject.Find("RankingCanvas/RankingScroll/Content/Row_6") != null
@@ -895,8 +1000,9 @@ namespace AlchemyTileMatch.Tests
             RectTransform b2 = (RectTransform)popup.transform.Find("PopupRoot/Panel/Button_2");
             RectTransform body = (RectTransform)popup.transform.Find("PopupRoot/Panel/Body");
             Assert.IsTrue(b1.gameObject.activeSelf && b2.gameObject.activeSelf, "I5: 2 nút dùng 2 ô dưới");
-            float gap = (b1.position.y - b2.position.y) - b1.rect.height * b1.lossyScale.y;
-            Assert.Greater(gap, 10f, $"I5: 2 nút phải cách nhau rõ (cách {gap:0} px)");
+            // Đo theo đơn vị thiết kế 1080 × 1920 (chia tỉ lệ Canvas), không theo pixel: Canvas Expand thu nhỏ theo cửa sổ test.
+            float gap = ((b1.position.y - b2.position.y) - b1.rect.height * b1.lossyScale.y) / b1.lossyScale.y;
+            Assert.Greater(gap, 10f, $"I5: 2 nút phải cách nhau rõ (cách {gap:0} đơn vị)");
             // Tâm xoay khung popup nằm giữa khung (PopupAnimator.CenterPivot), nên lấy đáy bảng từ góc dưới-trái thực tế.
             var panelCorners = new Vector3[4];
             panel.GetWorldCorners(panelCorners);

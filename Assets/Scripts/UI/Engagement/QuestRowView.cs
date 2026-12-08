@@ -76,10 +76,10 @@ namespace AlchemyTileMatch
             int target = definition.target;
             switch (definition.type)
             {
-                case DailyTaskType.MatchTiles: return $"GHÉP {target} TILE";
-                case DailyTaskType.CompleteLevels: return $"HOÀN THÀNH {target} LEVEL";
+                case DailyTaskType.MatchTiles: return $"GHÉP {target} Ô";
+                case DailyTaskType.CompleteLevels: return $"HOÀN THÀNH {target} MÀN";
                 case DailyTaskType.UseBooster: return $"DÙNG {target} BOOSTER";
-                case DailyTaskType.PlayLevel: return $"CHƠI {target} LEVEL";
+                case DailyTaskType.PlayLevel: return $"CHƠI {target} MÀN";
                 case DailyTaskType.CraftPotion: return $"CHẾ {target} POTION";
                 case DailyTaskType.SellPotion: return $"BÁN {target} POTION";
                 default: return definition.id.ToUpperInvariant();

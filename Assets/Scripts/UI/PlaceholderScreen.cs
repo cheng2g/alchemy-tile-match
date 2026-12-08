@@ -46,8 +46,8 @@ namespace AlchemyTileMatch
 
             string level = progress.IsFinished
                 ? $"Đã qua hết {progress.FinalLevel} level"
-                : $"Level hiện tại: {progress.CurrentLevel}/{progress.FinalLevel}";
-            statusText.text = $"{level}\nGold: {progress.Gold}";
+                : $"Màn hiện tại: {progress.CurrentLevel}/{progress.FinalLevel}";
+            statusText.text = $"{level}\nVàng: {progress.Gold}";
         }
     }
 }

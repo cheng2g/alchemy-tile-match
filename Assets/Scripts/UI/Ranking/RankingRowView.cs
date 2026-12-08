@@ -65,7 +65,7 @@ namespace AlchemyTileMatch
                 avatar.enabled = entry.Avatar != null;
             }
             if (nameText != null) nameText.text = entry.Name;
-            if (levelText != null) levelText.text = "Lv. " + entry.Level;
+            if (levelText != null) levelText.text = "Màn " + entry.Level;
         }
     }
 }

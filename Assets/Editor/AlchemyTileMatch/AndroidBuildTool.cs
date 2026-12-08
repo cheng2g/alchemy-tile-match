@@ -31,8 +31,17 @@ namespace AlchemyTileMatch.EditorTools
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+            // Chỉ ARM64 (người dùng 04/12/2026): bỏ ARMv7 32-bit để APK nhẹ hơn ~25 MB; máy Android 32-bit rất cũ không cài được.
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             EditorUserBuildSettings.buildAppBundle = false; // APK để cài thử trực tiếp
+            // Chỉ OpenGL ES 3 (07/12/2026): với Vulkan, bản Development sập ngay khi mở trên BlueStacks
+            // (SIGSEGV trong vulkan.default.so, vk_common_SetDebugUtilsObjectNameEXT). Game 2D không cần Vulkan.
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
+            // Dự án để mặc định ETC (ETC1): ảnh có alpha / kích thước lẻ bị lưu RGBA32 không nén (APK 258 MB, 04/12/2026).
+            PlayerSettings.Android.textureCompressionFormats = new[] { TextureCompressionFormat.ASTC, TextureCompressionFormat.ETC2 };
+            AppIconInstaller.Apply(); // icon app (05/12/2026)
+            UiArt.ConfigureQuality(); // ảnh Assets/Art nén ASTC trên Android (tránh RGBA32 không nén làm APK nặng)
             AssetDatabase.SaveAssets();
             Debug.Log($"[Build] Đã cài Player Settings Android: {ProductName}, {ApplicationId}, màn dọc.");
         }
@@ -47,6 +56,12 @@ namespace AlchemyTileMatch.EditorTools
         public static void BatchBuildDevelopment()
         {
             if (!Build(true)) throw new Exception("[Build] Build APK thất bại, xem log phía trên.");
+        }
+
+        /// <summary>Lối vào dòng lệnh: build APK Release (không có bảng DEBUG).</summary>
+        public static void BatchBuildRelease()
+        {
+            if (!Build(false)) throw new Exception("[Build] Build APK thất bại, xem log phía trên.");
         }
 
         /// <summary>Build APK với 5 scene đang bật trong Build Settings. Trả về true khi thành công.</summary>

@@ -207,10 +207,33 @@ namespace AlchemyTileMatch.EditorTools
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = ReferenceResolution;
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            // Expand: luôn thấy đủ khung 1080 × 1920, màn dài hơn (20:9) thì nới chiều cao, màn rộng hơn (máy tính bảng) thì nới chiều ngang.
+            // Match 0.5 cũ làm màn 20:9 chỉ còn ~970 đơn vị ngang, cắt mép phải (04/12/2026, BlueStacks).
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             scaler.matchWidthOrHeight = 0.5f;
             go.AddComponent<GraphicRaycaster>();
+            go.AddComponent<SafeAreaFitter>(); // né tai thỏ / thanh trạng thái (04/12/2026)
             return (RectTransform)go.transform;
+        }
+
+        /// <summary>Gắn SafeAreaFitter vào Canvas gốc của 6 scene đã có (không dựng lại scene). Chạy lại được, không gắn trùng.</summary>
+        [MenuItem("Tools/Alchemy Tile Match/Install Safe Area", priority = 22)]
+        public static void InstallSafeArea()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            foreach (string sceneName in new[] { SceneNames.Boot, SceneNames.MainMenu, SceneNames.Gameplay, SceneNames.Workshop, SceneNames.Store, SceneNames.Ranking })
+            {
+                Scene scene = EditorSceneManager.OpenScene(GetScenePath(sceneName), OpenSceneMode.Single);
+                int added = 0;
+                foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    if (!canvas.isRootCanvas || canvas.GetComponent<SafeAreaFitter>() != null) continue;
+                    canvas.gameObject.AddComponent<SafeAreaFitter>();
+                    added++;
+                }
+                if (added > 0) EditorSceneManager.SaveScene(scene);
+                Debug.Log($"[SafeArea] {sceneName}: gắn {added} Canvas.");
+            }
         }
 
         /// <summary>Ảnh nền phủ kín màn hình, giữ tỉ lệ ảnh.</summary>

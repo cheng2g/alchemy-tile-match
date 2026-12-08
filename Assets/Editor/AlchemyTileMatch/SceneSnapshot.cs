@@ -83,7 +83,11 @@ namespace AlchemyTileMatch.EditorTools
             Capture(SceneNames.Gameplay, "Win", null, null, ShowSampleWin);
             Capture(SceneNames.Gameplay, "About", null, null, () => ShowSampleMessage("Giới thiệu",
                 "Alchemy Tile Match\n\nGhép. Thu thập. Pha chế.\nMột cuộc phiêu lưu giải đố giả kim ấm áp.\n\n" +
-                "Ghép ba Tile giống nhau, thu thập thảo mộc\nvà pha những lọ thuốc phép của riêng bạn.", "Đã hiểu"));
+                "Ghép ba ô giống nhau,\nthu thập thảo mộc và pha\nnhững lọ thuốc phép của riêng bạn.", "Đã hiểu"));
+            Capture(SceneNames.Gameplay, "Support", null, null, () => ShowSampleMessage("Hỗ trợ",
+                "Làm sao để có Herb?\nGhép 3 ô giống nhau rồi hoàn thành màn.\n\n" +
+                "Làm sao để pha Potion?\nChọn 2–3 nguyên liệu ở Xưởng\nrồi bấm Pha chế.\n\n" +
+                "Làm sao để có thêm mạng?\nChờ mạng tự hồi, hoặc hồi đầy bằng vàng.", "Đã hiểu"));
             Capture(SceneNames.Gameplay, "BoosterUnlock", null, null, () =>
             {
                 var database = Resources.Load<GameDatabase>(GameDatabase.ResourcePath);
@@ -93,14 +97,60 @@ namespace AlchemyTileMatch.EditorTools
             Capture(SceneNames.Gameplay, "LeaveLevel", null, null, () =>
             {
                 MessagePopup popup = Object.FindFirstObjectByType<MessagePopup>(FindObjectsInactive.Include);
-                popup?.ShowConfirm("Rời Level?", "Bạn sẽ mất 1 Life\nvà Herb của lượt chơi này.",
+                popup?.ShowConfirm("Rời màn?", "Bạn sẽ mất 1 mạng\nvà Herb của lượt chơi này.",
                     GameDatabaseBuilder.FindSprite("ICO_Life_Broken"), ("Ở lại", () => { }), ("Rời đi", () => { }));
             });
-            Capture(SceneNames.Gameplay, "RefillLife", null, null, () => ShowSampleMessage("Hồi đầy Life",
-                "4 / 5\nLife tiếp theo sau 25:19\nHồi đầy 5 Life", "Hồi đầy · 250", "Chờ"));
+            Capture(SceneNames.Gameplay, "RefillLife", null, null, () => ShowSampleMessage("Hồi đầy mạng",
+                "4 / 5\nMạng tiếp theo sau 25:19\nHồi đầy 5 mạng", "Hồi đầy · 250", "Chờ"));
             Capture(SceneNames.Gameplay, "OutOfSpace", null, null, () => ShowSampleMessage("Hết chỗ!",
-                "Tray đã đầy.\nHerb trong lượt này sẽ không được nhận.", "Chơi tiếp · 250", "Bỏ cuộc"));
+                "Khay đã đầy.\nHerb trong lượt này sẽ không được nhận.", "Chơi tiếp · 250", "Bỏ cuộc"));
+            CaptureScreenRatios();
             Debug.Log($"[SceneSnapshot] Đã chụp vào {Path.GetFullPath(OutputFolder)}");
+        }
+
+        /// <summary>
+        /// Các màn chính trên điện thoại dài 20:9 (1080 × 2400, BlueStacks và đa số máy mới) và máy tính bảng 3:4 (1536 × 2048):
+        /// không được cắt mép (04/12/2026: thanh trên và tab Ranking bị cắt trên BlueStacks).
+        /// </summary>
+        public static void CaptureScreenRatios()
+        {
+            Directory.CreateDirectory(OutputFolder);
+            // Notch20x9: giả lập tai thỏ / camera đục lỗ lẹm 130 đơn vị ở mép trên (SafeAreaFitter).
+            foreach ((string suffix, int width, int height, float notch) in new[]
+                         { ("Ratio20x9", 1080, 2400, 0f), ("Tablet3x4", 1536, 2048, 0f), ("Notch20x9", 1080, 2400, 130f) })
+            {
+                System.Action safeArea = () =>
+                {
+                    foreach (SafeAreaFitter fitter in Object.FindObjectsByType<SafeAreaFitter>(FindObjectsSortMode.None))
+                        fitter.ApplyInsets(notch, 0f);
+                };
+                Capture(SceneNames.Boot, suffix, null, null, safeArea, width, height);
+                Capture(SceneNames.MainMenu, suffix, null, null, safeArea, width, height);
+                Capture(SceneNames.Store, suffix, null, null, safeArea, width, height);
+                Capture(SceneNames.Workshop, "Brew" + suffix, "WorkshopCanvas/InventoryPanel", null, safeArea, width, height);
+                Capture(SceneNames.Workshop, "Inventory" + suffix, "WorkshopCanvas/BrewPanel", "WorkshopCanvas/InventoryPanel", safeArea, width, height);
+                Capture(SceneNames.Gameplay, suffix, null, null, safeArea, width, height);
+                Capture(SceneNames.Ranking, suffix, null, null, () =>
+                {
+                    safeArea();
+                    GameServices.InitializeForEditorSnapshot();
+                    Object.FindFirstObjectByType<RankingController>()?.Show(null, null);
+                }, width, height);
+            }
+        }
+
+        /// <summary>Lối vào dòng lệnh: neo Level/Play ở Home và khu pha chế ở Workshop theo mép dưới rồi chụp các tỉ lệ màn hình.</summary>
+        public static void BatchFixBottomAnchorsAndCapture()
+        {
+            MetaSceneBuilder.FixBottomAnchors();
+            CaptureScreenRatios();
+        }
+
+        /// <summary>Lối vào dòng lệnh: gắn Safe Area vào 6 scene rồi chụp các tỉ lệ màn hình.</summary>
+        public static void BatchInstallSafeAreaAndCapture()
+        {
+            SceneBuilder.InstallSafeArea();
+            CaptureScreenRatios();
         }
 
         /// <summary>Mở scene, ẩn/hiện đối tượng theo đường dẫn, render Canvas qua camera ra PNG.</summary>
@@ -123,12 +173,17 @@ namespace AlchemyTileMatch.EditorTools
                 CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
                 if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize && canvas.isRootCanvas)
                 {
-                    float logW = Mathf.Log(width / scaler.referenceResolution.x, 2f);
-                    float logH = Mathf.Log(height / scaler.referenceResolution.y, 2f);
-                    canvas.scaleFactor = Mathf.Pow(2f, Mathf.Lerp(logW, logH, scaler.matchWidthOrHeight));
+                    float scaleW = width / scaler.referenceResolution.x;
+                    float scaleH = height / scaler.referenceResolution.y;
+                    canvas.scaleFactor = scaler.screenMatchMode == CanvasScaler.ScreenMatchMode.Expand
+                        ? Mathf.Min(scaleW, scaleH)
+                        : Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(scaleW, 2f), Mathf.Log(scaleH, 2f), scaler.matchWidthOrHeight));
                 }
             }
             camera.targetTexture = texture;
+            Canvas.ForceUpdateCanvases();
+            // Vùng cắt RectMask2D được tính theo bố cục trước khi đổi tỉ lệ chụp: tính lại để không cắt nhầm nội dung cuộn.
+            foreach (RectMask2D mask in Object.FindObjectsByType<RectMask2D>(FindObjectsSortMode.None)) mask.PerformClipping();
             Canvas.ForceUpdateCanvases();
             camera.Render();
 
@@ -185,9 +240,9 @@ namespace AlchemyTileMatch.EditorTools
             foreach (string id in new[] { "crystal_dew", "moon_mint", "dawn_flower", "vital_root", "ember_mushroom" })
             {
                 HerbDefinition herb = database.GetHerb(id);
-                items.Add(new MessagePopup.Item(herb?.icon, 3, herb?.displayName ?? id));
+                items.Add(new MessagePopup.Item(herb?.icon, 3, herb?.displayName ?? id, id == "ember_mushroom"));
             }
-            popup.ShowLevelReward("Level Complete", database.LevelWinGold, string.Empty, items,
+            popup.ShowLevelReward("Hoàn thành màn", database.LevelWinGold, string.Empty, items,
                 new MessagePopup.ButtonSpec("Tiếp tục", null));
         }
 

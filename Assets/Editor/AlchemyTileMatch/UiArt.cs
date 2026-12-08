@@ -148,17 +148,40 @@ namespace AlchemyTileMatch.EditorTools
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) continue;
                 if (importer.textureType != TextureImporterType.Sprite) continue;
-                bool changed = !importer.mipmapEnabled || importer.mipmapFilter != TextureImporterMipFilter.KaiserFilter ||
-                               importer.filterMode != FilterMode.Trilinear ||
-                               importer.textureCompression != TextureImporterCompression.CompressedHQ;
+                TextureImporterPlatformSettings android = importer.GetPlatformTextureSettings(AndroidPlatform);
+                int androidMaxSize = path.Contains("/Background/") ? AndroidBackgroundMaxSize : AndroidMaxSize;
+                // Nút viên thuốc 9-slice không dùng Mip Maps: ở nút nhỏ (− / + khi bán Potion) đoạn giữa bị ép rất hẹp,
+                // GPU lấy mip mờ và hiện vạch sẫm giữa nút (người dùng 08/12/2026).
+                bool mipmaps = path != PillTeal && path != PillRed && path != PillCream;
+                FilterMode filter = mipmaps ? FilterMode.Trilinear : FilterMode.Bilinear;
+                bool changed = importer.mipmapEnabled != mipmaps || importer.mipmapFilter != TextureImporterMipFilter.KaiserFilter ||
+                               importer.filterMode != filter ||
+                               importer.textureCompression != TextureImporterCompression.CompressedHQ ||
+                               !android.overridden || android.format != AndroidTextureFormat || android.maxTextureSize != androidMaxSize;
                 if (!changed) continue;
-                importer.mipmapEnabled = true;
+                importer.mipmapEnabled = mipmaps;
                 importer.mipmapFilter = TextureImporterMipFilter.KaiserFilter;
-                importer.filterMode = FilterMode.Trilinear;
+                importer.filterMode = filter;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                android.overridden = true;
+                android.format = AndroidTextureFormat;
+                android.maxTextureSize = androidMaxSize;
+                importer.SetPlatformTextureSettings(android);
                 importer.SaveAndReimport();
             }
         }
+
+        private const string AndroidPlatform = "Android";
+
+        /// <summary>
+        /// Ảnh trên Android (04/12/2026: APK 258 MB). Unity chỉ nén ảnh có Mip Maps khi kích thước là lũy thừa 2
+        /// ("Only POT texture can be compressed if mip-maps are enabled"), nên ảnh 1254 px bị lưu RGBA32 không nén.
+        /// Giới hạn 1024 px trên Android: ảnh vuông 1254 thu về 1024×1024 (lũy thừa 2) và được nén ASTC 6x6, giữ Mip Maps;
+        /// ảnh không vuông chỉ nhỏ lại (vẫn RGBA32). Ảnh nền màn hình giữ 2048. Ảnh gốc và bản PC không đổi.
+        /// </summary>
+        private const TextureImporterFormat AndroidTextureFormat = TextureImporterFormat.ASTC_6x6;
+        private const int AndroidMaxSize = 1024;
+        private const int AndroidBackgroundMaxSize = 2048;
 
         /// <summary>Hậu tố tên mảnh Sprite phủ toàn ảnh (thêm vào ảnh Sprite Mode = Multiple).</summary>
         public const string FullFrameSuffix = "_FullFrame";

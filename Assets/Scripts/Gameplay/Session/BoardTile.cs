@@ -11,7 +11,7 @@ namespace AlchemyTileMatch
         Selected,
         /// <summary>Đã bị Match 3 tiêu thụ.</summary>
         Removed,
-        /// <summary>Đang nằm trong khu Reserve (Booster Reserve); không Match ở đây.</summary>
+        /// <summary>Đang nằm trong khu Reserve (Booster Reserve hoặc Chơi tiếp); không Match ở đây.</summary>
         Reserved
     }
 
@@ -27,6 +27,9 @@ namespace AlchemyTileMatch
         public int GlueGroup { get; }
 
         public TileState State { get; internal set; }
+
+        /// <summary>Cột trong khu Reserve (0–2); chỉ có nghĩa khi State = Reserved.</summary>
+        public int ReserveSlot { get; internal set; }
 
         /// <summary>Tile còn lại trong nhóm Glue; null khi không có Glue hoặc Glue đã gỡ.</summary>
         public BoardTile GluePartner { get; internal set; }

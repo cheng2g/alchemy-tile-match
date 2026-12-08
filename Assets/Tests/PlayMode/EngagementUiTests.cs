@@ -58,6 +58,54 @@ namespace AlchemyTileMatch.Tests
             return path;
         }
 
+        private static bool DotOn(string shortcut) =>
+            GameObject.Find("Shortcuts/" + shortcut).transform.Find("RewardDot").gameObject.activeSelf;
+
+        [UnityTest]
+        public IEnumerator L0_RewardDots_ShowOnlyWhenSomethingToClaim()
+        {
+            yield return LoadHome();
+            Assert.IsTrue(DotOn("LoginReward"), "L0: chưa điểm danh hôm nay thì có chấm đỏ");
+            Assert.IsFalse(DotOn("DailyTasks"), "L0: chưa có nhiệm vụ xong thì không có chấm");
+
+            GameServices.DailyTasks.StartIfNeeded();
+            GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 15);
+            yield return null;
+            Assert.IsTrue(DotOn("DailyTasks"), "L0: nhiệm vụ xong chưa nhận thì có chấm");
+            Shot("L0_Home_RewardDots");
+
+            Assert.IsTrue(GameServices.LoginReward.TryClaim(out _));
+            var ready = GameServices.DailyTasks.GetTasks(1).Where(t => t.CanClaim).Select(t => t.Definition.id).ToList();
+            for (int i = 0; i < ready.Count; i++)
+            {
+                Assert.IsTrue(DotOn("DailyTasks"), "L0: còn nhiệm vụ chưa nhận thì vẫn có chấm");
+                Assert.IsTrue(GameServices.DailyTasks.TryClaimTask(1, ready[i], out _));
+            }
+            yield return null;
+            Assert.IsFalse(DotOn("LoginReward"), "L0: nhận điểm danh thì mất chấm");
+            Assert.IsFalse(DotOn("DailyTasks"), "L0: nhận hết thì mất chấm");
+
+            // Mốc điểm đủ mà chưa nhận cũng hiện chấm.
+            GameServices.Progress.Engagement.dailyFlowers = 100;
+            GameServices.Progress.NotifyEngagementChanged();
+            Assert.IsTrue(DotOn("DailyTasks"), "L0: mốc quà chờ nhận thì có chấm");
+
+            // Sang ngày mới khi đang ở Home: chấm điểm danh hiện lại sau tối đa 1 giây.
+            GameServices.UseClockForTests(() => new DateTime(2026, 12, 3, 0, 5, 0));
+            yield return LoadHome();
+            Assert.IsTrue(DotOn("LoginReward"), "L0: ngày mới có chấm điểm danh");
+        }
+
+        /// <summary>Nội dung popup phải neo giữa màn hình, để máy dài hơn 9:16 không bị dồn lên trên (08/12/2026).</summary>
+        private static void AssertCentered(Component popup, string step)
+        {
+            var content = (RectTransform)popup.transform.Find("Root/Content");
+            var center = new Vector2(0.5f, 0.5f);
+            Assert.AreEqual(center, content.anchorMin, step + ": nội dung popup neo giữa (anchorMin)");
+            Assert.AreEqual(center, content.anchorMax, step + ": nội dung popup neo giữa (anchorMax)");
+            Assert.Less(content.anchoredPosition.magnitude, 1f, step + ": nội dung popup không lệch khỏi tâm");
+        }
+
         private static void Shot(string name)
         {
             Camera camera = Object.FindFirstObjectByType<Camera>();
@@ -102,6 +150,7 @@ namespace AlchemyTileMatch.Tests
             Assert.Greater(dim.color.a, 0.3f, "L1: lớp phủ tối phía sau popup đủ đậm (alpha " + dim.color.a + ")");
             Assert.IsTrue(dim.enabled && dim.canvasRenderer.GetAlpha() > 0.9f, "L1: lớp phủ đang hiển thị");
             Shot("L1_LoginReward_Open");
+            AssertCentered(popup, "L1");
 
             Button claim = Find("LoginRewardPopup/Root/Content/ClaimButton");
             Assert.IsNotNull(claim, "L1: có nút NHẬN");
@@ -131,6 +180,7 @@ namespace AlchemyTileMatch.Tests
             Shot("L2_Daily_Open");
 
             Assert.IsTrue(GameServices.DailyTasks.IsStarted, "L2: mở popup lần đầu = bắt đầu sự kiện 7 ngày");
+            AssertCentered(popup, "L2");
             // Xong nhiệm vụ Ngày 1 "Ghép 15 Tile" rồi bấm vào dòng để nhận: 15 điểm + 25 Gold.
             GameServices.DailyTasks.Report(DailyTaskType.MatchTiles, 15);
             popup.Refresh();

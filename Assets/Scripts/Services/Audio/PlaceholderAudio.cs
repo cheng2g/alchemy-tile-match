@@ -19,20 +19,11 @@ namespace AlchemyTileMatch
                 case SoundId.TileSelect: return Sweep(id, 580f, 760f, 0.09f);
                 case SoundId.TileMoveToTray: return Sweep(id, 700f, 640f, 0.06f, 0.12f);
                 case SoundId.Match3: return Sweep(id, 530f, 1050f, 0.28f);
-                case SoundId.HerbCollect: return Sweep(id, 880f, 1320f, 0.16f, 0.16f);
-                case SoundId.TrayAlmostFull: return Sweep(id, 510f, 390f, 0.20f);
-                case SoundId.BoosterUndo: return Sweep(id, 720f, 460f, 0.17f);
-                case SoundId.BoosterShuffle: return Sweep(id, 420f, 780f, 0.22f);
-                case SoundId.BoosterReserve: return Sweep(id, 490f, 620f, 0.20f);
-                case SoundId.BoosterMagicMatch: return Sweep(id, 600f, 1400f, 0.35f);
-                case SoundId.BoosterExtraSlot: return Sweep(id, 400f, 900f, 0.25f);
+                case SoundId.UseBooster: return Sweep(id, 400f, 900f, 0.25f);
                 case SoundId.LevelComplete: return Sweep(id, 440f, 880f, 0.50f);
                 case SoundId.LevelFailed: return Sweep(id, 360f, 180f, 0.45f);
-                case SoundId.BrewPotion: return Sweep(id, 330f, 660f, 0.25f);
                 case SoundId.PotionComplete: return Sweep(id, 660f, 1100f, 0.36f);
-                case SoundId.SellPotion: return Sweep(id, 680f, 950f, 0.20f);
                 case SoundId.GoldReceive: return Sweep(id, 1200f, 1600f, 0.15f, 0.16f);
-                case SoundId.Unlock: return Sweep(id, 520f, 1040f, 0.45f);
                 default: return Sweep(id, 600f, 600f, 0.05f);
             }
         }

@@ -6,7 +6,7 @@ namespace AlchemyTileMatch
 {
     /// <summary>
     /// Một nút Booster trong thanh Booster của Gameplay (theo Figma "03 / Gameplay"): icon, số lượt ở góc,
-    /// chữ "Lv N" khi chưa mở khóa, mờ khi không dùng được.
+    /// xám có ổ khóa và không bấm được khi chưa mở khóa, mờ khi không dùng được.
     /// </summary>
     public sealed class BoosterButtonView : MonoBehaviour
     {
@@ -51,11 +51,18 @@ namespace AlchemyTileMatch
         }
 
         /// <summary>
-        /// Cập nhật trạng thái. Nút vẫn bấm được khi hết lượt hoặc chưa mở khóa để hiện thông báo lý do;
-        /// usable = false chỉ làm mờ.
+        /// Cập nhật trạng thái. Booster chưa mở khóa thì không bấm được (người dùng 08/12/2026);
+        /// đã mở mà hết lượt vẫn bấm được để hiện popup mua; usable = false chỉ làm mờ.
         /// </summary>
         public void Refresh(bool unlocked, int unlockLevel, int count, bool usable)
         {
+            if (button != null)
+            {
+                ColorBlock colors = button.colors;
+                colors.disabledColor = Color.white; // nút khóa đã xám bằng vật liệu, không để Unity làm mờ thêm
+                button.colors = colors;
+                button.interactable = unlocked;
+            }
             if (badge != null) badge.SetActive(unlocked);
             if (countText != null) countText.text = unlocked ? count.ToString() : string.Empty;
             if (lockText != null)

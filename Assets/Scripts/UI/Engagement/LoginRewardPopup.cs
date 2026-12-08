@@ -64,7 +64,7 @@ namespace AlchemyTileMatch
             if (service == null || !service.TryClaim(out System.Collections.Generic.IReadOnlyList<RewardItem> rewards)) return;
             bool hasGold = false;
             foreach (RewardItem reward in rewards) hasGold |= reward.kind == RewardKind.Gold;
-            Sfx.Play(hasGold ? SoundId.GoldReceive : SoundId.Unlock);
+            Sfx.Play(hasGold ? SoundId.GoldReceive : SoundId.PotionComplete);
             Refresh();
         }
     }

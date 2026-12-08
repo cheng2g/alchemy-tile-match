@@ -85,7 +85,6 @@ namespace AlchemyTileMatch
                 potionFallbackText.text = potion.displayName;
             }
             if (potionNameText != null) potionNameText.text = potion.displayName.ToUpperInvariant();
-            if (!brewed) Sfx.Play(SoundId.Unlock); // pha lại Potion cũ: chỉ có tiếng pha xong (PotionComplete) của Workshop
             root.transform.SetAsLastSibling();
             UIAnim.ShowOrSwapPopup(root); // animation mở (ANIMATION_SPEC 1.3)
         }

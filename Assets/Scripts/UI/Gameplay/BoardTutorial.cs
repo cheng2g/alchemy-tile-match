@@ -25,6 +25,8 @@ namespace AlchemyTileMatch
         private const float BubbleGapAboveButton = 250f;
         /// <summary>Lề hai bên màn hình khi đặt bong bóng chữ trên nút Booster.</summary>
         private const float BubbleSideMargin = 24f;
+        /// <summary>Khoảng cách (đơn vị Canvas) giữa bong bóng chữ Level 1 và đỉnh Tray.</summary>
+        private const float BubbleGapAboveTray = 30f;
 
         [SerializeField] private RectTransform hand;
         [SerializeField] private RectTransform ring;
@@ -36,17 +38,19 @@ namespace AlchemyTileMatch
         [SerializeField] private float spotlightPadding = 4f;
         [SerializeField] private string[] stepMessages =
         {
-            "Chạm vào Tile để đưa xuống Tray",
-            "Tiếp tục chạm Tile giống vậy nhé!",
-            "Thêm một Tile nữa là ghép được rồi!"
+            "Chạm vào ô để đưa xuống khay",
+            "Tiếp tục chạm ô giống vậy nhé!",
+            "Thêm một ô nữa là ghép được rồi!"
         };
-        [SerializeField] private string finalMessage = "Tuyệt! Ba Tile giống nhau tự ghép lại và cho bạn Herb. Đừng để Tray đầy nhé!";
+        [SerializeField] private string finalMessage = "Tuyệt! Ba ô giống nhau tự ghép lại và cho bạn Herb. Đừng để khay đầy nhé!";
 
         private readonly List<string> targets = new List<string>();
         private readonly List<Func<RectTransform>> guideTargets = new List<Func<RectTransform>>();
         private readonly List<string> guideMessages = new List<string>();
         private Func<string, RectTransform> findTileRect;
         private RectTransform buttonTarget;
+        /// <summary>Hướng dẫn Level 1: bong bóng chữ nằm ngay trên khung này (Tray); null thì giữ vị trí dựng trong scene.</summary>
+        private RectTransform bubbleBase;
         private Action finished;
         private int step;
         private bool showingFinal;
@@ -76,10 +80,15 @@ namespace AlchemyTileMatch
 
         private void Awake() => SetVisible(false);
 
-        /// <summary>Bắt đầu: targetIds là 3 Tile (cùng loại, đang chọn được) theo thứ tự chỉ; onFinished gọi khi xong (đánh dấu đã xem).</summary>
-        public void Begin(IReadOnlyList<string> targetIds, Func<string, RectTransform> tileRectLookup, Action onFinished)
+        /// <summary>
+        /// Bắt đầu: targetIds là 3 Tile (cùng loại, đang chọn được) theo thứ tự chỉ; onFinished gọi khi xong (đánh dấu đã xem).
+        /// bubbleAbove: bong bóng chữ đặt ngay trên khung này (Tray) để không đè tiêu đề Level trên máy có tai thỏ.
+        /// </summary>
+        public void Begin(IReadOnlyList<string> targetIds, Func<string, RectTransform> tileRectLookup, Action onFinished,
+            RectTransform bubbleAbove = null)
         {
             ResetState();
+            bubbleBase = bubbleAbove;
             targets.AddRange(targetIds);
             findTileRect = tileRectLookup;
             finished = onFinished;
@@ -87,6 +96,7 @@ namespace AlchemyTileMatch
             SaveBubbleHome();
             SetVisible(IsActive);
             ShowStep();
+            RefreshLayout();
         }
 
         /// <summary>
@@ -204,8 +214,11 @@ namespace AlchemyTileMatch
             SetDimBlocksTouches(false);
             findTileRect = null;
             buttonTarget = null;
+            bubbleBase = null;
             PointedBoosterId = null;
             finished = null;
+            // Trả bong bóng về chỗ trong scene để kiểu hướng dẫn khác không dùng lại vị trí trên Tray / trên nút.
+            if (bubbleHomeSaved && bubble != null) bubble.anchoredPosition = bubbleHome;
             step = 0;
             showingFinal = false;
             delayTimer = 0f;
@@ -303,6 +316,7 @@ namespace AlchemyTileMatch
             }
             if (showingFinal)
             {
+                PlaceBubble(null, time, true);
                 finalTimer -= Time.unscaledDeltaTime;
                 if (finalTimer <= 0f) Finish();
                 return;
@@ -314,7 +328,9 @@ namespace AlchemyTileMatch
         /// <summary>Đặt lại lớp phủ, vòng sáng, bàn tay, bong bóng theo vị trí hiện tại của Tile/nút (gọi lại khi Canvas đổi kích thước, ví dụ lúc chụp ảnh).</summary>
         public void RefreshLayout()
         {
-            if (IsActive && !showingFinal && (buttonTarget != null || IsGuide || step < targets.Count)) ApplyLayout(Time.unscaledTime, false);
+            if (!IsActive) return;
+            if (showingFinal) PlaceBubble(null, Time.unscaledTime, false);
+            else if (buttonTarget != null || IsGuide || step < targets.Count) ApplyLayout(Time.unscaledTime, false);
         }
 
         private void ApplyLayout(float time, bool animate)
@@ -349,6 +365,12 @@ namespace AlchemyTileMatch
                 }
             }
 
+            PlaceBubble(target, time, animate);
+        }
+
+        /// <summary>Đặt bong bóng chữ: trên nút Booster, trên Tray (Level 1) hoặc chỗ dựng trong scene; lắc khi chạm sai.</summary>
+        private void PlaceBubble(RectTransform target, float time, bool animate)
+        {
             if (bubble != null && bubbleHomeSaved)
             {
                 float shake = 0f;
@@ -357,21 +379,32 @@ namespace AlchemyTileMatch
                     shakeTimer -= Time.unscaledDeltaTime;
                     shake = Mathf.Sin(time * 60f) * 14f * Mathf.Clamp01(shakeTimer / 0.35f);
                 }
-                Vector2 home = buttonTarget != null && target != null ? BubbleAboveButton(target) : bubbleHome;
+                Vector2 home = bubbleHome;
+                if (buttonTarget != null && target != null)
+                {
+                    Rect box = LocalBox(target, 1f);
+                    home = BubbleAbove(box.center.x, box.yMax + BubbleGapAboveButton);
+                }
+                else if (bubbleBase != null)
+                {
+                    // Căn giữa theo ngang: toạ độ truyền vào là vị trí pivot của bong bóng, không phải tâm.
+                    Rect box = LocalBox(bubbleBase, 1f);
+                    home = BubbleAbove(box.center.x + (bubble.pivot.x - 0.5f) * bubble.rect.width, box.yMax + BubbleGapAboveTray);
+                }
                 bubble.anchoredPosition = home + new Vector2(shake, 0f);
             }
         }
 
-        /// <summary>Vị trí bong bóng chữ ngay trên nút Booster, giữ trong mép màn hình.</summary>
-        private Vector2 BubbleAboveButton(RectTransform button)
+        /// <summary>
+        /// anchoredPosition để bong bóng chữ có đáy ở bottom và pivot ở pivotX (toạ độ cục bộ lớp hướng dẫn), giữ trong mép màn hình.
+        /// </summary>
+        private Vector2 BubbleAbove(float pivotX, float bottom)
         {
             var layer = (RectTransform)transform;
             var parent = (RectTransform)bubble.parent;
-            Rect box = LocalBox(button, 1f);
             Vector2 size = bubble.rect.size;
-            float bottom = box.yMax + BubbleGapAboveButton;
             float halfLayer = layer.rect.width * 0.5f;
-            float x = Mathf.Clamp(box.center.x, -halfLayer + BubbleSideMargin + size.x * (bubble.pivot.x),
+            float x = Mathf.Clamp(pivotX, -halfLayer + BubbleSideMargin + size.x * (bubble.pivot.x),
                 halfLayer - BubbleSideMargin - size.x * (1f - bubble.pivot.x));
             Vector3 world = layer.TransformPoint(new Vector3(x, bottom + size.y * bubble.pivot.y, 0f));
             Vector2 local = parent.InverseTransformPoint(world);

@@ -43,6 +43,54 @@ namespace AlchemyTileMatch.EditorTools
             return rect;
         }
 
+        /// <summary>
+        /// Đổi rect đã Place (neo mép trên) sang neo mép dưới, giữ nguyên chỗ trong khung Figma 941 × 1672.
+        /// Dùng cho phần nằm sát thanh điều hướng (nút Play): màn dài hơn 9:16 thì Canvas Expand nới thêm phía dưới,
+        /// neo mép trên sẽ để lại khoảng trống lớn giữa nút và thanh điều hướng (04/12/2026, BlueStacks).
+        /// </summary>
+        public static RectTransform AnchorToBottom(RectTransform rect, float frameHeight = 1672f)
+        {
+            if (!Mathf.Approximately(rect.anchorMin.y, 1f) || !Mathf.Approximately(rect.anchorMax.y, 1f)) return rect;
+            Vector2 position = rect.anchoredPosition;
+            rect.anchorMin = new Vector2(rect.anchorMin.x, 0f);
+            rect.anchorMax = new Vector2(rect.anchorMax.x, 0f);
+            rect.anchoredPosition = new Vector2(position.x, position.y + frameHeight * K);
+            return rect;
+        }
+
+        /// <summary>
+        /// Đổi rect đã Place (neo mép trên) sang kéo giãn dọc: mép trên giữ khoảng cách tới đỉnh, mép dưới giữ khoảng cách tới đáy
+        /// như trong khung Figma. Dùng cho vùng cuộn: màn dài hơn 9:16 thì vùng cuộn dài ra tới sát thanh điều hướng.
+        /// </summary>
+        public static RectTransform StretchToBottom(RectTransform rect, float frameHeight = 1672f)
+        {
+            if (!Mathf.Approximately(rect.anchorMin.y, 1f) || !Mathf.Approximately(rect.anchorMax.y, 1f)) return rect;
+            float height = rect.rect.height;
+            float top = rect.anchoredPosition.y + (1f - rect.pivot.y) * height;   // so với đỉnh khung (âm)
+            float bottom = rect.anchoredPosition.y - rect.pivot.y * height;      // so với đỉnh khung (âm)
+            float minX = rect.offsetMin.x, maxX = rect.offsetMax.x;
+            rect.anchorMin = new Vector2(rect.anchorMin.x, 0f);
+            rect.anchorMax = new Vector2(rect.anchorMax.x, 1f);
+            rect.offsetMin = new Vector2(minX, bottom + frameHeight * K);
+            rect.offsetMax = new Vector2(maxX, top);
+            return rect;
+        }
+
+        /// <summary>
+        /// Đổi bảng popup đã Place (neo góc trên-trái) sang neo giữa màn hình, giữ nguyên chỗ trong khung Figma 941 × 1672.
+        /// Máy dài hơn 9:16 thì phần dư chia đều trên / dưới thay vì dồn hết xuống dưới (08/12/2026).
+        /// </summary>
+        public static RectTransform AnchorToCenter(RectTransform rect, float frameHeight = 1672f)
+        {
+            var topLeft = new Vector2(0f, 1f);
+            if (rect.anchorMin != topLeft || rect.anchorMax != topLeft) return rect;
+            var center = new Vector2(0.5f, 0.5f);
+            Vector2 middle = rect.anchoredPosition + Vector2.Scale(center - rect.pivot, rect.sizeDelta);
+            rect.anchorMin = rect.anchorMax = rect.pivot = center;
+            rect.anchoredPosition = middle - new Vector2(941f * 0.5f * K, -frameHeight * 0.5f * K);
+            return rect;
+        }
+
         public static RectTransform Rect(Transform parent, string name) => GameplaySceneBuilder.CreateRect(parent, name);
 
         // ---------------- Thành phần cơ bản ----------------
@@ -179,7 +227,8 @@ namespace AlchemyTileMatch.EditorTools
             background.raycastTarget = true; // chặn bấm xuyên xuống dưới thanh
 
             // Thứ tự tab (người dùng đổi 01/12/2026): Shop, Inventory, Home, Workshop, Ranking — trùng thứ tự enum Destination.
-            string[] labels = { "Shop", "Inventory", "Home", "Workshop", "Ranking" };
+            string[] labels = { "Shop", "Inventory", "Home", "Workshop", "Ranking" }; // tên GameObject (…Tab), không đổi
+            string[] captions = { "Cửa hàng", "Túi đồ", "Trang chủ", "Xưởng", "Xếp hạng" }; // chữ hiển thị (người dùng 05/12/2026: UI tiếng Việt)
             string[] icons = { "ICO_Shop", null, "ICO_Home_House", "ICO_Workshop_Mortar", "ICO_Ranking_Trophy" };
             Sprite lockSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ProceduralUiSprites.LockIcon);
             var buttons = new Button[5];
@@ -193,7 +242,7 @@ namespace AlchemyTileMatch.EditorTools
                 Sprite iconSprite = icons[i] != null ? GameDatabaseBuilder.FindSprite(icons[i]) : UiArt.Load(UiArt.InventoryBag);
                 bool isInventory = i == (int)NavigationBarView.Destination.Inventory;
                 Img(tab, "Icon", iconSprite, isInventory ? 10.5f : 25.5f, isInventory ? 24.5f : 36f, isInventory ? 150f : 120f, isInventory ? 115f : 92f);
-                Text label = Label(tab, "Label", labels[i], 26f, Cream, 2f, 122f, 167f, 39f);
+                Text label = Label(tab, "Label", captions[i], 26f, Cream, 2f, 122f, 167f, 39f);
                 // Ổ khóa to giữa thẻ thay cho icon, chỉ hiện khi tab chưa mở (NavigationBarView bật/tắt; người dùng 01/12/2026).
                 Image lockImage = Img(tab, "Lock", lockSprite, 52.5f, 43.5f, 66f, 77f);
                 lockImage.raycastTarget = false;

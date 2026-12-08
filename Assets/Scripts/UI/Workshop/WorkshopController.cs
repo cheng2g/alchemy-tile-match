@@ -178,7 +178,7 @@ namespace AlchemyTileMatch
             bool unlocked = workshop.IsWorkshopUnlocked;
             brewLockedOverlay?.SetActive(!unlocked);
             if (brewLockedText != null)
-                brewLockedText.text = $"Workshop mở sau khi thắng Level {database.WorkshopUnlockLevel}.";
+                brewLockedText.text = $"Xưởng mở sau khi thắng màn {database.WorkshopUnlockLevel}.";
 
             for (int i = 0; i < slotCells.Length; i++)
             {
@@ -231,13 +231,13 @@ namespace AlchemyTileMatch
                 case AddIngredientResult.NotEnoughHerb:
                     Sfx.Play(SoundId.Invalid);
                     messagePopup?.ShowWithIcon("Không đủ Herb", $"{herb.displayName} ×{workshop.GetFreeHerbCount(herb.id)}\n" +
-                        "Bạn đã hết nguyên liệu này.\nChơi Level để thu thập thêm Herb.", herb.icon, ("Đã hiểu", () => messagePopup.Hide()));
+                        "Bạn đã hết nguyên liệu này.\nChơi màn để thu thập thêm Herb.", herb.icon, ("Đã hiểu", () => messagePopup.Hide()));
                     break;
                 case AddIngredientResult.SlotsFull:
                     SetFeedback("Đã đủ 3 ô. Chạm vào một ô để bỏ Herb ra.");
                     break;
                 case AddIngredientResult.WorkshopLocked:
-                    SetFeedback($"Workshop mở sau khi thắng Level {database.WorkshopUnlockLevel}.");
+                    SetFeedback($"Xưởng mở sau khi thắng màn {database.WorkshopUnlockLevel}.");
                     break;
             }
             RefreshBrew();
@@ -262,7 +262,7 @@ namespace AlchemyTileMatch
                     break;
                 case BrewOutcome.NoMatchingRecipe:
                     Sfx.Play(SoundId.Invalid);
-                    SetFeedback("Không có công thức phù hợp. Herb vẫn còn trong kho — bấm Recipes để xem công thức.");
+                    SetFeedback("Không có công thức phù hợp. Herb vẫn còn trong kho — bấm Công thức để xem công thức.");
                     break;
                 case BrewOutcome.TooFewIngredients:
                     SetFeedback($"Cần ít nhất {WorkshopService.MinIngredients} nguyên liệu.");
@@ -271,7 +271,7 @@ namespace AlchemyTileMatch
                     SetFeedback("Không đủ Herb để pha.");
                     break;
                 case BrewOutcome.WorkshopLocked:
-                    SetFeedback($"Workshop mở sau khi thắng Level {database.WorkshopUnlockLevel}.");
+                    SetFeedback($"Xưởng mở sau khi thắng màn {database.WorkshopUnlockLevel}.");
                     break;
             }
             RefreshBrew();
@@ -281,7 +281,7 @@ namespace AlchemyTileMatch
         private IEnumerator PlayBrewFeedback(BrewResult result)
         {
             brewing = true;
-            Sfx.Play(SoundId.BrewPotion);
+            Sfx.PlayOverMusic(SoundId.PotionComplete); // phát cùng lúc popup Potion bật ra, nhạc nền nhỏ lại (người dùng 08/12/2026)
             SetFeedback(string.Empty); // pha thành công không hiện chữ "Đã pha ..." (người dùng 03/12/2026), popup Potion đã báo
             // Lần đầu pha → màn "NEW POTION"; Potion đã từng pha → màn "POTION BREWED!" (người dùng 01/12/2026).
             if (newPotionPopup != null)
@@ -304,7 +304,6 @@ namespace AlchemyTileMatch
                 yield return null;
             }
             if (cauldron != null) cauldron.localScale = Vector3.one;
-            Sfx.Play(SoundId.PotionComplete);
             brewing = false;
         }
 
@@ -363,11 +362,11 @@ namespace AlchemyTileMatch
                 HerbDefinition herb = database.GetHerb(sequence[i]);
                 targets.Add(() => IngredientCellRect(herb));
                 messages.Add(i == 0
-                    ? $"Workshop đã mở khóa! Chạm {herb.displayName} để cho vào ô pha chế"
+                    ? $"Xưởng đã mở khóa! Chạm {herb.displayName} để cho vào ô pha chế"
                     : $"Thêm {herb.displayName} nữa nào!");
             }
             targets.Add(() => brewButton != null ? (RectTransform)brewButton.transform : null);
-            messages.Add($"Bấm Brew để pha {recipe.displayName}!");
+            messages.Add($"Bấm Pha chế để pha {recipe.displayName}!");
             brewTutorial.BeginGuide(targets, messages, progress.MarkBrewTutorialDone);
         }
 
@@ -459,7 +458,7 @@ namespace AlchemyTileMatch
 
             if (inventoryHintText != null)
                 inventoryHintText.text = entries.Count == 0
-                    ? (showPotions ? "Chưa có Potion. Pha Potion ở tab Brew." : "Chưa có Herb. Thắng Level để nhận Herb.")
+                    ? (showPotions ? "Chưa có Potion. Pha Potion ở Xưởng." : "Chưa có Herb. Thắng màn để nhận Herb.")
                     : (showPotions ? "Chạm vào Potion để bán." : string.Empty);
         }
 
@@ -473,7 +472,6 @@ namespace AlchemyTileMatch
                 else
                 {
                     GameServices.DailyTasks?.Report(DailyTaskType.SellPotion, quantity); // Daily Quest "Bán Potion": tính số chai
-                    Sfx.Play(SoundId.SellPotion);
                     Sfx.Play(SoundId.GoldReceive);
                 }
                 return gold;
@@ -488,7 +486,7 @@ namespace AlchemyTileMatch
             if (recipesLockedText != null)
             {
                 recipesLockedText.gameObject.SetActive(!unlocked);
-                recipesLockedText.text = $"Công thức mở cùng Workshop, sau khi thắng Level {database.WorkshopUnlockLevel}.";
+                recipesLockedText.text = $"Công thức mở cùng Xưởng, sau khi thắng màn {database.WorkshopUnlockLevel}.";
             }
             int count = database.Potions.Count;
             while (recipeRows.Count < count && recipeRowPrefab != null && recipeContainer != null)

@@ -17,6 +17,13 @@ namespace AlchemyTileMatch.Tests
             GameServices.Progress.MarkTutorialDone(); // hướng dẫn Level 1 tạm dừng Level; test riêng bên dưới
         }
 
+        private static Rect WorldBox(RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+        }
+
         [UnityTest]
         public IEnumerator NewPlayer_LevelOne_GuidesThreeTilesAndBlocksOthers()
         {
@@ -28,6 +35,15 @@ namespace AlchemyTileMatch.Tests
             var tutorial = Object.FindFirstObjectByType<BoardTutorial>();
             Assert.AreEqual(LevelState.Playing, controller.Session.State, "Hướng dẫn trực tiếp không tạm dừng Level");
             Assert.IsTrue(tutorial.IsActive, "Người chơi mới thấy hướng dẫn ở Level 1");
+
+            // Khung chữ nằm ở khoảng trống ngay trên Tray, không đè tiêu đề Level (người dùng 08/12/2026, máy có tai thỏ).
+            Canvas.ForceUpdateCanvases();
+            Rect bubble = WorldBox((RectTransform)tutorial.transform.Find("Bubble"));
+            Rect tray = WorldBox((RectTransform)GameObject.Find("TrayArea").transform);
+            Rect title = WorldBox((RectTransform)GameObject.Find("LevelTitle").transform);
+            Assert.GreaterOrEqual(bubble.yMin, tray.yMax, "khung chữ không đè Tray");
+            Assert.Less(bubble.center.y, title.yMin - (title.yMin - tray.yMax) * 0.5f, "khung chữ nằm ở nửa dưới, gần Tray");
+            Assert.AreEqual(tray.center.x, bubble.center.x, 2f, "khung chữ căn giữa ngang");
 
             string target = tutorial.CurrentTargetId;
             string targetHerb = controller.Session.GetTile(target).HerbId;
@@ -259,6 +275,28 @@ namespace AlchemyTileMatch.Tests
             Assert.AreEqual(GameServices.Database.LevelWinGold, progress.Gold);
             Assert.AreEqual(2, progress.GetCount(ItemKind.Herb, "moon_mint"));
             Assert.AreEqual(2, progress.GetCount(ItemKind.Herb, "dawn_flower"));
+        }
+
+        /// <summary>Booster chưa mở khóa không bấm được (người dùng 08/12/2026); đã mở thì bấm được. Nút khóa không bị làm mờ thêm.</summary>
+        [UnityTest]
+        public IEnumerator LockedBoosterButtons_CannotBePressed()
+        {
+            GameServices.Progress.SetCurrentLevelForDebug(6); // chỉ Undo đã mở
+            SceneManager.LoadScene(SceneNames.Gameplay);
+            yield return null;
+            yield return null;
+
+            var buttons = Object.FindObjectsByType<BoosterButtonView>(FindObjectsSortMode.None)
+                .OrderBy(view => view.name)
+                .Select(view => view.GetComponent<UnityEngine.UI.Button>())
+                .ToArray();
+            Assert.AreEqual(5, buttons.Length);
+            Assert.IsTrue(buttons[0].interactable, "Undo đã mở ở màn 6");
+            for (int i = 1; i < buttons.Length; i++)
+            {
+                Assert.IsFalse(buttons[i].interactable, buttons[i].name + " còn khóa thì không bấm được");
+                Assert.AreEqual(Color.white, buttons[i].colors.disabledColor, "giữ nguyên màu xám theo Figma, không mờ thêm");
+            }
         }
 
         [UnityTest]

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "139453137491",
+    "project_id": "alchemytilematch",
+    "storage_bucket": "alchemytilematch.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139453137491:android:e8612483364466d075bca6",
+        "android_client_info": {
+          "package_name": "com.alchemytilematch.game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwqll8qv3uEYFC5AViyqB6w_IXuBOFRgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

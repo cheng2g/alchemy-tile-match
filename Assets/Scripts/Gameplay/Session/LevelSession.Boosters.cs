@@ -10,12 +10,18 @@ namespace AlchemyTileMatch
     /// </summary>
     public sealed partial class LevelSession
     {
+        /// <summary>Số cột của khu Reserve, cũng là số Tile mỗi lần cất.</summary>
         public const int ReserveCapacity = 3;
+        /// <summary>Giá "Chơi tiếp" khi Tray đầy (người dùng xác nhận 07/12/2026).</summary>
+        public const int PlayOnCost = 250;
         public const int ExtraSlotCapacity = DefaultTrayCapacity + 1;
 
         private readonly List<BoardTile> reserve = new List<BoardTile>();
 
-        /// <summary>Tile đang nằm trong khu Reserve (tối đa 3).</summary>
+        /// <summary>
+        /// Tile đang nằm trong khu Reserve, theo thứ tự cất vào. Khu Reserve có 3 cột; Tile cất sau nằm chồng lên Tile
+        /// cùng cột (tối đa 6 Tile khi đã dùng cả Booster Reserve và Chơi tiếp). Chỉ Tile trên cùng của cột lấy về được.
+        /// </summary>
         public IReadOnlyList<BoardTile> Reserve => reserve;
 
         /// <summary>Extra Slot đã dùng trong lượt này (mỗi lượt chơi Level chỉ 1 lần).</summary>
@@ -141,13 +147,20 @@ namespace AlchemyTileMatch
             if (State != LevelState.Playing) return SelectionResult.Rejected(SelectionRejectReason.NotPlaying, State);
             if (!CanReserve) return SelectionResult.Rejected(SelectionRejectReason.BoosterNotAvailable, State);
 
+            return MoveRightmostToReserve();
+        }
+
+        /// <summary>Chuyển tối đa 3 Tile ngoài cùng bên phải của Tray vào Reserve: Tile thứ i vào cột i, chồng lên Tile đang có.</summary>
+        private SelectionResult MoveRightmostToReserve()
+        {
             int count = Math.Min(ReserveCapacity, tray.Count);
             var moved = tray.GetRange(tray.Count - count, count);
             tray.RemoveRange(tray.Count - count, count);
-            foreach (BoardTile tile in moved)
+            for (int i = 0; i < moved.Count; i++)
             {
-                tile.State = TileState.Reserved;
-                reserve.Add(tile);
+                moved[i].State = TileState.Reserved;
+                moved[i].ReserveSlot = i;
+                reserve.Add(moved[i]);
             }
             var steps = new List<SelectionStep>
             {
@@ -156,8 +169,47 @@ namespace AlchemyTileMatch
             return Finish(steps);
         }
 
+        /// <summary>Số Tile nằm dưới Tile này trong cùng cột Reserve (0 = đáy cột).</summary>
+        public int ReserveDepth(BoardTile tile)
+        {
+            int depth = 0;
+            foreach (BoardTile other in reserve)
+            {
+                if (other == tile) break;
+                if (other.ReserveSlot == tile.ReserveSlot) depth++;
+            }
+            return depth;
+        }
+
+        /// <summary>Tile trong Reserve bị Tile cất sau (cùng cột) đè lên: chưa lấy về được.</summary>
+        public bool IsCoveredInReserve(BoardTile tile)
+        {
+            for (int i = reserve.IndexOf(tile) + 1; i > 0 && i < reserve.Count; i++)
+                if (reserve[i].ReserveSlot == tile.ReserveSlot) return true;
+            return false;
+        }
+
+        // ---------------- Chơi tiếp ----------------
+
+        /// <summary>Đã dùng "Chơi tiếp" trong lượt này (mỗi lượt chơi Level chỉ 1 lần).</summary>
+        public bool PlayOnUsed { get; private set; }
+
+        /// <summary>"Chơi tiếp" chỉ dùng khi thua vì Tray đầy và chưa dùng trong lượt này.</summary>
+        public bool CanPlayOn => State == LevelState.Failed && !PlayOnUsed && tray.Count >= TrayCapacity;
+
         /// <summary>
-        /// Lấy một Tile từ Reserve về Tray (không tốn Booster). Cần Tray còn chỗ. Tile vào Tray như khi chọn từ Board
+        /// Chơi tiếp: rút 3 Tile ngoài cùng bên phải của Tray đầy lên khu Reserve rồi chơi tiếp lượt đang thua.
+        /// Không phải Booster nên không tốn lượt Booster; việc trừ PlayOnCost Gold do UI làm trước khi gọi.
+        /// </summary>
+        public SelectionResult TryPlayOn()
+        {
+            if (!CanPlayOn) return SelectionResult.Rejected(SelectionRejectReason.BoosterNotAvailable, State);
+            PlayOnUsed = true;
+            return MoveRightmostToReserve();
+        }
+
+        /// <summary>
+        /// Lấy một Tile từ Reserve về Tray (không tốn Booster). Cần Tray còn chỗ và Tile không bị Tile khác đè. Tile vào Tray như khi chọn từ Board
         /// (xếp cạnh Tile cùng loại, kiểm tra Match 3).
         /// </summary>
         public SelectionResult TryReturnFromReserve(string tileId)
@@ -165,6 +217,7 @@ namespace AlchemyTileMatch
             if (State != LevelState.Playing) return SelectionResult.Rejected(SelectionRejectReason.NotPlaying, State);
             BoardTile tile = GetTile(tileId);
             if (tile == null || !reserve.Contains(tile)) return SelectionResult.Rejected(SelectionRejectReason.TileNotFound, State);
+            if (IsCoveredInReserve(tile)) return SelectionResult.Rejected(SelectionRejectReason.TileNotSelectable, State);
             if (tray.Count >= TrayCapacity) return SelectionResult.Rejected(SelectionRejectReason.TrayFull, State);
 
             reserve.Remove(tile);
