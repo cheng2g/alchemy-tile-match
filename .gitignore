@@ -41,3 +41,8 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Tai lieu noi bo: giu tren may, khong dua len GitHub
+/docs/
+/CLAUDE.md
+/.claude/
